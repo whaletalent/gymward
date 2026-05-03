@@ -1,20 +1,193 @@
-import React from "react";
-import { Text, StyleSheet } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useLocalSearchParams, router } from "expo-router";
 import { theme } from "../../theme";
+import { useActiveWorkoutStore } from "../../stores/activeWorkoutStore";
+import { fetchWorkout } from "../../services/workoutService";
+import { SetRow } from "../../components/SetRow";
+import { RestTimer } from "../../components/RestTimer";
+import { WorkoutSummary } from "../../components/WorkoutSummary";
+import { Workout } from "../../types";
 
-// Stub temporário - Task 9 substitui pela tela completa de sessão de treino.
 export default function SessionScreen() {
+  const { workoutId } = useLocalSearchParams<{ workoutId: string }>();
+  const store = useActiveWorkoutStore();
+  const [, setWorkout] = useState<Workout | null>(null);
+  const [finished, setFinished] = useState<{ durationSec: number; setsCompleted: number; totalVolume: number } | null>(null);
+
+  useEffect(() => {
+    if (!workoutId) return;
+    fetchWorkout(workoutId).then(async (w) => {
+      setWorkout(w);
+      await store.startSession(w.id, w.name, w.exercises);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workoutId]);
+
+  const currentExercise = store.exercises[store.currentExerciseIndex];
+  const exerciseSets = store.sets.filter(
+    (s) => s.exerciseId === currentExercise?.exerciseId
+  );
+
+  const handleCompleteSet = async (exerciseId: string, setNumber: number) => {
+    const setData = store.sets.find(
+      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
+    );
+    if (!setData?.actualReps || !setData?.actualWeight) {
+      Alert.alert("Preencha", "Informe o peso e as repetições antes de completar.");
+      return;
+    }
+
+    await store.completeSet(exerciseId, setNumber);
+
+    const we = store.exercises.find((e) => e.exerciseId === exerciseId);
+    if (we) store.startRest(we.restSeconds);
+  };
+
+  const handleFinish = async () => {
+    const result = await store.finishSession();
+    setFinished(result);
+  };
+
+  const handleDone = () => {
+    store.reset();
+    router.replace("/(tabs)/home");
+  };
+
+  if (finished) {
+    return (
+      <WorkoutSummary
+        workoutName={store.workoutName}
+        durationSec={finished.durationSec}
+        setsCompleted={finished.setsCompleted}
+        totalVolume={finished.totalVolume}
+        onDone={handleDone}
+      />
+    );
+  }
+
+  if (!currentExercise) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <Text style={styles.loading}>Carregando treino...</Text>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Sessão de Treino</Text>
-      <Text style={styles.subtitle}>Implementação completa virá na Task 9.</Text>
+      {store.isResting && (
+        <RestTimer
+          seconds={store.restSeconds}
+          onFinish={() => store.stopRest()}
+          onSkip={() => store.stopRest()}
+        />
+      )}
+
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.workoutName}>{store.workoutName}</Text>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabs}>
+          {store.exercises.map((we, i) => (
+            <TouchableOpacity
+              key={we.id}
+              style={[styles.tab, i === store.currentExerciseIndex && styles.tabActive]}
+              onPress={() => store.setCurrentExercise(i)}
+            >
+              <Text style={[styles.tabText, i === store.currentExerciseIndex && styles.tabTextActive]}>
+                {we.exercise.name}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+
+        <View style={styles.exerciseHeader}>
+          <Text style={styles.exerciseName}>{currentExercise.exercise.name}</Text>
+          <Text style={styles.exerciseMeta}>
+            {currentExercise.targetSets}x{currentExercise.targetReps} — {currentExercise.restSeconds}s descanso
+          </Text>
+        </View>
+
+        <View style={styles.setsHeader}>
+          <Text style={styles.setsHeaderText}>Série</Text>
+          <Text style={styles.setsHeaderText}>Peso</Text>
+          <Text style={styles.setsHeaderText}></Text>
+          <Text style={styles.setsHeaderText}>Reps</Text>
+          <Text style={styles.setsHeaderText}></Text>
+        </View>
+
+        {exerciseSets.map((s) => (
+          <SetRow
+            key={`${s.exerciseId}-${s.setNumber}`}
+            setNumber={s.setNumber}
+            targetReps={s.targetReps}
+            actualReps={s.actualReps}
+            actualWeight={s.actualWeight}
+            completed={s.completed}
+            onChangeWeight={(w) => store.updateSet(s.exerciseId, s.setNumber, { actualWeight: w })}
+            onChangeReps={(r) => store.updateSet(s.exerciseId, s.setNumber, { actualReps: r })}
+            onComplete={() => handleCompleteSet(s.exerciseId, s.setNumber)}
+          />
+        ))}
+
+        <View style={styles.nav}>
+          {store.currentExerciseIndex > 0 && (
+            <TouchableOpacity
+              style={styles.navBtn}
+              onPress={() => store.setCurrentExercise(store.currentExerciseIndex - 1)}
+            >
+              <Text style={styles.navBtnText}>← Anterior</Text>
+            </TouchableOpacity>
+          )}
+
+          {store.currentExerciseIndex < store.exercises.length - 1 ? (
+            <TouchableOpacity
+              style={[styles.navBtn, styles.navBtnPrimary]}
+              onPress={() => store.setCurrentExercise(store.currentExerciseIndex + 1)}
+            >
+              <Text style={[styles.navBtnText, styles.navBtnTextPrimary]}>Próximo →</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={[styles.navBtn, styles.finishBtn]}
+              onPress={handleFinish}
+            >
+              <Text style={[styles.navBtnText, styles.finishBtnText]}>FINALIZAR TREINO</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, padding: theme.spacing.lg },
-  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text },
-  subtitle: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.sm },
+  container: { flex: 1, backgroundColor: theme.colors.background },
+  content: { padding: theme.spacing.lg },
+  loading: { color: theme.colors.textMuted, textAlign: "center", marginTop: 100, fontSize: theme.fontSize.lg },
+  workoutName: { fontSize: theme.fontSize.xl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.md },
+  tabs: { marginBottom: theme.spacing.lg, flexGrow: 0 },
+  tab: {
+    backgroundColor: theme.colors.surface, paddingHorizontal: theme.spacing.md, paddingVertical: theme.spacing.sm,
+    borderRadius: theme.borderRadius.lg, marginRight: theme.spacing.sm,
+  },
+  tabActive: { backgroundColor: theme.colors.primary },
+  tabText: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, fontWeight: theme.fontWeight.semibold },
+  tabTextActive: { color: theme.colors.text },
+  exerciseHeader: { marginBottom: theme.spacing.lg },
+  exerciseName: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text },
+  exerciseMeta: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.xs },
+  setsHeader: { flexDirection: "row", paddingHorizontal: theme.spacing.sm, marginBottom: theme.spacing.sm, gap: theme.spacing.sm },
+  setsHeaderText: { color: theme.colors.textMuted, fontSize: theme.fontSize.xs, fontWeight: theme.fontWeight.bold, textTransform: "uppercase" },
+  nav: { flexDirection: "row", justifyContent: "space-between", marginTop: theme.spacing.xl, gap: theme.spacing.md },
+  navBtn: {
+    flex: 1, backgroundColor: theme.colors.surface, paddingVertical: theme.spacing.md,
+    borderRadius: theme.borderRadius.md, alignItems: "center",
+  },
+  navBtnPrimary: { backgroundColor: theme.colors.primary },
+  navBtnText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
+  navBtnTextPrimary: { color: theme.colors.text },
+  finishBtn: { backgroundColor: theme.colors.secondary },
+  finishBtnText: { color: theme.colors.background, fontWeight: theme.fontWeight.extrabold, letterSpacing: 1 },
 });
