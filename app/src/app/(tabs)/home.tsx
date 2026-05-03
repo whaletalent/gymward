@@ -1,36 +1,53 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { theme } from "../../theme";
 import { useAuthStore } from "../../stores/authStore";
-import { Button } from "../../components/ui/Button";
-import { router } from "expo-router";
 
-// Stub temporário - Task 6 substitui pela home com lista de treinos.
 export default function HomeScreen() {
-  const { profile, logout } = useAuthStore();
-
-  const handleLogout = async () => {
-    await logout();
-    router.replace("/(auth)/login");
-  };
+  const profile = useAuthStore((s) => s.profile);
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.title}>Bem-vindo, {profile?.name ?? "Atleta"}!</Text>
-        <Text style={styles.subtitle}>Auth funcionando — tabs e home reais virão na Task 6.</Text>
-        <View style={styles.spacer} />
-        <Button title="Sair" onPress={handleLogout} variant="ghost" />
-      </View>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.greeting}>Fala, {profile?.name?.split(" ")[0] || "Atleta"}!</Text>
+            <Text style={styles.subtitle}>Bora treinar?</Text>
+          </View>
+        </View>
+
+        <TouchableOpacity style={styles.startButton} activeOpacity={0.8}>
+          <Text style={styles.startButtonText}>INICIAR TREINO</Text>
+        </TouchableOpacity>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Seus Treinos</Text>
+          <View style={styles.placeholder}>
+            <Text style={styles.placeholderText}>Monte seu primeiro treino na aba Biblioteca</Text>
+          </View>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
-  content: { flex: 1, padding: theme.spacing.lg, justifyContent: "center" },
-  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, textAlign: "center" },
-  subtitle: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, textAlign: "center", marginTop: theme.spacing.md },
-  spacer: { height: theme.spacing.xxl },
+  content: { padding: theme.spacing.lg },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: theme.spacing.lg },
+  greeting: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text },
+  subtitle: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.xs },
+  startButton: {
+    backgroundColor: theme.colors.primary,
+    borderRadius: theme.borderRadius.lg,
+    paddingVertical: 18,
+    alignItems: "center",
+    marginBottom: theme.spacing.xl,
+  },
+  startButtonText: { color: theme.colors.text, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.extrabold, letterSpacing: 2 },
+  section: { marginBottom: theme.spacing.lg },
+  sectionTitle: { fontSize: theme.fontSize.xl, fontWeight: theme.fontWeight.bold, color: theme.colors.text, marginBottom: theme.spacing.md },
+  placeholder: { backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: theme.spacing.lg, alignItems: "center" },
+  placeholderText: { color: theme.colors.textMuted, fontSize: theme.fontSize.md },
 });
