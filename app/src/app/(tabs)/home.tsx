@@ -1,11 +1,15 @@
 import React from "react";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
 import { theme } from "../../theme";
 import { useAuthStore } from "../../stores/authStore";
+import { useWorkouts } from "../../hooks/useWorkouts";
+import { WorkoutCard } from "../../components/WorkoutCard";
 
 export default function HomeScreen() {
   const profile = useAuthStore((s) => s.profile);
+  const { data: workouts, isLoading } = useWorkouts();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -17,16 +21,34 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <TouchableOpacity style={styles.startButton} activeOpacity={0.8}>
-          <Text style={styles.startButtonText}>INICIAR TREINO</Text>
+        <TouchableOpacity
+          style={styles.startButton}
+          activeOpacity={0.8}
+          onPress={() => router.push("/workout/create")}
+        >
+          <Text style={styles.startButtonText}>+ NOVO TREINO</Text>
         </TouchableOpacity>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Seus Treinos</Text>
+        <Text style={styles.sectionTitle}>Seus Treinos</Text>
+
+        {isLoading ? (
+          <ActivityIndicator color={theme.colors.primary} size="large" />
+        ) : workouts?.length ? (
+          workouts.map((w) => (
+            <WorkoutCard
+              key={w.id}
+              workout={w}
+              onPress={() => {}}
+              onStart={(workout) => router.push(`/workout/session?workoutId=${workout.id}`)}
+            />
+          ))
+        ) : (
           <View style={styles.placeholder}>
-            <Text style={styles.placeholderText}>Monte seu primeiro treino na aba Biblioteca</Text>
+            <Text style={styles.placeholderText}>
+              Nenhum treino ainda. Toque no botão acima para criar!
+            </Text>
           </View>
-        </View>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -46,8 +68,7 @@ const styles = StyleSheet.create({
     marginBottom: theme.spacing.xl,
   },
   startButtonText: { color: theme.colors.text, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.extrabold, letterSpacing: 2 },
-  section: { marginBottom: theme.spacing.lg },
   sectionTitle: { fontSize: theme.fontSize.xl, fontWeight: theme.fontWeight.bold, color: theme.colors.text, marginBottom: theme.spacing.md },
   placeholder: { backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: theme.spacing.lg, alignItems: "center" },
-  placeholderText: { color: theme.colors.textMuted, fontSize: theme.fontSize.md },
+  placeholderText: { color: theme.colors.textMuted, fontSize: theme.fontSize.md, textAlign: "center" },
 });

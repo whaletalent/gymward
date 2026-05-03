@@ -1,0 +1,226 @@
+import { supabase } from "./supabase";
+import { Workout, WorkoutSession, SessionSet, WorkoutExercise, Exercise } from "../types";
+
+interface CreateWorkoutInput {
+  name: string;
+  dayOfWeek?: number[];
+  exercises: {
+    exerciseId: string;
+    order: number;
+    targetSets: number;
+    targetReps: number;
+    restSeconds: number;
+  }[];
+}
+
+interface ExerciseRow {
+  id: string;
+  name: string;
+  muscle_group: string;
+  secondary_muscles: string[];
+  equipment: string;
+  category: string;
+  difficulty: string;
+  instructions: string;
+  tips: string[];
+  image_url: string | null;
+  is_custom: boolean;
+}
+
+interface WorkoutExerciseRow {
+  id: string;
+  exercise_id: string;
+  order: number;
+  target_sets: number;
+  target_reps: number;
+  rest_seconds: number;
+  notes: string;
+  superset_group: number | null;
+  exercise: ExerciseRow;
+}
+
+interface WorkoutRow {
+  id: string;
+  name: string;
+  day_of_week: number[];
+  created_at: string;
+  workout_exercises: WorkoutExerciseRow[];
+}
+
+function mapExercise(r: ExerciseRow): Exercise {
+  return {
+    id: r.id, name: r.name, muscleGroup: r.muscle_group,
+    secondaryMuscles: r.secondary_muscles, equipment: r.equipment,
+    category: r.category, difficulty: r.difficulty,
+    instructions: r.instructions, tips: r.tips,
+    imageUrl: r.image_url, isCustom: r.is_custom,
+  };
+}
+
+function mapWorkoutExercise(r: WorkoutExerciseRow): WorkoutExercise {
+  return {
+    id: r.id,
+    exerciseId: r.exercise_id,
+    exercise: mapExercise(r.exercise),
+    order: r.order,
+    targetSets: r.target_sets,
+    targetReps: r.target_reps,
+    restSeconds: r.rest_seconds,
+    notes: r.notes,
+    supersetGroup: r.superset_group,
+  };
+}
+
+function mapWorkout(r: WorkoutRow): Workout {
+  return {
+    id: r.id,
+    name: r.name,
+    dayOfWeek: r.day_of_week,
+    createdAt: r.created_at,
+    exercises: (r.workout_exercises || [])
+      .sort((a, b) => a.order - b.order)
+      .map(mapWorkoutExercise),
+  };
+}
+
+const WORKOUT_SELECT = `
+  id, name, day_of_week, created_at,
+  workout_exercises (
+    id, exercise_id, "order", target_sets, target_reps, rest_seconds, notes, superset_group,
+    exercise:exercises (
+      id, name, muscle_group, secondary_muscles, equipment, category, difficulty,
+      instructions, tips, image_url, is_custom
+    )
+  )
+`;
+
+export async function fetchWorkouts(): Promise<Workout[]> {
+  const { data, error } = await supabase
+    .from("workouts")
+    .select(WORKOUT_SELECT)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data as unknown as WorkoutRow[]).map(mapWorkout);
+}
+
+export async function fetchWorkout(id: string): Promise<Workout> {
+  const { data, error } = await supabase
+    .from("workouts")
+    .select(WORKOUT_SELECT)
+    .eq("id", id)
+    .single();
+  if (error) throw error;
+  return mapWorkout(data as unknown as WorkoutRow);
+}
+
+export async function createWorkout(input: CreateWorkoutInput): Promise<Workout> {
+  const { data: workoutId, error } = await supabase.rpc(
+    "create_workout_with_exercises",
+    {
+      p_name: input.name,
+      p_day_of_week: input.dayOfWeek ?? [],
+      p_exercises: input.exercises.map((e) => ({
+        exercise_id: e.exerciseId,
+        order: e.order,
+        target_sets: e.targetSets,
+        target_reps: e.targetReps,
+        rest_seconds: e.restSeconds,
+      })),
+    }
+  );
+  if (error) throw error;
+  return fetchWorkout(workoutId as string);
+}
+
+export async function deleteWorkout(id: string): Promise<void> {
+  const { error } = await supabase.from("workouts").delete().eq("id", id);
+  if (error) throw error;
+}
+
+// ===== Sessions =====
+
+export async function startSession(workoutId: string): Promise<WorkoutSession> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error("Não autenticado");
+
+  const { data, error } = await supabase
+    .from("workout_sessions")
+    .insert({ workout_id: workoutId, user_id: user.id })
+    .select("id, workout_id, started_at, finished_at, duration_sec")
+    .single();
+  if (error) throw error;
+
+  return {
+    id: data.id,
+    workoutId: data.workout_id,
+    startedAt: data.started_at,
+    finishedAt: data.finished_at,
+    durationSec: data.duration_sec,
+    sets: [],
+  };
+}
+
+export async function recordSet(
+  sessionId: string,
+  set: Omit<SessionSet, "id">
+): Promise<SessionSet> {
+  const { data, error } = await supabase
+    .from("session_sets")
+    .insert({
+      session_id: sessionId,
+      exercise_id: set.exerciseId,
+      set_number: set.setNumber,
+      type: set.type,
+      target_reps: set.targetReps,
+      target_weight: set.targetWeight,
+      actual_reps: set.actualReps,
+      actual_weight: set.actualWeight,
+      completed: set.completed,
+      rpe: set.rpe,
+    })
+    .select("*")
+    .single();
+  if (error) throw error;
+
+  return {
+    id: data.id,
+    exerciseId: data.exercise_id,
+    setNumber: data.set_number,
+    type: data.type as SessionSet["type"],
+    targetReps: data.target_reps,
+    targetWeight: data.target_weight,
+    actualReps: data.actual_reps,
+    actualWeight: data.actual_weight,
+    completed: data.completed,
+    rpe: data.rpe,
+  };
+}
+
+export async function finishSession(sessionId: string): Promise<WorkoutSession> {
+  const { data: existing, error: fetchErr } = await supabase
+    .from("workout_sessions")
+    .select("started_at")
+    .eq("id", sessionId)
+    .single();
+  if (fetchErr) throw fetchErr;
+
+  const startedAt = new Date(existing.started_at).getTime();
+  const durationSec = Math.floor((Date.now() - startedAt) / 1000);
+
+  const { data, error } = await supabase
+    .from("workout_sessions")
+    .update({ finished_at: new Date().toISOString(), duration_sec: durationSec })
+    .eq("id", sessionId)
+    .select("id, workout_id, started_at, finished_at, duration_sec")
+    .single();
+  if (error) throw error;
+
+  return {
+    id: data.id,
+    workoutId: data.workout_id,
+    startedAt: data.started_at,
+    finishedAt: data.finished_at,
+    durationSec: data.duration_sec,
+    sets: [],
+  };
+}
