@@ -2,24 +2,25 @@ import React, { useEffect, useState } from "react";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, router } from "expo-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { theme } from "../../theme";
 import { useActiveWorkoutStore } from "../../stores/activeWorkoutStore";
 import { fetchWorkout } from "../../services/workoutService";
 import { SetRow } from "../../components/SetRow";
 import { RestTimer } from "../../components/RestTimer";
 import { WorkoutSummary } from "../../components/WorkoutSummary";
-import { Workout } from "../../types";
+import { FinishSessionResult } from "../../types";
+import { queryKeys } from "../../hooks/queryKeys";
 
 export default function SessionScreen() {
   const { workoutId } = useLocalSearchParams<{ workoutId: string }>();
   const store = useActiveWorkoutStore();
-  const [, setWorkout] = useState<Workout | null>(null);
-  const [finished, setFinished] = useState<{ durationSec: number; setsCompleted: number; totalVolume: number } | null>(null);
+  const queryClient = useQueryClient();
+  const [finished, setFinished] = useState<FinishSessionResult | null>(null);
 
   useEffect(() => {
     if (!workoutId) return;
     fetchWorkout(workoutId).then(async (w) => {
-      setWorkout(w);
       await store.startSession(w.id, w.name, w.exercises);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -46,8 +47,23 @@ export default function SessionScreen() {
   };
 
   const handleFinish = async () => {
-    const result = await store.finishSession();
-    setFinished(result);
+    try {
+      const result = await store.finishSession();
+      queryClient.invalidateQueries({ queryKey: queryKeys.userStats });
+      queryClient.invalidateQueries({ queryKey: queryKeys.unlockedAchievements });
+      queryClient.invalidateQueries({ queryKey: queryKeys.weekProgress });
+      queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
+      setFinished(result);
+    } catch (e) {
+      Alert.alert(
+        "Erro ao finalizar",
+        "Não conseguimos salvar o resumo. Suas séries já estão salvas — pode tentar de novo.",
+        [
+          { text: "Tentar de novo", onPress: handleFinish },
+          { text: "Cancelar", style: "cancel" },
+        ],
+      );
+    }
   };
 
   const handleDone = () => {
@@ -59,9 +75,7 @@ export default function SessionScreen() {
     return (
       <WorkoutSummary
         workoutName={store.workoutName}
-        durationSec={finished.durationSec}
-        setsCompleted={finished.setsCompleted}
-        totalVolume={finished.totalVolume}
+        result={finished}
         onDone={handleDone}
       />
     );

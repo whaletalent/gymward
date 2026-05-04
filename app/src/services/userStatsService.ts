@@ -1,0 +1,113 @@
+import { supabase } from "./supabase";
+import { UserStats, Achievement } from "../types";
+
+interface UserStatsRow {
+  user_id: string;
+  total_xp: number;
+  current_streak_weeks: number;
+  longest_streak_weeks: number;
+  total_workouts: number;
+  total_volume_kg: number;
+  unique_exercises: number;
+  muscle_groups: string[];
+  total_pr_events: number;
+  last_workout_at: string | null;
+}
+
+interface AchievementRow {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  tier: string;
+  threshold: number;
+  xp_reward: number;
+  icon: string;
+  sort_order: number;
+}
+
+function mapStats(r: UserStatsRow): UserStats {
+  return {
+    userId: r.user_id,
+    totalXp: r.total_xp,
+    currentStreakWeeks: r.current_streak_weeks,
+    longestStreakWeeks: r.longest_streak_weeks,
+    totalWorkouts: r.total_workouts,
+    totalVolumeKg: Number(r.total_volume_kg),
+    uniqueExercises: r.unique_exercises,
+    muscleGroups: r.muscle_groups,
+    totalPrEvents: r.total_pr_events,
+    lastWorkoutAt: r.last_workout_at,
+  };
+}
+
+function mapAchievement(r: AchievementRow): Achievement {
+  return {
+    id: r.id,
+    name: r.name,
+    description: r.description,
+    category: r.category as Achievement["category"],
+    tier: r.tier as Achievement["tier"],
+    threshold: Number(r.threshold),
+    xpReward: r.xp_reward,
+    icon: r.icon,
+    sortOrder: r.sort_order,
+  };
+}
+
+export async function fetchUserStats(): Promise<UserStats> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error("Não autenticado");
+
+  const { data, error } = await supabase
+    .from("user_stats")
+    .select("*")
+    .eq("user_id", user.id)
+    .single();
+  if (error) throw error;
+
+  return mapStats(data as UserStatsRow);
+}
+
+export async function fetchAchievementsCatalog(): Promise<Achievement[]> {
+  const { data, error } = await supabase
+    .from("achievements")
+    .select("*")
+    .order("sort_order", { ascending: true });
+  if (error) throw error;
+  return (data as AchievementRow[]).map(mapAchievement);
+}
+
+export async function fetchUnlockedAchievementIds(): Promise<Set<string>> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return new Set();
+
+  const { data, error } = await supabase
+    .from("user_achievements")
+    .select("achievement_id")
+    .eq("user_id", user.id);
+  if (error) throw error;
+
+  return new Set((data as { achievement_id: string }[]).map((r) => r.achievement_id));
+}
+
+export async function fetchWeekProgress(): Promise<number> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return 0;
+
+  const { data, error } = await supabase
+    .from("workout_sessions")
+    .select("id, started_at, finished_at")
+    .eq("user_id", user.id)
+    .not("finished_at", "is", null);
+  if (error) throw error;
+
+  const now = new Date();
+  const day = now.getDay() === 0 ? 7 : now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (day - 1));
+  monday.setHours(0, 0, 0, 0);
+
+  type SessionRow = { id: string; started_at: string; finished_at: string | null };
+  return ((data ?? []) as SessionRow[]).filter((s) => new Date(s.started_at) >= monday).length;
+}

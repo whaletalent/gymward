@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import { Workout, WorkoutSession, SessionSet, WorkoutExercise, Exercise } from "../types";
+import { Workout, WorkoutSession, SessionSet, WorkoutExercise, Exercise, FinishSessionResult } from "../types";
 
 interface CreateWorkoutInput {
   name: string;
@@ -196,31 +196,42 @@ export async function recordSet(
   };
 }
 
-export async function finishSession(sessionId: string): Promise<WorkoutSession> {
-  const { data: existing, error: fetchErr } = await supabase
-    .from("workout_sessions")
-    .select("started_at")
-    .eq("id", sessionId)
-    .single();
-  if (fetchErr) throw fetchErr;
-
-  const startedAt = new Date(existing.started_at).getTime();
-  const durationSec = Math.floor((Date.now() - startedAt) / 1000);
-
-  const { data, error } = await supabase
-    .from("workout_sessions")
-    .update({ finished_at: new Date().toISOString(), duration_sec: durationSec })
-    .eq("id", sessionId)
-    .select("id, workout_id, started_at, finished_at, duration_sec")
-    .single();
+export async function finishSession(sessionId: string): Promise<FinishSessionResult> {
+  const { data, error } = await supabase.rpc("finish_workout_session", {
+    p_session_id: sessionId,
+  });
   if (error) throw error;
 
+  const r = data as {
+    xp_breakdown: { sets: number; workout: number; streak: number; achievements: number };
+    xp_total_gained: number;
+    achievements_unlocked: Array<{
+      id: string; name: string; icon: string;
+      tier: "bronze" | "silver" | "gold" | "platinum"; xp_reward: number;
+    }>;
+    level_before: number;
+    level_after: number;
+    level_up: boolean;
+    current_streak_weeks: number;
+    session_volume_kg: number;
+    duration_sec: number;
+  };
+
   return {
-    id: data.id,
-    workoutId: data.workout_id,
-    startedAt: data.started_at,
-    finishedAt: data.finished_at,
-    durationSec: data.duration_sec,
-    sets: [],
+    xpBreakdown: r.xp_breakdown,
+    xpTotalGained: r.xp_total_gained,
+    achievementsUnlocked: r.achievements_unlocked.map((a) => ({
+      id: a.id,
+      name: a.name,
+      icon: a.icon,
+      tier: a.tier,
+      xpReward: a.xp_reward,
+    })),
+    levelBefore: r.level_before,
+    levelAfter: r.level_after,
+    levelUp: r.level_up,
+    currentStreakWeeks: r.current_streak_weeks,
+    sessionVolumeKg: Number(r.session_volume_kg),
+    durationSec: r.duration_sec,
   };
 }

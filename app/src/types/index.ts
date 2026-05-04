@@ -63,3 +63,53 @@ export type MuscleGroup =
   | "Peito" | "Costas" | "Ombros" | "Bíceps" | "Tríceps"
   | "Antebraço" | "Abdômen" | "Quadríceps" | "Posterior"
   | "Glúteos" | "Panturrilha";
+
+export interface UserStats {
+  userId: string;
+  totalXp: number;
+  currentStreakWeeks: number;
+  longestStreakWeeks: number;
+  totalWorkouts: number;
+  totalVolumeKg: number;
+  uniqueExercises: number;
+  muscleGroups: string[];
+  totalPrEvents: number;
+  lastWorkoutAt: string | null;
+}
+
+export interface Achievement {
+  id: string;
+  name: string;
+  description: string;
+  category: "volume" | "frequency" | "streak" | "variety" | "coverage" | "pr" | "custom";
+  tier: "bronze" | "silver" | "gold" | "platinum";
+  threshold: number;
+  xpReward: number;
+  icon: string;
+  sortOrder: number;
+}
+
+export interface UnlockedAchievement {
+  id: string;
+  name: string;
+  icon: string;
+  tier: Achievement["tier"];
+  xpReward: number;
+}
+
+export interface FinishSessionResult {
+  xpBreakdown: {
+    sets: number;
+    workout: number;
+    streak: number;
+    achievements: number;
+  };
+  xpTotalGained: number;
+  achievementsUnlocked: UnlockedAchievement[];
+  levelBefore: number;
+  levelAfter: number;
+  levelUp: boolean;
+  currentStreakWeeks: number;
+  sessionVolumeKg: number;
+  durationSec: number;
+}

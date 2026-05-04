@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { WorkoutExercise } from "../types";
+import { WorkoutExercise, FinishSessionResult } from "../types";
 import { startSession, recordSet, finishSession } from "../services/workoutService";
 
 interface ActiveSet {
@@ -31,7 +31,7 @@ interface ActiveWorkoutState {
   setCurrentExercise: (index: number) => void;
   startRest: (seconds: number) => void;
   stopRest: () => void;
-  finishSession: () => Promise<{ durationSec: number; setsCompleted: number; totalVolume: number }>;
+  finishSession: () => Promise<FinishSessionResult>;
   reset: () => void;
 }
 
@@ -110,18 +110,8 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     const state = get();
     if (!state.sessionId) throw new Error("No active session");
 
-    await finishSession(state.sessionId);
-
-    const completedSets = state.sets.filter((s) => s.completed);
-    const totalVolume = completedSets.reduce(
-      (sum, s) => sum + (s.actualWeight || 0) * (s.actualReps || 0),
-      0
-    );
-    const durationSec = state.startedAt
-      ? Math.floor((Date.now() - state.startedAt.getTime()) / 1000)
-      : 0;
-
-    return { durationSec, setsCompleted: completedSets.length, totalVolume };
+    const result = await finishSession(state.sessionId);
+    return result;
   },
 
   reset: () =>

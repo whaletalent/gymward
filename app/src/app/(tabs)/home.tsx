@@ -6,6 +6,7 @@ import { theme } from "../../theme";
 import { useAuthStore } from "../../stores/authStore";
 import { useWorkouts } from "../../hooks/useWorkouts";
 import { WorkoutCard } from "../../components/WorkoutCard";
+import { XPBar } from "../../components/XPBar";
 
 export default function HomeScreen() {
   const profile = useAuthStore((s) => s.profile);
@@ -20,6 +21,8 @@ export default function HomeScreen() {
             <Text style={styles.subtitle}>Bora treinar?</Text>
           </View>
         </View>
+
+        <XPBar />
 
         <TouchableOpacity
           style={styles.startButton}
