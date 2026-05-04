@@ -61,11 +61,21 @@ async function applySession(session: Session | null) {
     return;
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from("profiles")
     .select("id, name")
     .eq("id", session.user.id)
-    .single();
+    .maybeSingle();
+
+  // Sessão órfã: JWT válido mas usuário não existe mais (ex: db reset).
+  // Limpa o storage local pra forçar novo cadastro/login.
+  if (!profile && !error) {
+    await supabase.auth.signOut();
+    useAuthStore.setState({
+      session: null, user: null, profile: null, isAuthenticated: false,
+    });
+    return;
+  }
 
   useAuthStore.setState({
     session,
