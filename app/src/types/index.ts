@@ -113,3 +113,57 @@ export interface FinishSessionResult {
   sessionVolumeKg: number;
   durationSec: number;
 }
+
+export interface PublicProfile {
+  id: string;
+  username: string | null;
+  name: string;
+  totalXp: number;
+  currentStreakWeeks: number;
+  longestStreakWeeks: number;
+  totalWorkouts: number;
+  totalVolumeKg: number;
+  uniqueExercises: number;
+  totalPrEvents: number;
+  lastWorkoutAt: string | null;
+}
+
+export type FriendshipStatus = "none" | "outgoing" | "incoming" | "friends";
+
+export interface Friendship {
+  id: string;
+  requesterId: string;
+  addresseeId: string;
+  status: "pending" | "accepted";
+  createdAt: string;
+}
+
+export interface FriendRequests {
+  incoming: Array<{ friendshipId: string; user: PublicProfile }>;
+  outgoing: Array<{ friendshipId: string; user: PublicProfile }>;
+}
+
+export interface SearchResult {
+  id: string;
+  username: string | null;
+  name: string;
+  totalXp: number;
+  level: number;
+  status: FriendshipStatus;
+}
+
+export interface LeaderboardEntry {
+  rank: number;
+  userId: string;
+  username: string | null;
+  name: string;
+  level: number;
+  totalXp: number;
+  isMe: boolean;
+}
+
+export interface LeaderboardResult {
+  entries: LeaderboardEntry[];
+  me: { rank: number; totalXp: number; level: number } | null;
+  totalCount: number;
+}
