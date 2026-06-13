@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+// app/src/components/WorkoutSummary.tsx
+import React, { useEffect, useRef, useState } from "react";
+import { View, Text, StyleSheet, ScrollView, Animated } from "react-native";
 import { theme } from "../theme";
 import { Button } from "./ui/Button";
-import { FinishSessionResult } from "../types";
+import { FinishSessionResult, UnlockedAchievement } from "../types";
 import { TIER_BORDER } from "../utils/tiers";
 
 interface WorkoutSummaryProps {
@@ -11,9 +12,78 @@ interface WorkoutSummaryProps {
   onDone: () => void;
 }
 
+// Contagem animada de 0 até target
+function useCountUp(target: number, duration = 800): number {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (target <= 0) {
+      setValue(0);
+      return;
+    }
+    const steps = 30;
+    const inc = target / steps;
+    let current = 0;
+    const id = setInterval(() => {
+      current += inc;
+      if (current >= target) {
+        setValue(target);
+        clearInterval(id);
+      } else {
+        setValue(Math.round(current));
+      }
+    }, duration / steps);
+    return () => clearInterval(id);
+  }, [target, duration]);
+  return value;
+}
+
+function LevelUpCard({ before, after }: { before: number; after: number }) {
+  const scale = useRef(new Animated.Value(0.8)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const anim = Animated.parallel([
+      Animated.spring(scale, { toValue: 1, friction: 5, useNativeDriver: true }),
+      Animated.timing(opacity, { toValue: 1, duration: 300, useNativeDriver: true }),
+    ]);
+    anim.start();
+    return () => anim.stop();
+  }, [scale, opacity]);
+  return (
+    <Animated.View style={[styles.levelUpCard, { opacity, transform: [{ scale }] }]}>
+      <Text style={styles.levelUpEmoji}>🎉</Text>
+      <Text style={styles.levelUpText}>Level {before} → Level {after}</Text>
+    </Animated.View>
+  );
+}
+
+function AchievementCard({ ach }: { ach: UnlockedAchievement }) {
+  const translateY = useRef(new Animated.Value(12)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const anim = Animated.parallel([
+      Animated.timing(translateY, { toValue: 0, duration: 300, useNativeDriver: true }),
+      Animated.timing(opacity, { toValue: 1, duration: 300, useNativeDriver: true }),
+    ]);
+    anim.start();
+    return () => anim.stop();
+  }, [translateY, opacity]);
+  return (
+    <Animated.View
+      style={[styles.achievementCard, { borderColor: TIER_BORDER[ach.tier], opacity, transform: [{ translateY }] }]}
+    >
+      <Text style={styles.achievementIcon}>{ach.icon}</Text>
+      <View style={styles.achievementInfo}>
+        <Text style={styles.achievementName}>{ach.name}</Text>
+        <Text style={styles.achievementTier}>{ach.tier.toUpperCase()} — +{ach.xpReward} XP</Text>
+      </View>
+    </Animated.View>
+  );
+}
+
 export function WorkoutSummary({ workoutName, result, onDone }: WorkoutSummaryProps) {
   const mins = Math.floor(result.durationSec / 60);
   const totalSets = result.xpBreakdown.sets / 10;
+  const animatedXp = useCountUp(result.xpTotalGained);
   const [revealedAchievements, setRevealedAchievements] = useState(0);
 
   useEffect(() => {
@@ -52,7 +122,7 @@ export function WorkoutSummary({ workoutName, result, onDone }: WorkoutSummaryPr
       </View>
 
       <View style={styles.xpCard}>
-        <Text style={styles.xpTotal}>+{result.xpTotalGained} XP</Text>
+        <Text style={styles.xpTotal}>+{animatedXp} XP</Text>
         <View style={styles.xpDivider} />
         <View style={styles.xpRow}>
           <Text style={styles.xpLabel}>Séries ({totalSets}×10)</Text>
@@ -76,23 +146,10 @@ export function WorkoutSummary({ workoutName, result, onDone }: WorkoutSummaryPr
         )}
       </View>
 
-      {result.levelUp && (
-        <View style={styles.levelUpCard}>
-          <Text style={styles.levelUpEmoji}>🎉</Text>
-          <Text style={styles.levelUpText}>
-            Level {result.levelBefore} → Level {result.levelAfter}
-          </Text>
-        </View>
-      )}
+      {result.levelUp && <LevelUpCard before={result.levelBefore} after={result.levelAfter} />}
 
       {result.achievementsUnlocked.slice(0, revealedAchievements).map((ach) => (
-        <View key={ach.id} style={[styles.achievementCard, { borderColor: TIER_BORDER[ach.tier] }]}>
-          <Text style={styles.achievementIcon}>{ach.icon}</Text>
-          <View style={styles.achievementInfo}>
-            <Text style={styles.achievementName}>{ach.name}</Text>
-            <Text style={styles.achievementTier}>{ach.tier.toUpperCase()} — +{ach.xpReward} XP</Text>
-          </View>
-        </View>
+        <AchievementCard key={ach.id} ach={ach} />
       ))}
 
       <View style={styles.buttonContainer}>
@@ -134,11 +191,7 @@ const styles = StyleSheet.create({
     marginBottom: theme.spacing.sm,
   },
   xpDivider: { height: 1, backgroundColor: theme.colors.surfaceLight, marginVertical: theme.spacing.sm },
-  xpRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingVertical: 4,
-  },
+  xpRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 4 },
   xpLabel: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary },
   xpValue: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
 
