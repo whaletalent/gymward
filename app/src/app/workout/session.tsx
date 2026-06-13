@@ -9,6 +9,7 @@ import { fetchWorkout } from "../../services/workoutService";
 import { SetRow } from "../../components/SetRow";
 import { RestTimer } from "../../components/RestTimer";
 import { WorkoutSummary } from "../../components/WorkoutSummary";
+import { Toast } from "../../components/Toast";
 import { FinishSessionResult } from "../../types";
 import { queryKeys } from "../../hooks/queryKeys";
 
@@ -17,6 +18,7 @@ export default function SessionScreen() {
   const store = useActiveWorkoutStore();
   const queryClient = useQueryClient();
   const [finished, setFinished] = useState<FinishSessionResult | null>(null);
+  const [prMessage, setPrMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!workoutId) return;
@@ -44,6 +46,12 @@ export default function SessionScreen() {
 
     const we = store.exercises.find((e) => e.exerciseId === exerciseId);
     if (we) store.startRest(we.restSeconds);
+
+    const vol = setData.actualWeight * setData.actualReps;
+    if (store.registerPotentialPR(exerciseId, vol)) {
+      const name = we?.exercise.name ?? "Exercício";
+      setPrMessage(`🎉 Novo recorde! ${name} — ${setData.actualWeight} kg × ${setData.actualReps}`);
+    }
   };
 
   const handleFinish = async () => {
@@ -91,6 +99,7 @@ export default function SessionScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <Toast message={prMessage} visible={!!prMessage} onHide={() => setPrMessage(null)} />
       {store.isResting && (
         <RestTimer
           seconds={store.restSeconds}
