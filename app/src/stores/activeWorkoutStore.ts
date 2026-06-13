@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { WorkoutExercise, FinishSessionResult } from "../types";
-import { startSession, recordSet, finishSession } from "../services/workoutService";
+import { startSession, recordSet, finishSession, fetchExerciseBests } from "../services/workoutService";
 
 interface ActiveSet {
   exerciseId: string;
@@ -23,6 +23,8 @@ interface ActiveWorkoutState {
   startedAt: Date | null;
   isResting: boolean;
   restSeconds: number;
+  exerciseBests: Map<string, number>;
+  sessionBests: Map<string, number>;
 
   startSession: (workoutId: string, workoutName: string, exercises: WorkoutExercise[]) => Promise<void>;
   initializeSets: (exercises: WorkoutExercise[]) => void;
@@ -33,6 +35,7 @@ interface ActiveWorkoutState {
   stopRest: () => void;
   finishSession: () => Promise<FinishSessionResult>;
   reset: () => void;
+  registerPotentialPR: (exerciseId: string, volume: number) => boolean;
 }
 
 export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
@@ -44,10 +47,21 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   startedAt: null,
   isResting: false,
   restSeconds: 0,
+  exerciseBests: new Map(),
+  sessionBests: new Map(),
 
   startSession: async (workoutId, workoutName, exercises) => {
     const session = await startSession(workoutId);
-    set({ sessionId: session.id, workoutName, exercises, startedAt: new Date() });
+    let exerciseBests = new Map<string, number>();
+    try {
+      exerciseBests = await fetchExerciseBests();
+    } catch {
+      // bests são só pro toast de PR; se falhar, segue sem PR toast
+    }
+    set({
+      sessionId: session.id, workoutName, exercises, startedAt: new Date(),
+      exerciseBests, sessionBests: new Map(),
+    });
     get().initializeSets(exercises);
   },
 
@@ -101,6 +115,21 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     get().updateSet(exerciseId, setNumber, { completed: true });
   },
 
+  registerPotentialPR: (exerciseId, volume) => {
+    const state = get();
+    const prevBest = Math.max(
+      state.exerciseBests.get(exerciseId) ?? 0,
+      state.sessionBests.get(exerciseId) ?? 0
+    );
+    if (volume > prevBest && volume > 0) {
+      const sessionBests = new Map(state.sessionBests);
+      sessionBests.set(exerciseId, volume);
+      set({ sessionBests });
+      return true;
+    }
+    return false;
+  },
+
   setCurrentExercise: (index) => set({ currentExerciseIndex: index }),
 
   startRest: (seconds) => set({ isResting: true, restSeconds: seconds }),
@@ -118,5 +147,6 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     set({
       sessionId: null, workoutName: "", exercises: [], sets: [],
       currentExerciseIndex: 0, startedAt: null, isResting: false, restSeconds: 0,
+      exerciseBests: new Map(), sessionBests: new Map(),
     }),
 }));

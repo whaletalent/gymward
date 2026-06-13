@@ -196,6 +196,13 @@ export async function recordSet(
   };
 }
 
+export async function fetchExerciseBests(): Promise<Map<string, number>> {
+  const { data, error } = await supabase.rpc("get_exercise_bests");
+  if (error) throw error;
+  const rows = (data ?? []) as Array<{ exercise_id: string; best_volume: number }>;
+  return new Map(rows.map((r) => [r.exercise_id, Number(r.best_volume)]));
+}
+
 export async function finishSession(sessionId: string): Promise<FinishSessionResult> {
   const { data, error } = await supabase.rpc("finish_workout_session", {
     p_session_id: sessionId,
