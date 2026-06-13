@@ -11,9 +11,9 @@ const TIER_BORDER = {
   platinum: "#e5e4e2",
 };
 
-export function AchievementGrid() {
+export function AchievementGrid({ userId }: { userId?: string }) {
   const { data: catalog, isLoading: loadingCatalog } = useAchievementsCatalog();
-  const { data: unlockedIds } = useUnlockedAchievementIds();
+  const { data: unlockedIds } = useUnlockedAchievementIds(userId);
   const [selected, setSelected] = useState<Achievement | null>(null);
 
   if (loadingCatalog || !catalog) {

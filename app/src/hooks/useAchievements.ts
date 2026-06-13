@@ -10,9 +10,9 @@ export function useAchievementsCatalog() {
   });
 }
 
-export function useUnlockedAchievementIds() {
+export function useUnlockedAchievementIds(userId?: string) {
   return useQuery({
-    queryKey: queryKeys.unlockedAchievements,
-    queryFn: fetchUnlockedAchievementIds,
+    queryKey: [...queryKeys.unlockedAchievements, userId ?? "me"],
+    queryFn: () => fetchUnlockedAchievementIds(userId),
   });
 }

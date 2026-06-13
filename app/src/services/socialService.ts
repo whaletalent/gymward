@@ -1,6 +1,6 @@
 // app/src/services/socialService.ts
 import { supabase } from "./supabase";
-import { computeLevel } from "../lib/level";
+import { computeLevel } from "../utils/xp";
 import {
   PublicProfile, Friendship, FriendRequests, SearchResult,
   FriendshipStatus, LeaderboardResult, LeaderboardEntry,

@@ -78,14 +78,18 @@ export async function fetchAchievementsCatalog(): Promise<Achievement[]> {
   return (data as AchievementRow[]).map(mapAchievement);
 }
 
-export async function fetchUnlockedAchievementIds(): Promise<Set<string>> {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return new Set();
+export async function fetchUnlockedAchievementIds(userId?: string): Promise<Set<string>> {
+  let targetId = userId;
+  if (!targetId) {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return new Set();
+    targetId = user.id;
+  }
 
   const { data, error } = await supabase
     .from("user_achievements")
     .select("achievement_id")
-    .eq("user_id", user.id);
+    .eq("user_id", targetId);
   if (error) throw error;
 
   return new Set((data as { achievement_id: string }[]).map((r) => r.achievement_id));
