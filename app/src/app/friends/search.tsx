@@ -60,7 +60,7 @@ export default function SearchScreen() {
           ListEmptyComponent={<Text style={styles.hint}>Nenhum usuário encontrado.</Text>}
           renderItem={({ item }) => (
             <View style={styles.row}>
-              <TouchableOpacity style={styles.info} onPress={() => router.push(`/user/${item.id}` as any)}>
+              <TouchableOpacity style={styles.info} onPress={() => router.push({ pathname: "/user/[id]", params: { id: item.id } })}>
                 <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
                 <Text style={styles.username}>
                   {item.username ? `@${item.username}` : "sem username"} · Lv {item.level}

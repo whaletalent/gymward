@@ -46,7 +46,7 @@ export default function AddFriendScreen() {
           <Text style={styles.emoji}>{state === "done" ? "✅" : "⚠️"}</Text>
           <Text style={styles.message}>{message}</Text>
           <View style={styles.btn}>
-            <Button title="Ir pro Social" onPress={() => router.replace("/(tabs)/social" as any)} />
+            <Button title="Ir pro Social" onPress={() => router.replace("/(tabs)/social")} />
           </View>
         </>
       )}

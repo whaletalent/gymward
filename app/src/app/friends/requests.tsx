@@ -41,7 +41,7 @@ export default function RequestsScreen() {
           <Text style={styles.section}>RECEBIDOS ({data?.incoming.length ?? 0})</Text>
           {data && data.incoming.length > 0 ? (
             data.incoming.map(({ friendshipId, user }) => (
-              <PersonRow key={friendshipId} user={user} onOpen={() => router.push(`/user/${user.id}` as any)}>
+              <PersonRow key={friendshipId} user={user} onOpen={() => router.push({ pathname: "/user/[id]", params: { id: user.id } })}>
                 <TouchableOpacity
                   style={styles.accept}
                   onPress={() => accept.mutate(friendshipId)}
@@ -67,7 +67,7 @@ export default function RequestsScreen() {
           </Text>
           {data && data.outgoing.length > 0 ? (
             data.outgoing.map(({ friendshipId, user }) => (
-              <PersonRow key={friendshipId} user={user} onOpen={() => router.push(`/user/${user.id}` as any)}>
+              <PersonRow key={friendshipId} user={user} onOpen={() => router.push({ pathname: "/user/[id]", params: { id: user.id } })}>
                 <TouchableOpacity
                   style={styles.decline}
                   onPress={() => remove.mutate(friendshipId)}

@@ -46,10 +46,10 @@ export default function SocialScreen() {
       <View style={styles.header}>
         <Text style={styles.title}>Ranking</Text>
         <View style={styles.headerActions}>
-          <TouchableOpacity onPress={() => router.push("/friends/search" as any)} style={styles.iconBtn}>
+          <TouchableOpacity onPress={() => router.push("/friends/search")} style={styles.iconBtn}>
             <Ionicons name="search" size={22} color={theme.colors.text} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => router.push("/friends/requests" as any)} style={styles.iconBtn}>
+          <TouchableOpacity onPress={() => router.push("/friends/requests")} style={styles.iconBtn}>
             <Ionicons name="people" size={22} color={theme.colors.text} />
             {pendingCount > 0 && (
               <View style={styles.badge}>
@@ -79,7 +79,7 @@ export default function SocialScreen() {
           <ActivityIndicator color={theme.colors.primary} size="large" style={{ marginTop: theme.spacing.xl }} />
         ) : board && board.entries.length > 0 ? (
           board.entries.map((e) => (
-            <LeaderboardRow key={e.userId} entry={e} onPress={() => router.push(`/user/${e.userId}` as any)} />
+            <LeaderboardRow key={e.userId} entry={e} onPress={() => router.push({ pathname: "/user/[id]", params: { id: e.userId } })} />
           ))
         ) : (
           <Text style={styles.empty}>
