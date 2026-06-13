@@ -7,6 +7,7 @@ import { usePublicProfile, useFriends, useSendFriendRequest } from "../../hooks/
 import { StatBlocks } from "../../components/StatBlocks";
 import { AchievementGrid } from "../../components/AchievementGrid";
 import { Button } from "../../components/ui/Button";
+import { useAuthStore } from "../../stores/authStore";
 
 export default function UserProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -14,6 +15,8 @@ export default function UserProfileScreen() {
   const { data: profile, isLoading } = usePublicProfile(userId);
   const { data: friends } = useFriends();
   const sendReq = useSendFriendRequest();
+  const myId = useAuthStore((s) => s.user?.id);
+  const isSelf = myId === userId;
 
   const isFriend = friends?.some((f) => f.id === userId) ?? false;
 
@@ -33,7 +36,7 @@ export default function UserProfileScreen() {
       <Text style={styles.name}>{profile.name}</Text>
       {profile.username ? <Text style={styles.username}>@{profile.username}</Text> : null}
 
-      {!isFriend && (
+      {!isFriend && !isSelf && (
         <View style={styles.addBtn}>
           <Button
             title={sendReq.isSuccess ? "Pedido enviado" : "Adicionar amigo"}
