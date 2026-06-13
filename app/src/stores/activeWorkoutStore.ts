@@ -25,6 +25,7 @@ interface ActiveWorkoutState {
   restSeconds: number;
   exerciseBests: Map<string, number>;
   sessionBests: Map<string, number>;
+  bestsLoaded: boolean;
 
   startSession: (workoutId: string, workoutName: string, exercises: WorkoutExercise[]) => Promise<void>;
   initializeSets: (exercises: WorkoutExercise[]) => void;
@@ -49,18 +50,21 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   restSeconds: 0,
   exerciseBests: new Map(),
   sessionBests: new Map(),
+  bestsLoaded: false,
 
   startSession: async (workoutId, workoutName, exercises) => {
     const session = await startSession(workoutId);
     let exerciseBests = new Map<string, number>();
+    let bestsLoaded = false;
     try {
       exerciseBests = await fetchExerciseBests();
+      bestsLoaded = true;
     } catch {
       // bests são só pro toast de PR; se falhar, segue sem PR toast
     }
     set({
       sessionId: session.id, workoutName, exercises, startedAt: new Date(),
-      exerciseBests, sessionBests: new Map(),
+      exerciseBests, sessionBests: new Map(), bestsLoaded,
     });
     get().initializeSets(exercises);
   },
@@ -117,6 +121,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
 
   registerPotentialPR: (exerciseId, volume) => {
     const state = get();
+    if (!state.bestsLoaded) return false;
     const prevBest = Math.max(
       state.exerciseBests.get(exerciseId) ?? 0,
       state.sessionBests.get(exerciseId) ?? 0
@@ -147,6 +152,6 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     set({
       sessionId: null, workoutName: "", exercises: [], sets: [],
       currentExerciseIndex: 0, startedAt: null, isResting: false, restSeconds: 0,
-      exerciseBests: new Map(), sessionBests: new Map(),
+      exerciseBests: new Map(), sessionBests: new Map(), bestsLoaded: false,
     }),
 }));
