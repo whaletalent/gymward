@@ -11,7 +11,7 @@ interface AuthState {
   isAuthenticated: boolean;
 
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, name: string) => Promise<void>;
+  register: (email: string, password: string, name: string, username?: string) => Promise<void>;
   logout: () => Promise<void>;
   bootstrap: () => Promise<void>;
 }
@@ -28,11 +28,13 @@ export const useAuthStore = create<AuthState>((set) => ({
     if (error) throw error;
   },
 
-  register: async (email, password, name) => {
+  register: async (email, password, name, username) => {
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { name } },
+      options: {
+        data: { name, ...(username ? { username: username.toLowerCase() } : {}) },
+      },
     });
     if (error) throw error;
   },
