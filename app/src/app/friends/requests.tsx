@@ -5,6 +5,7 @@ import { Stack, router } from "expo-router";
 import { theme } from "../../theme";
 import { useFriendRequests, useAcceptRequest, useRemoveFriendship } from "../../hooks/useSocial";
 import { PublicProfile } from "../../types";
+import { Avatar } from "../../components/Avatar";
 
 function PersonRow({
   user,
@@ -17,6 +18,9 @@ function PersonRow({
 }) {
   return (
     <View style={styles.row}>
+      <View style={styles.avatarWrap}>
+        <Avatar uri={user.avatarUrl} name={user.name} size={40} />
+      </View>
       <TouchableOpacity style={styles.info} onPress={onOpen}>
         <Text style={styles.name} numberOfLines={1}>{user.name}</Text>
         <Text style={styles.username}>{user.username ? `@${user.username}` : "sem username"}</Text>
@@ -94,6 +98,7 @@ const styles = StyleSheet.create({
     flexDirection: "row", alignItems: "center", backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.md, padding: theme.spacing.md, marginBottom: theme.spacing.sm,
   },
+  avatarWrap: { marginRight: theme.spacing.md },
   info: { flex: 1 },
   name: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
   username: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm },

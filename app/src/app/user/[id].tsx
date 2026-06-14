@@ -8,6 +8,7 @@ import { StatBlocks } from "../../components/StatBlocks";
 import { AchievementGrid } from "../../components/AchievementGrid";
 import { Button } from "../../components/ui/Button";
 import { useAuthStore } from "../../stores/authStore";
+import { Avatar } from "../../components/Avatar";
 
 export default function UserProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -32,6 +33,10 @@ export default function UserProfileScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Stack.Screen options={{ title: profile.username ? `@${profile.username}` : profile.name }} />
+
+      <View style={styles.avatarWrap}>
+        <Avatar uri={profile.avatarUrl} name={profile.name} size={96} />
+      </View>
 
       <Text style={styles.name}>{profile.name}</Text>
       {profile.username ? <Text style={styles.username}>@{profile.username}</Text> : null}
@@ -72,4 +77,5 @@ const styles = StyleSheet.create({
   username: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.xs },
   addBtn: { marginVertical: theme.spacing.lg },
   achievements: { marginTop: theme.spacing.lg },
+  avatarWrap: { alignItems: "center", marginBottom: theme.spacing.md },
 });

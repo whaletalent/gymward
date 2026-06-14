@@ -3,6 +3,7 @@ import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { theme } from "../theme";
 import { LeaderboardEntry } from "../types";
+import { Avatar } from "./Avatar";
 
 export function LeaderboardRow({
   entry,
@@ -11,7 +12,6 @@ export function LeaderboardRow({
   entry: LeaderboardEntry;
   onPress: () => void;
 }) {
-  const initial = (entry.name?.[0] ?? "?").toUpperCase();
   return (
     <TouchableOpacity
       style={[styles.row, entry.isMe && styles.rowMe]}
@@ -19,8 +19,8 @@ export function LeaderboardRow({
       activeOpacity={0.7}
     >
       <Text style={styles.rank}>{entry.rank}</Text>
-      <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{initial}</Text>
+      <View style={styles.avatarWrap}>
+        <Avatar uri={entry.avatarUrl} name={entry.name} size={40} />
       </View>
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={1}>{entry.name}</Text>
@@ -47,11 +47,7 @@ const styles = StyleSheet.create({
   },
   rowMe: { borderColor: theme.colors.primary, borderWidth: 2 },
   rank: { width: 32, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.extrabold, color: theme.colors.textSecondary },
-  avatar: {
-    width: 40, height: 40, borderRadius: 20, backgroundColor: theme.colors.card,
-    alignItems: "center", justifyContent: "center", marginRight: theme.spacing.md,
-  },
-  avatarText: { color: theme.colors.text, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.lg },
+  avatarWrap: { marginRight: theme.spacing.md },
   info: { flex: 1 },
   name: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
   username: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm },

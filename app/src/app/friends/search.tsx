@@ -6,6 +6,7 @@ import { theme } from "../../theme";
 import { Input } from "../../components/ui/Input";
 import { useUserSearch, useSendFriendRequest, useMyUsername } from "../../hooks/useSocial";
 import { SearchResult } from "../../types";
+import { Avatar } from "../../components/Avatar";
 
 const STATUS_LABEL: Record<SearchResult["status"], string> = {
   none: "Adicionar",
@@ -60,6 +61,9 @@ export default function SearchScreen() {
           ListEmptyComponent={<Text style={styles.hint}>Nenhum usuário encontrado.</Text>}
           renderItem={({ item }) => (
             <View style={styles.row}>
+              <View style={styles.avatarWrap}>
+                <Avatar uri={item.avatarUrl} name={item.name} size={40} />
+              </View>
               <TouchableOpacity style={styles.info} onPress={() => router.push({ pathname: "/user/[id]", params: { id: item.id } })}>
                 <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
                 <Text style={styles.username}>
@@ -90,6 +94,7 @@ const styles = StyleSheet.create({
     flexDirection: "row", alignItems: "center", backgroundColor: theme.colors.surface,
     borderRadius: theme.borderRadius.md, padding: theme.spacing.md, marginBottom: theme.spacing.sm,
   },
+  avatarWrap: { marginRight: theme.spacing.md },
   info: { flex: 1 },
   name: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
   username: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm },
