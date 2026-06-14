@@ -1,6 +1,6 @@
 // app/src/app/(tabs)/profile.tsx
 import React from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { theme } from "../../theme";
 import { Button } from "../../components/ui/Button";
@@ -9,10 +9,21 @@ import { router } from "expo-router";
 import { useUserStats } from "../../hooks/useUserStats";
 import { AchievementGrid } from "../../components/AchievementGrid";
 import { StatBlocks } from "../../components/StatBlocks";
+import { Avatar } from "../../components/Avatar";
+import { useUploadAvatar } from "../../hooks/useAvatar";
 
 export default function ProfileScreen() {
   const { user, profile, logout } = useAuthStore();
   const { data: stats } = useUserStats();
+  const uploadAvatar = useUploadAvatar();
+
+  const handleChangeAvatar = async () => {
+    try {
+      await uploadAvatar.mutateAsync();
+    } catch (e: any) {
+      Alert.alert("Avatar", e?.message ?? "Não foi possível atualizar a foto.");
+    }
+  };
 
   const handleLogout = async () => {
     await logout();
@@ -23,6 +34,17 @@ export default function ProfileScreen() {
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Perfil</Text>
+        <TouchableOpacity style={styles.avatarSection} onPress={handleChangeAvatar} activeOpacity={0.8} disabled={uploadAvatar.isPending}>
+          <View>
+            <Avatar uri={profile?.avatarUrl} name={profile?.name ?? "?"} size={96} />
+            {uploadAvatar.isPending && (
+              <View style={styles.avatarOverlay}>
+                <ActivityIndicator color={theme.colors.text} />
+              </View>
+            )}
+          </View>
+          <Text style={styles.avatarHint}>Toque para trocar a foto</Text>
+        </TouchableOpacity>
         <Text style={styles.name}>{profile?.name}</Text>
         <Text style={styles.email}>{user?.email}</Text>
 
@@ -56,4 +78,11 @@ const styles = StyleSheet.create({
   email: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.xs, marginBottom: theme.spacing.lg },
   achievementsSection: { marginTop: theme.spacing.lg, marginBottom: theme.spacing.xl },
   logoutContainer: { paddingTop: theme.spacing.lg },
+  avatarSection: { alignItems: "center", marginBottom: theme.spacing.lg },
+  avatarOverlay: {
+    position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+    borderRadius: 48, backgroundColor: "rgba(0,0,0,0.45)",
+    alignItems: "center", justifyContent: "center",
+  },
+  avatarHint: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, marginTop: theme.spacing.sm },
 });
