@@ -12,6 +12,7 @@ import { WorkoutSummary } from "../../components/WorkoutSummary";
 import { Toast } from "../../components/Toast";
 import { FinishSessionResult } from "../../types";
 import { queryKeys } from "../../hooks/queryKeys";
+import { syncStreakReminder } from "../../services/notifications";
 
 export default function SessionScreen() {
   const { workoutId } = useLocalSearchParams<{ workoutId: string }>();
@@ -62,6 +63,7 @@ export default function SessionScreen() {
       queryClient.invalidateQueries({ queryKey: queryKeys.weekProgress });
       queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
       setFinished(result);
+      syncStreakReminder();
     } catch (e) {
       Alert.alert(
         "Erro ao finalizar",
