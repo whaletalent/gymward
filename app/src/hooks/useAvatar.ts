@@ -14,6 +14,7 @@ export function useUploadAvatar() {
       setAvatarUrl(url);
       qc.invalidateQueries({ queryKey: queryKeys.leaderboard });
       qc.invalidateQueries({ queryKey: queryKeys.friends });
+      qc.invalidateQueries({ queryKey: queryKeys.friendRequests });
       qc.invalidateQueries({ queryKey: queryKeys.userSearch });
       qc.invalidateQueries({ queryKey: queryKeys.publicProfile });
     },
