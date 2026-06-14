@@ -1,6 +1,7 @@
 export interface Profile {
   id: string;
   name: string;
+  avatarUrl: string | null;
 }
 
 export interface Exercise {
@@ -126,6 +127,7 @@ export interface PublicProfile {
   uniqueExercises: number;
   totalPrEvents: number;
   lastWorkoutAt: string | null;
+  avatarUrl: string | null;
 }
 
 export type FriendshipStatus = "none" | "outgoing" | "incoming" | "friends";
@@ -150,6 +152,7 @@ export interface SearchResult {
   totalXp: number;
   level: number;
   status: FriendshipStatus;
+  avatarUrl: string | null;
 }
 
 export interface LeaderboardEntry {
@@ -160,6 +163,7 @@ export interface LeaderboardEntry {
   level: number;
   totalXp: number;
   isMe: boolean;
+  avatarUrl: string | null;
 }
 
 export interface LeaderboardResult {

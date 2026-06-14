@@ -18,6 +18,7 @@ interface PublicProfileRow {
   unique_exercises: number;
   total_pr_events: number;
   last_workout_at: string | null;
+  avatar_url: string | null;
 }
 
 interface FriendshipRow {
@@ -29,7 +30,7 @@ interface FriendshipRow {
 }
 
 const PUBLIC_PROFILE_COLS =
-  "id, username, name, total_xp, current_streak_weeks, longest_streak_weeks, total_workouts, total_volume_kg, unique_exercises, total_pr_events, last_workout_at";
+  "id, username, name, total_xp, current_streak_weeks, longest_streak_weeks, total_workouts, total_volume_kg, unique_exercises, total_pr_events, last_workout_at, avatar_url";
 
 function mapPublicProfile(r: PublicProfileRow): PublicProfile {
   return {
@@ -44,6 +45,7 @@ function mapPublicProfile(r: PublicProfileRow): PublicProfile {
     uniqueExercises: r.unique_exercises,
     totalPrEvents: r.total_pr_events,
     lastWorkoutAt: r.last_workout_at,
+    avatarUrl: r.avatar_url,
   };
 }
 
@@ -180,7 +182,7 @@ export async function searchUsers(
 
   const { data, error } = await supabase
     .from("public_profiles")
-    .select("id, username, name, total_xp")
+    .select("id, username, name, total_xp, avatar_url")
     .or(`name.ilike.%${safe}%,username.ilike.%${safe}%`)
     .neq("id", me)
     .order("total_xp", { ascending: false })
@@ -194,7 +196,7 @@ export async function searchUsers(
     byOther.set(other, f);
   }
 
-  return (data as Pick<PublicProfileRow, "id" | "username" | "name" | "total_xp">[]).map(
+  return (data as Pick<PublicProfileRow, "id" | "username" | "name" | "total_xp" | "avatar_url">[]).map(
     (r) => ({
       id: r.id,
       username: r.username,
@@ -202,6 +204,7 @@ export async function searchUsers(
       totalXp: r.total_xp,
       level: computeLevel(r.total_xp),
       status: statusFor(byOther.get(r.id), me),
+      avatarUrl: r.avatar_url,
     })
   );
 }
@@ -294,7 +297,7 @@ export async function fetchLeaderboard(
   const r = data as {
     entries: Array<{
       rank: number; user_id: string; username: string | null;
-      name: string; level: number; total_xp: number; is_me: boolean;
+      name: string; avatar_url: string | null; level: number; total_xp: number; is_me: boolean;
     }>;
     total_count: number;
     me: { rank: number; total_xp: number; level: number } | null;
@@ -308,6 +311,7 @@ export async function fetchLeaderboard(
     level: e.level,
     totalXp: e.total_xp,
     isMe: e.is_me,
+    avatarUrl: e.avatar_url,
   }));
 
   return {

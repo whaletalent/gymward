@@ -14,6 +14,7 @@ interface AuthState {
   register: (email: string, password: string, name: string, username?: string) => Promise<void>;
   logout: () => Promise<void>;
   bootstrap: () => Promise<void>;
+  setAvatarUrl: (url: string) => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -43,6 +44,9 @@ export const useAuthStore = create<AuthState>((set) => ({
     await supabase.auth.signOut();
   },
 
+  setAvatarUrl: (url) =>
+    set((state) => (state.profile ? { profile: { ...state.profile, avatarUrl: url } } : {})),
+
   bootstrap: async () => {
     const { data: { session } } = await supabase.auth.getSession();
     await applySession(session);
@@ -63,15 +67,15 @@ async function applySession(session: Session | null) {
     return;
   }
 
-  const { data: profile, error } = await supabase
+  const { data: row, error } = await supabase
     .from("profiles")
-    .select("id, name")
+    .select("id, name, avatar_url")
     .eq("id", session.user.id)
     .maybeSingle();
 
   // Sessão órfã: JWT válido mas usuário não existe mais (ex: db reset).
   // Limpa o storage local pra forçar novo cadastro/login.
-  if (!profile && !error) {
+  if (!row && !error) {
     await supabase.auth.signOut();
     useAuthStore.setState({
       session: null, user: null, profile: null, isAuthenticated: false,
@@ -82,7 +86,7 @@ async function applySession(session: Session | null) {
   useAuthStore.setState({
     session,
     user: session.user,
-    profile: profile ?? null,
+    profile: row ? { id: row.id, name: row.name, avatarUrl: row.avatar_url } : null,
     isAuthenticated: true,
   });
 }
