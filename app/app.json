@@ -34,7 +34,8 @@
         {
           "photosPermission": "O MaxxRep usa suas fotos para definir seu avatar."
         }
-      ]
+      ],
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true
