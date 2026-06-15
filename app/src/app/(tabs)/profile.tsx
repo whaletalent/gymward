@@ -1,6 +1,6 @@
 // app/src/app/(tabs)/profile.tsx
-import React from "react";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Switch } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { theme } from "../../theme";
 import { Button } from "../../components/ui/Button";
@@ -11,11 +11,23 @@ import { AchievementGrid } from "../../components/AchievementGrid";
 import { StatBlocks } from "../../components/StatBlocks";
 import { Avatar } from "../../components/Avatar";
 import { useUploadAvatar } from "../../hooks/useAvatar";
+import { isStreakReminderEnabled, setStreakReminderEnabled } from "../../services/notifications";
 
 export default function ProfileScreen() {
   const { user, profile, logout } = useAuthStore();
   const { data: stats } = useUserStats();
   const uploadAvatar = useUploadAvatar();
+
+  const [reminderEnabled, setReminderEnabled] = useState(false);
+
+  useEffect(() => {
+    isStreakReminderEnabled().then(setReminderEnabled);
+  }, []);
+
+  const handleToggleReminder = async (value: boolean) => {
+    setReminderEnabled(value);
+    await setStreakReminderEnabled(value);
+  };
 
   const handleChangeAvatar = async () => {
     try {
@@ -62,6 +74,19 @@ export default function ProfileScreen() {
           <AchievementGrid />
         </View>
 
+        <View style={styles.reminderRow}>
+          <View style={styles.reminderInfo}>
+            <Text style={styles.reminderTitle}>Lembrete de streak</Text>
+            <Text style={styles.reminderSub}>Aviso no fim da semana se faltam treinos</Text>
+          </View>
+          <Switch
+            value={reminderEnabled}
+            onValueChange={handleToggleReminder}
+            trackColor={{ true: theme.colors.primary, false: theme.colors.surfaceLight }}
+            thumbColor={theme.colors.text}
+          />
+        </View>
+
         <View style={styles.logoutContainer}>
           <Button title="Sair" onPress={handleLogout} variant="ghost" />
         </View>
@@ -85,4 +110,17 @@ const styles = StyleSheet.create({
     alignItems: "center", justifyContent: "center",
   },
   avatarHint: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, marginTop: theme.spacing.sm },
+  reminderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius.lg,
+    padding: theme.spacing.md,
+    marginTop: theme.spacing.md,
+    borderWidth: 1,
+    borderColor: theme.colors.surfaceLight,
+  },
+  reminderInfo: { flex: 1, marginRight: theme.spacing.md },
+  reminderTitle: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
+  reminderSub: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted, marginTop: 2 },
 });
