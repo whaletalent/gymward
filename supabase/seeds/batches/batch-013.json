@@ -1,0 +1,436 @@
+[
+  {
+    "external_id": "Overhead_Lat",
+    "name_en": "Overhead Lat",
+    "instructions_en": [
+      "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your parner should hold your tricep and wrist. This will be your starting position.",
+      "Attempt to pull your upper arm to your side as your partner prevents you from doing actually doing so.",
+      "After 10-20 seconds, relax the arm and allow your partner to further stretch the lat by applying gentle pressure to the tricep. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "external_id": "Overhead_Slam",
+    "name_en": "Overhead Slam",
+    "instructions_en": [
+      "Hold a medine ball with both hands and stand with your feet at shoulder width. This will be your starting position.",
+      "Initiate the countermovement by raising the ball above your head and fully extending your body.",
+      "Reverse the motion, slamming the ball into the ground directly in front of you as hard as you can.",
+      "Receive the ball with both hands on the bounce and repeat the movement."
+    ]
+  },
+  {
+    "external_id": "Overhead_Squat",
+    "name_en": "Overhead Squat",
+    "instructions_en": [
+      "Start out by having a barbell in front of you on the floor. Your feet should be wider than shoulder width apart from each other.",
+      "Bend the knees and use a pronated grip (palms facing you) to grab the barbell. Your hands should be at a wider than shoulder width apart from each other before lifting. Once you are positioned, lift the barbell up until you can rest it on your chest.",
+      "Move the barbell over and slightly behind your head and make sure your arms are fully extended. Keep your head up at all times and also maintain a straight back. Retract your shoulder blades. This is your starting position.",
+      "Slowly lower the weight by bending your knees until your thighs are parallel to the ground while inhaling. Tip: Keep your back straight while performing this exercise to avoid any injuries and your arms should remain extended and over your head at all times.",
+      "Now use your feet and legs to help bring the weight back up to the starting position while exhaling.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Overhead_Stretch",
+    "name_en": "Overhead Stretch",
+    "instructions_en": [
+      "Standing straight up, lace your fingers together and open your palms to the ceiling. Keep your shoulders down as you extend your arms up.",
+      "To create a full torso stretch, pull your tailbone down and stabilize your torso as you do this. Stretch the muscles on both the front and the back of the torso."
+    ]
+  },
+  {
+    "external_id": "Overhead_Triceps",
+    "name_en": "Overhead Triceps",
+    "instructions_en": [
+      "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your parner should hold your elbow and wrist. This will be your starting position.",
+      "Attempt to extend the arm straight into the air as your partner prevents you from doing actually doing so.",
+      "After 10-20 seconds, relax the arm and allow your partner to further stretch the tricep by applying gentle pressure to the wrist. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "external_id": "Pallof_Press",
+    "name_en": "Pallof Press",
+    "instructions_en": [
+      "Connect a standard handle to a tower, and—if possible—position the cable to shoulder height. If not, a low pulley will suffice.",
+      "With your side to the cable, grab the handle with both hands and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable.",
+      "With your feet positioned hip-width apart and knees slightly bent, hold the cable to the middle of your chest. This will be your starting position.",
+      "Press the cable away from your chest, fully extending both arms. You core should be tight and engaged.",
+      "Hold the repetition for several seconds before returning to the starting position.",
+      "At the conclusion of the set, repeat facing the other direction."
+    ]
+  },
+  {
+    "external_id": "Pallof_Press_With_Rotation",
+    "name_en": "Pallof Press With Rotation",
+    "instructions_en": [
+      "Connect a standard handle to a tower, and position the cable to shoulder height.",
+      "With your side to the cable, grab the handle with one hand and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable. Align outstretched arm with cable.",
+      "With your feet positioned hip-width apart, pull the cable into your chest and grab the handle with your other hand. Both hands should be on the handle at this time.",
+      "Facing forward, press the cable away from your chest. You core should be tight and engaged.",
+      "Keeping your hips straight, twist your torso away from the pulley until you get a full quarter rotation.",
+      "Maintain your rigid stance and straight arms. Return to the neutral position in a slow and controlled manner. Your arms should be extended in front of you.",
+      "With the side tension still engaging your core, bring your hands to your chest and immediately press outward to a fully extended position. This constitutes one rep.",
+      "Repeat to failure.",
+      "Then, reposition and repeat the same series of movements on the opposite side."
+    ]
+  },
+  {
+    "external_id": "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench",
+    "name_en": "Palms-Down Dumbbell Wrist Curl Over A Bench",
+    "instructions_en": [
+      "Start out by placing two dumbbells on one side of a flat bench.",
+      "Kneel down on both of your knees so that your body is facing the flat bench.",
+      "Use your arms to grab both of the dumbbells with a pronated grip (palms facing down) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.",
+      "Start out by curling your wrist upwards and exhaling.",
+      "Slowly lower your wrists back down to the starting position while inhaling.",
+      "Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Palms-Down_Wrist_Curl_Over_A_Bench",
+    "name_en": "Palms-Down Wrist Curl Over A Bench",
+    "instructions_en": [
+      "Start out by placing a barbell on one side of a flat bench.",
+      "Kneel down on both of your knees so that your body is facing the flat bench.",
+      "Use your arms to grab the barbell with a pronated grip (palms down) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.",
+      "Start out by curling your wrist upwards and exhaling.",
+      "Slowly lower your wrists back down to the starting position while inhaling.",
+      "Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+    "name_en": "Palms-Up Barbell Wrist Curl Over A Bench",
+    "instructions_en": [
+      "Start out by placing a barbell on one side of a flat bench.",
+      "Kneel down on both of your knees so that your body is facing the flat bench.",
+      "Use your arms to grab the barbell with a supinated grip (palms up) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.",
+      "Start out by curling your wrist upwards and exhaling.",
+      "Slowly lower your wrists back down to the starting position while inhaling.",
+      "Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+    "name_en": "Palms-Up Dumbbell Wrist Curl Over A Bench",
+    "instructions_en": [
+      "Start out by placing two dumbbells on one side of a flat bench.",
+      "Kneel down on both of your knees so that your body is facing the flat bench.",
+      "Use your arms to grab both of the dumbbells with a supinated grip (palms up) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.",
+      "Start out by curling your wrist upwards and exhaling.",
+      "Slowly lower your wrists back down to the starting position while inhaling. Make sure to inhale during this part of the exercise.",
+      "Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Parallel_Bar_Dip",
+    "name_en": "Parallel Bar Dip",
+    "instructions_en": [
+      "Stand between a set of parallel bars. Place a hand on each bar, and then take a small jump to help you get into the starting position with your arms locked out.",
+      "Begin by flexing the elbow, lowering your body until your arms break 90 degrees. Avoid swinging, and maintain good posture throughout the descent.",
+      "Reverse the motion by extending the elbow, pushing yourself back up into the starting position.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "external_id": "Pelvic_Tilt_Into_Bridge",
+    "name_en": "Pelvic Tilt Into Bridge",
+    "instructions_en": [
+      "Lie down with your feet on the floor, heels directly under your knees.",
+      "Lift only your tailbone to the ceiling to stretch your lower back. (Don't lift the entire spine yet.) Pull in your stomach.",
+      "To go into a bridge, lift the entire spine except the neck."
+    ]
+  },
+  {
+    "external_id": "Peroneals-SMR",
+    "name_en": "Peroneals-SMR",
+    "instructions_en": [
+      "Lay on your side, supporting your weight on your forearm and on a foam roller placed on the outside of your lower leg. Your upper leg can either be on top of your lower leg, or you can cross it in front of you. This will be your starting position.",
+      "Raise your hips off of the ground and begin to roll from below the knee to above the ankle on the side of your leg, pausing at points of tension for 10-30 seconds. Repeat on the other leg."
+    ]
+  },
+  {
+    "external_id": "Peroneals_Stretch",
+    "name_en": "Peroneals Stretch",
+    "instructions_en": [
+      "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.",
+      "With the leg extended and the heel off of the ground, pull on the belt so that the foot is inverted, with the inside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "external_id": "Physioball_Hip_Bridge",
+    "name_en": "Physioball Hip Bridge",
+    "instructions_en": [
+      "Lay on a ball so that your upper back is on the ball with your hips unsupported. Both feet should be flat on the floor, hip width apart or wider. This will be your starting position.",
+      "Begin by extending the hips using your glutes and hamstrings, raising your hips upward as you bridge.",
+      "Pause at the top of the motion and return to the starting position."
+    ]
+  },
+  {
+    "external_id": "Pin_Presses",
+    "name_en": "Pin Presses",
+    "instructions_en": [
+      "Pin presses remove the eccentric phase of the bench press, developing starting strength. They also allow you to train a desired range of motion.",
+      "The bench should be set up in a power rack. Set the pins to the desired point in your range of motion, whether it just be lockout or an inch off of your chest. The bar should be moved to the pins and prepared for lifting.",
+      "Begin by lying on the bench, with the bar directly above the contact point during your regular bench. Tuck your feet underneath you and arch your back. Using the bar to help support your weight, lift your shoulder off the bench and retract them, squeezing the shoulder blades together. Use your feet to drive your traps into the bench. Maintain this tight body position throughout the movement.",
+      "You can take a standard bench grip, or shoulder width to focus on the triceps. The bar, wrist, and elbow should stay in line at all times. Focus on squeezing the bar and trying to pull it apart.",
+      "Drive the bar up with as much force as possible. The elbows should be tucked in until lockout.",
+      "Return the bar to the pins, pausing before beginning the next repetition."
+    ]
+  },
+  {
+    "external_id": "Piriformis-SMR",
+    "name_en": "Piriformis-SMR",
+    "instructions_en": [
+      "Sit with your buttocks on top of a foam roll. Bend your knees, and then cross one leg so that the ankle is over the knee. This will be your starting position.",
+      "Shift your weight to the side of the crossed leg, rolling over the buttocks until you feel tension in your upper glute. You may assist the stretch by using one hand to pull the bent knee towards your chest. Hold this position for 10-30 seconds, and then switch sides."
+    ]
+  },
+  {
+    "external_id": "Plank",
+    "name_en": "Plank",
+    "instructions_en": [
+      "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
+      "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+    ]
+  },
+  {
+    "external_id": "Plate_Pinch",
+    "name_en": "Plate Pinch",
+    "instructions_en": [
+      "Grab two wide-rimmed plates and put them together with the smooth sides facing outward",
+      "Use your fingers to grip the outside part of the plate and your thumb for the other side thus holding both plates together. This is the starting position.",
+      "Squeeze the plate with your fingers and thumb. Hold this position for as long as you can.",
+      "Repeat for the recommended amount of sets prescribed in your program.",
+      "Switch arms and repeat the movements."
+    ]
+  },
+  {
+    "external_id": "Plate_Twist",
+    "name_en": "Plate Twist",
+    "instructions_en": [
+      "Lie down on the floor or an exercise mat with your legs fully extended and your upper body upright. Grab the plate by its sides with both hands out in front of your abdominals with your arms slightly bent.",
+      "Slowly cross your legs near your ankles and lift them up off the ground. Your knees should also be bent slightly. Note: Move your upper body back slightly to help keep you balanced turning this exercise. This is the starting position.",
+      "Move the plate to the left side and touch the floor with it. Breathe out as you perform that movement.",
+      "Come back to the starting position as you breathe in and then repeat the movement but this time to the right side of the body. Tip: Use a slow controlled movement at all times. Jerking motions can injure the back.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Platform_Hamstring_Slides",
+    "name_en": "Platform Hamstring Slides",
+    "instructions_en": [
+      "For this movement a wooden floor or similar is needed. Lay on your back with your legs extended. Place a gym towel or a light weight underneath your heel. This will be your starting position.",
+      "Begin the movement by flexing the knee, keeping your other leg straight.",
+      "Continue bringing the heel closer to you, sliding it on the floor.",
+      "At full knee flexion, reverse the movement to return to the starting position."
+    ]
+  },
+  {
+    "external_id": "Plie_Dumbbell_Squat",
+    "name_en": "Plie Dumbbell Squat",
+    "instructions_en": [
+      "Hold a dumbbell at the base with both hands and stand straight up. Move your legs so that they are wider than shoulder width apart from each other with your knees slightly bent.",
+      "Your toes should be facing out. Note: Your arms should be stationary while performing the exercise. This is the starting position.",
+      "Slowly bend the knees and lower your legs until your thighs are parallel to the floor. Make sure to inhale as this is the eccentric part of the exercise.",
+      "Press mainly with the heel of the foot to bring the body back to the starting position while exhaling.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Plyo_Kettlebell_Pushups",
+    "name_en": "Plyo Kettlebell Pushups",
+    "instructions_en": [
+      "Place a kettlebell on the floor. Place yourself in a pushup position, on your toes with one hand on the ground and one hand holding the kettlebell, with your elbows extended. This will be your starting position.",
+      "Begin by lowering yourself as low as you can, keeping your back straight.",
+      "Quickly and forcefully reverse direction, pushing yourself up to the other side of the kettlebell, switching hands as you do so. Continue the movement by descending and repeating the movement back and forth."
+    ]
+  },
+  {
+    "external_id": "Plyo_Push-up",
+    "name_en": "Plyo Push-up",
+    "instructions_en": [
+      "Move into a prone position on the floor, supporting your weight on your hands and toes.",
+      "Your arms should be fully extended with the hands around shoulder width. Keep your body straight throughout the movement. This will be your starting position.",
+      "Descend by flexing at the elbow, lowering your chest towards the ground.",
+      "At the bottom, reverse the motion by pushing yourself up through elbow extension as quickly as possible. Attempt to push your upper body up until your hands leave the ground.",
+      "Return to the starting position and repeat the exercise.",
+      "For added difficulty, add claps into the movement while you are air borne."
+    ]
+  },
+  {
+    "external_id": "Posterior_Tibialis_Stretch",
+    "name_en": "Posterior Tibialis Stretch",
+    "instructions_en": [
+      "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.",
+      "With the leg extended and the heel off of the ground, pull on the belt so that the foot is everted, with the outside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "external_id": "Power_Clean",
+    "name_en": "Power Clean",
+    "instructions_en": [
+      "Stand with your feet slightly wider than shoulder width apart and toes pointing out slightly.",
+      "Squat down and grasp bar with a closed, pronated grip. Your hands should be slightly wider than shoulder width apart outside knees with elbows fully extended.",
+      "Place the bar about 1 inch in front of your shins and over the balls of your feet.",
+      "Your back should be flat or slightly arched, your chest held up and out and your shoulder blades should be retracted.",
+      "Keep your head in a neutral position (in line with vertebral column and not tilted or rotated) with your eyes focused straight ahead. Inhale during this phase.",
+      "Lift the bar from the floor by forcefully extending the hips and the knees as you exhale. Tip: The upper torso should maintain the same angle. Do not bend at the waist yet and do not let the hips rise before the shoulders (this would have the effect of pushing the glutes in the air and stretching the hamstrings.",
+      "Keep elbows fully extended with the head in a neutral position and the shoulders over the bar.",
+      "As the bar raises keep it as close to the shins as possible.",
+      "As the bar passes the knees, thrust your hips forward and slightly bend the knees to avoid locking them. Tip: At this point your thighs should be against the bar.",
+      "Keep the back flat or slightly arched, elbows fully extended and your head neutral. Tip: You will hold your breath until the next phase.",
+      "Inhale and then forcefully and quickly extend your hips and knees and stand on your toes.",
+      "Keep the bar as close to your body as possible. Tip: Your back should be flat with the elbows pointed out to the sides and your head in a neutral position. Also, keep your shoulders over the bar and arms straight as long as possible.",
+      "When your lower body joints are fully extended, shrug the shoulders upward rapidly without letting the elbows flex yet. Exhale during this portion of the movement.",
+      "As the shoulders reach their highest elevation flex your elbows to begin pulling your body under the bar.",
+      "Continue to pull the arms as high and as long as possible. Tip: Due to the explosive nature of this phase, your torso will be erect or with an arched back, your head will be tilted back slightly and your feet may lose contact with the floor.",
+      "After the lower body has fully extended and the bar reaches near maximal height, pull your body under the bar and rotate the arms around and under the bar.",
+      "Simultaneously, flex the hips and knees into a quarter squat position.",
+      "Once the arms are under the bar, inhale and then lift your elbows to position the upper arms parallel to the floor. Rack the bar across the front of your collar bones and front shoulder muscles.",
+      "Catch the bar with an erect and tight torso, a neutral head position and flat feet. Exhale during this movement.",
+      "Stand up by extending the hips and knees to a fully erect position.",
+      "Lower the bar by gradually reducing the muscular tension of the arms to allow a controlled descent of the bar to the thighs. Inhale during this movement.",
+      "Simultaneously flex the hips and knees to cushion the impact of the bar on the thighs.",
+      "Squat down with the elbows fully extended until the bar touches the floor.",
+      "Start over at Phase 1 and repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Power_Clean_from_Blocks",
+    "name_en": "Power Clean from Blocks",
+    "instructions_en": [
+      "With a barbell on boxes of the desired height, take a grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position.",
+      "Begin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight. As the bar approaches the mid-thigh position, begin extending through the hips.",
+      "In a jumping motion, accelerate by extending the hips, knees, and ankles, using speed to move the bar upward. There should be no need to actively pull through the arms to accelerate the weight. At the end of the second pull, the body should be fully extended, leaning slightly back, with the arms still extended.",
+      "As full extension is achieved, transition into the third pull by aggressively shrugging and flexing the arms with the elbows up and out. At peak extension, pull yourself under the bar far enough that it can be racked onto the shoulders, rotating your elbows under the bar as you do so. The bar should be racked onto the protracted shoulders, lightly touching the throat with the hands relaxed.",
+      "Immediately recover by driving through the heels, keeping the torso upright and elbows up. Continue until you have risen to a standing position, and complete the repetition by returning the weight to the boxes."
+    ]
+  },
+  {
+    "external_id": "Power_Jerk",
+    "name_en": "Power Jerk",
+    "instructions_en": [
+      "Standing with the weight racked on the front of the shoulders, begin with the dip. With your feet directly under your hips, flex the knees without moving the hips backward. Go down only slightly, and reverse direction as powerfully as possible.",
+      "Drive through the heels create as much speed and force as possible, and be sure to move your head out of the way as the bar leaves the shoulders.",
+      "At this moment as the feet leave the floor, the feet must be placed into the receiving position as quickly as possible. In the brief moment the feet are not actively driving against the platform, the athletes effort to push the bar up will drive them down. The feet should be moved to a slightly wider stance, with the knees partially bent.",
+      "Receive the bar with the arms locked out overhead.",
+      "Return to a standing position."
+    ]
+  },
+  {
+    "external_id": "Power_Partials",
+    "name_en": "Power Partials",
+    "instructions_en": [
+      "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
+      "The palms of the hands should be facing your torso. Your feet should be about shoulder width apart. This will be your starting position.",
+      "Keeping your arms straight and the torso stationary, lift the weights out to your sides until they are about shoulder level height while exhaling.",
+      "Feel the contraction for a second and begin to lower the weights back down to the starting position while inhaling. Tip: Keep the palms facing down with the little finger slightly higher while lifting and lowering the weights as it will concentrate the stress on your shoulders mainly.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Power_Snatch",
+    "name_en": "Power Snatch",
+    "instructions_en": [
+      "Begin with a loaded barbell on the floor. The bar should be close to or touching the shins, and a wide grip should be taken on the bar. The feet should be directly below the hips, with the feet turned out as needed. Lower the hips, with the chest up and the head looking forward. The shoulders should be just in front of the bar. This will be the starting position.",
+      "Begin the first pull by driving through the front of the heels, raising the bar from the ground. The back angle should stay the same until the bar passes the knees.",
+      "Transition into the second pull by extending through the hips knees and ankles, driving the bar up as quickly as possible. The bar should be close to the body. At peak extension, shrug the shoulders and allow the elbows to flex to the side.",
+      "As you move your feet into the receiving position, a slightly wider position, pull yourself below the bar as you elevate the bar overhead. The bar should be received in a partial squat. Continue raising the bar to the overhead position, receiving the bar locked out overhead.",
+      "Return to a standing position with the weight over head."
+    ]
+  },
+  {
+    "external_id": "Power_Snatch_from_Blocks",
+    "name_en": "Power Snatch from Blocks",
+    "instructions_en": [
+      "Begin with a loaded barbell on boxes or stands of the desired height. A wide grip should be taken on the bar. The feet should be directly below the hips, with the feet turned out as needed. Lower the hips, with the chest up and the head looking forward. The shoulders should be just in front of the bar, with the elbows pointed out. This will be the starting position.",
+      "Begin the first pull by driving through the front of the heels, raising the bar from the boxes.",
+      "Transition into the second pull by extending through the hips knees and ankles, driving the bar up as quickly as possible. The bar should be close to the body. At peak extension, shrug the shoulders and allow the elbows to flex to the side.",
+      "As you move your feet into the receiving position, forcefully pull yourself below the bar as you elevate the bar overhead. The feet should move to just outside the hips, turned out as necessary. Receive the bar above a full squat and with the arms fully extended overhead.",
+      "Keeping the bar aligned over the front of the heels, your head and chest up, drive through heels of the feet to move to a standing position. Carefully return the weight to the boxes."
+    ]
+  },
+  {
+    "external_id": "Power_Stairs",
+    "name_en": "Power Stairs",
+    "instructions_en": [
+      "In the power stairs, implements are moved up a staircase. For training purposes, these can be performed with a tire or box.",
+      "Begin by taking the implement with both hands. Set your feet wide, with your head and chest up. Drive through the ground with your heels, extending your knees and hips to raise the weight from the ground.",
+      "As you lean back, attempt to swing the weight onto the stairs, which are usually around 16-18\" high. You can use your legs to help push the weight onto the stair.",
+      "Repeat for 3-5 repetitions, and continue with a heavier weight, moving as fast as possible."
+    ]
+  },
+  {
+    "external_id": "Preacher_Curl",
+    "name_en": "Preacher Curl",
+    "instructions_en": [
+      "To perform this movement you will need a preacher bench and an E-Z bar. Grab the E-Z curl bar at the close inner handle (either have someone hand you the bar which is preferable or grab the bar from the front bar rest provided by most preacher benches). The palm of your hands should be facing forward and they should be slightly tilted inwards due to the shape of the bar.",
+      "With the upper arms positioned against the preacher bench pad and the chest against it, hold the E-Z Curl Bar at shoulder length. This will be your starting position.",
+      "As you breathe in, slowly lower the bar until your upper arm is extended and the biceps is fully stretched.",
+      "As you exhale, use the biceps to curl the weight up until your biceps is fully contracted and the bar is at shoulder height. Squeeze the biceps hard and hold this position for a second.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Preacher_Hammer_Dumbbell_Curl",
+    "name_en": "Preacher Hammer Dumbbell Curl",
+    "instructions_en": [
+      "Place the upper part of both arms on top of the preacher bench as you hold a dumbbell in each hand with the palms facing each other (neutral grip).",
+      "As you breathe in, slowly lower the dumbbells until your upper arm is extended and the biceps is fully stretched.",
+      "As you exhale, use the biceps to curl the weight up until your biceps is fully contracted and the dumbbells are at shoulder height.",
+      "Squeeze the biceps hard for a second at the contracted position and repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Press_Sit-Up",
+    "name_en": "Press Sit-Up",
+    "instructions_en": [
+      "To begin, lie down on a bench with a barbell resting on your chest. Position your legs so they are secure on the extension of the abdominal bench. This is the starting position.",
+      "While inhaling, tighten your abdominals and glutes. Simultaneously curl your torso as you do when performing a sit-up and press the barbell to an overhead position while exhaling. Tip: Use your arms to push the barbell out as you perform this exercise while still focusing on the abdominal muscles.",
+      "Lower your upper body back down to the starting position while bringing the barbell back down to your torso. Remember to breathe in while lowering the body.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "external_id": "Prone_Manual_Hamstring",
+    "name_en": "Prone Manual Hamstring",
+    "instructions_en": [
+      "You will need a partner for this exercise. Lay face down with your legs straight. Your assistant will place their hand on your heel.",
+      "To begin, flex the knee to curl your leg up. Your partner should provide resistance, starting light and increasing the pressure as the movement is completed. Communicate with your partner to monitor appropriate resistance levels.",
+      "Pause at the top, returning the leg to the starting position as your partner provides resistance going the other direction."
+    ]
+  },
+  {
+    "external_id": "Prowler_Sprint",
+    "name_en": "Prowler Sprint",
+    "instructions_en": [
+      "Place your sled on an appropriate surface, loaded to a suitable weight. The sled should provide enough resistance to require effort, but not so heavy that you are significantly slowed down.",
+      "You may use the upright or the low handles for this exercise. Place your hands on the handles with your arms extended, leaning into the implement.",
+      "With good posture, drive through the ground with alternating, short steps. Move as fast as you can for a short distance."
+    ]
+  },
+  {
+    "external_id": "Pull_Through",
+    "name_en": "Pull Through",
+    "instructions_en": [
+      "Begin standing a few feet in front of a low pulley with a rope or handle attached. Face away from the machine, straddling the cable, with your feet set wide apart.",
+      "Begin the movement by reaching through your legs as far as possible, bending at the hips. Keep your knees slightly bent. Keeping your arms straight, extend through the hip to stand straight up. Avoid pulling upward through the shoulders; all of the motion should originate through the hips."
+    ]
+  },
+  {
+    "external_id": "Pullups",
+    "name_en": "Pullups",
+    "instructions_en": [
+      "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+      "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+      "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+      "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+      "Repeat this motion for the prescribed amount of repetitions."
+    ]
+  }
+]
