@@ -1,0 +1,422 @@
+[
+  {
+    "external_id": "Band_Skull_Crusher",
+    "name": "Extensão de Tríceps com Elástico (Skull Crusher)",
+    "instructions": [
+      "Prenda o elástico na base do rack ou no banco. Deite no banco de forma que o elástico fique alinhado com sua cabeça.",
+      "Segure o elástico e levante os cotovelos de modo que o braço fique perpendicular ao chão. Com o cotovelo flexionado, o elástico deve ficar acima da sua cabeça. Essa é a posição inicial.",
+      "Estenda os cotovelos para abrir completamente os braços, mantendo os braços no lugar. Faça uma pausa no topo do movimento e retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Barbell_Ab_Rollout",
+    "name": "Abdominal Roda com Barra",
+    "instructions": [
+      "Para este exercício, assuma uma posição de flexão, mas em vez de apoiar as mãos no chão, segure uma barra olímpica (com 2–5 kg em cada lado). Essa é a posição inicial.",
+      "Mantendo uma leve curvatura nas costas, eleve os quadris e role a barra em direção aos pés enquanto expira. Dica: durante o movimento os glúteos sobem, o abdômen deve ficar contraído e a postura das costas deve ser mantida o tempo todo. Os braços devem permanecer perpendiculares ao chão durante o movimento. Se não mantiver, trabalhará mais ombros e costas do que o abdômen.",
+      "Após uma contração de um segundo no topo, comece a rolar a barra de volta à posição inicial lentamente enquanto inspira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Ab_Rollout_-_On_Knees",
+    "name": "Abdominal Roda com Barra (Ajoelhado)",
+    "instructions": [
+      "Segure uma barra olímpica com 2–5 kg em cada lado e ajoelhe-se no chão.",
+      "Posicione a barra no chão à sua frente de modo que fique de quatro (como em uma flexão ajoelhada). Essa é a posição inicial.",
+      "Role a barra lentamente para frente, estendendo o corpo em linha reta. Dica: desça o máximo possível sem tocar o chão com o corpo. Inspire durante essa fase do movimento.",
+      "Após uma breve pausa na posição estendida, puxe-se de volta à posição inicial expirando. Dica: vá devagar e mantenha o abdômen contraído o tempo todo."
+    ]
+  },
+  {
+    "external_id": "Barbell_Bench_Press_-_Medium_Grip",
+    "name": "Supino Reto com Barra - Pegada Média",
+    "instructions": [
+      "Deite-se no banco reto. Com uma pegada média (que cria um ângulo de 90 graus no meio do movimento entre o antebraço e o braço), retire a barra do suporte e segure-a acima de você com os braços estendidos. Essa é a posição inicial.",
+      "A partir da posição inicial, inspire e desça a barra lentamente até tocar o meio do peitoral.",
+      "Após uma breve pausa, empurre a barra de volta à posição inicial enquanto expira. Concentre-se em empurrar com os peitorais. Trave os braços e contraia o peitoral na posição de pico, segure por um segundo e comece a descer lentamente novamente. Dica: idealmente, a descida deve levar o dobro do tempo da subida.",
+      "Repita o movimento pelo número de repetições indicado.",
+      "Ao terminar, recoloque a barra no suporte."
+    ]
+  },
+  {
+    "external_id": "Barbell_Curl",
+    "name": "Rosca Direta com Barra",
+    "instructions": [
+      "Fique em pé com o tronco ereto segurando uma barra na largura dos ombros. As palmas das mãos devem estar viradas para frente e os cotovelos próximos ao tronco. Essa é a posição inicial.",
+      "Mantendo os braços estacionários, curl os pesos para cima contraindo o bíceps enquanto expira. Dica: apenas os antebraços devem se mover.",
+      "Continue o movimento até o bíceps estar totalmente contraído e a barra na altura dos ombros. Segure a posição contraída por um segundo e aperte bem o bíceps.",
+      "Comece a retornar a barra à posição inicial lentamente enquanto inspira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Curls_Lying_Against_An_Incline",
+    "name": "Rosca Direta com Barra no Banco Inclinado",
+    "instructions": [
+      "Deite-se contra um banco inclinado, com os braços segurando a barra pendurados na horizontal. Essa é a posição inicial.",
+      "Mantendo os braços superiores estacionários, execute a rosca subindo o peso o mais alto que conseguir enquanto contrai o bíceps. Expire durante essa fase. Dica: apenas os antebraços devem se mover. Não balance os braços.",
+      "Após uma contração de um segundo, retorne lentamente à posição inicial enquanto inspira. Dica: certifique-se de descer completamente.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Deadlift",
+    "name": "Levantamento Terra com Barra",
+    "instructions": [
+      "Posicione-se em frente a uma barra carregada.",
+      "Mantendo as costas o mais retas possível, dobre os joelhos, incline o tronco para frente e segure a barra com pegada pronada na largura dos ombros. Essa será a posição inicial. Dica: se for difícil segurar a barra com essa pegada, use a pegada alternada ou faixas de pulso.",
+      "Segurando a barra, inicie o levantamento empurrando com as pernas enquanto simultaneamente ergue o tronco à posição vertical ao expirar. Na posição vertical, abra o peito e contraia as costas aproximando as escápulas. Pense na postura de um soldado em posição de sentido.",
+      "Retorne à posição inicial dobrando os joelhos e inclinando o tronco para frente na cintura, mantendo as costas retas. Quando os anilhos tocarem o chão, você está de volta à posição inicial, pronto para a próxima repetição.",
+      "Execute o número de repetições indicado no programa."
+    ]
+  },
+  {
+    "external_id": "Barbell_Full_Squat",
+    "name": "Agachamento Completo com Barra",
+    "instructions": [
+      "Este exercício é realizado de preferência dentro de um rack de agachamento por questões de segurança. Comece ajustando a barra no rack um pouco acima da altura dos ombros. Com a altura certa e a barra carregada, passe por baixo da barra e coloque a parte de trás dos ombros (ligeiramente abaixo do pescoço) sobre ela.",
+      "Segure a barra com ambos os braços de cada lado e retire-a do suporte empurrando com as pernas e ao mesmo tempo endireitando o tronco.",
+      "Afaste-se do rack e posicione os pés na largura dos ombros com os pés levemente voltados para fora. Mantenha a cabeça erguida o tempo todo e as costas retas. Essa é a posição inicial.",
+      "Comece a descer lentamente dobrando os joelhos e empurrando os quadris para trás, mantendo a postura ereta e a cabeça erguida. Desça até que as coxas estejam sobre as panturrilhas. Inspire durante essa fase.",
+      "Comece a subir a barra expirando, empurrando o chão com o calcanhar ou o meio do pé enquanto estende as pernas e os quadris para retornar à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Glute_Bridge",
+    "name": "Elevação de Quadril com Barra (Glute Bridge)",
+    "instructions": [
+      "Sente-se no chão com uma barra carregada sobre as pernas. Usar uma barra mais grossa ou um protetor de espuma pode reduzir bastante o desconforto. Role a barra até que fique diretamente sobre os quadris e deite-se no chão.",
+      "Inicie o movimento impulsionando com os calcanhares, elevando os quadris verticalmente por baixo da barra. Seu peso deve ser apoiado pela parte superior das costas e pelos calcanhares.",
+      "Estenda o máximo possível e, em seguida, inverta o movimento para retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Barbell_Guillotine_Bench_Press",
+    "name": "Supino Guilhotina com Barra",
+    "instructions": [
+      "Com uma pegada média (que cria um ângulo de 90 graus no meio do movimento entre o antebraço e o braço), retire a barra do suporte e segure-a acima do pescoço com os braços estendidos. Essa é a posição inicial.",
+      "Ao inspirar, desça a barra lentamente até aproximadamente 2,5 cm do pescoço.",
+      "Após uma pausa de um segundo, leve a barra de volta à posição inicial expirando e empurrando com os peitorais. Trave os braços e contraia o peitoral na posição de pico, segure por um segundo e comece a descer lentamente novamente. A descida deve levar pelo menos o dobro do tempo da subida.",
+      "Repita o movimento pelo número de repetições indicado.",
+      "Ao terminar, recoloque a barra no suporte."
+    ]
+  },
+  {
+    "external_id": "Barbell_Hack_Squat",
+    "name": "Hack Squat com Barra",
+    "instructions": [
+      "Fique em pé ereto segurando uma barra atrás do corpo com os braços estendidos e os pés na largura dos ombros. Dica: a pegada na largura dos ombros é a melhor, com as palmas voltadas para trás. Você pode usar faixas de pulso para melhorar a pegada. Essa é a posição inicial.",
+      "Mantendo a cabeça e o olhar para cima e as costas retas, agache até que as coxas estejam paralelas ao chão. Inspire ao descer lentamente.",
+      "Empurrando principalmente com o calcanhar e contraindo as coxas, suba enquanto expira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Hip_Thrust",
+    "name": "Elevação de Quadril com Barra (Hip Thrust)",
+    "instructions": [
+      "Sente-se no chão com um banco diretamente atrás de você e uma barra carregada sobre as pernas. Usar uma barra mais grossa ou um protetor de espuma pode reduzir bastante o desconforto.",
+      "Role a barra até que fique diretamente sobre os quadris e recline as costas contra o banco de forma que as escápulas fiquem próximas ao topo do banco.",
+      "Inicie o movimento impulsionando com os pés, elevando os quadris verticalmente por baixo da barra. Seu peso deve ser apoiado pelas escápulas e pelos pés. Estenda o máximo possível e, em seguida, inverta o movimento para retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+    "name": "Supino Inclinado com Barra - Pegada Média",
+    "instructions": [
+      "Deite-se no banco inclinado. Com uma pegada média (que cria um ângulo de 90 graus no meio do movimento entre o antebraço e o braço), retire a barra do suporte e segure-a acima de você com os braços estendidos. Essa é a posição inicial.",
+      "Ao inspirar, desça lentamente até sentir a barra na parte superior do peitoral.",
+      "Após uma pausa de um segundo, leve a barra de volta à posição inicial expirando e empurrando com os peitorais. Trave os braços na posição de pico, contraia o peitoral, segure por um segundo e comece a descer lentamente novamente. Dica: a descida deve levar pelo menos o dobro do tempo da subida.",
+      "Repita o movimento pelo número de repetições indicado.",
+      "Ao terminar, recoloque a barra no suporte."
+    ]
+  },
+  {
+    "external_id": "Barbell_Incline_Shoulder_Raise",
+    "name": "Elevação de Ombro com Barra no Banco Inclinado",
+    "instructions": [
+      "Deite-se no banco inclinado. Com uma pegada média (ligeiramente mais larga que a largura dos ombros), retire a barra do suporte e segure-a acima de você com os braços estendidos. Essa é a posição inicial.",
+      "Mantendo os braços estendidos, eleve a barra protraindo as escápulas, levantando os ombros do banco enquanto expira.",
+      "Retorne a barra à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Lunge",
+    "name": "Afundo com Barra",
+    "instructions": [
+      "Este exercício é realizado de preferência dentro de um rack de agachamento por questões de segurança. Comece ajustando a barra no rack um pouco abaixo da altura dos ombros. Com a altura certa e a barra carregada, passe por baixo da barra e coloque a parte de trás dos ombros (ligeiramente abaixo do pescoço) sobre ela.",
+      "Segure a barra com ambos os braços de cada lado e retire-a do suporte empurrando com as pernas e ao mesmo tempo endireitando o tronco.",
+      "Afaste-se do rack e dê um passo à frente com a perna direita, flexionando os joelhos e descendo pelos quadris, mantendo o tronco ereto e o equilíbrio. Inspire ao descer. Atenção: não deixe o joelho ultrapassar a linha dos dedos do pé ao descer, pois isso coloca pressão excessiva na articulação do joelho.",
+      "Usando principalmente o calcanhar do pé, empurre o chão e retorne à posição inicial enquanto expira.",
+      "Repita o movimento pelo número de repetições indicado e, em seguida, execute com a perna esquerda."
+    ]
+  },
+  {
+    "external_id": "Barbell_Rear_Delt_Row",
+    "name": "Remada Posterior para Deltóide com Barra",
+    "instructions": [
+      "Fique em pé ereto segurando uma barra com pegada aberta (acima da largura dos ombros) e pronada (palmas voltadas para o corpo).",
+      "Dobre os joelhos levemente e incline o tronco para frente mantendo o arco natural das costas. Deixe os braços pendurados à frente enquanto seguram a barra. Com o tronco paralelo ao chão, abra os cotovelos para fora e para longe do corpo. Dica: o tronco e os braços devem formar a letra \"T\". Agora você está pronto para iniciar.",
+      "Mantendo os braços superiores perpendiculares ao tronco, puxe a barra em direção à parte superior do peitoral enquanto contrai o deltóide posterior e expira. Dica: quando executado corretamente, este exercício deve se assemelhar a um supino ao contrário. Não use o bíceps para fazer a força. Foque no deltóide posterior; os braços devem servir apenas como ganchos.",
+      "Retorne lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Rollout_from_Bench",
+    "name": "Roda com Barra a partir do Banco",
+    "instructions": [
+      "Coloque uma barra carregada no chão, próximo à extremidade de um banco. Ajoelhe-se com ambas as pernas sobre o banco e segure a barra com uma pegada média a fechada. Essa é a posição inicial.",
+      "Para iniciar, estenda os quadris para rolar a barra lentamente para frente. Ao rolar, flexione o ombro para levar a barra acima da cabeça. Certifique-se de que os braços permaneçam estendidos durante todo o movimento.",
+      "Quando a barra tiver avançado o máximo possível, retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Barbell_Seated_Calf_Raise",
+    "name": "Elevação de Panturrilha Sentado com Barra",
+    "instructions": [
+      "Coloque um bloco a aproximadamente 30 cm à frente de um banco reto.",
+      "Sente-se no banco e coloque a planta dos pés no bloco.",
+      "Peça a um parceiro para colocar uma barra sobre as suas coxas, a cerca de 7 cm acima dos joelhos, e segurá-la. Essa é a posição inicial.",
+      "Suba na ponta dos pés o mais alto possível, contraindo as panturrilhas enquanto expira.",
+      "Após uma contração de um segundo, retorne lentamente à posição inicial. Dica: para maior benefício, estique as panturrilhas ao máximo.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Shoulder_Press",
+    "name": "Desenvolvimento com Barra",
+    "instructions": [
+      "Sente-se em um banco com encosto dentro de um rack de agachamento. Posicione a barra em uma altura um pouco acima da cabeça. Segure a barra com a pegada pronada (palmas voltadas para frente).",
+      "Com a largura de pegada correta, levante a barra acima da cabeça travando os braços. Segure na altura dos ombros, levemente à frente da cabeça. Essa é a posição inicial.",
+      "Abaixe a barra lentamente até os ombros enquanto inspira.",
+      "Levante a barra de volta à posição inicial enquanto expira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Shrug",
+    "name": "Encolhimento de Ombros com Barra",
+    "instructions": [
+      "Fique em pé ereto com os pés na largura dos ombros segurando uma barra à frente do corpo com as duas mãos em pegada pronada (palmas voltadas para as coxas). Dica: as mãos devem ficar um pouco mais afastadas que a largura dos ombros. Você pode usar faixas de pulso para melhorar a pegada. Essa é a posição inicial.",
+      "Eleve os ombros o mais alto possível enquanto expira e segure a contração por um segundo. Dica: não tente levantar a barra usando o bíceps.",
+      "Retorne lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Shrug_Behind_The_Back",
+    "name": "Encolhimento de Ombros com Barra Atrás das Costas",
+    "instructions": [
+      "Fique em pé ereto com os pés na largura dos ombros segurando uma barra atrás do corpo com as duas mãos em pegada pronada (palmas voltadas para trás). Dica: as mãos devem ficar um pouco mais afastadas que a largura dos ombros. Você pode usar faixas de pulso para melhorar a pegada. Essa é a posição inicial.",
+      "Eleve os ombros o mais alto possível enquanto expira e segure a contração por um segundo. Dica: não tente levantar a barra usando o bíceps. Os braços devem permanecer estendidos o tempo todo.",
+      "Retorne lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Side_Bend",
+    "name": "Flexão Lateral com Barra",
+    "instructions": [
+      "Fique em pé ereto com a barra apoiada nas costas dos ombros (ligeiramente abaixo do pescoço). Os pés devem estar na largura dos ombros. Essa é a posição inicial.",
+      "Mantendo as costas retas e a cabeça erguida, incline o tronco apenas na cintura para a direita o máximo possível. Inspire ao inclinar. Segure por um segundo e retorne à posição inicial expirando. Dica: mantenha o restante do corpo estático.",
+      "Repita o movimento inclinando para a esquerda. Segure por um segundo e retorne à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Side_Split_Squat",
+    "name": "Agachamento Lateral com Barra",
+    "instructions": [
+      "Fique em pé ereto com a barra apoiada nas costas dos ombros (ligeiramente abaixo do pescoço). Os pés devem estar bem afastados, com o pé da perna de trabalho apontado para o lado. Essa é a posição inicial.",
+      "Abaixe o corpo em direção ao lado do pé angulado, flexionando o joelho e o quadril da perna de trabalho enquanto mantém a outra perna levemente dobrada. Inspire ao descer.",
+      "Retorne à posição inicial estendendo o quadril e o joelho da perna de trabalho. Expire durante esse movimento.",
+      "Após executar o número indicado de repetições, repita o movimento com a perna oposta."
+    ]
+  },
+  {
+    "external_id": "Barbell_Squat",
+    "name": "Agachamento com Barra",
+    "instructions": [
+      "Este exercício é realizado de preferência dentro de um rack de agachamento por questões de segurança. Comece ajustando a barra no rack um pouco abaixo da altura dos ombros. Com a altura certa e a barra carregada, passe por baixo da barra e coloque a parte de trás dos ombros (ligeiramente abaixo do pescoço) sobre ela.",
+      "Segure a barra com ambos os braços de cada lado e retire-a do suporte empurrando com as pernas e ao mesmo tempo endireitando o tronco.",
+      "Afaste-se do rack e posicione os pés na largura dos ombros com os pés levemente voltados para fora. Mantenha a cabeça erguida o tempo todo e as costas retas. Essa é a posição inicial. (Observação: para este exemplo usamos a postura média descrita acima, que trabalha o desenvolvimento geral; porém você pode escolher qualquer uma das três posturas descritas na seção de posicionamento dos pés.)",
+      "Comece a descer lentamente dobrando os joelhos e quadris, mantendo a postura ereta e a cabeça erguida. Continue descendo até que o ângulo entre a coxa e a panturrilha fique um pouco menor que 90 graus. Inspire durante essa fase. Dica: se executado corretamente, a frente dos joelhos deve formar uma linha imaginária com os dedos do pé perpendicular à frente. Se os joelhos ultrapassarem essa linha (ficarem à frente dos dedos), você está colocando tensão excessiva nos joelhos e o movimento está incorreto.",
+      "Comece a subir a barra expirando, empurrando o chão com o calcanhar enquanto estende as pernas e retorna à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Squat_To_A_Bench",
+    "name": "Agachamento com Barra até o Banco",
+    "instructions": [
+      "Este exercício é realizado de preferência dentro de um rack de agachamento por questões de segurança. Comece posicionando um banco reto ou uma caixa atrás de você. O banco serve para ensinar a recuar os quadris e atingir a profundidade correta.",
+      "",
+      "Em seguida, ajuste a barra no rack na altura mais adequada para você. Com a barra carregada, passe por baixo e coloque a parte de trás dos ombros (ligeiramente abaixo do pescoço) sobre ela.",
+      "Segure a barra com ambos os braços de cada lado e retire-a do suporte empurrando com as pernas e ao mesmo tempo endireitando o tronco.",
+      "Afaste-se do rack e posicione os pés na largura dos ombros com os pés levemente voltados para fora. Mantenha a cabeça erguida o tempo todo — olhar para baixo desequilibra — e as costas retas. Essa é a posição inicial. (Observação: para este exemplo usamos a postura média descrita acima, que trabalha o desenvolvimento geral; porém você pode escolher qualquer uma das três posturas descritas na seção de posicionamento dos pés.)",
+      "Comece a descer lentamente dobrando os joelhos e empurrando os quadris para trás, mantendo a postura ereta e a cabeça erguida. Desça até tocar levemente o banco atrás de você. Inspire durante essa fase. Dica: se executado corretamente, a frente dos joelhos deve formar uma linha imaginária com os dedos do pé perpendicular à frente. Se os joelhos ultrapassarem essa linha (ficarem à frente dos dedos), você está colocando tensão excessiva nos joelhos e o movimento está incorreto.",
+      "Comece a subir a barra expirando, empurrando o chão com o calcanhar enquanto estende as pernas e os quadris para retornar à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Barbell_Step_Ups",
+    "name": "Step com Barra",
+    "instructions": [
+      "Fique em pé ereto com a barra apoiada nas costas dos ombros (ligeiramente abaixo do pescoço) e posicione-se atrás de uma plataforma elevada (como a utilizada para apoio atrás de um banco reto). Essa é a posição inicial.",
+      "Coloque o pé direito na plataforma. Suba nela estendendo o quadril e o joelho da perna direita. Use principalmente o calcanhar para elevar o restante do corpo e coloque também o pé esquerdo na plataforma. Expire ao aplicar a força para subir.",
+      "Desça com a perna esquerda flexionando o quadril e o joelho da perna direita enquanto inspira. Retorne à posição inicial colocando o pé direito ao lado do esquerdo na posição de partida.",
+      "Repita com a perna direita pelo número indicado de repetições e, em seguida, execute com a perna esquerda."
+    ]
+  },
+  {
+    "external_id": "Barbell_Walking_Lunge",
+    "name": "Afundo Caminhando com Barra",
+    "instructions": [
+      "Comece em pé com os pés na largura dos ombros e a barra apoiada na parte superior das costas.",
+      "Dê um passo à frente com uma perna, flexionando os joelhos para descer os quadris. Desça até que o joelho de trás quase toque o chão. Mantenha o tronco ereto e o joelho da frente alinhado sobre o pé da frente.",
+      "Empurre com o calcanhar do pé da frente e estenda ambos os joelhos para voltar à posição em pé.",
+      "Dê um passo à frente com a perna de trás, repetindo o afundo no lado oposto."
+    ]
+  },
+  {
+    "external_id": "Battling_Ropes",
+    "name": "Corda Battle Rope",
+    "instructions": [
+      "Para este exercício você precisará de uma corda pesada fixada pelo centro a 4–6 metros de distância. Posicionado em frente à corda, segure uma ponta em cada mão com os braços estendidos ao lado do corpo. Essa é a posição inicial.",
+      "Inicie o movimento levantando rapidamente um braço até a altura dos ombros o mais rápido que conseguir.",
+      "Ao baixar esse braço para a posição inicial, levante o lado oposto.",
+      "Continue alternando o braço esquerdo e o direito, agitando as cordas para cima e para baixo o mais rápido possível."
+    ]
+  },
+  {
+    "external_id": "Bear_Crawl_Sled_Drags",
+    "name": "Arrasto de Trenó no Rastejar",
+    "instructions": [
+      "Usando um colete ou um cinto frouxo, prenda a corrente nas costas de forma que você fique de frente oposta ao trenó. Curve-se até apoiar as mãos no chão. As costas devem estar retas e os joelhos dobrados. Essa é a posição inicial.",
+      "Inicie empurrando com as pernas alternando esquerda e direita. Use as mãos para manter o equilíbrio e ajudar na tração. Tente manter as costas retas enquanto avança pela distância determinada."
+    ]
+  },
+  {
+    "external_id": "Behind_Head_Chest_Stretch",
+    "name": "Alongamento de Peito com as Mãos Atrás da Cabeça",
+    "instructions": [
+      "Sente-se ereto no chão com seu parceiro atrás de você.",
+      "Coloque as mãos atrás da cabeça e empurre os cotovelos para trás o máximo possível. Seu parceiro deve segurar os cotovelos. Essa é a posição inicial.",
+      "Tente suavemente puxar os cotovelos para frente com as mãos ainda atrás da cabeça por 10 segundos ou mais. Seu parceiro deve impedir que os cotovelos se movam.",
+      "Relaxe os músculos e peça ao parceiro para puxar suavemente os cotovelos para trás até onde for confortável para você. Certifique-se de avisar o parceiro quando o alongamento for suficiente para evitar sobrecarga ou lesão."
+    ]
+  },
+  {
+    "external_id": "Bench_Dips",
+    "name": "Mergulho no Banco (Tríceps)",
+    "instructions": [
+      "Para este exercício, posicione um banco atrás de você. Com o banco perpendicular ao corpo e de costas para ele, apoie as mãos na borda do banco com os braços completamente estendidos e na largura dos ombros. As pernas ficam estendidas à frente, dobradas na cintura e perpendiculares ao tronco. Essa é a posição inicial.",
+      "Desça lentamente enquanto inspira, dobrando os cotovelos até chegar a um ângulo ligeiramente inferior a 90 graus entre o braço e o antebraço. Dica: mantenha os cotovelos o mais próximos possível durante todo o movimento. Os antebraços devem apontar sempre para baixo.",
+      "Usando o tríceps, eleve o tronco de volta à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Bench_Jump",
+    "name": "Salto sobre o Banco",
+    "instructions": [
+      "Posicione-se com um banco ou caixa a 30–60 cm à sua frente. Fique com os pés na largura dos ombros. Essa é a posição inicial.",
+      "Faça um pequeno agachamento preparatório para o salto e balance os braços para trás.",
+      "Saia dessa posição estendendo quadris, joelhos e tornozelos para saltar o mais alto possível. Leve os braços para frente e para cima.",
+      "Salte sobre o banco, aterrissando com os joelhos dobrados, amortecendo o impacto pelas pernas.",
+      "Vire-se e fique de frente para a direção oposta, depois salte de volta sobre o banco."
+    ]
+  },
+  {
+    "external_id": "Bench_Press_-_Powerlifting",
+    "name": "Supino - Powerlifting",
+    "instructions": [
+      "Comece deitado no banco, posicionando a cabeça além da barra se possível. Coloque os pés embaixo de você e arqueie as costas. Usando a barra para apoiar o peso, levante os ombros do banco e retraia-os, juntando as escápulas. Use os pés para empurrar os trapézios contra o banco. Mantenha essa posição rígida do corpo durante todo o movimento.",
+      "Independente da largura da pegada, ela deve cobrir o anel da barra. Retire a barra do suporte sem protrair os ombros. Foque em apertar a barra e tentar separá-la.",
+      "Desça a barra até a parte inferior do peitoral ou parte superior do abdômen. A barra, o pulso e o cotovelo devem permanecer alinhados o tempo todo.",
+      "Faça uma pausa quando a barra tocar o tronco e, em seguida, empurre a barra para cima com o máximo de força possível. Os cotovelos devem ficar fechados até o travamento."
+    ]
+  },
+  {
+    "external_id": "Bench_Press_-_With_Bands",
+    "name": "Supino com Elástico",
+    "instructions": [
+      "Usando um banco reto, prenda o elástico embaixo da perna do banco mais próxima à sua cabeça.",
+      "Com o elástico preso, segure as alças com ambas as mãos e deite-se no banco.",
+      "Estenda os braços de forma a segurar as alças do elástico à frente de você na largura dos ombros.",
+      "Na largura dos ombros, gire os pulsos para frente de modo que as palmas fiquem voltadas para longe de você. Essa é a posição inicial.",
+      "Desça as alças lentamente até o cotovelo formar um ângulo de 90 graus. Mantenha o controle total o tempo todo.",
+      "Ao expirar, suba as alças usando os peitorais. Trave os braços na posição de pico, contraia o peitoral, segure por um segundo e comece a descer lentamente. Dica: a descida deve levar pelo menos o dobro do tempo da subida.",
+      "Repita o movimento pelo número de repetições do seu programa de treino."
+    ]
+  },
+  {
+    "external_id": "Bench_Press_with_Chains",
+    "name": "Supino com Correntes",
+    "instructions": [
+      "Ajuste a corrente guia, encurtando-a no comprimento desejado. Coloque as correntes nas hastes da barra.",
+      "Deitado no banco, posicione a cabeça além da barra se possível. Coloque os pés embaixo de você e arqueie as costas. Usando a barra para apoiar o peso, levante os ombros do banco e retraia-os, juntando as escápulas. Use os pés para empurrar os trapézios contra o banco. Mantenha essa posição rígida durante todo o movimento. Independente da largura da pegada, ela deve cobrir o anel da barra.",
+      "Retire a barra do suporte sem protrair os ombros. Foque em apertar a barra e tentar separá-la. Desça a barra até a parte inferior do peitoral ou parte superior do abdômen. A barra, o pulso e o cotovelo devem permanecer alinhados o tempo todo.",
+      "Faça uma pausa quando a barra tocar o tronco e, em seguida, empurre a barra para cima com o máximo de força possível. Os cotovelos devem ficar fechados até o travamento."
+    ]
+  },
+  {
+    "external_id": "Bench_Sprint",
+    "name": "Sprint no Banco",
+    "instructions": [
+      "Fique em pé no chão com um pé apoiado sobre um banco ou caixa com o calcanhar próximo à borda.",
+      "Empurre com o pé que está sobre o banco, estendendo o quadril e o joelho.",
+      "Aterrisse com o pé oposto sobre a caixa, retornando o outro pé à posição inicial.",
+      "Continue alternando de um pé para o outro até completar a série."
+    ]
+  },
+  {
+    "external_id": "Bent-Arm_Barbell_Pullover",
+    "name": "Pullover com Barra (Braços Dobrados)",
+    "instructions": [
+      "Deite-se em um banco reto segurando uma barra com pegada na largura dos ombros.",
+      "Segure a barra acima do peitoral com uma leve dobra nos braços. Essa é a posição inicial.",
+      "Mantendo os braços na posição dobrada, abaixe o peso lentamente em arco atrás da cabeça enquanto inspira, até sentir um alongamento no peitoral.",
+      "Nesse ponto, traga a barra de volta à posição inicial pelo mesmo arco e expire ao executar esse movimento.",
+      "Segure o peso na posição inicial por um segundo e repita o movimento pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Bent-Arm_Dumbbell_Pullover",
+    "name": "Pullover com Halter (Braços Dobrados)",
+    "instructions": [
+      "Coloque um halter em pé sobre um banco reto.",
+      "Garantindo que o halter fique seguro no topo do banco, deite-se perpendicularmente a ele (tronco sobre o banco formando uma cruz) com apenas os ombros apoiados na superfície. Os quadris devem ficar abaixo do banco e as pernas dobradas com os pés firmes no chão. A cabeça ficará fora do banco também.",
+      "Segure o halter com ambas as mãos e sustente-o acima do peitoral com uma leve dobra nos braços. Ambas as palmas devem estar pressionando a face inferior de um dos lados do halter. Essa é a posição inicial. Atenção: sempre certifique-se de que o halter esteja seguro. Usar um halter com anilhos soltos pode resultar em queda sobre o rosto.",
+      "Mantendo os braços travados na posição dobrada, abaixe o peso lentamente em arco atrás da cabeça enquanto inspira, até sentir um alongamento no peitoral.",
+      "Nesse ponto, traga o halter de volta à posição inicial pelo mesmo arco e expire ao executar esse movimento.",
+      "Segure o peso na posição inicial por um segundo e repita o movimento pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Bent-Knee_Hip_Raise",
+    "name": "Elevação de Quadril com Joelhos Dobrados",
+    "instructions": [
+      "Deite-se no chão com os braços ao lado do corpo.",
+      "Dobre os joelhos a aproximadamente 75 graus e levante os pés do chão cerca de 5 cm.",
+      "Usando o abdômen inferior, puxe os joelhos em direção ao peito mantendo o ângulo de 75 graus na dobra das pernas. Continue o movimento até elevar os quadris do chão rolando a pelve para trás. Expire durante essa fase. Dica: ao final do movimento, os joelhos estarão sobre o peitoral.",
+      "Contraia o abdômen no topo por um segundo e retorne lentamente à posição inicial enquanto inspira. Dica: mantenha o movimento controlado o tempo todo.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Bent_Over_Barbell_Row",
+    "name": "Remada Curvada com Barra",
+    "instructions": [
+      "Segure a barra com a pegada pronada (palmas para baixo), dobre levemente os joelhos e incline o tronco para frente na cintura mantendo as costas retas até ficarem quase paralelas ao chão. Dica: mantenha a cabeça erguida. A barra deve ficar pendurada diretamente à sua frente com os braços perpendiculares ao chão e ao tronco. Essa é a posição inicial.",
+      "Mantendo o tronco estático, expire e puxe a barra em direção ao abdômen. Mantenha os cotovelos próximos ao corpo e use apenas os antebraços para segurar o peso. Na posição de pico, contraia as costas e segure por uma breve pausa.",
+      "Inspire e abaixe a barra lentamente de volta à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  }
+]

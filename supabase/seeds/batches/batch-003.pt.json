@@ -1,0 +1,411 @@
+[
+  {
+    "external_id": "Cable_Lying_Triceps_Extension",
+    "name": "Extensão de Tríceps Deitado na Polia",
+    "instructions": [
+      "Deite-se em um banco plano e segure a barra reta conectada à polia baixa com uma pegada fechada e pronada. Dica: A maneira mais fácil é pedir para alguém lhe entregar a barra enquanto você já está deitado.",
+      "Com os braços estendidos, posicione a barra acima do seu tórax. Os braços e o tórax devem formar um ângulo de 90 graus. Esta é a posição inicial.",
+      "Desça a barra flexionando os cotovelos, mantendo os braços imóveis e os cotovelos para dentro. Vá até a barra tocar levemente a testa. Inspire ao executar essa fase do movimento.",
+      "Contraia o tríceps ao elevar a barra de volta à posição inicial. Expire ao executar essa fase.",
+      "Mantenha a contração por um segundo na posição contraída e repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Cable_One_Arm_Tricep_Extension",
+    "name": "Extensão de Tríceps Unilateral na Polia",
+    "instructions": [
+      "Com a mão direita, segure o handle individual preso à polia alta com uma pegada supinada (palma virada para cima). Fique posicionado diretamente na frente da pilha de pesos.",
+      "Puxe o handle para baixo até que o braço e o cotovelo estejam travados ao lado do corpo. O braço e o antebraço devem formar um ângulo agudo (menos de 90 graus). Deixe o outro braço ao lado da cintura e posicione uma perna à frente da outra para melhor equilíbrio. Esta é a posição inicial.",
+      "Contrayendo o tríceps, empurre o handle para baixo até o braço ficar completamente estendido. Expire ao executar o movimento. Dica: Apenas o antebraço deve se mover — o braço deve permanecer fixo o tempo todo.",
+      "Contraia o tríceps e segure por um segundo na posição contraída.",
+      "Retorne o handle lentamente à posição inicial.",
+      "Repita pelo número de repetições indicado e execute o mesmo movimento com o outro braço."
+    ]
+  },
+  {
+    "external_id": "Cable_Preacher_Curl",
+    "name": "Rosca Scott na Polia",
+    "instructions": [
+      "Posicione o banco Scott a aproximadamente 60 cm na frente do aparelho de polia.",
+      "Conecte a barra reta na polia baixa.",
+      "Sente-se no banco Scott com os cotovelos e a parte superior dos braços apoiados sobre o suporte e peça a alguém que lhe entregue a barra.",
+      "Segure a barra e estenda completamente os braços sobre o apoio do banco Scott. Esta é a posição inicial.",
+      "Puxe o peso em direção aos ombros e contraia o bíceps com força no topo do movimento. Expire ao executar o movimento e segure por um segundo no topo.",
+      "Desça o peso lentamente até a posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Cable_Rear_Delt_Fly",
+    "name": "Crucifixo Posterior na Polia",
+    "instructions": [
+      "Ajuste as polias na altura adequada e selecione o peso. As polias devem ficar acima da cabeça.",
+      "Pegue a polia esquerda com a mão direita e a polia direita com a mão esquerda, cruzando-as na frente do corpo. Esta é a posição inicial.",
+      "Inicie o movimento abrindo os braços para trás e para os lados, mantendo-os estendidos durante toda a execução.",
+      "Faça uma pausa ao final do movimento antes de retornar os handles à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Cable_Reverse_Crunch",
+    "name": "Abdominal Inverso na Polia",
+    "instructions": [
+      "Encaixe a tornozeleira na polia baixa e posicione um colchonete no chão na frente dela.",
+      "Sente-se com os pés voltados para a polia e prenda o cabo às tornozeleiras.",
+      "Deite-se, eleve as pernas e dobre os joelhos a 90 graus. As pernas e o cabo devem estar alinhados. Se não estiverem, ajuste a polia para cima ou para baixo até alinhar.",
+      "Com as mãos atrás da cabeça, traga os joelhos em direção ao tórax e eleve os quadris do chão.",
+      "Faça uma pausa e, de forma lenta e controlada, abaixe os quadris e retorne as pernas à posição inicial com os joelhos a 90 graus. Mantenha tensão no abdômen na posição de descanso.",
+      "Repita o movimento até a falha."
+    ]
+  },
+  {
+    "external_id": "Cable_Rope_Overhead_Triceps_Extension",
+    "name": "Extensão de Tríceps Acima da Cabeça na Polia com Corda",
+    "instructions": [
+      "Conecte a corda na polia baixa do aparelho.",
+      "Segure a corda com as duas mãos e estenda os braços diretamente acima da cabeça com pegada neutra (palmas voltadas uma para a outra). Os cotovelos devem estar próximos da cabeça e os braços perpendiculares ao chão, com os nós dos dedos apontando para o teto. Esta é a posição inicial.",
+      "Desça a corda atrás da cabeça lentamente, mantendo os braços imóveis. Inspire ao executar esse movimento e faça uma pausa quando o tríceps estiver completamente alongado.",
+      "Retorne à posição inicial contraindo o tríceps ao expirar.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Cable_Rope_Rear-Delt_Rows",
+    "name": "Remada com Corda para Deltoide Posterior",
+    "instructions": [
+      "Sente-se na mesma posição utilizada para a remada sentada na polia baixa.",
+      "Conecte a corda à polia e segure-a com pegada pronada. Os braços devem estar estendidos e paralelos ao chão, com os cotovelos abertos para os lados.",
+      "Mantenha a lombar ereta e recue o quadril levemente de modo que os joelhos fiquem ligeiramente flexionados. Esta é a posição inicial.",
+      "Puxe o cabo em direção ao peito superior, logo abaixo do pescoço, mantendo os cotovelos elevados e abertos para os lados. Continue o movimento ao expirar até os cotovelos passarem levemente atrás do tronco. Dica: Mantenha os braços horizontais, perpendiculares ao tronco e paralelos ao chão durante todo o movimento.",
+      "Retorne à posição inicial com os braços estendidos e os ombros projetados para a frente. Inspire ao executar essa fase.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Cable_Russian_Twists",
+    "name": "Rotação Russa na Polia",
+    "instructions": [
+      "Conecte um handle padrão e posicione a polia na altura do meio da torre.",
+      "Deite-se sobre uma bola de estabilidade perpendicularmente ao cabo e segure o handle com uma mão. Você deve estar a aproximadamente um braço de distância da polia, com tensão do peso no cabo.",
+      "Segure o handle com as duas mãos e estenda completamente os braços acima do peito. As mãos devem estar alinhadas com a polia. Se não estiverem, ajuste a polia até que estejam.",
+      "Mantenha os quadris elevados e o abdômen contraído. Gire o tronco para o lado oposto à polia em uma rotação de um quarto de volta. O corpo deve estar reto da cabeça até os joelhos.",
+      "Faça uma pausa e, de forma lenta e controlada, retorne à posição inicial. Mantenha a tensão lateral no cabo na posição de descanso.",
+      "Repita o movimento até a falha.",
+      "Em seguida, reposicione-se e repita a mesma série de movimentos pelo lado oposto."
+    ]
+  },
+  {
+    "external_id": "Cable_Seated_Crunch",
+    "name": "Abdominal Sentado na Polia",
+    "instructions": [
+      "Sente-se em um banco plano com as costas voltadas para a polia alta.",
+      "Segure a corda conectada à polia alta com as duas mãos (palmas voltadas uma para a outra) e posicione as mãos firmemente sobre os ombros. Dica: Permita que o peso hiperestenda levemente a lombar. Esta é a posição inicial.",
+      "Com o quadril fixo, flexione o tronco de modo que os cotovelos se aproximem dos quadris. Expire ao executar esse passo.",
+      "Ao inspirar, retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Cable_Seated_Lateral_Raise",
+    "name": "Elevação Lateral Sentado na Polia",
+    "instructions": [
+      "Fique em pé no meio de duas polias baixas posicionadas opostas entre si e coloque um banco plano logo atrás de você (perpendicular ao seu corpo; a extremidade estreita do banco deve ficar atrás de você). Selecione o peso em cada polia.",
+      "Sente-se na borda do banco com os pés posicionados à frente dos joelhos.",
+      "Incline-se levemente para a frente mantendo as costas retas e apoie o tronco nas coxas.",
+      "Peça a alguém que lhe entregue os handles. Segure a polia esquerda com a mão direita e a polia direita com a mão esquerda após selecionar o peso. Os cabos devem passar por baixo dos joelhos, com os braços estendidos e as palmas voltadas uma para a outra, com leve flexão nos cotovelos. Esta é a posição inicial.",
+      "Mantendo os braços semiflexionados, eleve-os lateralmente até ficarem paralelos ao chão e na altura dos ombros. Expire durante a execução e segure a contração por um segundo.",
+      "Abaixe os braços lentamente à posição inicial ao inspirar.",
+      "Repita pelo número de repetições indicado. Dica: Mantenha os braços perpendiculares ao tronco e o ângulo do cotovelo fixo (entre 10 e 30 graus) durante todo o exercício."
+    ]
+  },
+  {
+    "external_id": "Cable_Shoulder_Press",
+    "name": "Desenvolvimento na Polia",
+    "instructions": [
+      "Posicione os cabos na parte inferior das torres e selecione o peso adequado.",
+      "Fique em pé diretamente entre os suportes. Segure os cabos na altura dos ombros com as palmas voltadas para a frente. Esta é a posição inicial.",
+      "Mantendo a cabeça e o peito elevados, empurre os handles diretamente acima da cabeça, estendendo os cotovelos.",
+      "Após uma breve pausa no topo, retorne à posição inicial e repita."
+    ]
+  },
+  {
+    "external_id": "Cable_Shrugs",
+    "name": "Encolhimento de Ombros na Polia",
+    "instructions": [
+      "Segure a barra reta conectada à polia baixa com uma pegada na largura dos ombros ou levemente mais aberta, com as palmas voltadas para baixo.",
+      "Fique em pé ereto próximo à polia com os braços estendidos à frente segurando a barra. Esta é a posição inicial.",
+      "Eleve os ombros o mais alto possível ao expirar. Mantenha a contração no topo por um segundo. Dica: Os braços devem permanecer estendidos o tempo todo. Não utilize o bíceps para auxiliar no movimento — apenas os ombros devem se mover.",
+      "Abaixe a barra de volta à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Cable_Wrist_Curl",
+    "name": "Rosca de Punho na Polia",
+    "instructions": [
+      "Posicione um banco plano na frente da polia baixa com a barra reta conectada.",
+      "Segure a barra com uma pegada supinada (palmas para cima) na largura dos ombros ou mais fechada e apoie os antebraços sobre as coxas. Os punhos devem ultrapassar ligeiramente os joelhos.",
+      "Flexione os punhos para cima ao expirar. Mantenha a contração por um segundo.",
+      "Abaixe os punhos lentamente à posição inicial ao inspirar.",
+      "Os antebraços devem permanecer fixos — apenas os punhos executam o movimento.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Calf-Machine_Shoulder_Shrug",
+    "name": "Encolhimento de Ombros na Máquina de Panturrilha",
+    "instructions": [
+      "Posicione-se na máquina de panturrilha de modo que os suportes fiquem sobre os ombros. O tronco deve estar reto e os braços estendidos ao lado do corpo. Esta é a posição inicial.",
+      "Eleve os ombros em direção às orelhas ao expirar e mantenha a contração por um segundo completo.",
+      "Retorne lentamente à posição inicial ao inspirar.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Calf_Press",
+    "name": "Pressão de Panturrilha",
+    "instructions": [
+      "Ajuste o assento de modo que as pernas fiquem levemente flexionadas na posição inicial. A planta dos pés deve estar firmemente apoiada na plataforma.",
+      "Selecione o peso adequado e segure as alças. Esta é a posição inicial.",
+      "Estenda os joelhos apenas o suficiente para tirar levemente o peso da pilha. O tornozelo deve estar totalmente flexionado, com os dedos apontando para cima. Execute o movimento pressionando a plataforma para baixo pela planta dos pés o máximo possível.",
+      "Após uma breve pausa, inverta o movimento e repita."
+    ]
+  },
+  {
+    "external_id": "Calf_Press_On_The_Leg_Press_Machine",
+    "name": "Elevação de Panturrilha no Leg Press",
+    "instructions": [
+      "No leg press, sente-se na máquina e posicione as pernas na plataforma à frente com os pés na largura dos ombros.",
+      "Solte as travas de segurança e empurre a plataforma até as pernas ficarem completamente estendidas sem travar os joelhos. (Observação: em alguns aparelhos é possível manter as travas ativas por maior segurança — utilize essa opção se disponível.) O tronco e as pernas devem formar um ângulo de 90 graus. Posicione a ponta dos pés e a planta na parte inferior da plataforma, com os calcanhares fora dela. Os pés podem ficar para frente, para fora ou para dentro conforme a orientação do exercício. Esta é a posição inicial.",
+      "Empurre a plataforma elevando os calcanhares ao expirar, estendendo os tornozelos o máximo possível e contraindo as panturrilhas. Mantenha os joelhos imóveis e sem flexão. Segure a posição contraída por um segundo antes de descer.",
+      "Retorne lentamente à posição inicial ao inspirar, abaixando os calcanhares até sentir o alongamento nas panturrilhas.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Calf_Raise_On_A_Dumbbell",
+    "name": "Elevação de Panturrilha sobre o Halter",
+    "instructions": [
+      "Segure em algum objeto estável para equilíbrio e apoie o pé sobre a parte da barra do halter — de preferência um halter com anilhas redondas, pois ele rola e exige maior estabilização, aumentando a eficácia do exercício.",
+      "Incline levemente o pé para a frente para obter um bom alongamento da panturrilha. Esta é a posição inicial.",
+      "Eleve a panturrilha rolando o pé por cima da barra até obter uma extensão completa. Expire durante o movimento. Contraia a panturrilha com força no topo e segure por um segundo. Dica: Ao subir, role levemente o halter para trás.",
+      "Ao inspirar, role o halter levemente para a frente ao descer para obter um melhor alongamento.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Calf_Raises_-_With_Bands",
+    "name": "Elevação de Panturrilha com Elástico",
+    "instructions": [
+      "Pegue um elástico de exercício e fique em pé sobre ele com os dedos dos pés, certificando-se de que o comprimento do elástico entre o pé e os braços seja igual dos dois lados.",
+      "Segurando as alças do elástico, eleve os braços ao lado da cabeça como se fosse executar um desenvolvimento. As palmas devem estar voltadas para a frente, com os cotovelos flexionados e abertos para os lados. Esse movimento cria tensão no elástico. Esta é a posição inicial.",
+      "Mantendo as mãos ao lado da cabeça, suba na ponta dos pés ao expirar e contraia as panturrilhas com força no topo do movimento.",
+      "Após uma contração de um segundo, desça lentamente à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Calf_Stretch_Elbows_Against_Wall",
+    "name": "Alongamento de Panturrilha com Antebraços na Parede",
+    "instructions": [
+      "Fique em pé de frente para a parede a alguns passos de distância.",
+      "Apoie-se na parede colocando o peso nos antebraços.",
+      "Tente manter os calcanhares no chão. Segure por 10 a 20 segundos. Você pode se afastar ou se aproximar da parede para aumentar ou diminuir a intensidade do alongamento."
+    ]
+  },
+  {
+    "external_id": "Calf_Stretch_Hands_Against_Wall",
+    "name": "Alongamento de Panturrilha com Mãos na Parede",
+    "instructions": [
+      "Fique em pé de frente para a parede a alguns passos de distância, com os pés em posição alternada — um pé à frente do outro.",
+      "Incline-se para a frente e apoie as mãos na parede, mantendo calcanhar, quadril e cabeça alinhados.",
+      "Tente manter o calcanhar no chão. Segure por 10 a 20 segundos e troque o lado."
+    ]
+  },
+  {
+    "external_id": "Calves-SMR",
+    "name": "Liberação Miofascial de Panturrilhas (Rolo de Espuma)",
+    "instructions": [
+      "Sente-se no chão e posicione o rolo de espuma abaixo da perna. A outra perna pode ser cruzada sobre a primeira ou ficar apoiada no chão, suportando parte do peso. Esta é a posição inicial.",
+      "Coloque as mãos ao lado ou levemente atrás do corpo e pressione para elevar os quadris do chão, transferindo o peso para a panturrilha. Role da região abaixo do joelho até acima do tornozelo, pausando por 10 a 30 segundos nos pontos de tensão. Repita com a outra perna."
+    ]
+  },
+  {
+    "external_id": "Car_Deadlift",
+    "name": "Levantamento Terra no Aparelho de Carro",
+    "instructions": [
+      "Este aparelho de evento normalmente possui handles de pegada neutra, mas alguns têm uma barra reta que pode ser abordada como um levantamento terra convencional. O aparelho pode ser carregado com um veículo ou outros objetos pesados, como pneus de trator ou barris.",
+      "Posicione-se no centro dos handles se você for mais forte no agachamento, ou um pouco recuado se for mais forte no levantamento terra. Os pés devem estar na largura do quadril. Flexione o quadril para segurar os handles. Com os pés e a pegada posicionados, inspire fundo e desça os quadris flexionando os joelhos.",
+      "Olhe para a frente, mantenha o peito elevado e a coluna arqueada, e comece a empurrar o chão com os calcanhares para mover o peso para cima. À medida que o peso sobe, junte as escápulas e empurre o quadril para a frente.",
+      "Abaixe o peso flexionando o quadril e guiando-o até o chão."
+    ]
+  },
+  {
+    "external_id": "Car_Drivers",
+    "name": "Volante (Car Drivers)",
+    "instructions": [
+      "Em pé com o tronco ereto, segure um anilha com as duas mãos nas posições 3 e 9 horas. As palmas devem estar voltadas uma para a outra e os braços completamente estendidos à frente. Esta é a posição inicial.",
+      "Inicie o movimento girando o anilha o máximo possível para um lado, como se estivesse virando o volante de um carro.",
+      "Inverta o movimento, girando o anilha até o lado oposto.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Carioca_Quick_Step",
+    "name": "Passada Lateral Cruzada (Carioca)",
+    "instructions": [
+      "Comece com os pés levemente afastados e o braço esquerdo elevado em uma posição atlética e relaxada.",
+      "Com o pé direito, dê um passo rápido atrás do esquerdo e puxe o joelho para cima.",
+      "Suba os braços novamente ao puxar o joelho direito, certificando-se de que ele suba e desça em linha reta. Evite girar os pés durante o movimento e continue olhando para a frente enquanto se desloca lateralmente."
+    ]
+  },
+  {
+    "external_id": "Cat_Stretch",
+    "name": "Alongamento do Gato",
+    "instructions": [
+      "Posicione-se no chão em quatro apoios (mãos e joelhos).",
+      "Contraia o abdômen, arredonde a coluna, a lombar, os ombros e o pescoço, deixando a cabeça cair.",
+      "Segure por 15 segundos."
+    ]
+  },
+  {
+    "external_id": "Catch_and_Overhead_Throw",
+    "name": "Arremesso Acima da Cabeça com Bola Medicinal",
+    "instructions": [
+      "Comece em pé de frente para uma parede ou parceiro.",
+      "Com as duas mãos, posicione a bola atrás da cabeça, alongando o máximo possível, e arremesse-a com força para a frente.",
+      "Siga o movimento do arremesso e esteja preparado para receber o rebote. Se estiver arremessando contra a parede, fique próximo o suficiente para receber a bola e mire um pouco acima do que faria com um parceiro."
+    ]
+  },
+  {
+    "external_id": "Chain_Handle_Extension",
+    "name": "Extensão de Tríceps com Correntes e Handle",
+    "instructions": [
+      "Você precisará de dois handles de cabo, um banco plano e correntes para este exercício. Prenda o meio das correntes nos handles e posicione-se no banco plano. Os cotovelos devem estar apontados diretamente para cima.",
+      "Estenda os cotovelos mantendo os braços imóveis e os punhos pronados.",
+      "Faça uma pausa na extensão completa e inverta o movimento para retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Chain_Press",
+    "name": "Supino com Correntes",
+    "instructions": [
+      "Conecte as correntes nos handles de cabo. Posicione-se no banco plano da mesma forma que no supino com halter. Os punhos devem estar pronados e os braços perpendiculares ao chão. Esta é a posição inicial.",
+      "Abaixe as correntes flexionando os cotovelos, deixando parte delas pousar no chão.",
+      "Continue até o cotovelo formar um ângulo de 90 graus e, em seguida, inverta o movimento estendendo os cotovelos até a extensão completa."
+    ]
+  },
+  {
+    "external_id": "Chair_Leg_Extended_Stretch",
+    "name": "Alongamento de Perna Estendida na Cadeira",
+    "instructions": [
+      "Sente-se ereto em uma cadeira e segure as laterais do assento.",
+      "Eleve uma perna, estendendo o joelho e flexionando o tornozelo.",
+      "Mova lentamente essa perna para o lado o máximo possível, depois retorne ao centro e abaixe.",
+      "Repita com a outra perna."
+    ]
+  },
+  {
+    "external_id": "Chair_Lower_Back_Stretch",
+    "name": "Alongamento de Lombar na Cadeira",
+    "instructions": [
+      "Sente-se ereto em uma cadeira.",
+      "Incline-se para um lado com o braço esticado acima da cabeça. Você pode segurar a cadeira com a mão livre.",
+      "Segure por 10 segundos e repita para o outro lado."
+    ]
+  },
+  {
+    "external_id": "Chair_Squat",
+    "name": "Agachamento na Cadeira (Com Barra)",
+    "instructions": [
+      "Ajuste a barra na altura adequada ao seu corpo. Com a barra carregada, passe por baixo dela e posicione-a sobre a parte posterior dos ombros.",
+      "Segure a barra com as mãos voltadas para a frente, destrave-a e retire-a do suporte estendendo as pernas.",
+      "Avance os pés cerca de 45 cm à frente da barra. Posicione os pés na largura dos ombros com os dedos levemente apontados para fora. Olhe sempre para a frente e mantenha a coluna neutra ou levemente arqueada. Esta é a posição inicial.",
+      "Desça lentamente flexionando os joelhos, mantendo a postura ereta e a cabeça erguida. Continue descendo até o ângulo entre a coxa e a perna ultrapassar os 90 graus.",
+      "Suba de volta ao expirar, empurrando o chão com os calcanhares, estendendo os joelhos e retornando à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Chair_Upper_Body_Stretch",
+    "name": "Alongamento de Parte Superior do Corpo na Cadeira",
+    "instructions": [
+      "Sente-se na borda de uma cadeira e segure o encosto.",
+      "Estique os braços, mantenha as costas retas e puxe o tronco para a frente até sentir o alongamento. Segure por 20 a 30 segundos."
+    ]
+  },
+  {
+    "external_id": "Chest_And_Front_Of_Shoulder_Stretch",
+    "name": "Alongamento de Peitoral e Deltóide Anterior",
+    "instructions": [
+      "Comece em pé com as pernas juntas segurando um bastão ou cabo de vassoura.",
+      "Segure o bastão com uma pegada um pouco mais aberta que a largura dos ombros e mantenha-o à frente com as palmas voltadas para baixo.",
+      "Eleve cuidadosamente o bastão para cima e para trás da cabeça."
+    ]
+  },
+  {
+    "external_id": "Chest_Push_from_3_point_stance",
+    "name": "Passe de Peito a Partir da Posição de Três Apoios",
+    "instructions": [
+      "Comece na posição de três apoios, agachado com as costas retas e uma mão no chão. Posicione a bola medicinal diretamente à sua frente.",
+      "Para iniciar, dê o primeiro passo enquanto puxa a bola para o peito, posicionando as duas mãos para o arremesso.",
+      "Ao executar o segundo passo, solte a bola explosivamente para a frente com o máximo de força possível."
+    ]
+  },
+  {
+    "external_id": "Chest_Push_multiple_response",
+    "name": "Passe de Peito com Bola Medicinal (Resposta Múltipla)",
+    "instructions": [
+      "Comece ajoelhado de frente para uma parede ou parceiro. Segure a bola com as duas mãos pressionada contra o peito.",
+      "Execute o passe explodindo para a frente e para fora com os quadris enquanto empurra a bola com o máximo de força possível.",
+      "Siga o movimento caindo para a frente e apoie-se com as mãos.",
+      "Retorne imediatamente à posição ereta. Repita pelo número de repetições desejado."
+    ]
+  },
+  {
+    "external_id": "Chest_Push_single_response",
+    "name": "Passe de Peito com Bola Medicinal (Resposta Única)",
+    "instructions": [
+      "Comece ajoelhado segurando a bola medicinal com as duas mãos pressionada contra o peito.",
+      "Execute o passe explodindo para a frente e para fora com os quadris enquanto empurra a bola o máximo possível.",
+      "Siga o movimento caindo para a frente e apoie-se com as mãos."
+    ]
+  },
+  {
+    "external_id": "Chest_Push_with_Run_Release",
+    "name": "Passe de Peito com Arrancada",
+    "instructions": [
+      "Comece em posição atlética com os joelhos flexionados, quadril recuado e costas retas. Segure a bola medicinal próxima às pernas. Esta é a posição inicial.",
+      "Ao dar o primeiro passo, traga a bola medicinal para o peito.",
+      "Ao dar o segundo passo, empurre a bola explosivamente para a frente e, imediatamente após o lançamento, sprint por 10 metros. Se você for rápido o suficiente, pode até pegar seu próprio passe!"
+    ]
+  },
+  {
+    "external_id": "Chest_Stretch_on_Stability_Ball",
+    "name": "Alongamento de Peitoral na Bola de Estabilidade",
+    "instructions": [
+      "Fique em quatro apoios ao lado de uma bola de exercício.",
+      "Apoie os cotovelos sobre a bola, mantendo o braço aberto para o lado. Esta é a posição inicial.",
+      "Abaixe o tronco em direção ao chão, mantendo o cotovelo sobre a bola. Segure o alongamento por 20 a 30 segundos e repita com o outro braço."
+    ]
+  },
+  {
+    "external_id": "Childs_Pose",
+    "name": "Postura da Criança",
+    "instructions": [
+      "Fique em quatro apoios e avance as mãos à sua frente.",
+      "Abaixe os glúteos até sentar sobre os calcanhares. Deixe os braços deslizarem pelo chão enquanto você senta para trás e alonga toda a coluna.",
+      "Ao se assentar sobre os calcanhares, posicione as mãos ao lado dos pés e relaxe. \"Respire\" nas costas e apoie a testa no chão. Evite esta posição se tiver problemas nos joelhos."
+    ]
+  },
+  {
+    "external_id": "Chin-Up",
+    "name": "Barra Fixa Supinada",
+    "instructions": [
+      "Segure a barra com as palmas voltadas para o tronco e com uma pegada mais fechada que a largura dos ombros.",
+      "Com os dois braços estendidos segurando a barra na largura escolhida, mantenha o tronco o mais reto possível, crie uma curvatura natural na lombar e projete o peito para a frente. Esta é a posição inicial. Dica: Manter o tronco reto maximiza a estimulação do bíceps e minimiza o envolvimento das costas.",
+      "Ao expirar, suba o tronco até que a cabeça fique na altura da barra. Concentre-se em utilizar os bíceps para executar o movimento e mantenha os cotovelos próximos ao corpo. Dica: O tronco deve permanecer estático no espaço — apenas os braços devem se mover. Os antebraços não devem fazer nada além de segurar a barra.",
+      "Após um segundo de contração do bíceps na posição contraída, desça lentamente o tronco à posição inicial com os braços completamente estendidos. Inspire ao executar essa fase.",
+      "Repita o movimento pelo número de repetições indicado."
+    ]
+  }
+]

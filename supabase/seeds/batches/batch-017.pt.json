@@ -1,0 +1,415 @@
+[
+  {
+    "external_id": "Single-Leg_Leg_Extension",
+    "name": "Cadeira Extensora Unilateral",
+    "instructions": [
+      "Sente-se na máquina e ajuste-a para a posição correta. O apoio deve estar contra a parte inferior da canela, sem tocar o tornozelo. Ajuste o assento de modo que o ponto de pivô fique alinhado com o joelho. Selecione um peso adequado para o seu nível.",
+      "Mantendo uma boa postura, estenda completamente uma perna, fazendo uma pausa no topo do movimento.",
+      "Retorne à posição inicial sem deixar o peso parar, mantendo a tensão no músculo.",
+      "Repita pelo número desejado de repetições."
+    ]
+  },
+  {
+    "external_id": "Single-Leg_Stride_Jump",
+    "name": "Salto com Passada Unilateral",
+    "instructions": [
+      "Fique de lado a um step com o pé interno apoiado sobre ele, próximo à borda.",
+      "Inicie balançando os braços para cima enquanto empurra com a perna que está no step, saltando o mais alto possível. Tente elevar o joelho oposto.",
+      "Aterrisse na mesma posição inicial, usando a perna interna para absorver o impacto."
+    ]
+  },
+  {
+    "external_id": "Single_Dumbbell_Raise",
+    "name": "Elevação com Halter Único",
+    "instructions": [
+      "Com uma postura aberta, segure um halter com ambas as mãos pela cabeça do halter, e não pelo cabo. Os braços devem estar estendidos e pendendo na altura da cintura. Esta é a posição inicial.",
+      "Eleve o peso até acima da altura dos ombros, mantendo os braços estendidos. O tronco e o quadril devem permanecer estáticos durante todo o movimento.",
+      "Retorne à posição inicial e repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Single_Leg_Butt_Kick",
+    "name": "Chute no Glúteo Unilateral",
+    "instructions": [
+      "Comece em pé sobre uma perna, com o joelho dobrado elevado. Esta é a posição inicial.",
+      "Usando um salto de contramovimento, impulse-se para cima estendendo o quadril, o joelho e o tornozelo da perna apoiada.",
+      "Imediatamente flexione o joelho e tente tocar o glúteo com o calcanhar da perna que saltou.",
+      "Retorne a perna para uma posição parcialmente dobrada abaixo do quadril e aterrisse. A perna oposta deve permanecer relativamente na mesma posição durante o exercício."
+    ]
+  },
+  {
+    "external_id": "Single_Leg_Glute_Bridge",
+    "name": "Elevação de Quadril Unilateral",
+    "instructions": [
+      "Deite no chão com os pés apoiados e os joelhos dobrados.",
+      "Levante uma perna do chão, puxando o joelho em direção ao peito. Esta é a posição inicial.",
+      "Execute o movimento empurrando com o calcanhar, estendendo o quadril para cima e elevando o glúteo do chão.",
+      "Estenda o máximo possível, faça uma pausa e retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Single_Leg_Push-off",
+    "name": "Impulso Unilateral no Step",
+    "instructions": [
+      "Fique em pé no chão com um pé apoiado sobre o step, com o calcanhar próximo à borda.",
+      "Empurre com o pé que está no step, tentando ganhar o máximo de altura possível estendendo o quadril e o joelho.",
+      "Aterrisse com o mesmo pé sobre o step, retornando o outro pé à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Sit-Up",
+    "name": "Abdominal Completo",
+    "instructions": [
+      "Deite no chão posicionando os pés sob algo fixo ou pedindo a um parceiro que os segure. As pernas devem estar dobradas nos joelhos.",
+      "Coloque as mãos atrás da cabeça e entrelace os dedos. Esta é a posição inicial.",
+      "Eleve o tronco até formar um V imaginário com as coxas. Expire ao executar essa parte do exercício.",
+      "Ao sentir a contração por um segundo, abaixe o tronco de volta à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Sit_Squats",
+    "name": "Agachamento Sentado",
+    "instructions": [
+      "Fique em pé com os pés na largura dos ombros. Esta é a posição inicial.",
+      "Inicie o movimento flexionando os joelhos e o quadril, recuando o quadril para trás.",
+      "Continue até agachar parcialmente, mantendo-se acima do paralelo, e reverta rapidamente o movimento até retornar à posição inicial. Repita por 5 a 10 repetições."
+    ]
+  },
+  {
+    "external_id": "Skating",
+    "name": "Patinação",
+    "instructions": [
+      "A patinação no gelo ou em linha é uma atividade divertida que pode ser eficaz para melhorar o condicionamento cardiorrespiratório e a resistência muscular. Exige equilíbrio e coordenação razoáveis. É necessário aprender o básico da patinação, incluindo como fazer curvas e parar, e usar equipamentos de proteção para evitar lesões.",
+      "Você pode patinar em um ritmo confortável por 30 minutos seguidos. Para um desafio cardiovascular, faça intervalos: patine em alta velocidade por 2 minutos a cada 5 minutos, usando os 3 minutos restantes para se recuperar. Uma pessoa de 68 kg normalmente queima cerca de 175 calorias em 30 minutos patinando em ritmo confortável, semelhante a uma caminhada acelerada."
+    ]
+  },
+  {
+    "external_id": "Sled_Drag_-_Harness",
+    "name": "Arrasto de Trenó com Colete",
+    "instructions": [
+      "Carregue o trenó com o peso desejado e prenda a correia de tração. Você pode puxar por alças, usar um colete ou prender a correia a um cinto de levantamento.",
+      "Independentemente de puxar para frente ou para trás, incline o corpo na direção do deslocamento e avance estendendo o quadril e os joelhos."
+    ]
+  },
+  {
+    "external_id": "Sled_Overhead_Backward_Walk",
+    "name": "Caminhada Retrógrada com Trenó Acima da Cabeça",
+    "instructions": [
+      "Prenda duas alças ao trenó conectadas por uma corda ou corrente. Carregue o trenó com um peso leve.",
+      "Fique de frente para o trenó e recue até que haja alguma tensão na linha. Segure as mãos diretamente acima da cabeça com os cotovelos estendidos. Esta é a posição inicial.",
+      "Caminhe de costas mantendo os braços elevados acima da cabeça. Evite movimentos bruscos."
+    ]
+  },
+  {
+    "external_id": "Sled_Overhead_Triceps_Extension",
+    "name": "Extensão de Tríceps Acima da Cabeça com Trenó",
+    "instructions": [
+      "Prenda duas alças ao trenó usando uma corrente ou corda. Carregue o trenó com um peso adequado.",
+      "De costas para o trenó, afaste-se até haver tensão na linha. Eleve as mãos acima da cabeça mantendo-as juntas com as palmas voltadas uma para a outra. Os cotovelos devem estar apontados para cima e flexionados. Esta é a posição inicial.",
+      "Estenda os cotovelos para retificar os braços. Certifique-se de que a parte superior do braço permaneça fixa para isolar o tríceps.",
+      "Na extensão completa, dê um passo à frente para eliminar a folga da linha. Você pode manter os pés alternados para mais estabilidade."
+    ]
+  },
+  {
+    "external_id": "Sled_Push",
+    "name": "Empurro de Trenó",
+    "instructions": [
+      "Carregue o trenó com o peso desejado.",
+      "Adote uma postura atlética, inclinando-se sobre o trenó com os braços totalmente estendidos e segurando as alças. Empurre o trenó o mais rápido possível, focando em estender o quadril e os joelhos para fortalecer a cadeia posterior."
+    ]
+  },
+  {
+    "external_id": "Sled_Reverse_Flye",
+    "name": "Crucifixo Invertido com Trenó",
+    "instructions": [
+      "Prenda duas alças ao trenó conectadas por uma corda ou corrente. Carregue o trenó com um peso leve.",
+      "Fique de frente para o trenó e recue até que haja tensão na linha. Segure ambas as alças na extensão dos braços na altura da cintura. Dobre levemente os joelhos e mantenha o peito e a cabeça eretos. Esta é a posição inicial.",
+      "Sem flexionar os cotovelos, puxe as alças para cima e para fora, executando um crucifixo invertido com alguma rotação externa. As palmas das mãos devem estar voltadas para a frente durante o movimento.",
+      "Retorne à posição inicial, dando alguns passos para trás para eliminar a folga da linha."
+    ]
+  },
+  {
+    "external_id": "Sled_Row",
+    "name": "Remada com Trenó",
+    "instructions": [
+      "Prenda duas alças ao trenó conectadas por uma corda ou corrente. Carregue o trenó com um peso adequado. Fique de frente para o trenó e recue até que haja tensão na linha.",
+      "Com uma alça em cada mão, dobre levemente os joelhos, mantenha a cabeça e o peito eretos e comece com os braços estendidos.",
+      "Para iniciar o movimento, flexione os cotovelos enquanto retrai as escápulas, puxando o trenó em sua direção.",
+      "Dê um ou dois passos para trás para criar tensão na linha e repita."
+    ]
+  },
+  {
+    "external_id": "Sledgehammer_Swings",
+    "name": "Golpes com Marreta",
+    "instructions": [
+      "Você vai precisar de um pneu e de uma marreta para este exercício. Posicione-se de frente para o pneu, a cerca de 60 cm de distância, com os pés alternados. Segure a marreta.",
+      "Se você for destro, a mão esquerda deve estar na base do cabo e a mão direita mais próxima da cabeça da marreta.",
+      "Ao levantar a marreta, a mão direita desliza em direção à cabeça; ao descer, a mão direita desce para encontrar a esquerda. Bata com força máxima contra o pneu. Controle o rebote da marreta no pneu.",
+      "Repita do outro lado."
+    ]
+  },
+  {
+    "external_id": "Smith_Incline_Shoulder_Raise",
+    "name": "Elevação de Ombros Inclinada no Smith",
+    "instructions": [
+      "Posicione um banco inclinado sob a máquina Smith. Ajuste a barra em uma altura que você consiga alcançar deitado com os braços quase totalmente estendidos. Com o peso selecionado, deite no banco inclinado e certifique-se de que os ombros estejam alinhados diretamente sob a barra.",
+      "Com uma pegada pronada (palmas para frente) na largura dos ombros, retire a barra do suporte e segure-a diretamente acima de você com uma leve flexão nos cotovelos. Esta é a posição inicial.",
+      "Ao expirar, eleve a barra até os braços ficarem totalmente estendidos. A contração deve ser sentida na região dos ombros.",
+      "Após uma pausa de um segundo, abaixe a barra à posição inicial enquanto inspira.",
+      "Repita o movimento pelo número de repetições prescrito.",
+      "Ao terminar, coloque a barra de volta no suporte."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Behind_the_Back_Shrug",
+    "name": "Encolhimento de Ombros atrás das Costas no Smith",
+    "instructions": [
+      "Com a barra na altura das coxas, carregue um peso adequado.",
+      "Posicione-se de costas para a barra, adotando uma pegada pronada na largura dos ombros, e destrave o peso. Fique em pé com a cabeça e o peito eretos e os braços estendidos. Esta é a posição inicial.",
+      "Inicie o movimento encolhendo os ombros em linha reta para cima. Não flexione os braços nem os punhos durante o movimento.",
+      "Após uma breve pausa, retorne o peso à posição inicial.",
+      "Repita pelo número de repetições desejado antes de travar a barra no suporte."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Bench_Press",
+    "name": "Supino no Smith",
+    "instructions": [
+      "Posicione um banco plano sob a máquina Smith. Ajuste a barra em uma altura que você consiga alcançar deitado com os braços quase totalmente estendidos. Com o peso selecionado, deite no banco plano. Com uma pegada pronada mais larga que a largura dos ombros, destrave a barra e segure-a diretamente acima de você com os braços travados. Esta é a posição inicial.",
+      "Ao inspirar, desça lentamente até sentir a barra no meio do peito.",
+      "Após uma pausa de um segundo, empurre a barra de volta à posição inicial ao expirar, usando os músculos do peito. Trave os braços na posição contraída, segure por um segundo e volte a descer lentamente. Dica: a descida deve demorar pelo menos o dobro do tempo da subida.",
+      "Repita o movimento pelo número de repetições prescrito.",
+      "Ao terminar, trave a barra de volta no suporte."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Bent_Over_Row",
+    "name": "Remada Curvada no Smith",
+    "instructions": [
+      "Ajuste a barra da máquina Smith a uma altura de cerca de 5 cm abaixo dos joelhos.",
+      "Dobre levemente os joelhos e incline o tronco para frente a partir da cintura, mantendo as costas retas, até ficar quase paralelo ao chão. Mantenha a cabeça erguida.",
+      "Segure a barra com pegada pronada (sobremanual) e destrave-a do Smith. Deixe-a pendurada diretamente à sua frente com os braços estendidos perpendicularmente ao chão e ao tronco. Esta é a posição inicial.",
+      "Mantendo o tronco estático, puxe a barra ao expirar, mantendo os cotovelos próximos ao corpo e sem usar o antebraço para forçar, apenas para segurar o peso. No ponto de contração máxima, aperte os músculos das costas e segure por um segundo.",
+      "Abaixe lentamente o peso à posição inicial ao inspirar.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Calf_Raise",
+    "name": "Elevação de Panturrilha no Smith",
+    "instructions": [
+      "Coloque um bloco ou anilha no chão sob a barra do Smith. Ajuste a barra na altura que melhor se encaixa à sua estatura. Com a barra e a plataforma no lugar certo, suba no bloco com as plantas dos pés e posicione a barra na parte posterior dos ombros.",
+      "Segure a barra com ambas as mãos voltadas para frente. Gire a barra para destravar. Esta é a posição inicial.",
+      "Eleve os calcanhares o máximo possível empurrando com as plantas dos pés, contraindo a panturrilha no topo. Os joelhos devem permanecer estendidos. Segure a posição contraída por um segundo antes de descer.",
+      "Retorne lentamente à posição inicial ao inspirar, abaixando os calcanhares.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Close-Grip_Bench_Press",
+    "name": "Supino com Pegada Fechada no Smith",
+    "instructions": [
+      "Posicione um banco plano sob a máquina Smith. Ajuste a barra em uma altura que você consiga alcançar deitado com os braços quase totalmente estendidos. Com o peso selecionado, deite no banco plano. Usando uma pegada fechada e pronada (palmas para frente) na largura dos ombros, destrave a barra e segure-a diretamente acima de você com os braços travados. Esta é a posição inicial.",
+      "Ao inspirar, desça lentamente até sentir a barra no meio do peito. Ao contrário do supino convencional, mantenha os cotovelos sempre próximos ao tronco para maximizar o trabalho do tríceps.",
+      "Após uma pausa de um segundo, empurre a barra de volta à posição inicial ao expirar, usando os músculos do tríceps. Trave os braços na posição contraída, segure por um segundo e volte a descer lentamente. Dica: a descida deve demorar pelo menos o dobro do tempo da subida.",
+      "Repita o movimento pelo número de repetições prescrito.",
+      "Ao terminar, trave a barra de volta no suporte."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Decline_Press",
+    "name": "Supino Declinado no Smith",
+    "instructions": [
+      "Posicione um banco declinado no suporte de modo que a barra fique acima do peito. Carregue um peso adequado e deite no banco.",
+      "Gire a barra para destravar e estenda totalmente os braços. As costas devem estar levemente arqueadas e as escápulas retraídas. Esta é a posição inicial.",
+      "Inicie o movimento flexionando os braços, descendo a barra até o peito.",
+      "Faça uma breve pausa e empurre o peso de volta à posição inicial estendendo os braços.",
+      "Após completar o número desejado de repetições, gire a barra para travá-la no suporte."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Hang_Power_Clean",
+    "name": "Clean de Potência Suspenso no Smith",
+    "instructions": [
+      "Posicione a barra na altura dos joelhos e carregue um peso adequado.",
+      "Adote uma pegada pronada mais larga que a largura dos ombros e destrave a barra do Smith. Os braços devem estar totalmente estendidos com a cabeça e o peito erguidos. Os cotovelos devem estar apontados para fora com os ombros para trás e para baixo. O quadril deve estar recuado, carregando a tensão nos isquiotibiais. Esta é a posição inicial.",
+      "Inicie o movimento estendendo o quadril e os joelhos de forma explosiva, acelerando em direção à barra. Mantenha os braços estendidos durante essa fase do movimento.",
+      "Na extensão total, redobre o quadril e os joelhos para baixar a posição de recepção.",
+      "Permita que os braços flexionem nesse momento, girando os cotovelos ao redor da barra para recebê-la nos ombros.",
+      "Estenda o quadril e os joelhos para ficar em pé com a barra encaixada nos ombros, completando o movimento."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Hip_Raise",
+    "name": "Elevação de Quadril no Smith",
+    "instructions": [
+      "Posicione um banco no suporte e carregue a barra com um peso adequado. Deite no banco, apoiando a sola dos pés contra a barra. Destrave a barra e estenda as pernas, usando as mãos para ajudar se necessário. Para mais estabilidade, segure as laterais da máquina Smith. Esta é a posição inicial.",
+      "Inicie o movimento rotacionando a pelve e flexionando a coluna para elevar o quadril do banco. Mantenha uma leve flexão nos joelhos durante todo o movimento.",
+      "Após uma breve pausa, retorne o quadril ao banco.",
+      "Repita pelo número de repetições desejado."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Incline_Bench_Press",
+    "name": "Supino Inclinado no Smith",
+    "instructions": [
+      "Posicione um banco inclinado sob a máquina Smith. Ajuste a barra em uma altura que você consiga alcançar deitado com os braços quase totalmente estendidos. Com o peso selecionado, deite no banco inclinado e certifique-se de que a parte superior do peito esteja alinhada com a barra. Com uma pegada pronada (palmas para frente) mais larga que a largura dos ombros, destrave a barra e segure-a diretamente acima de você com os braços travados. Esta é a posição inicial.",
+      "Ao inspirar, desça lentamente até sentir a barra na parte superior do peito.",
+      "Após uma pausa de um segundo, empurre a barra de volta à posição inicial ao expirar, usando os músculos do peito. Trave os braços na posição contraída, segure por um segundo e volte a descer lentamente. Dica: a descida deve demorar pelo menos o dobro do tempo da subida.",
+      "Repita o movimento pelo número de repetições prescrito.",
+      "Ao terminar, coloque a barra de volta no suporte."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Leg_Press",
+    "name": "Leg Press no Smith",
+    "instructions": [
+      "Posicione a barra do Smith a cerca de 60 cm do chão, apoiada nos batentes de segurança. Carregue a barra com um peso adequado e deite embaixo dela. Coloque o meio dos pés na barra e traga os joelhos em direção ao peito. Esta é a posição inicial.",
+      "Inicie o movimento empurrando com os pés para mover a barra para cima, estendendo o quadril e os joelhos. Não trave os joelhos.",
+      "No topo do movimento, faça uma breve pausa antes de retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_One-Arm_Upright_Row",
+    "name": "Remada Alta Unilateral no Smith",
+    "instructions": [
+      "Com a barra na altura das coxas, carregue um peso adequado.",
+      "Adote uma pegada aberta na barra, destrave o peso e retire a mão livre da barra. O braço deve estar estendido enquanto você fica em pé com a cabeça e o peito erguidos. Esta é a posição inicial.",
+      "Inicie o movimento flexionando o cotovelo, elevando a parte superior do braço com o cotovelo apontado para fora. Continue até a parte superior do braço ficar paralela ao chão.",
+      "Após uma breve pausa, retorne o peso à posição inicial.",
+      "Repita pelo número de repetições desejado antes de travar a barra no suporte."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Overhead_Shoulder_Press",
+    "name": "Desenvolvimento Militar no Smith",
+    "instructions": [
+      "Posicione um banco plano (de preferência com encosto) sob a máquina Smith. Ajuste a barra em uma altura que, quando sentado, os braços precisem estar quase totalmente estendidos para alcançá-la.",
+      "Com a altura correta, sente-se levemente atrás da barra de modo que haja uma linha reta imaginária da ponta do nariz até a barra. Os pés devem estar firmes no chão. Segure a barra com as palmas voltadas para frente, destrave-a e erga-a até os braços estarem totalmente estendidos. Esta é a posição inicial.",
+      "Abaixe lentamente a barra até o nível do queixo enquanto inspira.",
+      "Empurre a barra de volta à posição inicial usando os ombros enquanto expira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Pistol_Squat",
+    "name": "Agachamento Pistol no Smith",
+    "instructions": [
+      "Ajuste a barra na altura que melhor corresponde à sua estatura. Passe por baixo dela e posicione a barra na parte posterior dos ombros, levemente abaixo do pescoço.",
+      "Segure a barra com ambas as mãos voltadas para frente, destrave-a e tire-a do suporte estendendo as pernas.",
+      "Avance um pé cerca de 30 cm à frente da barra. Estenda a outra perna à sua frente, mantendo-a fora do chão. Olhe sempre para a frente e mantenha a coluna neutra ou levemente arqueada. Esta é a posição inicial.",
+      "Mantendo uma boa postura, desça flexionando o joelho e o quadril, indo o mais fundo que a mobilidade permitir.",
+      "Faça uma breve pausa no final e retorne à posição inicial empurrando com o calcanhar, estendendo o joelho e o quadril."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Reverse_Calf_Raises",
+    "name": "Elevação Reversa de Panturrilha no Smith",
+    "instructions": [
+      "Ajuste a barra do Smith à sua altura e posicione uma plataforma elevada diretamente sob ela.",
+      "Fique em pé na plataforma com os calcanhares fixos sobre ela e as plantas dos pés estendendo-se para fora. Mantenha os pés voltados para frente, na largura dos ombros.",
+      "Posicione os ombros sob a barra mantendo o posicionamento dos pés descrito e empurre a barra para cima estendendo o quadril e os joelhos até o tronco estar ereto. Os joelhos devem ter uma leve flexão, nunca travados. Esta é a posição inicial. Dica: a barra nas costas é apenas para equilíbrio.",
+      "Eleve as plantas dos pés ao expirar, estendendo os dedos o mais alto possível e contraindo a panturrilha. Certifique-se de que o joelho permaneça estático o tempo todo, sem nenhuma dobra. Segure a posição contraída por um segundo antes de descer.",
+      "Desça lentamente à posição inicial ao inspirar, abaixando as plantas dos pés e os dedos.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Squat",
+    "name": "Agachamento no Smith",
+    "instructions": [
+      "Ajuste a barra na altura que melhor corresponde à sua estatura. Com a barra carregada, passe por baixo dela e posicione a parte posterior dos ombros (levemente abaixo do pescoço) sob ela.",
+      "Segure a barra com ambas as mãos voltadas para frente, destrave-a e retire-a do suporte empurrando com as pernas e endireitando o tronco ao mesmo tempo.",
+      "Posicione as pernas na largura dos ombros com os dedos levemente apontados para fora. Mantenha a cabeça sempre erguida e as costas retas. Esta é a posição inicial.",
+      "Desça lentamente flexionando os joelhos com uma postura ereta e a cabeça erguida. Continue até o ângulo entre a coxa e a panturrilha ficar levemente abaixo de 90 graus, ou seja, até as coxas ficarem abaixo do paralelo. Inspire durante essa fase. Dica: se executar corretamente, a frente dos joelhos deve formar uma linha reta imaginária com os dedos dos pés, perpendicular à frente. Se os joelhos ultrapassarem essa linha, você está sobrecarregando a articulação.",
+      "Suba empurrando o chão com os calcanhares ao expirar, estendendo as pernas e retornando à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Stiff-Legged_Deadlift",
+    "name": "Levantamento Terra com Pernas Rígidas no Smith",
+    "instructions": [
+      "Ajuste a barra do Smith na altura do meio das coxas. Com a barra carregada, segure-a com uma pegada pronada (palmas para frente) na largura dos ombros. Use straps de pulso se estiver usando carga elevada.",
+      "Erga a barra estendendo totalmente os braços enquanto mantém as costas retas. Fique em pé com o tronco ereto e os pés na largura dos ombros ou mais fechados. Os joelhos devem ter uma leve flexão. Esta é a posição inicial.",
+      "Mantendo os joelhos estáticos, baixe a barra em direção ao dorso dos pés inclinando-se na cintura com as costas retas. Continue avançando como se fosse pegar algo no chão até sentir o alongamento nos isquiotibiais. Expire durante esse movimento.",
+      "Comece a elevar o tronco assim que sentir o alongamento nos isquiotibiais, estendendo o quadril e a cintura até retornar à posição inicial. Inspire durante esse movimento.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Smith_Machine_Upright_Row",
+    "name": "Remada Alta no Smith",
+    "instructions": [
+      "Ajuste a barra do Smith na altura do meio das coxas. Com a barra carregada, segure-a com uma pegada pronada (palmas para frente) na largura dos ombros. Use straps de pulso se estiver usando carga elevada.",
+      "Erga a barra e estenda totalmente os braços com as costas retas. Os cotovelos devem ter uma leve flexão. Esta é a posição inicial.",
+      "Use os ombros laterais para elevar a barra ao expirar. Mantenha a barra próxima ao corpo durante o movimento. Continue subindo até ela quase tocar o queixo. Os cotovelos devem guiar o movimento, sempre mais altos que os antebraços. Mantenha o tronco estático e faça uma pausa de um segundo no topo.",
+      "Abaixe a barra lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Smith_Single-Leg_Split_Squat",
+    "name": "Agachamento Búlgaro Unilateral no Smith",
+    "instructions": [
+      "Posicione um banco plano a 60–90 cm atrás da máquina Smith. Ajuste a barra na altura que melhor corresponde à sua estatura. Com a barra carregada, passe por baixo dela e posicione a parte posterior dos ombros (levemente abaixo do pescoço) sob ela.",
+      "Segure a barra com ambas as mãos voltadas para frente, destrave-a e retire-a do suporte empurrando com as pernas e endireitando o tronco ao mesmo tempo.",
+      "Posicione uma perna levemente à frente da barra e estenda a outra perna para trás, apoiando o dorso do pé no banco. Esta é a posição inicial.",
+      "Desça lentamente flexionando o joelho com postura ereta e cabeça erguida. Continue até o ângulo entre a coxa e a panturrilha ficar levemente abaixo de 90 graus. Inspire durante essa fase. Dica: o joelho da frente deve fazer uma linha reta imaginária com os dedos do pé, perpendicular à frente. Se o joelho ultrapassar essa linha, você está sobrecarregando a articulação.",
+      "Suba empurrando o chão principalmente com o calcanhar ao expirar, estendendo a perna e retornando à posição inicial.",
+      "Repita pelo número de repetições recomendado.",
+      "Troque as pernas e repita o movimento."
+    ]
+  },
+  {
+    "external_id": "Snatch",
+    "name": "Arranco",
+    "instructions": [
+      "Posicione os pés na largura dos ombros com a barra apoiada logo acima da junção entre os dedos e o restante do pé.",
+      "Com pegada pronada (palmas para baixo), dobre os joelhos e, mantendo as costas retas, segure a barra com uma pegada bem mais larga que a largura dos ombros. Abaixe o quadril como se fosse sentar em uma cadeira. Esta é a posição inicial.",
+      "Comece a empurrar o chão com os pés como se fosse uma plataforma em movimento e levante a barra simultaneamente, mantendo-a próxima às pernas.",
+      "Quando a barra atingir o meio das coxas, empurre o chão com as pernas e eleve o corpo a uma extensão completa de forma explosiva.",
+      "Encolha os ombros em um movimento de shrug enquanto sobe a barra, levando os cotovelos para fora e para cima, mantendo-os acima da barra pelo maior tempo possível.",
+      "Em um movimento rápido e poderoso, posicione o corpo sob a barra quando ela atingir uma altura suficiente para ser controlada, descendo e travando os braços para segurar a barra acima da cabeça em posição de agachamento.",
+      "Finalize o movimento levantando-se da posição de agachamento. Ao final do arranco, ambos os pés devem estar alinhados e os braços totalmente estendidos sustentando a barra acima da cabeça."
+    ]
+  },
+  {
+    "external_id": "Snatch_Balance",
+    "name": "Equilíbrio do Arranco",
+    "instructions": [
+      "Comece com os pés na posição de puxada, a barra apoiada na parte posterior dos ombros e as mãos na pegada larga de arranco.",
+      "Dê um breve afundo e extensão dos joelhos para impulsionar a barra e agache agressivamente, transitando os pés para a posição de recepção.",
+      "Receba a barra com os braços travados acima da cabeça próximo ao fundo do agachamento. O tronco deve permanecer vertical com o quadril entre as pernas.",
+      "Continue descendo até a profundidade máxima e retorne à posição em pé. Abaixe o peso com cuidado."
+    ]
+  },
+  {
+    "external_id": "Snatch_Deadlift",
+    "name": "Levantamento Terra de Arranco",
+    "instructions": [
+      "O levantamento terra de arranco fortalece a primeira fase do arranco. Comece com uma pegada larga de arranco com a barra na plataforma. Os pés devem estar diretamente sob o quadril com os dedos voltados para fora. Agache até a barra mantendo as costas em extensão absoluta e a cabeça voltada para frente.",
+      "Inicie o movimento empurrando com os calcanhares, elevando o quadril. O ângulo das costas deve permanecer o mesmo até a barra passar pelos joelhos.",
+      "Nesse ponto, projete o quadril em direção à barra enquanto inclina o tronco para trás. Retorne a barra à plataforma revertendo o movimento."
+    ]
+  },
+  {
+    "external_id": "Snatch_Pull",
+    "name": "Puxada de Arranco",
+    "instructions": [
+      "Com a barra no chão próxima às canelas, adote uma pegada larga de arranco. Abaixe o quadril com o peso focado nos calcanhares, costas retas, cabeça voltada para frente, peito erguido, com os ombros levemente à frente da barra. Esta é a posição inicial.",
+      "Inicie a primeira fase empurrando com os calcanhares e estendendo os joelhos. O ângulo das costas deve permanecer o mesmo e os braços devem permanecer retos. Mova o peso com controle até acima dos joelhos.",
+      "Em seguida vem a segunda fase, a principal fonte de aceleração. Quando a barra se aproximar da meia coxa, inicie a extensão do quadril. Em um movimento de salto, acelere estendendo o quadril, os joelhos e os tornozelos, usando a velocidade para mover a barra para cima.",
+      "Não é necessário puxar ativamente com os braços para acelerar o peso; ao final da segunda fase, o corpo deve estar totalmente estendido, levemente inclinado para trás. A extensão total deve ser violenta e abrupta — não prolongue a extensão além do necessário."
+    ]
+  },
+  {
+    "external_id": "Snatch_Shrug",
+    "name": "Encolhimento de Arranco",
+    "instructions": [
+      "Comece com uma pegada larga, com a barra suspensa na altura do meio das coxas. Você pode usar pegada gancho ou sobremanual. As costas devem estar retas e levemente inclinadas para frente.",
+      "Encolha os ombros em direção às orelhas. Embora este exercício possa ser executado com carga maior que o arranco, evite sobrecarregar ao ponto de comprometer a velocidade de execução."
+    ]
+  }
+]

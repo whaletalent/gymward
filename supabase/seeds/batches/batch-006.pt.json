@@ -1,0 +1,402 @@
+[
+  {
+    "external_id": "Dumbbell_Scaption",
+    "name": "Scaption com Halter",
+    "instructions": [
+      "Este exercício corretivo fortalece os músculos estabilizadores da escápula. Segure um halter leve em cada mão, com os braços estendidos ao lado do corpo e os polegares apontando para cima.",
+      "Inicie o movimento elevando os braços à frente do corpo, aproximadamente 30 graus em relação à linha central. Mantenha os braços totalmente estendidos durante o movimento.",
+      "Continue até que os braços fiquem paralelos ao chão e, em seguida, retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Seated_Box_Jump",
+    "name": "Salto no Box Sentado com Halter",
+    "instructions": [
+      "Posicione um box a alguns palmos de distância lateral de um banco. Segure um halter contra o peito com as duas mãos e sente-se no banco de frente para o box. Essa é a posição inicial.",
+      "Plante os pés firmemente no chão e incline o tronco para frente, estendendo quadril e joelhos para impulsionar o salto.",
+      "Aterrisse no box com os dois pés, absorvendo o impacto flexionando quadril e joelhos.",
+      "Desça do box e retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Seated_One-Leg_Calf_Raise",
+    "name": "Elevação de Panturrilha Unilateral Sentado com Halter",
+    "instructions": [
+      "Coloque um bloco no chão a cerca de 30 cm de um banco plano.",
+      "Sente-se no banco e apoie um halter sobre a coxa esquerda, cerca de 7 cm acima do joelho.",
+      "Posicione a parte da frente do pé esquerdo sobre o bloco. Essa é a posição inicial.",
+      "Eleve os dedos do pé o máximo possível enquanto expira, contraindo a panturrilha. Mantenha a contração por um segundo.",
+      "Retorne lentamente à posição inicial, descendo o calcanhar o máximo possível.",
+      "Repita o número de repetições indicado e, em seguida, troque para a perna direita."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Shoulder_Press",
+    "name": "Desenvolvimento com Halter",
+    "instructions": [
+      "Segure um halter em cada mão e sente-se em um banco com encosto. Apoie os halteres em pé sobre as coxas.",
+      "Eleve os halteres até a altura dos ombros um de cada vez, usando as coxas para ajudar na propulsão inicial.",
+      "Gire os pulsos de forma que as palmas das mãos fiquem voltadas para frente. Essa é a posição inicial.",
+      "Expire e empurre os halteres para cima até que se toquem no alto.",
+      "Após uma breve pausa na posição contraída, desça os pesos lentamente até a posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Shrug",
+    "name": "Encolhimento de Ombros com Halter",
+    "instructions": [
+      "Fique em pé com um halter em cada mão (palmas voltadas para o corpo), braços estendidos ao lado do corpo.",
+      "Eleve os ombros o mais alto possível enquanto expira. Mantenha a contração por um segundo. Dica: os braços devem permanecer estendidos o tempo todo. Não utilize os bíceps para levantar os halteres — apenas os ombros devem se mover.",
+      "Abaixe os halteres de volta à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Side_Bend",
+    "name": "Flexão Lateral com Halter",
+    "instructions": [
+      "Fique em pé com postura ereta segurando um halter na mão esquerda (palma voltada para o corpo) e a mão direita apoiada na cintura. Os pés devem estar na largura dos ombros. Essa é a posição inicial.",
+      "Mantendo as costas retas e a cabeça erguida, incline o tronco apenas na cintura para a direita o máximo possível. Inspire ao inclinar para o lado. Segure por um segundo e retorne à posição inicial expirando. Dica: mantenha o resto do corpo imóvel.",
+      "Repita o movimento inclinando para a esquerda desta vez. Segure por um segundo e retorne à posição inicial.",
+      "Repita pelo número de repetições recomendado e, em seguida, troque de mão."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Squat",
+    "name": "Agachamento com Halter",
+    "instructions": [
+      "Fique em pé com postura ereta segurando um halter em cada mão (palmas voltadas para as laterais das pernas).",
+      "Posicione as pernas na largura dos ombros com os pés ligeiramente apontados para fora. Mantenha a cabeça erguida o tempo todo — olhar para baixo compromete o equilíbrio — e preserve a coluna reta. Essa é a posição inicial. Obs.: esta descrição usa a posição média, que trabalha o desenvolvimento geral; você pode usar outras posições de pés se preferir.",
+      "Desça lentamente flexionando os joelhos, mantendo o tronco ereto e a cabeça erguida. Continue descendo até que as coxas fiquem paralelas ao chão. Dica: os joelhos devem formar uma linha imaginária com os dedos dos pés, perpendicular à frente. Se os joelhos ultrapassarem essa linha (passarem dos dedos), você está sobrecarregando o joelho de forma inadequada.",
+      "Suba expirando, empurrando o chão principalmente com os calcanhares enquanto estende as pernas e retorna à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Squat_To_A_Bench",
+    "name": "Agachamento com Halter até o Banco",
+    "instructions": [
+      "Fique em pé com postura ereta com um banco plano atrás de você, segurando um halter em cada mão (palmas voltadas para as laterais das pernas).",
+      "Posicione as pernas na largura dos ombros com os pés ligeiramente apontados para fora. Mantenha a cabeça erguida o tempo todo — olhar para baixo compromete o equilíbrio — e preserve a coluna reta. Essa é a posição inicial. Obs.: esta descrição usa a posição média, que trabalha o desenvolvimento geral; você pode usar outras posições de pés se preferir.",
+      "Desça lentamente flexionando os joelhos, mantendo o tronco ereto e a cabeça erguida. Continue descendo até tocar levemente o banco atrás de você. Inspire durante essa fase. Dica: os joelhos devem formar uma linha imaginária com os dedos dos pés, perpendicular à frente. Se os joelhos ultrapassarem essa linha (passarem dos dedos), você está sobrecarregando o joelho de forma inadequada.",
+      "Suba expirando, empurrando o chão principalmente com os calcanhares enquanto estende as pernas e retorna à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Step_Ups",
+    "name": "Subida no Step com Halter",
+    "instructions": [
+      "Fique em pé com postura ereta segurando um halter em cada mão (palmas voltadas para as laterais das pernas).",
+      "Coloque o pé direito sobre a plataforma elevada. Suba estendendo o quadril e o joelho da perna direita. Use principalmente o calcanhar para elevar o restante do corpo e posicione o pé esquerdo também sobre a plataforma. Expire ao executar o esforço para subir.",
+      "Desça com a perna esquerda, flexionando o quadril e o joelho da perna direita enquanto inspira. Retorne à posição inicial colocando o pé direito ao lado do esquerdo no chão.",
+      "Repita com a perna direita pelo número de repetições recomendado e, em seguida, execute com a perna esquerda."
+    ]
+  },
+  {
+    "external_id": "Dumbbell_Tricep_Extension_-Pronated_Grip",
+    "name": "Extensão de Tríceps com Halter — Pegada Pronada",
+    "instructions": [
+      "Deite em um banco plano segurando dois halteres diretamente acima dos ombros, com os braços totalmente estendidos formando um ângulo de 90 graus com o tronco e o chão.",
+      "As palmas das mãos devem estar voltadas para frente e os cotovelos devem estar fechados. Essa é a posição inicial.",
+      "Inspire e desça os halteres lentamente até próximo das orelhas. Mantenha a parte superior dos braços estacionária e os cotovelos fechados.",
+      "Expire e use o tríceps para retornar os pesos à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Dynamic_Back_Stretch",
+    "name": "Alongamento Dinâmico de Costas",
+    "instructions": [
+      "Fique em pé com os pés na largura dos ombros. Essa é a posição inicial.",
+      "Mantendo os braços estendidos, balance-os para frente de 5 a 10 vezes, aumentando progressivamente a amplitude do movimento a cada repetição até que os braços fiquem acima da cabeça."
+    ]
+  },
+  {
+    "external_id": "Dynamic_Chest_Stretch",
+    "name": "Alongamento Dinâmico de Peito",
+    "instructions": [
+      "Fique em pé com as mãos juntas e os braços estendidos diretamente à sua frente. Essa é a posição inicial.",
+      "Mantendo os braços estendidos, leve-os rapidamente para trás o máximo possível e traga-os de volta, como se fosse bater palmas de forma exagerada. Repita de 5 a 10 vezes, aumentando a velocidade progressivamente."
+    ]
+  },
+  {
+    "external_id": "EZ-Bar_Curl",
+    "name": "Rosca com Barra W",
+    "instructions": [
+      "Fique em pé segurando a Barra W pela pegada aberta nas extremidades externas. As palmas devem estar voltadas para frente e ligeiramente inclinadas para dentro devido ao formato da barra. Mantenha os cotovelos próximos ao tronco. Essa é a posição inicial.",
+      "Mantendo a parte superior dos braços estacionária, expire e execute a rosca contraindo os bíceps. Foque apenas no movimento dos antebraços.",
+      "Continue subindo até que os bíceps estejam totalmente contraídos e a barra esteja na altura dos ombros. Segure a posição contraída por um momento, apertando os bíceps.",
+      "Inspire e desça a barra lentamente até a posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "EZ-Bar_Skullcrusher",
+    "name": "Skullcrusher com Barra W",
+    "instructions": [
+      "Com pegada fechada, levante a Barra W e segure-a com os cotovelos alinhados enquanto se deita no banco. Os braços devem estar perpendiculares ao chão. Essa é a posição inicial.",
+      "Mantendo a parte superior dos braços estacionária, desça a barra flexionando os cotovelos. Inspire durante essa fase. Pause quando a barra estiver diretamente acima da testa.",
+      "Suba a barra de volta à posição inicial estendendo os cotovelos e expirando.",
+      "Repita."
+    ]
+  },
+  {
+    "external_id": "Elbow_Circles",
+    "name": "Círculos com os Cotovelos",
+    "instructions": [
+      "Sente-se ou fique em pé com os pés levemente afastados.",
+      "Apoie as mãos nos ombros com os cotovelos na altura dos ombros e apontados para os lados.",
+      "Faça círculos lentos com os cotovelos. Expire ao iniciar o círculo e inspire ao completá-lo."
+    ]
+  },
+  {
+    "external_id": "Elbow_to_Knee",
+    "name": "Cotovelo ao Joelho",
+    "instructions": [
+      "Deite no chão cruzando a perna direita sobre o joelho esquerdo flexionado. Entrelace as mãos atrás da cabeça, começando com as escápulas no chão. Essa é a posição inicial.",
+      "Execute o movimento flexionando a coluna e rotacionando o tronco para trazer o cotovelo esquerdo ao joelho direito.",
+      "Retorne à posição inicial e repita o movimento pelo número de repetições desejado antes de trocar de lado."
+    ]
+  },
+  {
+    "external_id": "Elbows_Back",
+    "name": "Cotovelos para Trás",
+    "instructions": [
+      "Fique em pé com postura ereta.",
+      "Apoie as duas mãos na lombar com os dedos apontando para baixo e os cotovelos abertos para os lados.",
+      "Puxe suavemente os cotovelos para trás, tentando aproximá-los um do outro."
+    ]
+  },
+  {
+    "external_id": "Elevated_Back_Lunge",
+    "name": "Afundo Posterior Elevado",
+    "instructions": [
+      "Posicione a barra no rack na altura dos ombros com a carga adequada. Coloque uma plataforma elevada e curta atrás de você.",
+      "Encaixe a barra na parte superior das costas, mantendo a coluna arqueada e tensa. Suba na plataforma com os dois pés. Essa é a posição inicial.",
+      "Inicie o movimento dando um passo para trás com uma perna. Desça flexionando o quadril e o joelho até que o joelho toque o chão.",
+      "Pause e estenda o quadril e o joelho para subir, retornando completamente à posição inicial antes de trocar de perna."
+    ]
+  },
+  {
+    "external_id": "Elevated_Cable_Rows",
+    "name": "Remada na Polia com Plataforma Elevada",
+    "instructions": [
+      "Pegue uma plataforma (pode ser de step ou de elevação de panturrilha) com cerca de 10 a 15 cm de altura.",
+      "Coloque-a no assento da máquina de remada na polia.",
+      "Sente-se na máquina e apoie os pés na plataforma frontal ou na barra de apoio, certificando-se de que os joelhos fiquem levemente flexionados e não travados.",
+      "Incline o tronco para frente mantendo o alinhamento natural da coluna e pegue os triângulos (V-bar).",
+      "Com os braços estendidos, puxe o cabo até que o tronco forme um ângulo de 90 graus com as pernas. A coluna deve estar levemente arqueada e o peito projetado para frente. Você deve sentir um bom alongamento no dorsal enquanto segura o cabo à frente. Essa é a posição inicial.",
+      "Mantendo o tronco fixo, puxe as alças em direção ao abdômen, mantendo os cotovelos próximos ao corpo, até tocar o abdômen. Expire durante o movimento. Nesse ponto, contraia bem os músculos das costas. Segure a contração por um segundo e retorne lentamente à posição inicial inspirando.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Elliptical_Trainer",
+    "name": "Elíptico",
+    "instructions": [
+      "Para começar, suba no elíptico e selecione a opção desejada no menu. A maioria dos aparelhos tem um modo manual ou programas pré-definidos. Em geral, você pode inserir idade e peso para estimar as calorias gastas. A inclinação pode ser ajustada para modificar a intensidade do treino.",
+      "Use as alças para monitorar a frequência cardíaca e manter uma intensidade adequada durante o exercício."
+    ]
+  },
+  {
+    "external_id": "Exercise_Ball_Crunch",
+    "name": "Abdominal na Bola de Pilates",
+    "instructions": [
+      "Deite sobre uma bola de pilates com a parte inferior das costas pressionada contra a superfície esférica. Os joelhos devem estar flexionados e os pés firmes no chão. O tronco superior deve estar apoiado sobre a bola. Os braços podem ficar ao lado do corpo ou cruzados sobre o peito para evitar tensão no pescoço.",
+      "Desça o tronco em posição de alongamento mantendo o pescoço fixo o tempo todo. Essa é a posição inicial.",
+      "Com o quadril fixo, contraia o abdômen e eleve os ombros e o tronco até sentir uma boa contração abdominal. Os braços devem apenas deslizar pelas laterais das pernas (se estiverem ao lado) ou permanecer cruzados sobre o peito. A parte inferior das costas deve sempre estar em contato com a bola. Expire durante o movimento e mantenha a contração por um segundo.",
+      "Inspire e retorne à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Exercise_Ball_Pull-In",
+    "name": "Encolhimento de Joelhos na Bola de Pilates",
+    "instructions": [
+      "Posicione uma bola de pilates próxima a você e deite no chão na posição de flexão de braço, com as mãos no chão na largura dos ombros.",
+      "Apoie as canelas sobre a bola de pilates. Dica: nesse ponto, as pernas devem estar totalmente estendidas com as canelas sobre a bola e o tronco superior na posição de flexão, apoiado pelos dois braços estendidos. Essa é a posição inicial.",
+      "Mantendo as costas completamente retas e o tronco estacionário, puxe os joelhos em direção ao peito expirando, permitindo que a bola role para frente sob os tornozelos. Contraia o abdômen e segure a posição por um segundo.",
+      "Estenda lentamente as pernas, rolando a bola de volta à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
+    "name": "Supino no Chão Unilateral com Kettlebell — Amplitude Estendida",
+    "instructions": [
+      "Deite no chão e posicione um kettlebell para pressionar com um braço, segurando pela alça. A perna do mesmo lado em que você vai pressionar deve estar flexionada, com o joelho cruzando a linha central do corpo.",
+      "Pressione o kettlebell estendendo o cotovelo e aduzindo o braço, empurrando-o acima do corpo. Retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "External_Rotation",
+    "name": "Rotação Externa com Halter",
+    "instructions": [
+      "Deite de lado em um banco plano segurando um halter com um braço e usando a outra mão dobrada sobre o banco como apoio para a cabeça.",
+      "Flexione o cotovelo do braço que segura o halter de modo a criar um ângulo de 90 graus entre o braço e o antebraço. Dica: mantenha o braço paralelo ao tronco.",
+      "Flexione o cotovelo mantendo a parte superior do braço estacionária, de modo que o antebraço fique paralelo ao chão e perpendicular ao tronco (Dica: o antebraço ficará diretamente à sua frente). A parte superior do braço deve permanecer ao lado do tronco e paralela ao chão. Essa é a posição inicial.",
+      "Expirando, faça a rotação externa do antebraço de modo que o halter seja levantado em movimento semicircular, mantendo o ângulo de 90 graus entre o braço e o antebraço. Continue a rotação até que o antebraço fique perpendicular ao chão e apontando para o teto. Segure a contração por um segundo.",
+      "Inspirando, retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições recomendado e, em seguida, troque de braço."
+    ]
+  },
+  {
+    "external_id": "External_Rotation_with_Band",
+    "name": "Rotação Externa com Elástico",
+    "instructions": [
+      "Prenda o elástico em um poste. O elástico deve estar na mesma altura do cotovelo. Fique de lado com o lado esquerdo voltado para o elástico, a alguns passos de distância.",
+      "Segure a extremidade do elástico com a mão direita e mantenha o cotovelo firmemente junto ao corpo. É recomendável prender uma almofada ou rolo de espuma no cotovelo para mantê-lo fixo.",
+      "Com a parte superior do braço posicionada, o cotovelo deve estar flexionado em 90 graus e a mão cruzando a frente do tronco. Essa é a posição inicial.",
+      "Execute o movimento rotacionando o braço como em um movimento de backhand, mantendo o cotovelo fixo.",
+      "Continue até onde conseguir, pause e retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "External_Rotation_with_Cable",
+    "name": "Rotação Externa na Polia",
+    "instructions": [
+      "Ajuste a polia na mesma altura do cotovelo. Fique de lado com o lado esquerdo voltado para a polia, a alguns passos de distância.",
+      "Segure o cabo com a mão direita e mantenha o cotovelo firmemente junto ao corpo. É recomendável prender uma almofada ou rolo de espuma no cotovelo para mantê-lo fixo.",
+      "Com a parte superior do braço posicionada, o cotovelo deve estar flexionado em 90 graus e a mão cruzando a frente do tronco. Essa é a posição inicial.",
+      "Execute o movimento rotacionando o braço como em um movimento de backhand, mantendo o cotovelo fixo."
+    ]
+  },
+  {
+    "external_id": "Face_Pull",
+    "name": "Face Pull na Polia",
+    "instructions": [
+      "De frente para uma polia alta com corda ou alça dupla acoplada, puxe o peso diretamente em direção ao rosto, abrindo as mãos durante o movimento. Mantenha os cotovelos paralelos ao chão."
+    ]
+  },
+  {
+    "external_id": "Farmers_Walk",
+    "name": "Caminhada do Fazendeiro",
+    "instructions": [
+      "Podem ser usados diversos equipamentos para a caminhada do fazendeiro. O exercício também pode ser realizado com halteres pesados ou barras curtas caso os implementos específicos não estejam disponíveis. Comece posicionando-se entre os implementos.",
+      "Pegue as alças e levante os pesos, empurrando pelos calcanhares, mantendo as costas retas e a cabeça erguida.",
+      "Caminhe com passos curtos e rápidos, sem esquecer de respirar. Percorra uma distância definida, normalmente de 15 a 30 metros, o mais rápido possível."
+    ]
+  },
+  {
+    "external_id": "Fast_Skipping",
+    "name": "Skipping Rápido",
+    "instructions": [
+      "Comece em uma posição relaxada com uma perna ligeiramente à frente. Essa é a posição inicial.",
+      "Execute o skipping no padrão passo-salto: direita-direita-passo, esquerda-esquerda-passo, alternando continuamente.",
+      "Realize o skipping rápido mantendo contato próximo com o chão e reduzindo o tempo de voo, movendo-se o mais rápido possível."
+    ]
+  },
+  {
+    "external_id": "Finger_Curls",
+    "name": "Rosca de Dedos com Barra",
+    "instructions": [
+      "Segure uma barra com as duas mãos, palmas voltadas para cima, com as mãos na largura dos ombros.",
+      "Apoie os pés planos no chão, ligeiramente mais afastados que a largura dos ombros. Essa é a posição inicial.",
+      "Abaixe a barra o máximo possível estendendo os dedos. Permita que a barra role pelas mãos e a segure na última falange dos dedos.",
+      "Feche as mãos e suba a barra o máximo possível expirando. Mantenha a contração no topo."
+    ]
+  },
+  {
+    "external_id": "Flat_Bench_Cable_Flyes",
+    "name": "Crucifixo no Banco Plano na Polia",
+    "instructions": [
+      "Posicione um banco plano entre duas polias baixas de modo que, ao se deitar, o peito fique alinhado com as polias.",
+      "Deite-se no banco e mantenha os pés no chão.",
+      "Peça ajuda a alguém para te entregar as alças. Segure cada alça individual com a pegada com as palmas voltadas para cima.",
+      "Estenda os braços ao lado do corpo com uma leve flexão nos cotovelos. Dica: mantenha essa leve flexão durante todo o movimento. Os braços devem estar paralelos ao chão. Essa é a posição inicial.",
+      "Eleve os braços em arco semicircular diretamente à frente, puxando os cabos até que as mãos se encontrem no topo do movimento. Contraia o peito durante o movimento e expire ao executá-lo. Segure a contração por um segundo no topo. Dica: na posição final, os braços devem estar perpendiculares ao tronco e ao chão, tocando-se acima do peito.",
+      "Retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Flat_Bench_Leg_Pull-In",
+    "name": "Encolhimento de Pernas no Banco Plano",
+    "instructions": [
+      "Deite em um colchonete ou banco plano com as pernas para fora da extremidade.",
+      "Apoie as mãos sob os glúteos com as palmas para baixo ou segure as laterais do banco. Estenda as pernas. Essa é a posição inicial.",
+      "Flexione os joelhos e puxe as coxas em direção ao abdômen expirando. Continue até que os joelhos fiquem próximos ao peito. Segure a posição contraída por um segundo.",
+      "Inspire e retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Flat_Bench_Lying_Leg_Raise",
+    "name": "Elevação de Pernas Deitado no Banco Plano",
+    "instructions": [
+      "Deite com as costas no banco e as pernas estendidas para fora da extremidade.",
+      "Apoie as mãos sob os glúteos com as palmas para baixo ou segure as laterais do banco. Essa é a posição inicial.",
+      "Mantendo as pernas estendidas — o mais retas possível, com os joelhos levemente flexionados — eleve-as até formarem um ângulo de 90 graus com o chão. Expire durante essa fase e segure a contração no topo por um segundo.",
+      "Inspire e desça as pernas lentamente de volta à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Flexor_Incline_Dumbbell_Curls",
+    "name": "Rosca no Banco Inclinado com Halter — Ênfase no Flexor",
+    "instructions": [
+      "Segure o halter mais próximo da extremidade lateral afastada de você, deixando mais peso do lado mais próximo. (Essa pegada pode ser aplicada em todos os exercícios de rosca com halter para um efeito diferenciado.) Execute a rosca no banco inclinado normalmente, mas mantenha os pulsos recuados o máximo possível para neutralizar qualquer tensão sobre eles.",
+      "Sente-se em um banco inclinado a 45 graus segurando um halter em cada mão.",
+      "Deixe os braços pendurados ao lado do corpo, com os cotovelos fechados, e vire as palmas para frente com os polegares apontando para fora. Dica: mantenha essa posição das mãos durante todo o movimento — não gire os pulsos ao subir. Essa é a posição inicial.",
+      "Suba os dois halteres ao mesmo tempo até contrair completamente os bíceps e expire. Dica: não balance os braços nem use impulso. Mantenha o movimento controlado o tempo todo. Segure a posição contraída por um segundo no topo.",
+      "Inspire e retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Floor_Glute-Ham_Raise",
+    "name": "Glute-Ham Raise no Chão",
+    "instructions": [
+      "Você pode realizar este exercício com a ajuda de um parceiro ou prendendo os pés sob algo estável.",
+      "Comece ajoelhado com as coxas e o tronco eretos. Se usar um parceiro, ele segurará firmemente seus pés para mantê-los na posição. Essa é a posição inicial.",
+      "Desça o corpo estendendo os joelhos, tomando cuidado para NÃO flexionar o quadril durante o movimento.",
+      "Apoie as mãos no chão ao chegar ao fim. Este exercício é muito difícil e você pode não conseguir realizá-lo sem ajuda. Use os braços para impulsionar levemente o retorno à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Floor_Press",
+    "name": "Supino no Chão",
+    "instructions": [
+      "Ajuste os suportes (j-hooks) na altura adequada para enganchar a barra. Deite no chão com a cabeça próxima à extremidade do power rack. Mantendo as escápulas retraídas, retire a barra dos ganchos.",
+      "Desça a barra em direção à parte inferior do peito ou ao abdômen superior, apertando a barra e tentando puxá-la lateralmente durante a descida. Mantenha os cotovelos fechados durante todo o movimento. Desça até que a parte superior do braço toque o chão e pause, evitando que o peso bata ou quique no chão.",
+      "Empurre a barra de volta para cima o mais rápido possível, mantendo a barra, os pulsos e os cotovelos alinhados."
+    ]
+  },
+  {
+    "external_id": "Floor_Press_with_Chains",
+    "name": "Supino no Chão com Correntes",
+    "instructions": [
+      "Ajuste os suportes (j-hooks) na altura adequada para enganchar a barra. Para este exercício, pendure as correntes diretamente sobre as extremidades da barra, procurando mantê-las afastadas dos pesos.",
+      "Deite no chão com a cabeça próxima à extremidade do power rack. Mantendo as escápulas retraídas, retire a barra dos ganchos.",
+      "Desça a barra em direção à parte inferior do peito ou ao abdômen superior, apertando a barra e tentando puxá-la lateralmente durante a descida. Mantenha os cotovelos fechados durante todo o movimento. Desça até que a parte superior do braço toque o chão e pause, evitando que o peso bata ou quique no chão.",
+      "Empurre a barra de volta para cima o mais rápido possível, mantendo a barra, os pulsos e os cotovelos alinhados."
+    ]
+  },
+  {
+    "external_id": "Flutter_Kicks",
+    "name": "Flutter Kicks",
+    "instructions": [
+      "Deite de bruços em um banco plano com o quadril na borda da extremidade, as pernas estendidas com os pés elevados do chão e os braços sobre o banco segurando a borda frontal.",
+      "Contraia os glúteos e os isquiotibiais e estenda as pernas até que fiquem niveladas com o quadril. Essa é a posição inicial.",
+      "Inicie o movimento elevando a perna esquerda mais alto que a direita.",
+      "Desça a perna esquerda enquanto sobe a direita.",
+      "Continue alternando dessa forma (como se estivesse fazendo um batimento de pernas na natação) até completar o número de repetições recomendado para cada perna. Mantenha o movimento controlado o tempo todo. Dica: respire normalmente durante o exercício."
+    ]
+  },
+  {
+    "external_id": "Foot-SMR",
+    "name": "Automassagem do Pé (SMR)",
+    "instructions": [
+      "Este exercício alonga a fáscia dos músculos dos pés. Sente-se com os sapatos removidos. Use um rolo específico para pés ou um objeto similar, como um pedaço de tubo de PVC, e posicione o pé sobre ele no arco plantar. Essa é a posição inicial.",
+      "Pressione firmemente, rolando pelo arco plantar. Segure por 10 a 30 segundos e, em seguida, troque de pé."
+    ]
+  },
+  {
+    "external_id": "Forward_Drag_with_Press",
+    "name": "Arrasto Frontal com Empurrão no Trenó",
+    "instructions": [
+      "Acople uma corrente ou corda com alça dupla ao trenó. Você deve estar de costas para o trenó, segurando uma alça em cada mão.",
+      "Inicie o movimento avançando um passo. Inclinando o tronco para frente, estenda pernas e quadril para se mover, pausando a cada passo para estender os cotovelos e empurrar as mãos para frente. Continue avançando até retornar à posição inicial, pronto para o próximo empurrão."
+    ]
+  }
+]

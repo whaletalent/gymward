@@ -1,0 +1,390 @@
+[
+  {
+    "external_id": "Seated_Hamstring",
+    "name": "Alongamento de Isquiotibiais Sentado (com parceiro)",
+    "instructions": [
+      "Sente-se com as pernas estendidas e peça ao seu parceiro para ficar atrás de você. Incline o tronco para frente enquanto o parceiro apoia seus ombros com as mãos. Essa é a posição inicial.",
+      "Tente empurrar o tronco para trás por 10 a 20 segundos, enquanto o parceiro impede qualquer movimento real.",
+      "Relaxe a musculatura enquanto o parceiro aumenta o alongamento, empurrando suavemente o tronco para frente por 10 a 20 segundos."
+    ]
+  },
+  {
+    "external_id": "Seated_Hamstring_and_Calf_Stretch",
+    "name": "Alongamento de Isquiotibiais e Panturrilha Sentado",
+    "instructions": [
+      "Prenda um cinto, corda ou elástico em um dos pés. Sente-se com ambas as pernas estendidas. Essa é a posição inicial.",
+      "Inclinando levemente o tronco para frente, puxe o cinto para trazer os dedos do pé em sua direção. Mantenha essa posição por 10 a 20 segundos e repita com a outra perna."
+    ]
+  },
+  {
+    "external_id": "Seated_Head_Harness_Neck_Resistance",
+    "name": "Resistência de Pescoço com Arreio de Cabeça Sentado",
+    "instructions": [
+      "Coloque o arreio de pescoço no chão na extremidade de um banco reto. Após selecionar os pesos, sente-se na ponta do banco com os pés afastados além da largura dos ombros e os dedos apontados para fora.",
+      "Incline lentamente o tronco para frente até que fique quase paralelo ao chão. Com as duas mãos, posicione o arreio de pescoço com segurança ao redor da cabeça. Dica: certifique-se de que os pesos ainda estejam no chão para evitar tensão no pescoço. Segure o peso com as duas mãos e erga o tronco até que fique quase perpendicular ao chão. Observação: a cabeça e o tronco devem ficar levemente inclinados para frente.",
+      "Apoie ambas as mãos no topo dos joelhos. Essa é a posição inicial.",
+      "Baixe o pescoço lentamente até que o queixo toque a parte superior do peito, inspirando.",
+      "Expirando, retorne o pescoço à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Leg_Curl",
+    "name": "Mesa Flexora Sentado",
+    "instructions": [
+      "Ajuste a alavanca da máquina à sua altura e sente-se com as costas apoiadas no encosto.",
+      "Posicione a parte de trás da perna sobre o apoio acolchoado (alguns centímetros abaixo das panturrilhas) e prenda o apoio de coxa logo acima dos joelhos. Segure as alças laterais da máquina, aponte os pés para frente (ou use outra posição de pés) e certifique-se de que as pernas estejam totalmente estendidas. Essa é a posição inicial.",
+      "Ao expirar, puxe a alavanca o máximo possível em direção à parte de trás das coxas, flexionando os joelhos. Mantenha o tronco estático o tempo todo. Segure a contração por um segundo.",
+      "Retorne lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Leg_Tucks",
+    "name": "Encolhimento de Pernas Sentado",
+    "instructions": [
+      "Sente-se em um banco com as pernas estendidas levemente abaixo da paralela e os braços segurando as laterais do banco. O tronco deve estar inclinado para trás cerca de 45 graus. Essa é a posição inicial.",
+      "Aproxime os joelhos do tronco enquanto move o tronco em direção a eles ao mesmo tempo. Expire durante o movimento.",
+      "Após uma pausa de um segundo, retorne à posição inicial inspirando.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl",
+    "name": "Rosca de Punho com Halter Unilateral Pronado Sentado",
+    "instructions": [
+      "Sente-se em um banco reto com um halter na mão direita.",
+      "Apoie os pés no chão, levemente mais afastados do que a largura dos ombros.",
+      "Incline o tronco para frente e apoie o antebraço direito sobre a coxa direita com a palma voltada para baixo. Dica: o dorso do pulso deve estar sobre o joelho. Essa é a posição inicial.",
+      "Baixe o halter o máximo possível, mantendo uma pegada firme. Inspire durante o movimento.",
+      "Rosque o halter o mais alto possível, contraindo o antebraço, e expire. Mantenha a contração por um segundo antes de baixar novamente. Dica: apenas o pulso deve se mover.",
+      "Execute o número recomendado de repetições, troque de braço e repita o movimento."
+    ]
+  },
+  {
+    "external_id": "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl",
+    "name": "Rosca de Punho com Halter Unilateral Supinado Sentado",
+    "instructions": [
+      "Sente-se em um banco reto com um halter na mão direita.",
+      "Apoie os pés no chão, levemente mais afastados do que a largura dos ombros.",
+      "Incline o tronco para frente e apoie o antebraço direito sobre a coxa direita com a palma voltada para cima. Dica: a parte frontal do pulso deve estar sobre o joelho. Essa é a posição inicial.",
+      "Baixe o halter o máximo possível, mantendo uma pegada firme. Inspire durante o movimento.",
+      "Rosque o halter o mais alto possível, contraindo o antebraço, e expire. Mantenha a contração por um segundo antes de baixar novamente. Dica: apenas o pulso deve se mover.",
+      "Execute o número recomendado de repetições, troque de braço e repita o movimento."
+    ]
+  },
+  {
+    "external_id": "Seated_One-arm_Cable_Pulley_Rows",
+    "name": "Remada na Polia Unilateral Sentado",
+    "instructions": [
+      "Para assumir a posição inicial, sente-se na máquina e posicione os pés na plataforma frontal, certificando-se de que os joelhos estejam levemente flexionados e não travados.",
+      "Incline-se para frente mantendo o alinhamento natural das costas e segure o pegador simples com a mão esquerda em pegada pronada.",
+      "Com o braço estendido, recue o tronco até que esteja a 90 graus das pernas. As costas devem estar levemente arqueadas e o peito projetado para frente. Sinta o alongamento no latíssimo ao segurar o cabo à sua frente. O braço direito pode ficar ao lado do quadril. Essa é a posição inicial.",
+      "Mantendo o tronco estático, puxe o cabo em direção ao tronco, mantendo o braço próximo ao corpo e girando o pulso de modo que, ao atingir o abdômen, a palma esteja voltada para o tronco (pegada neutra). Expire durante o movimento. Contraia bem os músculos das costas no ponto final.",
+      "Segure a contração por um segundo e retorne lentamente à posição inicial inspirando. Dica: lembre-se de girar o pulso ao retornar, voltando a pegada pronada.",
+      "Repita pelo número recomendado de repetições e execute o mesmo movimento com a mão direita."
+    ]
+  },
+  {
+    "external_id": "Seated_Overhead_Stretch",
+    "name": "Alongamento Lateral com Braço Elevado Sentado",
+    "instructions": [
+      "Sente-se ereto sobre um colchonete.",
+      "Una as solas dos pés, deixando-os de 15 a 20 cm à frente dos quadris.",
+      "Apoie uma mão no chão ao seu lado e a outra mão atrás da cabeça.",
+      "Eleve o cotovelo em direção ao teto enquanto inclina o tronco para o lado oposto. Segure de 10 a 20 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Seated_Palm-Up_Barbell_Wrist_Curl",
+    "name": "Rosca de Punho com Barra Supinado Sentado",
+    "instructions": [
+      "Segure uma barra com as duas mãos, palmas voltadas para cima e mãos na largura dos ombros.",
+      "Apoie os pés no chão, levemente mais afastados do que a largura dos ombros.",
+      "Incline o tronco para frente e apoie os antebraços sobre as coxas com as palmas para cima. Dica: a parte frontal dos pulsos deve estar sobre os joelhos. Essa é a posição inicial.",
+      "Baixe a barra o máximo possível, inspirando e mantendo a pegada firme.",
+      "Rosque a barra o mais alto possível, contraindo os antebraços e expirando. Segure a contração no topo por um segundo. Dica: apenas o pulso deve se mover."
+    ]
+  },
+  {
+    "external_id": "Seated_Palms-Down_Barbell_Wrist_Curl",
+    "name": "Rosca de Punho com Barra Pronado Sentado",
+    "instructions": [
+      "Segure uma barra com as duas mãos, palmas voltadas para baixo e mãos na largura dos ombros.",
+      "Apoie os pés no chão, levemente mais afastados do que a largura dos ombros.",
+      "Incline o tronco para frente e apoie os antebraços sobre as coxas com as palmas para baixo. Dica: o dorso dos pulsos deve estar sobre os joelhos. Essa é a posição inicial.",
+      "Baixe a barra o máximo possível, inspirando e mantendo a pegada firme.",
+      "Rosque a barra o mais alto possível, contraindo os antebraços e expirando. Segure a contração no topo por um segundo. Dica: apenas o pulso deve se mover."
+    ]
+  },
+  {
+    "external_id": "Seated_Side_Lateral_Raise",
+    "name": "Elevação Lateral com Halteres Sentado",
+    "instructions": [
+      "Pegue dois halteres e sente-se na ponta de um banco reto com os pés apoiados no chão. Segure os halteres com as palmas voltadas para dentro e os braços estendidos ao longo do corpo. Essa é a posição inicial.",
+      "Mantendo o tronco estático (sem balançar), eleve os halteres lateralmente com leve flexão dos cotovelos e as mãos levemente inclinadas para frente como se estivesse despejando água em um copo. Suba até os braços ficarem paralelos ao chão. Expire durante o movimento e faça uma pausa de um segundo no topo.",
+      "Baixe os halteres lentamente até a posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Triceps_Press",
+    "name": "Extensão de Tríceps com Halter Sentado",
+    "instructions": [
+      "Sente-se em um banco com encosto e segure um halter com as duas mãos, elevando-o acima da cabeça com os braços estendidos. Dica: é melhor pedir que alguém entregue o halter, especialmente se for pesado. O peso deve descansar nas palmas das mãos com os polegares ao redor dele, palmas voltadas para dentro. Essa é a posição inicial.",
+      "Mantendo os braços próximos à cabeça (cotovelos para dentro) e perpendiculares ao chão, abaixe o halter em movimento semicircular atrás da cabeça até os antebraços tocarem os bíceps. Dica: os braços devem permanecer estáticos; apenas os antebraços se movem. Inspire durante essa fase.",
+      "Retorne à posição inicial usando o tríceps para elevar o halter. Expire durante essa fase.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl",
+    "name": "Rosca de Punho com Polia Baixa Supinado Sentado",
+    "instructions": [
+      "Posicione um banco na frente de uma polia baixa com barra ou Barra W.",
+      "Afaste o banco o suficiente para que, ao trazer a barra até as coxas, haja tensão no cabo.",
+      "Segure a barra com as duas mãos em pegada supinada (palmas para cima) na largura dos ombros.",
+      "Recue e sente-se no banco com os pés na largura dos ombros, firmemente apoiados no chão.",
+      "Incline-se para frente e apoie os antebraços sobre as coxas com o dorso dos pulsos sobre os joelhos. Essa é a posição inicial.",
+      "Baixe a barra o máximo possível, inspirando e mantendo a pegada firme.",
+      "Rosque a barra o mais alto possível, contraindo os antebraços. Dica: apenas o pulso deve se mover; não os antebraços.",
+      "Após a contração de um segundo no topo, retorne à posição inicial inspirando.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "See-Saw_Press_Alternating_Side_Press",
+    "name": "Desenvolvimento Gangorra (Desenvolvimento Lateral Alternado)",
+    "instructions": [
+      "Pegue um halter em cada mão e fique em pé.",
+      "Limpe (eleve) os halteres até a altura dos ombros e gire os pulsos de modo que as palmas fiquem voltadas para você, como na posição inicial do Desenvolvimento Arnold. Essa é a posição inicial.",
+      "Comece estendendo o braço esquerdo acima da cabeça, girando o pulso para que a palma fique voltada para frente ao subir. Os cotovelos devem abrir durante a elevação. Simultaneamente, incline o tronco para o lado oposto (direito). Dica: o movimento deve parecer que você está tentando alcançar algo acima e à direita, mas com o braço esquerdo. Expire durante o movimento.",
+      "Ao atingir o topo com o braço estendido e o tronco inclinado para a direita, inspire. Em seguida, inicie o movimento para o lado esquerdo.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Shotgun_Row",
+    "name": "Remada Shotgun na Polia",
+    "instructions": [
+      "Encaixe um pegador simples na polia baixa.",
+      "Após selecionar a carga, afaste-se alguns passos com uma postura dividida e ampla. O braço deve estar estendido e o ombro projetado para frente. Essa é a posição inicial.",
+      "Execute o movimento retraindo o ombro e flexionando o cotovelo. Ao puxar, supine o pulso, girando a palma para cima.",
+      "Após uma breve pausa, retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Shoulder_Circles",
+    "name": "Círculos de Ombro",
+    "instructions": [
+      "Com os ombros relaxados e os braços soltos ao lado do corpo (ou no colo se estiver sentado), faça círculos suaves com os ombros: para frente, para cima, para trás e para baixo.",
+      "Inverta a direção. Você pode fazer o exercício alternando os ombros ou com os dois ao mesmo tempo."
+    ]
+  },
+  {
+    "external_id": "Shoulder_Press_-_With_Bands",
+    "name": "Desenvolvimento com Elástico",
+    "instructions": [
+      "Fique em pé sobre um elástico de modo que a tensão comece com os braços estendidos. Segure as alças e eleve-as até a altura dos ombros, uma de cada lado.",
+      "Gire os pulsos para que as palmas fiquem voltadas para frente. Os cotovelos devem estar flexionados, com os braços alinhados ao tronco. Essa é a posição inicial.",
+      "Ao expirar, empurre as alças para cima até que os braços estejam totalmente estendidos acima da cabeça."
+    ]
+  },
+  {
+    "external_id": "Shoulder_Raise",
+    "name": "Elevação de Ombros",
+    "instructions": [
+      "Relaxe os braços ao lado do corpo e eleve os ombros em direção às orelhas, depois baixe-os."
+    ]
+  },
+  {
+    "external_id": "Shoulder_Stretch",
+    "name": "Alongamento de Ombro",
+    "instructions": [
+      "Estenda o braço esquerdo através do corpo, mantendo-o reto."
+    ]
+  },
+  {
+    "external_id": "Side-Lying_Floor_Stretch",
+    "name": "Alongamento Lateral no Chão",
+    "instructions": [
+      "Deite-se sobre o lado esquerdo, flexionando o joelho esquerdo à frente para estabilizar o tronco (use também os músculos abdominais para se manter firme).",
+      "Estenda a perna direita e apoie o pé direito no chão atrás da perna esquerda. Estenda o braço direito acima da cabeça e puxe suavemente o pulso direito para alongar todo o lado direito do corpo. Troque de lado."
+    ]
+  },
+  {
+    "external_id": "Side_Bridge",
+    "name": "Prancha Lateral",
+    "instructions": []
+  },
+  {
+    "external_id": "Side_Hop-Sprint",
+    "name": "Salto Lateral com Sprint",
+    "instructions": [
+      "Fique ao lado de um cone ou obstáculo.",
+      "Inicie o exercício saltando lateralmente sobre o obstáculo e, ao pousar, ressalte imediatamente para voltar à posição inicial.",
+      "Execute os saltos pelo número de repetições prescrito o mais rápido possível e, ao pousar o último salto, faça um sprint curto."
+    ]
+  },
+  {
+    "external_id": "Side_Jackknife",
+    "name": "Canivete Lateral",
+    "instructions": []
+  },
+  {
+    "external_id": "Side_Lateral_Raise",
+    "name": "Elevação Lateral com Halteres",
+    "instructions": [
+      "Pegue dois halteres e fique em pé com o tronco ereto e os halteres ao lado do corpo, com as palmas voltadas para você. Essa é a posição inicial.",
+      "Mantendo o tronco estático (sem balançar), eleve os halteres lateralmente com leve flexão dos cotovelos e as mãos levemente inclinadas para frente como se estivesse despejando água em um copo. Suba até os braços ficarem paralelos ao chão. Expire durante o movimento e faça uma pausa de um segundo no topo.",
+      "Baixe os halteres lentamente até a posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Side_Laterals_to_Front_Raise",
+    "name": "Elevação Lateral para Elevação Frontal com Halteres",
+    "instructions": [
+      "Em pé, segure um par de halteres ao lado do corpo. Essa é a posição inicial.",
+      "Mantendo os cotovelos levemente flexionados, eleve os pesos diretamente à frente até a altura dos ombros, evitando qualquer balanço ou compensação.",
+      "No topo do movimento, afaste os pesos para os lados, mantendo os braços estendidos.",
+      "Baixe os pesos com controle.",
+      "Na próxima repetição, eleve os pesos à frente até a altura dos ombros e então mova-os lateralmente para os lados.",
+      "Baixe os pesos até a posição inicial."
+    ]
+  },
+  {
+    "external_id": "Side_Leg_Raises",
+    "name": "Elevação Lateral de Perna",
+    "instructions": [
+      "Fique ao lado de uma cadeira que pode servir de apoio. Equilibre-se em uma perna. Essa é a posição inicial.",
+      "Mantendo a perna estendida, eleve-a o máximo possível para o lado e balance-a de volta, deixando-a cruzar à frente da perna de apoio.",
+      "Repita esse movimento de balanço 5 a 10 vezes, aumentando a amplitude progressivamente."
+    ]
+  },
+  {
+    "external_id": "Side_Lying_Groin_Stretch",
+    "name": "Alongamento de Virilha Deitado de Lado",
+    "instructions": [
+      "Deite-se sobre o lado direito e flexione o joelho direito à frente para estabilizar o tronco.",
+      "Apoie a cabeça na mão ou no ombro direito. Eleve a perna esquerda e segure-a pelo joelho (mais fácil) ou pelo pé (mais difícil).",
+      "Puxe o joelho esquerdo em direção ao ombro esquerdo e, ao mesmo tempo, pressione o pé ou o joelho em direção ao chão. Para intensificar o alongamento, estenda a perna esquerda. Troque de lado."
+    ]
+  },
+  {
+    "external_id": "Side_Neck_Stretch",
+    "name": "Alongamento Lateral de Pescoço",
+    "instructions": [
+      "Com os ombros relaxados, incline suavemente a cabeça em direção ao ombro.",
+      "Aprofunde o alongamento com uma leve tração na lateral da cabeça."
+    ]
+  },
+  {
+    "external_id": "Side_Standing_Long_Jump",
+    "name": "Salto Longo Lateral em Pé",
+    "instructions": [
+      "Fique em pé com os pés na largura dos quadris em postura atlética. Cabeça e peito elevados, joelhos e quadris levemente flexionados. Essa é a posição inicial.",
+      "Inclinando para a direita, estenda quadris, joelhos e tornozelos para saltar. Use os braços para impulsionar o movimento e salte o mais longe possível para a direita.",
+      "Pouse voltado para a mesma direção com os pés na largura dos quadris, absorvendo o impacto pela parte inferior do corpo."
+    ]
+  },
+  {
+    "external_id": "Side_To_Side_Chins",
+    "name": "Barra Fixa Lateral Alternada",
+    "instructions": [
+      "Segure a barra de pull-up com as palmas voltadas para frente em pegada aberta.",
+      "Com os braços estendidos segurando a barra em pegada aberta, incline o tronco para trás cerca de 30 graus, criando uma curvatura na lombar e projetando o peito para frente. Essa é a posição inicial.",
+      "Puxe o tronco para cima inclinando para o lado esquerdo até a barra quase tocar a parte superior do peito, puxando os ombros e os braços para baixo e para trás. Expire durante essa fase. Dica: concentre-se em contrair os músculos das costas ao atingir a posição final. O tronco deve se mover no espaço sem balançar; apenas os braços se movem. Os antebraços servem somente para segurar a barra.",
+      "Após um segundo de contração, inspire ao retornar à posição inicial.",
+      "Agora puxe o tronco para cima inclinando para o lado direito até a barra quase tocar a parte superior do peito, puxando os ombros e os braços para baixo e para trás. Expire durante essa fase. Dica: concentre-se em contrair os músculos das costas ao atingir a posição final. O tronco deve se mover no espaço sem balançar; apenas os braços se movem. Os antebraços servem somente para segurar a barra.",
+      "Após um segundo de contração, inspire ao retornar à posição inicial.",
+      "Repita os passos 3 a 6 até completar o número prescrito de repetições para cada lado."
+    ]
+  },
+  {
+    "external_id": "Side_Wrist_Pull",
+    "name": "Tração Lateral de Punho",
+    "instructions": [
+      "Este alongamento funciona melhor em pé. Cruze o braço esquerdo pela frente do corpo e segure o pulso esquerdo com a mão direita na altura dos quadris. Comece com o braço esquerdo levemente flexionado.",
+      "Lentamente, estenda, puxe e eleve o braço até a altura dos ombros. Sinta o alongamento originar-se nas costas, não nos ombros, e não force demais a articulação do ombro. Troque de lado."
+    ]
+  },
+  {
+    "external_id": "Side_to_Side_Box_Shuffle",
+    "name": "Shuffle Lateral no Step",
+    "instructions": [
+      "Fique ao lado do step com o pé esquerdo apoiado no centro dele.",
+      "Para começar, salte para o outro lado do step, pousando com o pé direito em cima e o esquerdo no chão. Use os braços para auxiliar o movimento.",
+      "Continue se deslocando de um lado para o outro sobre o step."
+    ]
+  },
+  {
+    "external_id": "Single-Arm_Cable_Crossover",
+    "name": "Crucifixo Unilateral na Polia",
+    "instructions": [
+      "Ajuste as polias para a posição alta, selecione a carga e segure um pegador em cada mão.",
+      "Dê um passo à frente entre as polias com os braços estendidos à frente e as mãos unidas. Cabeça e peito elevados, tronco levemente inclinado para frente e pés alternados. Essa é a posição inicial.",
+      "Mantendo o braço esquerdo fixo, permita que o braço direito se abra para o lado, mantendo leve flexão no cotovelo. O braço direito deve ficar perpendicular ao corpo, aproximadamente na altura dos ombros.",
+      "Retorne o braço à posição inicial, puxando a mão de volta à linha central do corpo.",
+      "Segure um segundo na posição inicial e repita o movimento no lado oposto. Continue alternando pelo número de repetições prescrito."
+    ]
+  },
+  {
+    "external_id": "Single-Arm_Linear_Jammer",
+    "name": "Jammer Linear Unilateral",
+    "instructions": [
+      "Posicione uma barra no landmine ou ancore-a com segurança em um canto. Carregue a barra com a carga adequada.",
+      "Levante a barra do chão até a altura do ombro com uma ou as duas mãos. Adote uma postura ampla. Essa é a posição inicial.",
+      "Execute o movimento estendendo o cotovelo e empurrando o peso para cima. Mova-se com explosividade, estendendo completamente quadris e joelhos para gerar força máxima.",
+      "Retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Single-Arm_Push-Up",
+    "name": "Flexão Unilateral",
+    "instructions": [
+      "Deite-se no chão e posicione-se apoiando o peso nos dedos dos pés e em um braço. O braço de trabalho deve estar diretamente abaixo do ombro, totalmente estendido. As pernas ficam estendidas e, neste exercício, pode ser necessária uma base mais larga, com os pés afastados além do normal.",
+      "Mantenha boa postura e coloque a mão livre atrás das costas. Essa é a posição inicial.",
+      "Desça flexionando o cotovelo até tocar o chão.",
+      "Desça de forma controlada e inverta o movimento, estendendo o braço para retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Single-Cone_Sprint_Drill",
+    "name": "Exercício de Sprint com Cone Único",
+    "instructions": [
+      "Este exercício desenvolve rapidez dos pés. Você precisa de apenas um cone. Comece ao lado do cone com um braço para frente e outro para trás.",
+      "Pique os pés o mais rápido possível, balançando os braços. Circule o cone mantendo os joelhos elevados e os pés com ação vigorosa.",
+      "Descanse após três voltas ao redor do cone."
+    ]
+  },
+  {
+    "external_id": "Single-Leg_High_Box_Squat",
+    "name": "Agachamento Unilateral no Step Alto",
+    "instructions": [
+      "Posicione um step no rack e fixe uma faixa ou corda acima do step.",
+      "Em pé na frente do step, suba nele com uma perna até ficar totalmente em pé, deixando a outra perna suspensa. Segure a faixa para equilíbrio.",
+      "Continue subindo e descendo com a mesma perna antes de trocar para o lado oposto."
+    ]
+  },
+  {
+    "external_id": "Single-Leg_Hop_Progression",
+    "name": "Progressão de Saltos Unilaterais",
+    "instructions": [
+      "Organize uma fileira de cones à sua frente. Assuma uma postura relaxada equilibrando-se em uma perna e eleve o joelho da outra perna. Essa é a posição inicial.",
+      "Salte para frente, impulsionando e pousando com a mesma perna sobre o cone.",
+      "Use um salto com contramovimento para ir de cone a cone.",
+      "Ao final, volte pelo caminho usando a outra perna."
+    ]
+  },
+  {
+    "external_id": "Single-Leg_Lateral_Hop",
+    "name": "Salto Lateral Unilateral",
+    "instructions": [
+      "Fique ao lado de um cone ou obstáculo. Para assumir a posição inicial, equilibre-se em uma perna com o joelho levemente flexionado.",
+      "Execute um salto com contramovimento para pular lateralmente sobre o cone.",
+      "Pouse na mesma perna e imediatamente ressalte, pulando de volta à posição inicial.",
+      "Continue saltando de um lado para o outro."
+    ]
+  }
+]

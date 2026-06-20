@@ -1,0 +1,402 @@
+[
+  {
+    "external_id": "Landmine_180s",
+    "name": "Landmine 180°",
+    "instructions": [
+      "Encaixe a barra no suporte landmine ou fixe-a com segurança em um canto. Carregue a barra com o peso adequado.",
+      "Levante a barra do chão até a altura dos ombros, segurando-a com ambas as mãos e os braços estendidos à sua frente. Adote uma postura aberta. Esta é a posição inicial.",
+      "Execute o movimento rotacionando o tronco e os quadris enquanto balança o peso até um dos lados. Mantenha os braços estendidos durante todo o exercício.",
+      "Reverta o movimento, balançando o peso até o lado oposto.",
+      "Continue alternando os lados até completar a série."
+    ]
+  },
+  {
+    "external_id": "Landmine_Linear_Jammer",
+    "name": "Landmine Linear Jammer",
+    "instructions": [
+      "Encaixe a barra no suporte landmine ou fixe-a com segurança em um canto. Carregue a barra com o peso adequado e posicione o acessório de pegada na barra.",
+      "Levante a barra do chão trazendo as alças até a altura dos ombros. Esta é a posição inicial.",
+      "Em posição atlética, faça um agachamento flexionando os quadris para trás e mantendo os braços flexionados.",
+      "Reverta o movimento, estendendo com força quadris, joelhos e tornozelos enquanto estende os cotovelos para esticar os braços. Esse movimento deve ser explosivo, saindo do agachamento para a extensão total com o máximo de potência.",
+      "Retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Lateral_Bound",
+    "name": "Salto Lateral",
+    "instructions": [
+      "Assuma uma posição de meio agachamento com o corpo voltado 90 graus em relação à direção do deslocamento. Esta é a posição inicial.",
+      "Permita que a perna da frente faça um contramovimento para dentro enquanto transfere o peso para a perna externa.",
+      "Imediatamente empurre o chão e se estenda, tentando saltar lateralmente o mais longe possível.",
+      "Ao pousar, imediatamente empurre na direção oposta, retornando à posição inicial.",
+      "Continue alternando os lados por várias repetições."
+    ]
+  },
+  {
+    "external_id": "Lateral_Box_Jump",
+    "name": "Salto Lateral na Caixote",
+    "instructions": [
+      "Fique em pé em uma posição confortável com uma caixote baixa posicionada ao seu lado. Esta é a posição inicial.",
+      "Faça rapidamente um quarto de agachamento para acionar o reflexo de estiramento e, imediatamente, reverta o movimento para saltar para cima e para o lado.",
+      "Eleve os joelhos o suficiente para garantir que os pés passem com folga sobre a caixote.",
+      "Pouse no centro da caixote, usando as pernas para absorver o impacto.",
+      "Salte com cuidado para o outro lado da caixote e continue alternando os lados por várias repetições."
+    ]
+  },
+  {
+    "external_id": "Lateral_Cone_Hops",
+    "name": "Saltos Laterais nos Cones",
+    "instructions": [
+      "Posicione uma sequência de cones em linha com alguns metros de espaço entre eles.",
+      "Fique ao lado do primeiro cone, com o corpo voltado 90 graus em relação à direção do percurso. Esta é a posição inicial.",
+      "Inicie o salto flexionando os joelhos para acionar o reflexo de estiramento e, imediatamente, reverta o movimento, empurrando o chão e saltando para cima e lateralmente sobre o cone.",
+      "Use as pernas para absorver o impacto ao pousar e rebote para o próximo salto, continuando ao longo da fileira de cones."
+    ]
+  },
+  {
+    "external_id": "Lateral_Raise_-_With_Bands",
+    "name": "Elevação Lateral com Elástico",
+    "instructions": [
+      "Fique em pé sobre o elástico de forma que a tensão comece quando os braços estão ao longo do corpo. Segure as alças com a pegada pronada (palmas voltadas para as coxas), com abertura ligeiramente inferior à largura dos ombros. As alças devem estar repousando ao longo das coxas, com os braços estendidos e um leve ângulo nos cotovelos. Mantenha as costas retas. Esta é a posição inicial.",
+      "Usando os deltoides laterais, eleve as alças para os lados ao expirar. Continue elevando até os braços ficarem ligeiramente acima da linha paralela ao chão. Dica: ao elevar, incline levemente as mãos como se fosse despejar água, mantenha os braços estendidos, o tronco fixo e faça uma pausa de um segundo no topo.",
+      "Abaixe as alças lentamente até a posição inicial, inspirando durante essa fase.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Latissimus_Dorsi-SMR",
+    "name": "Liberação Miofascial do Latíssimo do Dorso",
+    "instructions": [
+      "Deite no chão e posicione o rolo de espuma sob as costas, de um dos lados, logo atrás da axila. Esta é a posição inicial.",
+      "Mantenha o braço do lado trabalhado estendido atrás e ao lado do corpo enquanto transfere o peso para o latíssimo, mantendo a parte superior do corpo afastada do chão. Segure por 10 a 30 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Leg-Over_Floor_Press",
+    "name": "Supino no Chão com Perna Cruzada",
+    "instructions": [
+      "Deite no chão com um kettlebell sobre o peito, segurando pelo cabo. Estenda a perna do lado trabalhado sobre a perna oposta. O braço livre pode ficar estendido ao lado do corpo para apoio.",
+      "Empurre o kettlebell até travar o cotovelo na extensão completa.",
+      "Abaixe o peso até o cotovelo tocar o chão, mantendo o kettlebell alinhado acima do cotovelo. Repita pelo número de repetições desejado."
+    ]
+  },
+  {
+    "external_id": "Leg-Up_Hamstring_Stretch",
+    "name": "Alongamento de Isquiotibiais com Perna Elevada",
+    "instructions": [
+      "Deite de costas, dobre um joelho e apoie esse pé no chão para estabilizar a coluna.",
+      "Estenda a outra perna para cima. Se você estiver pouco flexível, não conseguirá esticá-la completamente — tudo bem. Estenda o joelho de forma que a planta do pé elevado aponte para o teto (ou o mais próximo possível disso).",
+      "Estique a perna ao máximo e puxe-a em direção ao nariz. Repita do outro lado."
+    ]
+  },
+  {
+    "external_id": "Leg_Extensions",
+    "name": "Cadeira Extensora",
+    "instructions": [
+      "Use a cadeira extensora. Escolha o peso, sente-se na máquina com as pernas sob o apoio (pés apontados para frente) e segure as barras laterais. Dica: ajuste o apoio para que ele caia sobre a parte inferior da perna (logo acima dos pés). Certifique-se de que as pernas formam um ângulo de 90 graus entre a perna inferior e a superior. Se o ângulo for menor que 90 graus, os joelhos estarão à frente dos pés, gerando sobrecarga na articulação. Se a máquina for assim, procure outra ou interrompa a descida ao atingir os 90 graus. Esta é a posição inicial.",
+      "Usando os quadríceps, estenda as pernas ao máximo ao expirar. Mantenha o restante do corpo imóvel no assento. Faça uma pausa de um segundo na posição contraída.",
+      "Abaixe o peso lentamente até a posição inicial ao inspirar, sem ultrapassar o limite de 90 graus.",
+      "Repita pelo número de vezes indicado."
+    ]
+  },
+  {
+    "external_id": "Leg_Lift",
+    "name": "Elevação de Perna em Pé",
+    "instructions": [
+      "Fique em pé com os pés alinhados na largura dos ombros e segure uma superfície firme, como as laterais do rack de agachamento ou o encosto de uma cadeira, para manter o equilíbrio.",
+      "Com ou sem tornozeleira, eleve uma perna para trás como um movimento de mesa flexora em pé, mantendo a outra perna estendida. Expire durante o movimento.",
+      "Abaixe a perna lentamente até o chão ao inspirar.",
+      "Repita pelo número de repetições indicado.",
+      "Repita o movimento com a perna oposta."
+    ]
+  },
+  {
+    "external_id": "Leg_Press",
+    "name": "Leg Press",
+    "instructions": [
+      "Sente-se na máquina de leg press e posicione os pés na plataforma à sua frente com uma abertura média (largura dos ombros). (Observação: utilizamos a posição média, que trabalha o desenvolvimento geral; no entanto, você pode escolher outras posições de pé conforme seu objetivo.)",
+      "Destrave as barras de segurança que prendem a plataforma e empurre-a até a extensão completa das pernas. Dica: não trave os joelhos. O tronco e as pernas devem formar um ângulo de 90 graus. Esta é a posição inicial.",
+      "Ao inspirar, abaixe a plataforma lentamente até que a perna superior e a inferior formem um ângulo de 90 graus.",
+      "Empurrando principalmente com os calcanhares, retorne à posição inicial ao expirar.",
+      "Repita pelo número de repetições indicado e, ao terminar, trave corretamente os pinos de segurança para que a plataforma não desça com o peso total."
+    ]
+  },
+  {
+    "external_id": "Leg_Pull-In",
+    "name": "Encolhimento de Pernas",
+    "instructions": [
+      "Deite em uma esteira com as pernas estendidas e as mãos ao lado do corpo com as palmas voltadas para baixo, ou sob os glúteos. Esta é a posição inicial.",
+      "Dobre os joelhos e puxe as coxas em direção ao abdômen ao expirar. Continue o movimento até os joelhos chegarem perto da altura do peito. Contraia o abdômen durante o movimento e segure por um segundo no topo. Dica: durante o movimento, as panturrilhas devem permanecer sempre paralelas ao chão.",
+      "Retorne à posição inicial ao inspirar.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Leverage_Chest_Press",
+    "name": "Supino na Máquina Articulada",
+    "instructions": [
+      "Coloque o peso adequado nos pinos e ajuste o assento para a sua altura. As alças devem estar na altura da parte inferior ou central dos peitorais no início do movimento.",
+      "Mantenha o peito erguido, a cabeça alinhada e as escápulas retraídas. Esta é a posição inicial.",
+      "Empurre as alças para frente, estendendo os cotovelos.",
+      "Após uma breve pausa no topo, retorne o peso logo acima da posição inicial, mantendo a tensão nos músculos sem permitir que o peso encoste nos batentes até o fim da série."
+    ]
+  },
+  {
+    "external_id": "Leverage_Deadlift",
+    "name": "Levantamento Terra na Máquina",
+    "instructions": [
+      "Carregue os pinos com o peso adequado. Posicione-se diretamente entre as alças. Segure as alças inferiores com uma pegada confortável, abaixe os quadris e inspire. Olhe para frente e mantenha o peito erguido. Esta é a posição inicial.",
+      "Retorne o peso à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Leverage_Decline_Chest_Press",
+    "name": "Supino Declinado na Máquina Articulada",
+    "instructions": [
+      "Coloque o peso adequado nos pinos e ajuste o assento para a sua altura. As alças devem estar na altura da parte inferior dos peitorais no início do movimento. Mantenha o peito erguido, a cabeça alinhada e as escápulas retraídas. Esta é a posição inicial.",
+      "Empurre as alças para frente, estendendo os cotovelos.",
+      "Após uma breve pausa no topo, retorne o peso logo acima da posição inicial, mantendo a tensão nos músculos sem permitir que o peso encoste nos batentes até o fim da série."
+    ]
+  },
+  {
+    "external_id": "Leverage_High_Row",
+    "name": "Remada Alta na Máquina Articulada",
+    "instructions": [
+      "Coloque o peso adequado nos pinos e ajuste a altura do assento para que você consiga alcançar as alças acima de você. Ajuste o apoio para os joelhos para se manter fixo. Segure as alças com a pegada pronada. Esta é a posição inicial.",
+      "Puxe as alças em direção ao tronco, retraindo as escápulas enquanto flexiona os cotovelos.",
+      "Faça uma pausa na posição contraída e, em seguida, retorne as alças lentamente à posição inicial.",
+      "Para múltiplas repetições, evite retornar o peso completamente aos batentes para manter a tensão nos músculos trabalhados."
+    ]
+  },
+  {
+    "external_id": "Leverage_Incline_Chest_Press",
+    "name": "Supino Inclinado na Máquina Articulada",
+    "instructions": [
+      "Coloque o peso adequado nos pinos e ajuste o assento para a sua altura. As alças devem estar na altura da parte superior dos peitorais no início do movimento. Mantenha o peito erguido, a cabeça alinhada e as escápulas retraídas. Esta é a posição inicial.",
+      "Empurre as alças para frente, estendendo os cotovelos.",
+      "Após uma breve pausa no topo, retorne o peso logo acima da posição inicial, mantendo a tensão nos músculos sem permitir que o peso encoste nos batentes até o fim da série."
+    ]
+  },
+  {
+    "external_id": "Leverage_Iso_Row",
+    "name": "Remada Iso na Máquina Articulada",
+    "instructions": [
+      "Coloque o peso adequado nos pinos e ajuste a altura do assento para que as alças fiquem na altura do peito. Segure as alças com a pegada neutra ou pronada. Esta é a posição inicial.",
+      "Puxe as alças em direção ao tronco, retraindo as escápulas enquanto flexiona os cotovelos.",
+      "Faça uma pausa na posição contraída e, em seguida, retorne as alças lentamente à posição inicial. Para múltiplas repetições, evite retornar o peso completamente aos batentes para manter a tensão nos músculos trabalhados."
+    ]
+  },
+  {
+    "external_id": "Leverage_Shoulder_Press",
+    "name": "Desenvolvimento na Máquina Articulada",
+    "instructions": [
+      "Coloque o peso adequado nos pinos e ajuste o assento para a sua altura. As alças devem estar na altura da parte superior dos ombros no início do movimento. Mantenha o peito erguido, a cabeça alinhada e segure as alças com a pegada pronada. Esta é a posição inicial.",
+      "Empurre as alças para cima, estendendo os cotovelos.",
+      "Após uma breve pausa no topo, retorne o peso logo acima da posição inicial, mantendo a tensão nos músculos sem permitir que o peso encoste nos batentes até o fim da série."
+    ]
+  },
+  {
+    "external_id": "Leverage_Shrug",
+    "name": "Encolhimento de Ombros na Máquina",
+    "instructions": [
+      "Carregue os pinos com o peso adequado. Posicione-se diretamente entre as alças.",
+      "Segure as alças superiores com uma pegada confortável, abaixe os quadris e inspire. Olhe para frente e mantenha o peito erguido.",
+      "Empurre o chão com os calcanhares, estendendo quadris e joelhos até chegar à posição em pé. Mantenha os braços estendidos durante todo o movimento e finalize com os ombros para trás. Esta é a posição inicial.",
+      "Eleve os ombros em direção às orelhas, movendo apenas para cima e para baixo.",
+      "Faça uma pausa no topo do movimento e, em seguida, retorne o peso à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Linear_3-Part_Start_Technique",
+    "name": "Técnica de Partida Linear em 3 Tempos",
+    "instructions": [
+      "Este exercício ajuda você a acelerar o mais rápido possível para uma corrida a partir do repouso. Use uma linha no chão como ponto de partida. Comece com os dois pés na linha. Posicione o pé esquerdo com a ponta ao lado do tornozelo direito. Coloque o pé direito de 10 a 15 cm atrás do esquerdo.",
+      "Apoie a mão direita na linha e aproxime o nariz do joelho esquerdo.",
+      "Agache-se inclinando o tronco para frente, com a cabeça mais baixa que os quadris e o peso carregado na perna esquerda. Esta é a posição inicial.",
+      "Eleve a mão esquerda até ficar paralela ao chão, apontando para trás, e exploda para frente quando estiver pronto."
+    ]
+  },
+  {
+    "external_id": "Linear_Acceleration_Wall_Drill",
+    "name": "Exercício de Aceleração Linear na Parede",
+    "instructions": [
+      "Incline-se contra uma parede em aproximadamente 45 graus. Os pés devem estar juntos e os glúteos contraídos.",
+      "Inicie levantando o joelho direito rapidamente, faça uma pausa e, em seguida, desça-o com força em direção ao chão.",
+      "Troque as pernas, levantando o joelho esquerdo e, em seguida, atacando o chão com força.",
+      "Repita mais uma vez com a perna direita e, assim que o pé direito tocar o chão, alterne pernas esquerda e direita o mais rápido possível."
+    ]
+  },
+  {
+    "external_id": "Linear_Depth_Jump",
+    "name": "Salto em Profundidade Linear",
+    "instructions": [
+      "Você precisará de duas caixotes ou bancos posicionados a alguns metros de distância um do outro. Comece em pé sobre uma das caixotes, de frente para a outra.",
+      "Para iniciar o movimento, desça suavemente ao chão entre as plataformas, permitindo que joelhos e quadris se flexionem.",
+      "Reverta o movimento, explodindo com extensão de quadris, joelhos e tornozelos para saltar sobre a outra plataforma.",
+      "Pouse suavemente, absorvendo o impacto pelas pernas."
+    ]
+  },
+  {
+    "external_id": "Log_Lift",
+    "name": "Log Lift (Levantamento do Tronco)",
+    "instructions": [
+      "Comece em pé com o tronco à sua frente. Segure as alças e inicie o clean do tronco. Ao se inclinar para começar o clean, tente erguer o tronco o mais alto possível, puxando-o para o peito. Estenda quadris e joelhos para concluir o clean.",
+      "Empurre a cabeça para trás e olhe para cima, criando uma plataforma com o peito para apoiar o tronco. Inicie o desenvolvimento com um leve mergulho, flexionando levemente os joelhos e revertendo o movimento. Esse push press vai gerar impulso para começar a mover o tronco verticalmente. Continue estendendo os cotovelos para pressionar o tronco acima da cabeça. Não há regras rígidas de forma — use a técnica com a qual você for mais eficiente. Ao pressionar, empurre a cabeça para frente em cada repetição, olhando para frente.",
+      "Repita o máximo de vezes possível. Tente controlar a descida do tronco ao retorná-lo ao chão."
+    ]
+  },
+  {
+    "external_id": "London_Bridges",
+    "name": "London Bridges",
+    "instructions": [
+      "Prenda uma corda de escalada em uma viga alta ou travessa. Logo abaixo, certifique-se de que a barra do Smith está travada com os pinos de segurança e não pode se mover. Como alternativa, uma caixote segura também pode ser usada.",
+      "Fique em pé sobre a barra, usando a corda para se equilibrar. Esta é a posição inicial.",
+      "Mantendo o corpo reto, incline-se para trás e abaixe o corpo lentamente, passando as mãos alternadamente pela corda. Continue até ficar perpendicular ao chão.",
+      "Mantendo o corpo reto, reverta o movimento, voltando à posição inicial passando as mãos alternadamente pela corda."
+    ]
+  },
+  {
+    "external_id": "Looking_At_Ceiling",
+    "name": "Extensão de Quadril Ajoelhado (Olhando para o Teto)",
+    "instructions": [
+      "Ajoelhe-se no chão e segure os calcanhares com ambas as mãos.",
+      "Eleve os glúteos para cima e para frente enquanto leva a cabeça para trás, olhando para o teto, criando uma curvatura nas costas."
+    ]
+  },
+  {
+    "external_id": "Low_Cable_Crossover",
+    "name": "Crucifixo na Polia Baixa",
+    "instructions": [
+      "Para chegar à posição inicial, coloque as polias na posição baixa, selecione o peso e segure uma alça em cada mão.",
+      "Dê um passo à frente para criar tensão nas polias. As palmas devem estar voltadas para frente, as mãos abaixo da cintura e os braços estendidos. Esta é a posição inicial.",
+      "Com um leve ângulo nos cotovelos, traga as mãos para cima e em direção à linha central do corpo. As mãos devem se encontrar na frente do peito com as palmas voltadas para cima.",
+      "Retorne os braços à posição inicial após uma breve pausa."
+    ]
+  },
+  {
+    "external_id": "Low_Cable_Triceps_Extension",
+    "name": "Extensão de Tríceps na Polia Baixa (Deitado)",
+    "instructions": [
+      "Selecione o peso desejado e deite de costas no banco de uma máquina de remada sentada que tenha uma corda acoplada. Sua cabeça deve estar apontada em direção ao ponto de fixação.",
+      "Segure as extremidades externas da corda com as palmas voltadas uma para a outra (pegada neutra).",
+      "Posicione os cotovelos a 90 graus, com os braços perpendiculares ao tronco. Dica: mantenha os cotovelos fechados e certifique-se de que os braços apontem para o teto enquanto os antebraços apontam em direção à polia acima da cabeça. Esta é a posição inicial.",
+      "Ao expirar, estenda os antebraços até ficarem completamente estendidos e verticais. Os braços e cotovelos permanecem fixos durante todo o movimento — apenas os antebraços se movem. Contraia o tríceps com força por um segundo.",
+      "Ao inspirar, retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Low_Pulley_Row_To_Neck",
+    "name": "Remada na Polia Baixa para o Pescoço",
+    "instructions": [
+      "Sente-se na máquina de remada na polia baixa com uma corda acoplada.",
+      "Segure as extremidades da corda com a pegada pronada (palmas para baixo), mantenha as costas retas e os joelhos levemente flexionados. Dica: mantenha o tronco quase completamente vertical e os braços totalmente estendidos à sua frente. Esta é a posição inicial.",
+      "Mantendo o tronco fixo, eleve os cotovelos e comece a flexioná-los enquanto puxa a corda em direção ao pescoço ao expirar. Durante todo o movimento, os braços devem permanecer paralelos ao chão. Dica: continue até as mãos ficarem próximas às orelhas (os antebraços não estarão paralelos ao chão ao final — ficarão levemente inclinados para cima) e os cotovelos abertos para os lados.",
+      "Após segurar por um segundo na posição contraída, retorne lentamente à posição inicial ao inspirar. Dica: o tronco não deve se mover em nenhum momento.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Lower_Back-SMR",
+    "name": "Liberação Miofascial da Lombar",
+    "instructions": [
+      "Na posição sentada, posicione o rolo de espuma sob a lombar. Cruze os braços na frente do corpo e projete os ombros para frente. Esta é a posição inicial.",
+      "Eleve os quadris do chão e incline-se para trás, mantendo o peso sobre a lombar. Em seguida, desloque levemente o peso para um dos lados, mantendo-o sobre a musculatura lateral à coluna, não sobre a própria coluna. Role pela lombar, pausando nos pontos de tensão por 10 a 30 segundos. Repita do outro lado."
+    ]
+  },
+  {
+    "external_id": "Lower_Back_Curl",
+    "name": "Extensão Lombar no Chão",
+    "instructions": [
+      "Deite de bruços com os braços estendidos ao longo do corpo. Esta é a posição inicial.",
+      "Usando os músculos da lombar, estenda a coluna elevando o peito do chão. Não use os braços para se empurrar. Mantenha a cabeça erguida durante o movimento. Repita de 10 a 20 vezes."
+    ]
+  },
+  {
+    "external_id": "Lunge_Pass_Through",
+    "name": "Afundo com Passagem do Kettlebell",
+    "instructions": [
+      "Fique em pé com o tronco ereto segurando um kettlebell na mão direita. Esta é a posição inicial.",
+      "Dê um passo à frente com o pé esquerdo e desça o tronco flexionando o quadril e o joelho, mantendo-o ereto. Abaixe o joelho traseiro até quase tocar o chão.",
+      "Durante o afundo, passe o kettlebell por baixo da perna da frente para a mão oposta.",
+      "Empurrando com o calcanhar, retorne à posição inicial.",
+      "Repita o movimento pelo número de repetições indicado, alternando as pernas."
+    ]
+  },
+  {
+    "external_id": "Lunge_Sprint",
+    "name": "Afundo com Sprint no Smith",
+    "instructions": [
+      "Ajuste a barra do Smith na altura adequada. Posicione-se sob a barra, apoiando-a na parte traseira dos ombros. Destrave a barra e separe os pés, avançando um à frente e deixando o outro atrás. Esta é a posição inicial.",
+      "Abaixe o joelho traseiro até quase tocar o chão, flexionando os joelhos e descendo os quadris.",
+      "No ponto mais baixo, reverta imediatamente o movimento. Empurre explosivamente com o calcanhar da perna da frente, com leve pressão da perna traseira. Salte e inverta a posição das pernas.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Lying_Bent_Leg_Groin",
+    "name": "Alongamento de Virilha Deitado com Joelhos Dobrados",
+    "instructions": [
+      "Deite de costas com os joelhos dobrados e as plantas dos pés pressionadas uma contra a outra. Peça a um parceiro para segurar seus joelhos. Esta é a posição inicial.",
+      "Tente aproximar os joelhos enquanto o parceiro impede qualquer movimento.",
+      "Após 10 a 20 segundos, relaxe os músculos enquanto o parceiro empurra suavemente os joelhos em direção ao chão. Avise seu parceiro quando o alongamento for suficiente para evitar lesões ou alongamento excessivo."
+    ]
+  },
+  {
+    "external_id": "Lying_Cable_Curl",
+    "name": "Rosca Deitado na Polia",
+    "instructions": [
+      "Segure a barra reta ou a Barra W acoplada à polia baixa com ambas as mãos, usando a pegada supinada (palmas para cima) na largura dos ombros.",
+      "Deite de costas em uma esteira na frente da pilha de pesos, com os pés apoiados contra a base da máquina e as pernas estendidas.",
+      "Estenda os braços com os cotovelos próximos ao corpo e faça uma leve flexão. Esta é a posição inicial.",
+      "Mantendo os braços fixos e os cotovelos próximos ao corpo, enrole a barra lentamente em direção ao peito ao expirar, contraindo o bíceps.",
+      "Após uma pausa de um segundo no topo, retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Lying_Cambered_Barbell_Row",
+    "name": "Remada com Barra Curva Deitado no Banco",
+    "instructions": [
+      "Posicione uma barra curva embaixo de um banco de exercícios.",
+      "Deite de bruços no banco e segure a barra com a pegada pronada (palmas para baixo) mais aberta que a largura dos ombros. Esta é a posição inicial.",
+      "Ao expirar, puxe a barra mantendo os cotovelos próximos ao corpo: em direção ao peito para trabalhar a parte superior das costas, ou em direção ao abdômen para enfatizar os latíssimos.",
+      "Após segurar por um segundo no topo, desça lentamente à posição inicial ao inspirar."
+    ]
+  },
+  {
+    "external_id": "Lying_Close-Grip_Bar_Curl_On_High_Pulley",
+    "name": "Rosca Deitado na Polia Alta com Pegada Fechada",
+    "instructions": [
+      "Posicione um banco plano na frente da polia alta ou da máquina de puxada.",
+      "Segure a barra reta com a pegada supinada (palmas para cima) na largura dos ombros.",
+      "Deite de costas com a cabeça sobre a extremidade do banco.",
+      "Estenda os braços diretamente acima dos ombros. O tronco e os braços devem formar um ângulo de 90 graus com os cotovelos fechados. Esta é a posição inicial.",
+      "Ao expirar, enrole a barra em um movimento semicircular até tocar o queixo. Contraia o bíceps por um segundo na posição contraída. Dica: apenas os antebraços devem se mover — os braços devem permanecer perpendiculares durante todo o movimento.",
+      "Retorne lentamente à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+    "name": "Extensão de Tríceps com Barra Deitado Atrás da Cabeça (Pegada Fechada)",
+    "instructions": [
+      "Segure uma barra ou Barra W com a pegada pronada (palmas para frente) e deite de costas em um banco plano com a cabeça próxima à extremidade. Dica: se usar barra reta, pegue na largura dos ombros; se usar Barra W, pegue nas pegas internas.",
+      "Estenda os braços à sua frente e, lentamente, leve a barra em um movimento semicircular (mantendo os braços estendidos) até uma posição acima da cabeça, paralela ao chão. Esta é a posição inicial. Dica: mantenha os cotovelos fechados o tempo todo.",
+      "Ao inspirar, abaixe a barra flexionando os cotovelos e mantendo os braços fixos. Continue abaixando até os antebraços ficarem perpendiculares ao chão.",
+      "Ao expirar, retorne a barra à posição inicial em um movimento semicircular até os antebraços ficarem paralelos ao chão. Contraia o tríceps com força por um segundo no topo. Dica: apenas os antebraços devem se mover — os braços permanecem fixos o tempo todo.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+    "name": "Supino Fechado para o Queixo com Barra Deitado",
+    "instructions": [
+      "Segure uma barra ou Barra W com a pegada pronada (palmas para frente) e deite de costas em um banco plano com a cabeça para fora da extremidade. Dica: se usar barra reta, pegue na largura dos ombros; se usar Barra W, pegue nas pegas internas.",
+      "Estenda os braços à sua frente segurando a barra acima do peito. Os braços devem estar perpendiculares ao tronco (90 graus). Esta é a posição inicial.",
+      "Ao inspirar, abaixe a barra em um movimento semicircular, flexionando os cotovelos e mantendo os braços fixos e fechados. Continue abaixando até tocar levemente o queixo.",
+      "Ao expirar, retorne a barra à posição inicial em um movimento semicircular. Contraia o tríceps com força por um segundo no topo. Dica: apenas os antebraços devem se mover — os braços permanecem fixos o tempo todo.",
+      "Repita pelo número de repetições indicado."
+    ]
+  }
+]

@@ -1,0 +1,423 @@
+[
+  {
+    "external_id": "Rocket_Jump",
+    "name": "Salto Explosivo",
+    "instructions": [
+      "Fique em posição relaxada com os pés na largura dos ombros e os braços próximos ao corpo.",
+      "Para iniciar o movimento, desça até a metade de um agachamento e exploda para cima o mais alto possível.",
+      "Estenda todo o corpo ao máximo, alcançando os braços acima da cabeça. Ao aterrissar, absorva o impacto pelas pernas."
+    ]
+  },
+  {
+    "external_id": "Rocking_Standing_Calf_Raise",
+    "name": "Elevação de Panturrilha em Pé com Balanço",
+    "instructions": [
+      "Este exercício é mais seguro quando realizado dentro de um rack de agachamento. Ajuste a barra na altura correta, passe por baixo dela e apoie-a na parte de trás dos ombros (levemente abaixo do pescoço).",
+      "Segure a barra com ambos os braços nas laterais e retire-a do rack empurrando com as pernas enquanto endireita o tronco.",
+      "Afaste-se do rack e posicione os pés na largura dos ombros, com as pontas ligeiramente para fora. Mantenha a cabeça erguida o tempo todo; olhar para baixo pode tirá-lo do equilíbrio. Mantenha as costas retas e os joelhos levemente flexionados, nunca travados. Esta é a posição inicial.",
+      "Suba na ponta dos pés expirando, elevando os calcanhares o máximo possível e contraindo a panturrilha. O joelho deve permanecer estático durante todo o movimento. Segure a contração por um segundo antes de descer.",
+      "Retorne lentamente à posição inicial inspirando, abaixando os calcanhares e flexionando os tornozelos até a panturrilha estar completamente alongada.",
+      "Agora levante as pontas dos pés, contraindo os tibiais anteriores, enquanto expira.",
+      "Segure por um segundo e retorne à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Rocky_Pull-Ups_Pulldowns",
+    "name": "Barra Fixa/Puxada Estilo Rocky",
+    "instructions": [
+      "Pegue a barra com as palmas voltadas para frente usando uma pegada aberta.",
+      "Com ambos os braços estendidos segurando a barra, incline o tronco cerca de 30 graus para trás, criando uma curvatura natural na lombar e projetando o peito para frente. Esta é a posição inicial.",
+      "Puxe o tronco para cima até a barra tocar a parte superior do peito, levando os ombros e a parte superior dos braços para baixo e para trás. Expire durante esta fase. Dica: concentre-se em contrair os músculos das costas ao atingir a posição de contração máxima. O tronco deve permanecer estático no espaço; somente os braços devem se mover. Os antebraços servem apenas para segurar a barra.",
+      "Após um segundo na posição contraída, inspire e abaixe o tronco lentamente até os braços estarem totalmente estendidos e o latíssimo completamente alongado.",
+      "Agora repita o mesmo movimento, mas desta vez mantenha o tronco reto enquanto sobe e faça a barra tocar a nuca em vez do peito. Dica: incline a cabeça levemente para frente para executar esta fase corretamente.",
+      "Ao retornar à posição inicial, repita pelo número de repetições prescrito no seu programa."
+    ]
+  },
+  {
+    "external_id": "Romanian_Deadlift",
+    "name": "Levantamento Terra Romeno",
+    "instructions": [
+      "Posicione uma barra à sua frente no chão e segure-a com pegada pronada (palmas para baixo), um pouco mais aberta que a largura dos ombros. Dica: dependendo do peso utilizado, pode ser necessário usar straps de pulso e uma plataforma elevada para aumentar a amplitude do movimento.",
+      "Flexione levemente os joelhos, mantenha as canelas verticais, os quadris recuados e as costas retas. Esta é a posição inicial.",
+      "Mantendo as costas e os braços completamente retos o tempo todo, use os quadris para elevar a barra enquanto expira. Dica: o movimento deve ser constante e controlado, não rápido.",
+      "Ao estar completamente em pé, abaixe a barra recuando os quadris, flexionando os joelhos apenas levemente — diferente de um agachamento. Dica: respire fundo no início do movimento, mantenha o peito aberto. Segure a respiração ao descer e expire ao concluir o movimento.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Romanian_Deadlift_from_Deficit",
+    "name": "Levantamento Terra Romeno com Déficit",
+    "instructions": [
+      "Fique em pé segurando uma barra com os braços estendidos à sua frente. Você pode se posicionar sobre uma plataforma elevada para aumentar a amplitude do movimento.",
+      "Flexione levemente os joelhos e incline o quadril para trás, empurrando o glúteo o máximo possível e baixando o tronco até onde a flexibilidade permitir. As costas devem permanecer completamente estendidas o tempo todo e a barra deve manter contato com as pernas. Se executado corretamente, você sentirá uma forte tensão nos isquiotibiais.",
+      "Inverta o movimento para retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Rope_Climb",
+    "name": "Subida na Corda",
+    "instructions": [
+      "Segure a corda com ambas as mãos acima da cabeça. Puxe a corda para baixo enquanto dá um pequeno salto.",
+      "Enrole a corda em uma das pernas, usando os pés para prendê-la. Alcance o mais alto possível com os braços, segurando a corda firmemente.",
+      "Solte a corda dos pés enquanto se puxa para cima com os braços, trazendo os joelhos em direção ao peito.",
+      "Reposicione os pés na corda e suba para alcançar uma posição mais alta. Continue até chegar ao topo da corda.",
+      "Para descer, afrouxe o aperto dos pés na corda e deslize para baixo com um movimento alternado de mãos."
+    ]
+  },
+  {
+    "external_id": "Rope_Crunch",
+    "name": "Abdominal na Polia com Corda",
+    "instructions": [
+      "Ajoelhe-se de 30 a 60 cm à frente de uma polia com a corda acoplada.",
+      "Após selecionar o peso adequado, segure a corda com ambas as mãos acima da cabeça. O tronco deve estar ereto na posição inicial.",
+      "Flex sua coluna, tentando aproximar as costelas das pernas enquanto puxa a corda para baixo.",
+      "Faça uma pausa no ponto mais baixo e retorne lentamente à posição inicial.",
+      "Este exercício pode ser feito com rotação do tronco ou lateralmente para trabalhar os oblíquos."
+    ]
+  },
+  {
+    "external_id": "Rope_Jumping",
+    "name": "Pular Corda",
+    "instructions": [
+      "Segure uma ponta da corda em cada mão. Posicione a corda atrás de você no chão. Eleve os braços e gire a corda por cima da cabeça, trazendo-a para frente. Quando ela tocar o chão, pule por cima. Encontre um ritmo confortável de giro. Velocidades e técnicas variadas podem ser usadas para diversificar o treino.",
+      "Pular corda é estimulante, desafia a coordenação e exige muito gasto energético. Uma pessoa de 68 kg queima cerca de 350 calorias pulando corda por 30 minutos, comparado a mais de 450 calorias correndo."
+    ]
+  },
+  {
+    "external_id": "Rope_Straight-Arm_Pulldown",
+    "name": "Puxada com Corda Braços Estendidos",
+    "instructions": [
+      "Acople uma corda em uma polia alta e selecione o peso. Fique de 60 a 90 cm de distância da polia com os pés alternados e segure a corda com ambas as mãos. Incline o tronco para frente a partir do quadril, mantendo as costas retas e os braços estendidos à sua frente. Esta é a posição inicial.",
+      "Mantendo os braços estendidos, faça a extensão do ombro para puxar a corda até a altura das coxas.",
+      "Faça uma pausa no ponto mais baixo, contraindo o latíssimo.",
+      "Retorne à posição inicial sem deixar o peso repousar completamente na pilha."
+    ]
+  },
+  {
+    "external_id": "Round_The_World_Shoulder_Stretch",
+    "name": "Alongamento de Ombro ao Redor do Mundo",
+    "instructions": [
+      "Fique em pé com as pernas juntas segurando um bastão ou cabo de vassoura.",
+      "Segure o bastão atrás dos quadris com uma pegada mais aberta que a largura dos ombros. As palmas devem estar voltadas para baixo e os polegares para fora.",
+      "Eleve lentamente os braços por trás da cabeça. Não force o movimento caso sinta dificuldade de continuar subindo."
+    ]
+  },
+  {
+    "external_id": "Rowing_Stationary",
+    "name": "Remo Ergométrico",
+    "instructions": [
+      "Sente-se no remo ergométrico. Certifique-se de que os calcanhares estão apoiados confortavelmente contra a base dos pedais e que as tiras estão fixadas. Selecione o programa desejado, se aplicável. Sente-se ereto e incline levemente o tronco para frente.",
+      "O movimento no remo tem três fases. Na primeira, você avança no banco com os joelhos dobrados contra o peito e o tronco levemente inclinado para frente com boa postura. Em seguida, empurre os pedais e estenda as pernas enquanto traz as mãos até o abdômen superior, retraindo os ombros para trás. Para evitar lesões na lombar, priorize o uso das pernas e do quadril.",
+      "A fase de recuperação consiste em estender os braços, dobrar os joelhos e trazer o corpo para frente novamente, retornando à primeira fase."
+    ]
+  },
+  {
+    "external_id": "Runners_Stretch",
+    "name": "Alongamento do Corredor",
+    "instructions": [
+      "É mais fácil entrar nesse alongamento partindo de pé: coloque uma perna atrás de você e abaixe lentamente o tronco até o chão.",
+      "Mantenha o calcanhar da perna da frente no chão (se ele levantar, deslize a outra perna mais para trás).",
+      "Apoie as mãos em cada lado da perna da frente. Para intensificar o alongamento, empurre o glúteo em direção ao teto e depois abaixe-o novamente em direção ao chão. Você sentirá o alongamento no flexor do quadril da perna de trás e nos isquiotibiais e glúteo da perna da frente."
+    ]
+  },
+  {
+    "external_id": "Running_Treadmill",
+    "name": "Corrida na Esteira",
+    "instructions": [
+      "Suba na esteira e selecione a opção desejada no painel. A maioria das esteiras tem um modo manual ou programas pré-definidos. Geralmente, é possível inserir sua idade e peso para estimar as calorias queimadas. A inclinação pode ser ajustada para aumentar a intensidade do treino.",
+      "A esteira oferece praticidade, benefícios cardiovasculares e geralmente menos impacto do que correr ao ar livre. Uma pessoa de 68 kg queima mais de 450 calorias correndo a 13 km/h por 30 minutos. Mantenha a postura correta durante a corrida e segure nas alças apenas quando necessário, como ao desmontar ou verificar a frequência cardíaca."
+    ]
+  },
+  {
+    "external_id": "Russian_Twist",
+    "name": "Rotação Russa",
+    "instructions": [
+      "Deite no chão com os pés fixos sob algo estável ou com a ajuda de um parceiro. As pernas devem estar dobradas nos joelhos.",
+      "Eleve o tronco de forma a criar um V imaginário com as coxas. Os braços devem estar totalmente estendidos à frente, perpendiculares ao tronco, com as mãos entrelaçadas. Esta é a posição inicial.",
+      "Gire o tronco para o lado direito até os braços ficarem paralelos ao chão, expirando.",
+      "Segure a contração por um segundo e retorne à posição inicial expirando. Agora gire para o lado oposto com a mesma técnica.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Sandbag_Load",
+    "name": "Carregamento de Saco de Areia",
+    "instructions": [
+      "Para carregar sacos de areia ou outros implementos, posicione-os a uma distância da plataforma de carga, normalmente 15 metros.",
+      "Comece levantando o saco de areia. Os sacos são extremamente irregulares e a forma de levantá-los pode variar conforme o modelo. Envolva-o o máximo possível, estendendo quadril e joelhos para erguê-lo alto. Geralmente não é permitido jogá-lo no ombro.",
+      "Mova-se o mais rápido possível até a plataforma e carregue-a, estendendo quadril, joelhos e tornozelos para chegar o mais alto possível. Posicione o implemento na plataforma garantindo que não caia.",
+      "Retorne à posição inicial para pegar o próximo saco e repita até concluir a prova."
+    ]
+  },
+  {
+    "external_id": "Scapular_Pull-Up",
+    "name": "Barra Fixa Escapular",
+    "instructions": [
+      "Pegue a barra com pegada pronada.",
+      "Na posição pendurada, eleve-se alguns centímetros sem usar os braços. Faça isso deprimindo a cintura escapular em um movimento oposto ao encolhimento de ombros.",
+      "Faça uma pausa ao final do movimento e retorne lentamente à posição inicial antes de realizar mais repetições."
+    ]
+  },
+  {
+    "external_id": "Scissor_Kick",
+    "name": "Tesoura",
+    "instructions": [
+      "Deite de costas no chão ou em um colchonete. Os braços devem estar totalmente estendidos para os lados com as palmas voltadas para baixo. Atenção: os braços devem permanecer estáticos durante todo o exercício.",
+      "Com uma leve flexão nos joelhos, eleve as pernas até os calcanhares ficarem a cerca de 15 cm do chão. Esta é a posição inicial.",
+      "Eleve a perna esquerda até aproximadamente 45 graus enquanto abaixa a direita até o calcanhar ficar a cerca de 5 a 7 cm do chão.",
+      "Alterne o movimento levantando a perna direita e abaixando a esquerda. Lembre-se de respirar durante o exercício.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Scissors_Jump",
+    "name": "Afundo com Salto (Tesoura)",
+    "instructions": [
+      "Assuma a posição de afundo com uma perna à frente com o joelho dobrado e o joelho de trás quase tocando o chão.",
+      "Certifique-se de que o joelho da frente está alinhado sobre o meio do pé. Estenda ambas as pernas e salte o mais alto possível, balançando os braços para ganhar impulso.",
+      "No ponto mais alto do salto, troque a posição das pernas, levando a perna da frente para trás e a de trás para frente.",
+      "Ao aterrissar, absorva o impacto pelas pernas adotando a posição de afundo e repita."
+    ]
+  },
+  {
+    "external_id": "Seated_Band_Hamstring_Curl",
+    "name": "Mesa Flexora com Elástico Sentado",
+    "instructions": [
+      "Fixe um elástico próximo ao chão e posicione um banco a cerca de 60 cm de distância.",
+      "Sente-se no banco e prenda o elástico atrás dos tornozelos, começando com as pernas estendidas. Esta é a posição inicial.",
+      "Flex os joelhos, trazendo os pés em direção ao banco. Pode ser necessário reclinarse levemente para evitar que os pés toquem o chão.",
+      "Faça uma pausa ao final do movimento e retorne lentamente à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Seated_Barbell_Military_Press",
+    "name": "Desenvolvimento Militar com Barra Sentado",
+    "instructions": [
+      "Sente-se no banco de desenvolvimento com a barra atrás da cabeça e peça a um spotter para entregá-la (mais seguro para o manguito rotador) ou levante-a você mesmo com cuidado usando pegada pronada (palmas para frente). Dica: a pegada deve ser mais aberta que a largura dos ombros e criar um ângulo de 90 graus entre antebraço e braço quando a barra desce.",
+      "Com a pegada correta, estenda os braços e eleve a barra acima da cabeça. Segure-a na altura dos ombros, levemente à frente da cabeça. Esta é a posição inicial.",
+      "Abaixe a barra lentamente até a clavícula enquanto inspira.",
+      "Empurre a barra de volta à posição inicial enquanto expira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Barbell_Twist",
+    "name": "Rotação com Barra Sentado",
+    "instructions": [
+      "Sente-se na extremidade de um banco plano com a barra apoiada sobre as coxas. Os pés devem estar na largura dos ombros.",
+      "Segure a barra com as palmas voltadas para baixo e as mãos mais afastadas que a largura dos ombros. Eleve a barra acima da cabeça até os braços estarem completamente estendidos.",
+      "Abaixe a barra atrás da cabeça até ela repousar na base da nuca. Esta é a posição inicial.",
+      "Mantendo os pés e a cabeça estáticos, gire o tronco de um lado para o outro de forma que os oblíquos sintam a contração. Gire apenas até onde o tronco permitir sem forçar — forçar demais pode causar lesão. Dica: use um movimento lento e controlado.",
+      "Expire ao girar o corpo para o lado e inspire ao retornar à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+    "name": "Extensão de Tríceps com Halter Um Braço Inclinado Sentado",
+    "instructions": [
+      "Sente-se na extremidade de um banco plano com um halter em uma das mãos usando pegada neutra (palma voltada para você).",
+      "Flexione levemente os joelhos e incline o tronco para frente a partir do quadril, mantendo as costas retas até ficarem quase paralelas ao chão. Mantenha a cabeça erguida.",
+      "O braço com o halter deve estar próximo ao tronco e alinhado com ele (levantado até ficar paralelo ao chão enquanto o antebraço aponta para baixo com o peso nas mãos). Dica: deve haver um ângulo de 90 graus entre o antebraço e o braço. Esta é a posição inicial.",
+      "Mantendo o braço estático, use o tríceps para elevar o peso enquanto expira, até o antebraço ficar paralelo ao chão e o braço totalmente estendido. Como na maioria dos exercícios de braço, somente o antebraço deve se mover.",
+      "Após um segundo de contração no topo, abaixe lentamente o halter à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições prescrito.",
+      "Troque o braço e repita o exercício."
+    ]
+  },
+  {
+    "external_id": "Seated_Bent-Over_Rear_Delt_Raise",
+    "name": "Elevação de Deltóide Posterior Inclinado Sentado",
+    "instructions": [
+      "Posicione dois halteres à sua frente, em frente a um banco plano.",
+      "Sente-se na extremidade do banco com as pernas juntas e os halteres atrás das panturrilhas.",
+      "Incline o tronco para frente, mantendo as costas retas, para pegar os halteres. As palmas devem estar voltadas uma para a outra ao pegá-los. Esta é a posição inicial.",
+      "Mantendo o tronco inclinado e estático, e os braços levemente dobrados nos cotovelos, eleve os halteres lateralmente até ambos os braços ficarem paralelos ao chão. Expire ao elevar os pesos. Atenção: evite balançar o tronco ou levar os braços para trás em vez de para o lado.",
+      "Após uma contração de um segundo no topo, abaixe lentamente os halteres à posição inicial.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+    "name": "Extensão de Tríceps com Halteres Dois Braços Inclinado Sentado",
+    "instructions": [
+      "Sente-se na extremidade de um banco plano com um halter em cada mão usando pegada neutra (palmas voltadas para você).",
+      "Flexione levemente os joelhos e incline o tronco para frente a partir do quadril, mantendo as costas retas até ficarem quase paralelas ao chão. Mantenha a cabeça erguida.",
+      "Os braços com os halteres devem estar próximos ao tronco e alinhados com ele (levantados até ficarem paralelos ao chão enquanto os antebraços apontam para baixo). Dica: deve haver um ângulo de 90 graus entre os antebraços e os braços. Esta é a posição inicial.",
+      "Mantendo os braços estáticos, use o tríceps para elevar os pesos enquanto expira, até os antebraços ficarem paralelos ao chão e os braços totalmente estendidos. Somente os antebraços devem se mover.",
+      "Após um segundo de contração no topo, abaixe lentamente os halteres à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições prescrito."
+    ]
+  },
+  {
+    "external_id": "Seated_Biceps",
+    "name": "Rosca Bíceps Sentado (Isométrico com Parceiro)",
+    "instructions": [
+      "Sente-se no chão com os joelhos dobrados e seu parceiro em pé atrás de você. Estenda os braços para trás com as palmas voltadas uma para a outra. Seu parceiro segurará seus pulsos. Esta é a posição inicial.",
+      "Tente flexionar os cotovelos enquanto seu parceiro impede qualquer movimento real.",
+      "Após 10 a 20 segundos, relaxe os braços enquanto seu parceiro puxa suavemente seus pulsos para cima, alongando o bíceps. Avise seu parceiro quando o alongamento estiver no limite para evitar lesões ou excessos."
+    ]
+  },
+  {
+    "external_id": "Seated_Cable_Rows",
+    "name": "Remada Sentada na Polia",
+    "instructions": [
+      "Para este exercício, você precisará de uma máquina de remada com polia baixa e uma barra V. Atenção: a barra V permite uma pegada neutra com as palmas voltadas uma para a outra. Para assumir a posição inicial, sente-se na máquina e posicione os pés na plataforma frontal ou na barra de apoio, garantindo que os joelhos estejam levemente dobrados e não travados.",
+      "Incline-se levemente para frente mantendo o alinhamento natural da coluna e pegue as alças da barra V.",
+      "Com os braços estendidos, recline até o tronco formar um ângulo de 90 graus com as pernas. As costas devem estar levemente arqueadas e o peito projetado para frente. Você deve sentir um bom alongamento no latíssimo enquanto segura a barra à sua frente. Esta é a posição inicial.",
+      "Mantendo o tronco estático, puxe as alças em direção ao abdômen, mantendo os braços próximos ao corpo até tocar o abdômen. Expire durante o movimento. Neste ponto, contraia firmemente os músculos das costas. Segure a contração por um segundo e retorne lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Cable_Shoulder_Press",
+    "name": "Desenvolvimento na Polia Sentado",
+    "instructions": [
+      "Ajuste o peso adequado e sente-se segurando as alças. Os braços devem estar a cerca de 90 graus em relação ao corpo, com cabeça e peito erguidos. Os cotovelos também devem estar dobrados em aproximadamente 90 graus. Esta é a posição inicial.",
+      "Estenda os cotovelos, pressionando as alças juntas acima da cabeça.",
+      "Após uma pausa no topo, retorne as alças à posição inicial. Mantenha tensão nos cabos durante todo o movimento.",
+      "Você também pode executar este movimento com o tronco afastado do encosto e alternando as mãos."
+    ]
+  },
+  {
+    "external_id": "Seated_Calf_Raise",
+    "name": "Elevação de Panturrilha Sentado",
+    "instructions": [
+      "Sente-se na máquina e posicione as pontas dos pés na parte inferior da plataforma com os calcanhares livres. Escolha o posicionamento dos pés de sua preferência (paralelos, voltados para dentro ou para fora).",
+      "Posicione as coxas sob o apoio da alavanca, ajustando-o conforme a altura das suas coxas. Coloque as mãos sobre o apoio para evitar que ele deslize para frente.",
+      "Eleve levemente os calcanhares para retirar o peso e solte a trava de segurança. Esta é a posição inicial.",
+      "Abaixe lentamente os calcanhares, flexionando os tornozelos até a panturrilha estar completamente alongada. Inspire durante este movimento.",
+      "Eleve os calcanhares estendendo os tornozelos o máximo possível, contraindo as panturrilhas e expirando. Segure a contração no topo por um segundo.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Calf_Stretch",
+    "name": "Alongamento de Panturrilha Sentado",
+    "instructions": [
+      "Sente-se ereto em um colchonete de exercícios.",
+      "Dobre um joelho e apoie aquele pé no chão para estabilizar o tronco.",
+      "Estenda a outra perna e flexione o tornozelo.",
+      "Usando uma faixa, toalha ou a mão (se alcançar), puxe os dedos do pé em sua direção. Segure por 10 a 20 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Seated_Close-Grip_Concentration_Barbell_Curl",
+    "name": "Rosca Concentrada com Barra Pegada Fechada Sentado",
+    "instructions": [
+      "Sente-se em um banco plano com uma barra ou Barra W à sua frente, entre as pernas. As pernas devem estar abertas com os joelhos dobrados e os pés no chão.",
+      "Use os braços para pegar a barra e apoie a parte de trás dos braços sobre a face interna das coxas (cerca de 9 cm à frente do joelho). É necessária uma pegada supinada mais fechada que a largura dos ombros. Dica: o braço deve estar estendido e a barra acima do chão. Esta é a posição inicial.",
+      "Mantendo os braços estáticos, faça a rosca levantando os pesos e contraindo o bíceps enquanto expira. Somente os antebraços devem se mover. Continue até os bíceps estarem totalmente contraídos e a barra na altura dos ombros. Segure a contração por um segundo.",
+      "Abaixe lentamente a barra à posição inicial enquanto inspira. Dica: evite movimentos de balanço.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Dumbbell_Curl",
+    "name": "Rosca com Halter Sentado",
+    "instructions": [
+      "Sente-se em um banco plano com um halter em cada mão ao longo do corpo. Os cotovelos devem estar próximos ao tronco.",
+      "Gire as palmas das mãos de forma que fiquem voltadas para o tronco. Esta é a posição inicial.",
+      "Mantendo os braços estáticos, faça a rosca e comece a girar os pulsos ao passar pelas coxas, de modo que as palmas fiquem voltadas para frente ao final do movimento. Contraia o bíceps enquanto expira; somente os antebraços devem se mover. Continue até os bíceps estarem totalmente contraídos e os halteres na altura dos ombros. Segure a contração por um segundo.",
+      "Abaixe lentamente os halteres à posição inicial enquanto inspira e rotaciona os pulsos de volta à pegada neutra.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Dumbbell_Inner_Biceps_Curl",
+    "name": "Rosca com Halter para Bíceps Interno Sentado",
+    "instructions": [
+      "Sente-se na extremidade de um banco plano com um halter em cada mão ao longo do corpo. Os cotovelos devem estar próximos ao tronco.",
+      "Gire as palmas das mãos de forma que fiquem voltadas uma para a outra na posição neutra. Esta é a posição inicial.",
+      "Mantendo os braços estáticos, faça a rosca levando os halteres para fora e para cima, girando as palmas para fora enquanto sobe e mantendo os antebraços alinhados com os deltóides anteriores externos. Dicas:",
+      "Somente os antebraços devem se mover. Continue até os bíceps estarem totalmente contraídos e os halteres na altura dos ombros. Segure a contração por um segundo.",
+      "Abaixe lentamente os halteres à posição inicial enquanto inspira. Lembre-se de rotacionar os braços ao descer para retornar à pegada neutra.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Dumbbell_Palms-Down_Wrist_Curl",
+    "name": "Rosca de Punho com Halteres Palmas para Baixo Sentado",
+    "instructions": [
+      "Posicione dois halteres no chão à frente de um banco plano.",
+      "Sente-se na borda do banco com as pernas aproximadamente na largura dos ombros. Mantenha os pés no chão.",
+      "Pegue os halteres e posicione os antebraços sobre as coxas com as palmas voltadas para baixo. Os pulsos devem ficar além da borda das coxas.",
+      "Curve os pulsos para cima enquanto expira.",
+      "Abaixe lentamente os pulsos de volta à posição inicial enquanto inspira. Dica: os antebraços devem permanecer estáticos; somente o movimento dos pulsos é necessário para executar este exercício.",
+      "Repita pelo número de repetições recomendado.",
+      "Ao terminar, simplesmente baixe os halteres até o chão."
+    ]
+  },
+  {
+    "external_id": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+    "name": "Rosca de Punho com Halteres Palmas para Cima Sentado",
+    "instructions": [
+      "Posicione dois halteres no chão à frente de um banco plano.",
+      "Sente-se na borda do banco com as pernas aproximadamente na largura dos ombros. Mantenha os pés no chão.",
+      "Pegue os halteres e posicione os antebraços sobre as coxas com as palmas voltadas para cima. Os pulsos devem ficar além da borda das coxas.",
+      "Curve os pulsos para cima enquanto expira.",
+      "Abaixe lentamente os pulsos de volta à posição inicial enquanto inspira. Dica: os antebraços devem permanecer estáticos; somente o movimento dos pulsos é necessário para executar este exercício.",
+      "Repita pelo número de repetições recomendado.",
+      "Ao terminar, simplesmente baixe os halteres até o chão."
+    ]
+  },
+  {
+    "external_id": "Seated_Dumbbell_Press",
+    "name": "Desenvolvimento com Halteres Sentado",
+    "instructions": [
+      "Pegue dois halteres e sente-se em um banco de desenvolvimento ou banco com encosto, posicionando os halteres em pé sobre as coxas.",
+      "Um de cada vez, use as coxas para impulsionar os halteres até a altura dos ombros.",
+      "Gire os pulsos de modo que as palmas fiquem voltadas para frente. Esta é a posição inicial.",
+      "Expirando, empurre os halteres para cima até eles se tocarem no topo.",
+      "Após uma pausa de um segundo, desça lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Flat_Bench_Leg_Pull-In",
+    "name": "Abdominal Sentado no Banco com Puxada de Pernas",
+    "instructions": [
+      "Sente-se em um banco com as pernas estendidas levemente abaixo do paralelo à sua frente e os braços segurando as laterais do banco. O tronco deve estar reclinado em aproximadamente 45 graus em relação ao banco. Esta é a posição inicial.",
+      "Traga os joelhos em direção ao peito enquanto move o tronco em sua direção ao mesmo tempo. Expire durante este movimento.",
+      "Após uma pausa de um segundo, retorne à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Seated_Floor_Hamstring_Stretch",
+    "name": "Alongamento de Isquiotibiais Sentado no Chão",
+    "instructions": [
+      "Sente-se em um colchonete com a perna direita estendida à sua frente e a perna esquerda dobrada com o pé apoiado na face interna da coxa direita.",
+      "Incline o tronco para frente a partir do quadril e alcance o tornozelo até sentir o alongamento nos isquiotibiais. Segure por 15 segundos e repita para o outro lado."
+    ]
+  },
+  {
+    "external_id": "Seated_Front_Deltoid",
+    "name": "Alongamento de Deltóide Anterior Sentado",
+    "instructions": [
+      "Sente-se ereto no chão com as pernas dobradas e seu parceiro em pé atrás de você. Estenda os braços para os lados com as palmas voltadas para baixo, levando-os o máximo possível para trás, enquanto seu assistente segura seus pulsos. Esta é a posição inicial.",
+      "Mantendo os cotovelos estendidos, tente mover os braços para frente enquanto seu parceiro resiste gentilmente, impedindo qualquer movimento real por 10 a 20 segundos.",
+      "Agora relaxe os músculos e permita que seu parceiro aumente gradualmente o alongamento nos ombros e no peito. Segure por 10 a 20 segundos."
+    ]
+  },
+  {
+    "external_id": "Seated_Glute",
+    "name": "Alongamento de Glúteo Sentado",
+    "instructions": [
+      "Na posição sentada com os joelhos dobrados, cruce um tornozelo sobre o joelho oposto. Seu parceiro ficará atrás de você. Incline o tronco para frente enquanto seu parceiro apoia os ombros com as mãos. Esta é a posição inicial.",
+      "Tente empurrar o tronco para trás por 10 a 20 segundos enquanto seu parceiro impede qualquer movimento real.",
+      "Agora relaxe os músculos enquanto seu parceiro intensifica o alongamento, empurrando suavemente o tronco para frente por 10 a 20 segundos."
+    ]
+  },
+  {
+    "external_id": "Seated_Good_Mornings",
+    "name": "Good Morning Sentado",
+    "instructions": [
+      "Monte uma caixa dentro de um rack de potência. Ajuste os pinos na altura adequada. Passe por baixo da barra e apoie-a na parte de trás dos ombros, não sobre os trapézios. Retraia as escápulas e gire os cotovelos para frente, tentando dobrar a barra sobre os ombros.",
+      "Retire a barra do rack criando uma curvatura firme na lombar. Mantenha a cabeça erguida. Com as costas, ombros e core contraídos, abra os joelhos e empurre os glúteos para trás enquanto inicia a descida. Recue os quadris até sentar na caixa. Esta é a posição inicial.",
+      "Mantendo a barra firme, incline o tronco para frente a partir do quadril o máximo possível. Se você posicionou os pinos na altura paralela, terá uma trava de segurança caso falhe e saberá quando parar.",
+      "Faça uma pausa logo acima dos pinos e inverta o movimento até o tronco estar ereto novamente."
+    ]
+  }
+]

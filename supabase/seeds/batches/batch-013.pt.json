@@ -1,0 +1,436 @@
+[
+  {
+    "external_id": "Overhead_Lat",
+    "name": "Alongamento de Latíssimo com Parceiro",
+    "instructions": [
+      "Sente-se ereto no chão com seu parceiro atrás de você. Levante um braço reto para cima e flexione o cotovelo, tentando tocar a mão nas costas. Seu parceiro deve segurar seu tríceps e pulso. Esta é a posição inicial.",
+      "Tente puxar o braço para o lado do corpo enquanto seu parceiro impede o movimento.",
+      "Após 10–20 segundos, relaxe o braço e permita que o parceiro aumente o alongamento do latíssimo aplicando uma pressão suave no tríceps. Mantenha por 10–20 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Overhead_Slam",
+    "name": "Arremesso Overhead com Bola de Peso",
+    "instructions": [
+      "Segure uma bola medicinal com as duas mãos e fique em pé com os pés na largura dos ombros. Esta é a posição inicial.",
+      "Inicie o contra-movimento elevando a bola acima da cabeça e estendendo o corpo completamente.",
+      "Reverta o movimento, arremessando a bola contra o chão diretamente à sua frente com o máximo de força possível.",
+      "Receba a bola com as duas mãos no quique e repita o movimento."
+    ]
+  },
+  {
+    "external_id": "Overhead_Squat",
+    "name": "Agachamento com Barra Acima da Cabeça",
+    "instructions": [
+      "Posicione uma barra no chão à sua frente. Os pés devem estar afastados numa distância maior que a largura dos ombros.",
+      "Flexione os joelhos e use uma pegada pronada (palmas voltadas para você) para segurar a barra. As mãos devem estar mais abertas que a largura dos ombros antes de levantar. Ao se posicionar, levante a barra até apoiá-la no peito.",
+      "Leve a barra por cima e levemente atrás da cabeça, certificando-se de que os braços estejam totalmente estendidos. Mantenha a cabeça erguida o tempo todo e as costas retas. Retraia as escápulas. Esta é a posição inicial.",
+      "Lentamente abaixe o peso flexionando os joelhos até as coxas ficarem paralelas ao chão, inspirando. Dica: mantenha as costas retas durante todo o exercício para evitar lesões; os braços devem permanecer estendidos e acima da cabeça o tempo todo.",
+      "Empurre o chão com os pés e as pernas para retornar à posição inicial, expirando.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Overhead_Stretch",
+    "name": "Alongamento com Braços Acima da Cabeça",
+    "instructions": [
+      "Em pé, entrelaça os dedos e abra as palmas em direção ao teto. Mantenha os ombros abaixados enquanto estende os braços para cima.",
+      "Para um alongamento completo do tronco, empurre o cóccix para baixo e estabilize o tronco. Alongue os músculos tanto da parte frontal quanto da parte posterior do torso."
+    ]
+  },
+  {
+    "external_id": "Overhead_Triceps",
+    "name": "Alongamento de Tríceps com Parceiro",
+    "instructions": [
+      "Sente-se ereto no chão com seu parceiro atrás de você. Levante um braço reto para cima e flexione o cotovelo, tentando tocar a mão nas costas. Seu parceiro deve segurar seu cotovelo e pulso. Esta é a posição inicial.",
+      "Tente estender o braço para cima enquanto seu parceiro impede o movimento.",
+      "Após 10–20 segundos, relaxe o braço e permita que o parceiro aumente o alongamento do tríceps aplicando uma pressão suave no pulso. Mantenha por 10–20 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Pallof_Press",
+    "name": "Pallof Press na Polia",
+    "instructions": [
+      "Conecte um handle padrão à torre e, se possível, posicione o cabo na altura dos ombros. Caso contrário, uma polia baixa também funciona.",
+      "Fique de lado para o cabo, segure o handle com as duas mãos e afaste-se da torre. Você deve estar aproximadamente à distância de um braço da polia, com tensão no cabo.",
+      "Com os pés afastados na largura do quadril e os joelhos levemente flexionados, mantenha o cabo no centro do peito. Esta é a posição inicial.",
+      "Empurre o cabo para frente, estendendo os braços completamente. O core deve estar contraído e ativado.",
+      "Segure a posição por alguns segundos antes de retornar à posição inicial.",
+      "Ao final da série, repita de frente para o outro lado."
+    ]
+  },
+  {
+    "external_id": "Pallof_Press_With_Rotation",
+    "name": "Pallof Press com Rotação",
+    "instructions": [
+      "Conecte um handle padrão à torre e posicione o cabo na altura dos ombros.",
+      "Fique de lado para o cabo, segure o handle com uma mão e afaste-se da torre. Você deve estar aproximadamente à distância de um braço da polia, com tensão no cabo. Alinhe o braço estendido com o cabo.",
+      "Com os pés na largura do quadril, puxe o cabo para o peito e segure o handle com a outra mão. As duas mãos devem estar no handle ao mesmo tempo.",
+      "De frente, empurre o cabo para longe do peito. O core deve estar contraído e ativado.",
+      "Mantendo o quadril fixo, gire o tronco para longe da polia até completar um quarto de rotação.",
+      "Mantenha a postura firme e os braços estendidos. Retorne à posição neutra de forma lenta e controlada, com os braços estendidos à sua frente.",
+      "Com a tensão lateral ainda ativando o core, traga as mãos ao peito e imediatamente empurre para a posição totalmente estendida. Isso constitui uma repetição.",
+      "Repita até a falha.",
+      "Em seguida, reposicione-se e repita a mesma sequência de movimentos pelo lado oposto."
+    ]
+  },
+  {
+    "external_id": "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench",
+    "name": "Rosca de Punho com Halter — Pegada Pronada sobre o Banco",
+    "instructions": [
+      "Posicione dois halteres em um dos lados de um banco plano.",
+      "Ajoelhe-se com os dois joelhos no chão de frente para o banco.",
+      "Segure os dois halteres com uma pegada pronada (palmas voltadas para baixo) e apoie os antebraços sobre o banco, deixando os pulsos pendurados na borda.",
+      "Enrole o pulso para cima, expirando.",
+      "Abaixe lentamente os pulsos de volta à posição inicial, inspirando.",
+      "Os antebraços devem permanecer estáticos; apenas os pulsos se movem neste exercício.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Palms-Down_Wrist_Curl_Over_A_Bench",
+    "name": "Rosca de Punho com Barra — Pegada Pronada sobre o Banco",
+    "instructions": [
+      "Posicione uma barra em um dos lados de um banco plano.",
+      "Ajoelhe-se com os dois joelhos no chão de frente para o banco.",
+      "Segure a barra com uma pegada pronada (palmas voltadas para baixo) e apoie os antebraços sobre o banco, deixando os pulsos pendurados na borda.",
+      "Enrole o pulso para cima, expirando.",
+      "Abaixe lentamente os pulsos de volta à posição inicial, inspirando.",
+      "Os antebraços devem permanecer estáticos; apenas os pulsos se movem neste exercício.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+    "name": "Rosca de Punho com Barra — Pegada Supinada sobre o Banco",
+    "instructions": [
+      "Posicione uma barra em um dos lados de um banco plano.",
+      "Ajoelhe-se com os dois joelhos no chão de frente para o banco.",
+      "Segure a barra com uma pegada supinada (palmas voltadas para cima) e apoie os antebraços sobre o banco, deixando os pulsos pendurados na borda.",
+      "Enrole o pulso para cima, expirando.",
+      "Abaixe lentamente os pulsos de volta à posição inicial, inspirando.",
+      "Os antebraços devem permanecer estáticos; apenas os pulsos se movem neste exercício.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+    "name": "Rosca de Punho com Halter — Pegada Supinada sobre o Banco",
+    "instructions": [
+      "Posicione dois halteres em um dos lados de um banco plano.",
+      "Ajoelhe-se com os dois joelhos no chão de frente para o banco.",
+      "Segure os dois halteres com uma pegada supinada (palmas voltadas para cima) e apoie os antebraços sobre o banco, deixando os pulsos pendurados na borda.",
+      "Enrole o pulso para cima, expirando.",
+      "Abaixe lentamente os pulsos de volta à posição inicial, inspirando. Lembre-se de inspirar nesta fase do exercício.",
+      "Os antebraços devem permanecer estáticos; apenas os pulsos se movem neste exercício.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Parallel_Bar_Dip",
+    "name": "Mergulho nas Paralelas",
+    "instructions": [
+      "Fique entre as barras paralelas. Apoie uma mão em cada barra e dê um pequeno impulso para chegar à posição inicial com os braços estendidos.",
+      "Flexione os cotovelos, abaixando o corpo até que os braços formem 90 graus. Evite balançar e mantenha boa postura durante a descida.",
+      "Reverta o movimento estendendo os cotovelos, empurrando o corpo de volta à posição inicial.",
+      "Repita pelo número de repetições desejado."
+    ]
+  },
+  {
+    "external_id": "Pelvic_Tilt_Into_Bridge",
+    "name": "Retroversão Pélvica com Ponte",
+    "instructions": [
+      "Deite de costas com os pés no chão e os calcanhares diretamente abaixo dos joelhos.",
+      "Eleve apenas o cóccix em direção ao teto para alongar a lombar. (Ainda não levante toda a coluna.) Contraia o abdômen.",
+      "Para executar a ponte, eleve toda a coluna exceto o pescoço."
+    ]
+  },
+  {
+    "external_id": "Peroneals-SMR",
+    "name": "Auto-Massagem dos Fibulares com Rolo de Espuma",
+    "instructions": [
+      "Deite de lado, apoiando o peso no antebraço e em um rolo de espuma posicionado na parte lateral da perna inferior. A perna de cima pode ficar sobre a de baixo ou cruzada à frente. Esta é a posição inicial.",
+      "Eleve o quadril do chão e comece a rolar da parte abaixo do joelho até acima do tornozelo, no lateral da perna, pausando nos pontos de tensão por 10–30 segundos. Repita na outra perna."
+    ]
+  },
+  {
+    "external_id": "Peroneals_Stretch",
+    "name": "Alongamento dos Fibulares",
+    "instructions": [
+      "Em posição sentada, envolva um cinto, corda ou faixa em um dos pés. Esta é a posição inicial.",
+      "Com a perna estendida e o calcanhar fora do chão, puxe o cinto de modo a inverter o pé, trazendo a parte interna do pé em sua direção. Mantenha por 10–20 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Physioball_Hip_Bridge",
+    "name": "Ponte de Quadril na Bola de Pilates",
+    "instructions": [
+      "Apoie a parte superior das costas sobre a bola, com o quadril sem suporte. Os dois pés devem estar planos no chão, afastados na largura do quadril ou um pouco mais. Esta é a posição inicial.",
+      "Estenda o quadril usando glúteos e isquiotibiais, elevando-o para cima em uma ponte.",
+      "Pause no topo do movimento e retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Pin_Presses",
+    "name": "Supino nos Pinos (Pin Press)",
+    "instructions": [
+      "O Pin Press elimina a fase excêntrica do supino, desenvolvendo a força de saída. Também permite treinar a amplitude de movimento desejada.",
+      "Monte o banco no rack. Ajuste os pinos no ponto desejado dentro da sua amplitude de movimento, seja apenas na extensão ou a um centímetro do peito. Posicione a barra sobre os pinos e prepare para o levantamento.",
+      "Deite no banco com a barra diretamente acima do ponto de contato do seu supino normal. Posicione os pés abaixo de você e arquee as costas. Use a barra para apoiar o peso, levante os ombros do banco e retraia-os, comprimindo as escápulas. Use os pés para empurrar as trapézios contra o banco. Mantenha essa posição tensa durante todo o movimento.",
+      "Use uma pegada padrão de supino ou na largura dos ombros para focar no tríceps. A barra, o pulso e o cotovelo devem permanecer alinhados o tempo todo. Concentre-se em comprimir a barra e tentar puxá-la para os lados.",
+      "Empurre a barra para cima com o máximo de força possível. Os cotovelos devem permanecer fechados até a extensão completa.",
+      "Retorne a barra aos pinos, pausando antes de iniciar a próxima repetição."
+    ]
+  },
+  {
+    "external_id": "Piriformis-SMR",
+    "name": "Auto-Massagem do Piriforme com Rolo de Espuma",
+    "instructions": [
+      "Sente-se com os glúteos sobre o rolo de espuma. Flexione os joelhos e cruze uma perna de forma que o tornozelo fique sobre o joelho oposto. Esta é a posição inicial.",
+      "Transfira o peso para o lado da perna cruzada, rolando sobre os glúteos até sentir tensão no glúteo superior. Você pode auxiliar o alongamento puxando o joelho dobrado em direção ao peito com uma das mãos. Mantenha essa posição por 10–30 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Plank",
+    "name": "Prancha",
+    "instructions": [
+      "Deite de bruços no chão, apoiando o peso sobre as pontas dos pés e os antebraços. Os braços devem estar flexionados diretamente abaixo dos ombros.",
+      "Mantenha o corpo reto o tempo todo e segure a posição pelo maior tempo possível. Para aumentar a dificuldade, eleve um braço ou uma perna."
+    ]
+  },
+  {
+    "external_id": "Plate_Pinch",
+    "name": "Pinça com Anilha",
+    "instructions": [
+      "Pegue duas anilhas de borda larga e coloque-as juntas com as faces lisas voltadas para fora.",
+      "Use os dedos para segurar a parte externa da anilha e o polegar para segurar o lado oposto, mantendo as duas anilhas presas. Esta é a posição inicial.",
+      "Aperte as anilhas com os dedos e o polegar. Segure essa posição pelo máximo de tempo possível.",
+      "Repita pelo número de séries recomendado no seu programa.",
+      "Troque de braço e repita os movimentos."
+    ]
+  },
+  {
+    "external_id": "Plate_Twist",
+    "name": "Rotação com Anilha",
+    "instructions": [
+      "Deite no chão ou em um tapete de exercício com as pernas totalmente estendidas e o tronco ereto. Segure a anilha pelas laterais com as duas mãos à frente do abdômen, com os braços levemente flexionados.",
+      "Cruze as pernas próximo aos tornozelos e eleve-as do chão. Os joelhos também devem estar levemente flexionados. Dica: incline levemente o tronco para trás para manter o equilíbrio durante o exercício. Esta é a posição inicial.",
+      "Leve a anilha para o lado esquerdo e toque o chão com ela, expirando durante o movimento.",
+      "Retorne à posição inicial, inspirando, e repita o movimento para o lado direito. Dica: use um movimento lento e controlado o tempo todo. Movimentos bruscos podem lesionar a lombar.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Platform_Hamstring_Slides",
+    "name": "Deslizamento de Isquiotibiais no Chão",
+    "instructions": [
+      "Este exercício requer piso de madeira ou superfície similar. Deite de costas com as pernas estendidas. Coloque uma toalha de academia ou um peso leve sob o calcanhar. Esta é a posição inicial.",
+      "Inicie o movimento flexionando o joelho, mantendo a outra perna estendida.",
+      "Continue trazendo o calcanhar em sua direção, deslizando-o pelo chão.",
+      "Com a flexão máxima do joelho, reverta o movimento para retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Plie_Dumbbell_Squat",
+    "name": "Agachamento Plié com Halter",
+    "instructions": [
+      "Segure um halter pela extremidade inferior com as duas mãos e fique em pé. Afaste as pernas além da largura dos ombros com os joelhos levemente flexionados.",
+      "As pontas dos pés devem estar voltadas para fora. Dica: os braços devem permanecer estáticos durante o exercício. Esta é a posição inicial.",
+      "Flexione lentamente os joelhos e desça até as coxas ficarem paralelas ao chão, inspirando durante a fase excêntrica.",
+      "Empurre o chão principalmente com os calcanhares para retornar à posição inicial, expirando.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Plyo_Kettlebell_Pushups",
+    "name": "Flexão Pliométrica com Kettlebell",
+    "instructions": [
+      "Posicione um kettlebell no chão. Coloque-se na posição de flexão, apoiado nas pontas dos pés, com uma mão no chão e a outra segurando o kettlebell, com os cotovelos estendidos. Esta é a posição inicial.",
+      "Abaixe-se o máximo possível, mantendo as costas retas.",
+      "Reverta o movimento de forma rápida e explosiva, empurrando o corpo para o outro lado do kettlebell e trocando as mãos ao mesmo tempo. Continue o movimento descendo e repetindo de um lado para o outro."
+    ]
+  },
+  {
+    "external_id": "Plyo_Push-up",
+    "name": "Flexão Pliométrica",
+    "instructions": [
+      "Posicione-se de bruços no chão, apoiando o peso nas mãos e nas pontas dos pés.",
+      "Os braços devem estar totalmente estendidos com as mãos na largura aproximada dos ombros. Mantenha o corpo reto durante todo o movimento. Esta é a posição inicial.",
+      "Desça flexionando os cotovelos, baixando o peito em direção ao chão.",
+      "No ponto mais baixo, reverta o movimento empurrando o corpo para cima pela extensão dos cotovelos o mais rápido possível. Tente impulsionar o tronco até as mãos saírem do chão.",
+      "Retorne à posição inicial e repita o exercício.",
+      "Para aumentar a dificuldade, adicione uma palma no movimento enquanto estiver no ar."
+    ]
+  },
+  {
+    "external_id": "Posterior_Tibialis_Stretch",
+    "name": "Alongamento do Tibial Posterior",
+    "instructions": [
+      "Em posição sentada, envolva um cinto, corda ou faixa em um dos pés. Esta é a posição inicial.",
+      "Com a perna estendida e o calcanhar fora do chão, puxe o cinto de modo a everter o pé, trazendo a parte externa do pé em sua direção. Mantenha por 10–20 segundos e troque de lado."
+    ]
+  },
+  {
+    "external_id": "Power_Clean",
+    "name": "Power Clean",
+    "instructions": [
+      "Fique em pé com os pés levemente mais afastados que a largura dos ombros e as pontas dos pés levemente viradas para fora.",
+      "Agache e segure a barra com uma pegada fechada e pronada. As mãos devem estar levemente mais abertas que a largura dos ombros, por fora dos joelhos, com os cotovelos totalmente estendidos.",
+      "Posicione a barra a cerca de 2,5 cm da frente das canelas, sobre a base dos pés.",
+      "As costas devem estar retas ou levemente arqueadas, o peito erguido e as escápulas retraídas.",
+      "Mantenha a cabeça em posição neutra (alinhada com a coluna, sem inclinação ou rotação) com os olhos voltados para a frente. Inspire nesta fase.",
+      "Levante a barra do chão estendendo forçosamente o quadril e os joelhos, expirando. Dica: o tronco superior deve manter o mesmo ângulo. Não se curve na cintura ainda e não deixe o quadril subir antes dos ombros (isso empurraria os glúteos para cima e sobrecarregaria os isquiotibiais).",
+      "Mantenha os cotovelos totalmente estendidos, a cabeça em posição neutra e os ombros sobre a barra.",
+      "À medida que a barra sobe, mantenha-a o mais próximo possível das canelas.",
+      "Quando a barra passar os joelhos, projete o quadril para frente e flexione levemente os joelhos para não travá-los. Dica: neste ponto, as coxas devem estar encostadas na barra.",
+      "Mantenha as costas retas ou levemente arqueadas, os cotovelos totalmente estendidos e a cabeça neutra. Dica: segure a respiração até a próxima fase.",
+      "Inspire e então estenda forçosa e rapidamente o quadril, os joelhos e os tornozelos, ficando na ponta dos pés.",
+      "Mantenha a barra o mais próximo possível do corpo. Dica: as costas devem estar retas, os cotovelos apontados para os lados e a cabeça em posição neutra. Mantenha os ombros sobre a barra e os braços estendidos o máximo possível.",
+      "Quando os membros inferiores estiverem totalmente estendidos, encolha os ombros para cima rapidamente sem flexionar os cotovelos ainda. Expire durante esta parte do movimento.",
+      "Quando os ombros atingirem a máxima elevação, flexione os cotovelos para começar a puxar o corpo sob a barra.",
+      "Continue puxando os braços o mais alto e por mais tempo possível. Dica: devido à natureza explosiva desta fase, o tronco estará ereto ou com as costas arqueadas, a cabeça levemente inclinada para trás e os pés podem perder contato com o chão.",
+      "Após a extensão total do corpo inferior e a barra atingir o pico, puxe o corpo sob a barra e gire os braços ao redor e por baixo dela.",
+      "Simultaneamente, flexione o quadril e os joelhos em um quarto de agachamento.",
+      "Com os braços sob a barra, inspire e eleve os cotovelos para posicionar os braços paralelos ao chão. Encaixe a barra nos ombros frontais e na musculatura anterior dos ombros.",
+      "Receba a barra com o tronco ereto e firme, cabeça neutra e pés planos no chão. Expire durante este movimento.",
+      "Levante-se estendendo o quadril e os joelhos até a posição totalmente ereta.",
+      "Abaixe a barra reduzindo gradualmente a tensão muscular dos braços para uma descida controlada até as coxas. Inspire durante este movimento.",
+      "Simultaneamente, flexione o quadril e os joelhos para amortecer o impacto da barra nas coxas.",
+      "Agache com os cotovelos totalmente estendidos até a barra tocar o chão.",
+      "Reinicie na fase 1 e repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Power_Clean_from_Blocks",
+    "name": "Power Clean do Bloco",
+    "instructions": [
+      "Com a barra sobre blocos na altura desejada, adote uma pegada levemente fora das pernas. Abaixe o quadril com o peso sobre os calcanhares, costas retas, cabeça voltada para frente, peito erguido e ombros levemente à frente da barra. Esta é a posição inicial.",
+      "Inicie o primeiro puxe empurrando com os calcanhares e estendendo os joelhos. O ângulo das costas deve permanecer o mesmo e os braços devem ficar estendidos. Quando a barra se aproximar da metade da coxa, comece a estender o quadril.",
+      "Em um movimento de impulso, acelere estendendo o quadril, os joelhos e os tornozelos, usando a velocidade para mover a barra para cima. Não é necessário puxar ativamente com os braços para acelerar o peso. Ao final do segundo puxe, o corpo deve estar totalmente estendido, levemente inclinado para trás, com os braços ainda estendidos.",
+      "Ao atingir a extensão total, transite para o terceiro puxe encolhendo os ombros agressivamente e flexionando os braços com os cotovelos para cima e para fora. No pico da extensão, puxe o corpo sob a barra o suficiente para encaixá-la nos ombros, girando os cotovelos por baixo da barra. A barra deve ficar apoiada nos ombros protraídos, tocando levemente a garganta com as mãos relaxadas.",
+      "Recupere imediatamente empurrando com os calcanhares, mantendo o tronco ereto e os cotovelos elevados. Continue até chegar à posição ereta e finalize a repetição devolvendo o peso aos blocos."
+    ]
+  },
+  {
+    "external_id": "Power_Jerk",
+    "name": "Power Jerk",
+    "instructions": [
+      "Em pé com a barra encaixada na frente dos ombros, inicie com o mergulho. Com os pés diretamente abaixo do quadril, flexione os joelhos sem mover o quadril para trás. Desça apenas levemente e reverta a direção com o máximo de força possível.",
+      "Empurre com os calcanhares gerando o máximo de velocidade e força possível. Certifique-se de mover a cabeça para o lado conforme a barra sai dos ombros.",
+      "No momento em que os pés saem do chão, eles devem ser posicionados na posição de recepção o mais rápido possível. No breve instante em que os pés não estão ativamente empurrando a plataforma, o esforço do atleta em empurrar a barra para cima irá puxá-lo para baixo. Os pés devem se mover para uma posição levemente mais afastada, com os joelhos parcialmente flexionados.",
+      "Receba a barra com os braços estendidos acima da cabeça.",
+      "Retorne à posição ereta."
+    ]
+  },
+  {
+    "external_id": "Power_Partials",
+    "name": "Elevação Lateral Parcial com Halter",
+    "instructions": [
+      "Fique em pé com o tronco ereto e um halter em cada mão ao longo do corpo. Os cotovelos devem estar próximos ao tronco.",
+      "As palmas devem estar voltadas para o tronco. Os pés devem estar afastados na largura dos ombros. Esta é a posição inicial.",
+      "Mantendo os braços estendidos e o tronco estático, eleve os pesos para os lados até a altura dos ombros, expirando.",
+      "Contraia por um segundo e comece a baixar os pesos à posição inicial, inspirando. Dica: mantenha as palmas voltadas para baixo com o dedo mínimo levemente mais alto durante a elevação e abaixamento, pois isso concentra o esforço nos ombros.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Power_Snatch",
+    "name": "Power Snatch",
+    "instructions": [
+      "Comece com a barra carregada no chão. A barra deve estar próxima ou encostada nas canelas, com uma pegada ampla. Os pés devem estar diretamente abaixo do quadril, com as pontas voltadas para fora conforme necessário. Abaixe o quadril, com o peito erguido e a cabeça voltada para frente. Os ombros devem estar levemente à frente da barra. Esta será a posição inicial.",
+      "Inicie o primeiro puxe empurrando com a parte frontal dos calcanhares, elevando a barra do chão. O ângulo das costas deve permanecer o mesmo até a barra passar os joelhos.",
+      "Transite para o segundo puxe estendendo o quadril, os joelhos e os tornozelos, impulsionando a barra para cima o mais rápido possível. A barra deve estar próxima ao corpo. No pico da extensão, encolha os ombros e permita que os cotovelos se flexionem para os lados.",
+      "Ao mover os pés para a posição de recepção, levemente mais afastada, puxe o corpo sob a barra enquanto a eleva acima da cabeça. A barra deve ser recebida em um agachamento parcial. Continue elevando a barra até a posição acima da cabeça com os braços totalmente estendidos.",
+      "Retorne à posição ereta com o peso acima da cabeça."
+    ]
+  },
+  {
+    "external_id": "Power_Snatch_from_Blocks",
+    "name": "Power Snatch do Bloco",
+    "instructions": [
+      "Comece com a barra carregada sobre blocos ou suportes na altura desejada. Use uma pegada ampla. Os pés devem estar diretamente abaixo do quadril, com as pontas voltadas para fora conforme necessário. Abaixe o quadril, com o peito erguido e a cabeça voltada para frente. Os ombros devem estar levemente à frente da barra, com os cotovelos apontados para fora. Esta será a posição inicial.",
+      "Inicie o primeiro puxe empurrando com a parte frontal dos calcanhares, elevando a barra dos blocos.",
+      "Transite para o segundo puxe estendendo o quadril, os joelhos e os tornozelos, impulsionando a barra para cima o mais rápido possível. A barra deve estar próxima ao corpo. No pico da extensão, encolha os ombros e permita que os cotovelos se flexionem para os lados.",
+      "Ao mover os pés para a posição de recepção, puxe-se com força para baixo da barra enquanto a eleva acima da cabeça. Os pés devem se mover para levemente fora do quadril, virados para fora conforme necessário. Receba a barra acima de um agachamento completo com os braços totalmente estendidos acima da cabeça.",
+      "Mantendo a barra alinhada sobre a parte frontal dos calcanhares, com a cabeça e o peito erguidos, empurre com os calcanhares até chegar à posição ereta. Devolva cuidadosamente o peso aos blocos."
+    ]
+  },
+  {
+    "external_id": "Power_Stairs",
+    "name": "Escada de Potência (Power Stairs)",
+    "instructions": [
+      "Nas power stairs, os implementos são movidos escada acima. Para fins de treino, este exercício pode ser feito com um pneu ou caixa.",
+      "Segure o implemento com as duas mãos. Abra bem os pés, com a cabeça e o peito erguidos. Empurre o chão com os calcanhares, estendendo os joelhos e o quadril para elevar o peso do chão.",
+      "Ao inclinar o tronco para trás, tente balançar o peso para os degraus, que geralmente têm cerca de 40–45 cm de altura. Você pode usar as pernas para ajudar a empurrar o peso para o degrau.",
+      "Repita por 3–5 repetições e continue com um peso mais pesado, movendo-se o mais rápido possível."
+    ]
+  },
+  {
+    "external_id": "Preacher_Curl",
+    "name": "Rosca Scott com Barra W",
+    "instructions": [
+      "Para este exercício, você precisará de um banco Scott e uma Barra W. Segure a Barra W na pegada interna mais fechada (de preferência peça a alguém para passar a barra ou retire-a do suporte frontal do banco Scott). As palmas devem estar voltadas para frente e levemente inclinadas para dentro devido ao formato da barra.",
+      "Com a parte superior dos braços apoiada no suporte do banco Scott e o peito encostado nele, segure a Barra W na altura dos ombros. Esta é a posição inicial.",
+      "Inspirando, abaixe lentamente a barra até o braço estar estendido e o bíceps totalmente alongado.",
+      "Expirando, use os bíceps para realizar a rosca até os bíceps estarem totalmente contraídos e a barra na altura dos ombros. Contraia os bíceps com força e segure por um segundo.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Preacher_Hammer_Dumbbell_Curl",
+    "name": "Rosca Martelo no Banco Scott com Halter",
+    "instructions": [
+      "Apoie a parte superior dos dois braços no banco Scott segurando um halter em cada mão com as palmas voltadas uma para a outra (pegada neutra).",
+      "Inspirando, abaixe lentamente os halteres até o braço estar estendido e o bíceps totalmente alongado.",
+      "Expirando, use os bíceps para realizar a rosca até os bíceps estarem totalmente contraídos e os halteres na altura dos ombros.",
+      "Contraia os bíceps com força por um segundo na posição contraída e repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Press_Sit-Up",
+    "name": "Abdominal com Desenvolvimento",
+    "instructions": [
+      "Deite em um banco com uma barra apoiada no peito. Posicione as pernas presas na extensão do banco abdominal. Esta é a posição inicial.",
+      "Inspirando, contraia o abdômen e os glúteos. Simultaneamente, enrole o tronco como em um abdominal e empurre a barra para a posição acima da cabeça, expirando. Dica: use os braços para empurrar a barra enquanto mantém o foco nos músculos abdominais.",
+      "Abaixe o tronco de volta à posição inicial trazendo a barra de volta ao peito. Inspire durante a descida do corpo.",
+      "Repita pelo número de repetições recomendado."
+    ]
+  },
+  {
+    "external_id": "Prone_Manual_Hamstring",
+    "name": "Flexão de Isquiotibiais Manual (Decúbito Ventral)",
+    "instructions": [
+      "Este exercício requer um parceiro. Deite de bruços com as pernas estendidas. Seu assistente deve apoiar a mão no seu calcanhar.",
+      "Flexione o joelho para enrolar a perna para cima. Seu parceiro deve oferecer resistência, começando leve e aumentando a pressão conforme o movimento é concluído. Comunique-se com o parceiro para monitorar o nível de resistência adequado.",
+      "Pause no topo, retornando a perna à posição inicial enquanto seu parceiro oferece resistência na direção contrária."
+    ]
+  },
+  {
+    "external_id": "Prowler_Sprint",
+    "name": "Sprint com Trenó (Prowler)",
+    "instructions": [
+      "Posicione o trenó em uma superfície adequada, carregado com um peso compatível. O trenó deve oferecer resistência suficiente para exigir esforço, mas não tão pesado que o deixe significativamente mais lento.",
+      "Você pode usar as alças verticais ou as alças baixas neste exercício. Coloque as mãos nas alças com os braços estendidos, inclinando o corpo contra o implemento.",
+      "Com boa postura, empurre o chão com passos alternados e curtos. Mova-se o mais rápido possível por uma distância curta."
+    ]
+  },
+  {
+    "external_id": "Pull_Through",
+    "name": "Pull Through na Polia Baixa",
+    "instructions": [
+      "Fique em pé alguns passos à frente de uma polia baixa com uma corda ou handle acoplado. Fique de costas para a máquina, com as pernas afastadas e o cabo passando entre elas.",
+      "Inicie o movimento alcançando entre as pernas o máximo possível, com a dobradiça no quadril. Mantenha os joelhos levemente flexionados. Com os braços estendidos, estenda o quadril para ficar completamente ereto. Evite puxar com os ombros; todo o movimento deve originar-se no quadril."
+    ]
+  },
+  {
+    "external_id": "Pullups",
+    "name": "Barra Fixa",
+    "instructions": [
+      "Segure a barra fixa com as palmas voltadas para frente na pegada indicada. Sobre as pegadas: para pegada aberta, as mãos devem estar mais afastadas que a largura dos ombros; para pegada média, na largura dos ombros; para pegada fechada, mais próximas que a largura dos ombros.",
+      "Com os dois braços estendidos à frente segurando a barra na pegada escolhida, incline o tronco para trás cerca de 30 graus, criando uma curvatura na lombar e projetando o peito para fora. Esta é a posição inicial.",
+      "Puxe o tronco para cima até a barra tocar a parte superior do peito, retraindo os ombros e puxando os braços para baixo e para trás. Expire durante esta fase do movimento. Dica: concentre-se em comprimir os músculos das costas ao atingir a posição de contração máxima. O tronco superior deve permanecer estático no espaço; apenas os braços devem se mover. Os antebraços não devem fazer outro trabalho além de segurar a barra.",
+      "Após um segundo na posição contraída, inspire e abaixe lentamente o tronco à posição inicial com os braços totalmente estendidos e o latíssimo completamente alongado.",
+      "Repita o movimento pelo número de repetições indicado."
+    ]
+  }
+]

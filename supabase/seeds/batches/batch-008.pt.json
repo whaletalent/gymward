@@ -1,0 +1,410 @@
+[
+  {
+    "external_id": "Heaving_Snatch_Balance",
+    "name": "Arrancada com Equilíbrio (Heaving Snatch Balance)",
+    "instructions": [
+      "Este exercício auxilia no aprendizado da arrancada. Comece segurando uma carga leve sobre a parte posterior dos ombros. Os pés devem estar um pouco mais afastados que a largura do quadril, com os dedos levemente voltados para fora — a mesma posição de um agachamento.",
+      "Faça uma leve flexão dos joelhos e suba rapidamente para descarregar a barra por um instante. Impulsione o corpo para baixo, elevando a barra acima da cabeça enquanto desce até o agachamento completo.",
+      "Retorne à posição em pé."
+    ]
+  },
+  {
+    "external_id": "Heavy_Bag_Thrust",
+    "name": "Empurrão no Saco Pesado",
+    "instructions": [
+      "Utilize um saco de boxe pesado para este exercício. Fique em pé ao lado do saco, com os pés afastados e escalonados. Coloque a mão no saco na altura do peito. Essa é a posição inicial.",
+      "Gire o tronco na cintura e empurre o saco para frente com a máxima força possível. Execute o movimento de forma explosiva, afastando o saco do corpo.",
+      "Receba o saco no retorno revertendo o movimento."
+    ]
+  },
+  {
+    "external_id": "High_Cable_Curls",
+    "name": "Rosca na Polia Alta",
+    "instructions": [
+      "Fique de pé entre dois cabos altos e segure um handle em cada mão. Posicione os braços paralelos ao chão com as palmas voltadas para você. Essa é a posição inicial.",
+      "Faça a rosca trazendo os handles em direção às orelhas. Contraia o bíceps e expire durante o movimento. Os braços devem permanecer fixos — apenas os antebraços se movem. Segure por um segundo na posição de contração máxima.",
+      "Retorne lentamente os braços à posição inicial.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Hip_Circles_prone",
+    "name": "Círculos de Quadril (de Quatro)",
+    "instructions": [
+      "Posicione-se de quatro, apoiado nas mãos e joelhos. Mantendo boa postura, eleve um joelho dobrado do chão. Essa é a posição inicial.",
+      "Com o joelho flexionado, faça um arco rotacional com o fêmur, desenhando um círculo amplo com o joelho.",
+      "Execute o movimento lentamente pelo número de repetições desejado e repita do outro lado."
+    ]
+  },
+  {
+    "external_id": "Hip_Extension_with_Bands",
+    "name": "Extensão de Quadril com Elástico",
+    "instructions": [
+      "Prenda uma extremidade do elástico na parte inferior de um suporte e fixe a outra no tornozelo.",
+      "De frente para o ponto de fixação, segure o suporte para se estabilizar.",
+      "Mantendo a cabeça e o peito elevados, leve a perna resistida para trás o máximo possível, mantendo o joelho estendido.",
+      "Retorne a perna à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Hip_Flexion_with_Band",
+    "name": "Flexão de Quadril com Elástico",
+    "instructions": [
+      "Prenda uma extremidade do elástico na parte inferior de um suporte e fixe a outra no tornozelo.",
+      "Vire-se de costas para o ponto de fixação.",
+      "Mantendo a cabeça e o peito elevados, eleve o joelho até 90 graus e segure por um instante.",
+      "Retorne a perna à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Hip_Lift_with_Band",
+    "name": "Elevação de Quadril com Elástico",
+    "instructions": [
+      "Escolha um elástico adequado e deite-se no meio do rack, fixando o elástico em cada lado. Se o rack não tiver pinos, prenda o elástico com halteres pesados ou objetos similares; certifique-se de que não vão se mover.",
+      "Ajuste sua posição para que o elástico fique diretamente sobre o quadril. Dobre os joelhos e apoie os pés no chão. As mãos podem ficar no chão ou segurando o elástico no lugar.",
+      "Mantendo os ombros no chão, empurre pelos calcanhares para elevar o quadril, pressionando contra o elástico o mais alto possível.",
+      "Segure no topo do movimento e retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Hug_A_Ball",
+    "name": "Abraço na Bola",
+    "instructions": [
+      "Sente-se no chão.",
+      "Posicione uma bola de exercício entre as pernas e abaixe o quadril em direção ao chão.",
+      "Envolva a bola com os braços para apoiar o corpo. Ajuste as pernas de forma que os pés fiquem planos no chão e os joelhos alinhados com os tornozelos. Mantenha um bom apoio na bola para evitar que ela role e você caia para trás."
+    ]
+  },
+  {
+    "external_id": "Hug_Knees_To_Chest",
+    "name": "Abraço de Joelhos ao Peito",
+    "instructions": [
+      "Deite-se de costas e puxe ambos os joelhos em direção ao peito.",
+      "Passe os braços por baixo dos joelhos, não por cima (isso sobrecarregaria as articulações dos joelhos).",
+      "Puxe os joelhos lentamente em direção aos ombros. Esse movimento também alonga os glúteos."
+    ]
+  },
+  {
+    "external_id": "Hurdle_Hops",
+    "name": "Salto sobre Barreiras",
+    "instructions": [
+      "Monte uma fileira de barreiras ou pequenos obstáculos, deixando alguns passos de distância entre eles.",
+      "Fique de pé na frente da primeira barreira com os pés na largura dos ombros. Essa é a posição inicial.",
+      "Salte com os dois pés sobre a primeira barreira, balançando os dois braços durante o salto.",
+      "Absorva o impacto da aterrissagem dobrando os joelhos e já salte imediatamente para a próxima barreira. Continue até ultrapassar todas as barreiras."
+    ]
+  },
+  {
+    "external_id": "Hyperextensions_Back_Extensions",
+    "name": "Hiperextensão Lombar",
+    "instructions": [
+      "Deite-se de bruços no banco de hiperextensão, fixando os tornozelos sob os apoios.",
+      "Ajuste o apoio superior, se possível, para que a parte superior das coxas fique plana sobre o apoio largo, permitindo que você se curve na cintura sem restrição.",
+      "Com o corpo reto, cruze os braços à frente (preferível) ou atrás da cabeça. Essa é a posição inicial. Dica: você pode segurar um anilha para aumentar a resistência.",
+      "Curve o tronco lentamente para baixo o máximo possível, mantendo as costas retas. Inspire durante o movimento. Continue até sentir um bom alongamento nos isquiotibiais ou até não conseguir avançar sem arredondar as costas. Dica: nunca arredonde as costas neste exercício.",
+      "Suba o tronco lentamente de volta à posição inicial enquanto expira. Dica: evite arquear as costas além da linha reta e não faça movimentos bruscos com o tronco para proteger a coluna.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Hyperextensions_With_No_Hyperextension_Bench",
+    "name": "Hiperextensão Lombar sem Banco Específico",
+    "instructions": [
+      "Com alguém segurando seus pés, deslize até a borda de um banco plano até que o quadril fique fora do banco. Dica: todo o tronco deve ficar suspenso em direção ao chão. A amplitude será menor do que no banco de hiperextensão pela diferença de altura.",
+      "Com o corpo reto, cruze os braços à frente (preferível) ou atrás da cabeça. Essa é a posição inicial. Dica: você pode segurar um anilha para aumentar a resistência.",
+      "Curve o tronco lentamente para baixo o máximo possível, mantendo as costas retas. Inspire durante o movimento. Continue até quase tocar o chão ou sentir um bom alongamento nos isquiotibiais. Dica: nunca arredonde as costas.",
+      "Suba o tronco lentamente de volta à posição inicial enquanto expira. Dica: evite arquear as costas além da linha reta e não faça movimentos bruscos.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "IT_Band_and_Glute_Stretch",
+    "name": "Alongamento de Trato Iliotibial e Glúteo",
+    "instructions": [
+      "Passe uma faixa, corda ou elástico ao redor de um pé e cruze essa perna para o lado oposto, mantendo-a estendida enquanto está deitado. Essa é a posição inicial.",
+      "Mantenha o pé afastado do chão e puxe a faixa para criar tensão, dorsiflexionando os dedos. Segure por 10 a 20 segundos e repita do outro lado."
+    ]
+  },
+  {
+    "external_id": "Iliotibial_Tract-SMR",
+    "name": "Liberação Miofascial do Trato Iliotibial (Foam Roller)",
+    "instructions": [
+      "Deite-se de lado com a perna de baixo apoiada sobre o foam roller, entre o quadril e o joelho. A outra perna pode ser cruzada à frente.",
+      "Transfira o máximo de peso suportável para a perna de baixo; não é necessário manter contato com o chão. Relaxe a musculatura da perna sendo trabalhada.",
+      "Role a perna sobre o foam do quadril até o joelho, pausando por 10 a 30 segundos nos pontos de tensão. Repita com a perna oposta."
+    ]
+  },
+  {
+    "external_id": "Inchworm",
+    "name": "Lagarta (Inchworm)",
+    "instructions": [
+      "Fique em pé com os pés unidos. Mantendo as pernas estendidas, incline o tronco e apoie as mãos no chão diretamente à sua frente. Essa é a posição inicial.",
+      "Caminhe com as mãos lentamente para frente, alternando esquerda e direita. Flexione apenas no quadril, mantendo as pernas estendidas.",
+      "Continue até que o corpo esteja paralelo ao chão na posição de flexão.",
+      "Mantenha as mãos no lugar e dê pequenos passos com os pés em direção às mãos.",
+      "Continue caminhando com os pés até eles alcançarem as mãos, mantendo as pernas estendidas."
+    ]
+  },
+  {
+    "external_id": "Incline_Barbell_Triceps_Extension",
+    "name": "Extensão de Tríceps com Barra no Banco Inclinado",
+    "instructions": [
+      "Segure uma barra com pegada pronada (palmas para baixo) um pouco mais fechada que a largura dos ombros.",
+      "Deite-se em um banco inclinado a um ângulo entre 45 e 75 graus.",
+      "Leve a barra acima da cabeça com os braços estendidos e cotovelos fechados. Os braços devem estar alinhados com o tronco acima da cabeça. Essa é a posição inicial.",
+      "Baixe a barra em movimento semicircular atrás da cabeça até os antebraços tocarem os bíceps. Inspire durante o movimento. Dica: mantenha os braços estáticos e próximos à cabeça — apenas os antebraços se movem.",
+      "Retorne à posição inicial expirando e contraindo o tríceps. Segure a contração por um segundo.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Incline_Bench_Pull",
+    "name": "Remada no Banco Inclinado com Halter",
+    "instructions": [
+      "Pegue um halter em cada mão e deite-se de bruços em um banco inclinado a aproximadamente 30 graus.",
+      "Deixe os braços pendurados ao longo do corpo, totalmente estendidos apontando para o chão.",
+      "Gire os punhos até obter pegada pronada (palmas para baixo).",
+      "Agora abra os cotovelos para o lado. Essa é a posição inicial.",
+      "Ao expirar, puxe os halteres para cima como em um supino invertido — flexione os cotovelos e eleve os braços enquanto os antebraços ficam pendentes. Continue até os braços estarem na mesma altura das costas. Dica: os cotovelos saem para o lado e o tronco com os braços devem formar a letra \"T\" no topo. Segure a contração por um segundo.",
+      "Retorne lentamente à posição inicial inspirando.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Incline_Cable_Chest_Press",
+    "name": "Supino Inclinado na Polia",
+    "instructions": [
+      "Ajuste o peso adequado e sente-se segurando os handles. Os braços devem estar a aproximadamente 45 graus em relação ao tronco, cabeça e peito elevados e cotovelos dobrados a cerca de 90 graus. Essa é a posição inicial.",
+      "Estenda os cotovelos empurrando os handles para frente em linha reta. Mantenha as escápulas retraídas durante o movimento.",
+      "Após uma breve pausa na extensão total, retorne à posição inicial mantendo a tensão nos cabos."
+    ]
+  },
+  {
+    "external_id": "Incline_Cable_Flye",
+    "name": "Crucifixo Inclinado na Polia",
+    "instructions": [
+      "Para assumir a posição inicial, ajuste as polias na posição mais baixa possível (abaixo do tronco).",
+      "Posicione um banco inclinado a 45 graus entre as polias, selecione o peso em cada lado e segure um handle em cada mão.",
+      "Deite-se no banco inclinado e leve as mãos juntas acima do rosto com os braços estendidos. Essa é a posição inicial.",
+      "Com uma leve flexão dos cotovelos (para não sobrecarregar o tendão do bíceps), abra os braços em arco amplo para os lados até sentir o alongamento no peitoral. Inspire nessa fase. Dica: os braços permanecem estáticos — o movimento ocorre apenas na articulação do ombro.",
+      "Retorne os braços à posição inicial contraindo o peitoral e expirando. Segure a contração por um segundo. Dica: use o mesmo arco de movimento da descida.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
+    "name": "Supino Inclinado com Halteres (Pegada Neutra)",
+    "instructions": [
+      "Deite-se em um banco inclinado com um halter em cada mão apoiados sobre as coxas. As palmas devem estar voltadas uma para a outra.",
+      "Com a ajuda das coxas, suba os halteres um de cada vez até a largura dos ombros.",
+      "Na largura dos ombros, mantenha a pegada neutra (palmas voltadas uma para a outra). Afaste os cotovelos com os braços alinhados aos ombros (perpendiculares ao tronco) e dobre os cotovelos a 90 graus. Essa é a posição inicial.",
+      "Desça os halteres lentamente para os lados enquanto inspira. Mantenha o controle total a todo momento.",
+      "Expirando, empurre os halteres para cima com o peitoral. Trave os braços na contração, segure por um segundo e desça lentamente. Dica: a descida deve durar pelo menos o dobro do tempo da subida.",
+      "Repita pelo número de repetições indicado.",
+      "Ao terminar, apoie os halteres sobre as coxas e depois coloque-os no chão. Essa é a forma mais segura de soltar os halteres."
+    ]
+  },
+  {
+    "external_id": "Incline_Dumbbell_Curl",
+    "name": "Rosca com Halter no Banco Inclinado",
+    "instructions": [
+      "Sente-se em um banco inclinado com um halter em cada mão com os braços estendidos. Mantenha os cotovelos próximos ao tronco e gire as palmas até ficarem voltadas para frente. Essa é a posição inicial.",
+      "Mantendo os braços estáticos, faça a rosca elevando os halteres enquanto contrai o bíceps e expira. Apenas os antebraços se movem. Continue até a contração máxima, com os halteres na altura dos ombros. Segure por um segundo.",
+      "Desça os halteres lentamente à posição inicial enquanto inspira.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Incline_Dumbbell_Flyes",
+    "name": "Crucifixo com Halter no Banco Inclinado",
+    "instructions": [
+      "Segure um halter em cada mão e deite-se em um banco inclinado a no máximo 30 graus.",
+      "Estenda os braços acima do corpo com uma leve flexão nos cotovelos.",
+      "Gire os punhos de modo que as palmas estejam voltadas para você. Dica: os dedinhos devem estar próximos um do outro. Essa é a posição inicial.",
+      "Inspirando, abra os braços lentamente para o lado mantendo-os estendidos e girando os punhos até as palmas ficarem voltadas uma para a outra. Dica: ao final do movimento, os braços estarão ao longo do corpo com as palmas voltadas para o teto.",
+      "Expirando, suba os halteres de volta à posição inicial revertendo o movimento e girando as mãos para que os dedinhos fiquem próximos novamente. Dica: o movimento ocorre apenas nas articulações do ombro e do punho, sem movimento no cotovelo.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Incline_Dumbbell_Flyes_-_With_A_Twist",
+    "name": "Crucifixo com Halter no Banco Inclinado com Rotação",
+    "instructions": [
+      "Segure um halter em cada mão e deite-se em um banco inclinado a no máximo 30 graus.",
+      "Estenda os braços acima do corpo com uma leve flexão nos cotovelos.",
+      "Gire os punhos de modo que as palmas estejam voltadas para você. Dica: os dedinhos devem estar próximos um do outro. Essa é a posição inicial.",
+      "Inspirando, abra os braços lentamente para o lado mantendo-os estendidos e girando os punhos até as palmas ficarem voltadas uma para a outra. Dica: ao final do movimento, os braços estarão ao longo do corpo com as palmas voltadas para o teto.",
+      "Expirando, suba os halteres de volta à posição inicial revertendo o movimento e girando as mãos para que os dedinhos fiquem próximos novamente. Dica: o movimento ocorre apenas nas articulações do ombro e do punho, sem movimento no cotovelo.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Incline_Dumbbell_Press",
+    "name": "Supino Inclinado com Halteres",
+    "instructions": [
+      "Deite-se em um banco inclinado com um halter em cada mão apoiados sobre as coxas. As palmas devem estar voltadas uma para a outra.",
+      "Com a ajuda das coxas, suba os halteres um de cada vez até a largura dos ombros.",
+      "Na largura dos ombros, gire os punhos para que as palmas fiquem voltadas para frente. Essa é a posição inicial.",
+      "Mantenha o controle total dos halteres. Expire e empurre os halteres para cima com o peitoral.",
+      "Trave os braços no topo, segure por um segundo e desça o peso lentamente. Dica: a descida deve durar cerca do dobro do tempo da subida.",
+      "Repita pelo número de repetições indicado.",
+      "Ao terminar, apoie os halteres sobre as coxas e depois coloque-os no chão. Essa é a forma mais segura de soltar os halteres."
+    ]
+  },
+  {
+    "external_id": "Incline_Hammer_Curls",
+    "name": "Rosca Martelo no Banco Inclinado",
+    "instructions": [
+      "Sente-se em um banco inclinado com um halter em cada mão. Mantenha as costas bem apoiadas no banco e os pés unidos. Deixe os halteres pendurados ao longo do corpo com pegada neutra. Essa é a posição inicial.",
+      "Inicie o movimento flexionando os cotovelos, mantendo os braços estáticos.",
+      "Suba até a contração máxima, pause e retorne lentamente à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Incline_Inner_Biceps_Curl",
+    "name": "Rosca Bíceps Interno no Banco Inclinado",
+    "instructions": [
+      "Segure um halter em cada mão e deite-se em um banco inclinado.",
+      "Os halteres devem estar com os braços estendidos ao longo do corpo e as palmas voltadas para fora. Essa é a posição inicial.",
+      "Expirando, faça a rosca girando os halteres para cima e para fora, mantendo os antebraços alinhados com os deltoides laterais. Continue até os halteres chegarem à altura dos ombros, ao lado dos deltoides. Dica: o final do movimento deve se parecer com uma pose dupla de bíceps.",
+      "Após um segundo de contração no topo, inspire e desça os halteres lentamente pela mesma trajetória.",
+      "Repita pelo número de repetições indicado."
+    ]
+  },
+  {
+    "external_id": "Incline_Push-Up",
+    "name": "Flexão Inclinada",
+    "instructions": [
+      "Fique de frente para um banco ou plataforma elevada. Apoie as mãos na borda, um pouco mais abertas que a largura dos ombros.",
+      "Afaste os pés do banco com os braços e o corpo retos. Os braços devem ser perpendiculares ao corpo. Mantendo o corpo reto, desça o peito até a borda dobrando os braços.",
+      "Empurre o corpo para cima até os braços estarem estendidos. Repita."
+    ]
+  },
+  {
+    "external_id": "Incline_Push-Up_Close-Grip",
+    "name": "Flexão Inclinada com Pegada Fechada",
+    "instructions": [
+      "Fique de frente para a barra do Smith ou uma plataforma elevada em altura adequada.",
+      "Apoie as mãos próximas uma da outra na barra.",
+      "Afaste os pés da barra com os braços e o corpo retos. Essa é a posição inicial.",
+      "Mantendo o corpo reto, desça o peito até a barra dobrando os braços.",
+      "Retorne à posição inicial estendendo os cotovelos e empurrando o corpo para cima."
+    ]
+  },
+  {
+    "external_id": "Incline_Push-Up_Depth_Jump",
+    "name": "Flexão Inclinada com Salto (Depth Jump)",
+    "instructions": [
+      "Para este exercício, você precisará de uma caixa de aproximadamente 30 cm de altura e dois tapetes grossos ou degraus de aeróbica.",
+      "Posicione os degraus logo fora da linha dos ombros e coloque os pés em cima da caixa na posição de flexão inclinada, com as mãos por dentro dos degraus. Essa é a posição inicial.",
+      "Dobre os cotovelos para baixar o corpo, inverta rapidamente o movimento e empurre o corpo para cima saindo do chão. Ao sair do chão, leve as mãos para os degraus e dobre os cotovelos para absorver o impacto.",
+      "Repita o movimento para retornar à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Incline_Push-Up_Medium",
+    "name": "Flexão Inclinada (Pegada Média)",
+    "instructions": [
+      "Fique de frente para a barra do Smith ou uma plataforma elevada em altura adequada.",
+      "Apoie as mãos na barra na largura dos ombros.",
+      "Afaste os pés da barra com os braços e o corpo retos. Essa é a posição inicial.",
+      "Mantendo o corpo reto, desça o peito até a barra dobrando os braços.",
+      "Retorne à posição inicial estendendo os cotovelos e empurrando o corpo para cima."
+    ]
+  },
+  {
+    "external_id": "Incline_Push-Up_Reverse_Grip",
+    "name": "Flexão Inclinada com Pegada Supinada",
+    "instructions": [
+      "Fique de frente para a barra do Smith ou uma plataforma elevada em altura adequada.",
+      "Apoie as mãos na barra com as palmas voltadas para cima, na largura dos ombros.",
+      "Afaste os pés da barra com os braços e o corpo retos. Essa é a posição inicial.",
+      "Mantendo o corpo reto, desça o peito até a barra dobrando os braços.",
+      "Retorne à posição inicial estendendo os cotovelos e empurrando o corpo para cima."
+    ]
+  },
+  {
+    "external_id": "Incline_Push-Up_Wide",
+    "name": "Flexão Inclinada com Pegada Aberta",
+    "instructions": [
+      "Fique de frente para a barra do Smith ou uma plataforma elevada em altura adequada.",
+      "Apoie as mãos na barra mais abertas que a largura dos ombros.",
+      "Afaste os pés da barra com os braços e o corpo retos. Os braços devem ser perpendiculares ao corpo. Essa é a posição inicial.",
+      "Mantendo o corpo reto, desça o peito até a barra dobrando os braços.",
+      "Retorne à posição inicial estendendo os cotovelos e empurrando o corpo para cima."
+    ]
+  },
+  {
+    "external_id": "Intermediate_Groin_Stretch",
+    "name": "Alongamento de Virilha Intermediário",
+    "instructions": [
+      "Deite-se de costas com as pernas estendidas. Passe uma faixa, corda ou elástico ao redor de um pé e abra essa perna para o lado o máximo possível. Essa é a posição inicial.",
+      "Puxe suavemente a faixa para criar tensão na virilha e nos isquiotibiais. Segure por 10 a 20 segundos e repita do outro lado."
+    ]
+  },
+  {
+    "external_id": "Intermediate_Hip_Flexor_and_Quad_Stretch",
+    "name": "Alongamento Intermediário de Flexores de Quadril e Quadríceps",
+    "instructions": [
+      "Deite-se de bruços no chão, com uma corda, faixa ou elástico envolto em um dos pés.",
+      "Flexione o joelho e estenda o quadril da perna a ser alongada, usando as duas mãos para puxar a faixa. O joelho e o quadril devem sair do chão, criando tensão nos flexores do quadril e no quadríceps. Segure o alongamento por 10 a 20 segundos e repita na outra perna."
+    ]
+  },
+  {
+    "external_id": "Internal_Rotation_with_Band",
+    "name": "Rotação Interna com Elástico",
+    "instructions": [
+      "Prenda o elástico ao redor de um suporte na altura do cotovelo. Fique de lado com o lado direito voltado para o elástico, a alguns passos de distância.",
+      "Segure a extremidade do elástico com a mão direita e pressione o cotovelo firmemente contra o lado do corpo. Recomenda-se usar uma almofada ou rolo de espuma para manter o cotovelo fixo.",
+      "Com o braço posicionado, o cotovelo deve estar dobrado a 90 graus e a mão afastada do tronco. Essa é a posição inicial.",
+      "Execute o movimento girando o antebraço como em um movimento de forehand, mantendo o cotovelo no lugar.",
+      "Avance o máximo possível, pause e retorne à posição inicial."
+    ]
+  },
+  {
+    "external_id": "Inverted_Row",
+    "name": "Remada Invertida",
+    "instructions": [
+      "Posicione uma barra no rack na altura da cintura. Você também pode usar o Smith.",
+      "Segure a barra com pegada mais aberta que a largura dos ombros e posicione-se pendurado abaixo dela. O corpo deve estar reto com os calcanhares no chão e os braços totalmente estendidos. Essa é a posição inicial.",
+      "Flexione os cotovelos puxando o peito em direção à barra. Retraia as escápulas durante o movimento.",
+      "Pause no topo do movimento e retorne à posição inicial.",
+      "Repita pelo número de repetições desejado."
+    ]
+  },
+  {
+    "external_id": "Inverted_Row_with_Straps",
+    "name": "Remada Invertida com Alças",
+    "instructions": [
+      "Prenda uma corda ou alças de suspensão em um rack ou estrutura estável. Segure as extremidades e posicione-se deitado de costas, suspenso pelas alças. O corpo deve estar reto com os calcanhares no chão e os braços totalmente estendidos. Essa é a posição inicial.",
+      "Flexione os cotovelos puxando o peito em direção às mãos. Retraia as escápulas durante o movimento.",
+      "Pause no topo do movimento e retorne à posição inicial.",
+      "Repita pelo número de repetições desejado."
+    ]
+  },
+  {
+    "external_id": "Iron_Cross",
+    "name": "Cruz de Ferro (Iron Cross)",
+    "instructions": []
+  },
+  {
+    "external_id": "Iron_Crosses_stretch",
+    "name": "Cruz de Ferro — Alongamento",
+    "instructions": [
+      "Deite-se de bruços no chão com os braços estendidos para os lados e as palmas pressionadas contra o chão. Essa é a posição inicial.",
+      "Flexione um joelho e leve essa perna cruzando as costas do corpo, tentando tocar o chão próximo à mão oposta.",
+      "Retorne rapidamente a perna à posição inicial e repita com a outra perna. Continue alternando por 10 a 20 repetições."
+    ]
+  },
+  {
+    "external_id": "Isometric_Chest_Squeezes",
+    "name": "Contração Isométrica de Peitoral",
+    "instructions": [
+      "Sentado ou em pé, dobre os braços a 90 graus e una as palmas das mãos na frente do peito. Dica: as mãos devem estar abertas com as palmas unidas e os dedos apontando para frente (perpendiculares ao tronco).",
+      "Pressione as mãos uma contra a outra contraindo o peitoral. Comece com tensão leve e aumente gradualmente. Mantenha a respiração normal durante a contração.",
+      "Segure pelo número de segundos indicado.",
+      "Solte a tensão lentamente.",
+      "Descanse pelo tempo indicado e repita."
+    ]
+  }
+]
