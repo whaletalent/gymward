@@ -1,6 +1,7 @@
 // app/src/components/Toast.tsx
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, Text } from "react-native";
+import { Animated, StyleSheet } from "react-native";
+import { Text } from "./ui/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { theme } from "../theme";
 

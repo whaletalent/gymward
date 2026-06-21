@@ -1,6 +1,7 @@
 // app/src/components/LeaderboardRow.tsx
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, StyleSheet, TouchableOpacity } from "react-native";
+import { Text } from "./ui/Text";
 import { theme } from "../theme";
 import { LeaderboardEntry } from "../types";
 import { Avatar } from "./Avatar";

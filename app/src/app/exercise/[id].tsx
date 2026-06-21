@@ -2,13 +2,13 @@
 import React from "react";
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   ActivityIndicator,
   useWindowDimensions,
   TouchableOpacity,
 } from "react-native";
+import { Text } from "../../components/ui/Text";
 import { Stack, useLocalSearchParams, router } from "expo-router";
 import { theme } from "../../theme";
 import { useExercise } from "../../hooks/useExercises";

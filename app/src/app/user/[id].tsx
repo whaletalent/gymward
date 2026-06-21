@@ -1,6 +1,7 @@
 // app/src/app/user/[id].tsx
 import React from "react";
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from "react-native";
+import { View, StyleSheet, ScrollView, ActivityIndicator } from "react-native";
+import { Text } from "../../components/ui/Text";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { theme } from "../../theme";
 import { usePublicProfile, useFriends, useSendFriendRequest } from "../../hooks/useSocial";

@@ -1,6 +1,7 @@
 // app/src/components/Avatar.tsx
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Image, StyleSheet } from "react-native";
+import { Text } from "./ui/Text";
 import { theme } from "../theme";
 
 interface AvatarProps {

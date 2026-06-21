@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
+import { View, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
+import { Text } from "../../components/ui/Text";
 import { Link, router } from "expo-router";
 import { useAuthStore } from "../../stores/authStore";
 import { Button } from "../../components/ui/Button";

@@ -1,6 +1,7 @@
 // app/src/components/WorkoutSummary.tsx
 import React, { useEffect, useRef, useState } from "react";
-import { View, Text, StyleSheet, ScrollView, Animated } from "react-native";
+import { View, StyleSheet, ScrollView, Animated } from "react-native";
+import { Text } from "./ui/Text";
 import { theme } from "../theme";
 import { Button } from "./ui/Button";
 import { FinishSessionResult, UnlockedAchievement } from "../types";

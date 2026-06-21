@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Modal, Pressable, ActivityIndicator } from "react-native";
+import { View, StyleSheet, TouchableOpacity, Modal, Pressable, ActivityIndicator } from "react-native";
+import { Text } from "./ui/Text";
 import { theme } from "../theme";
 import { Achievement } from "../types";
 import { useAchievementsCatalog, useUnlockedAchievementIds } from "../hooks/useAchievements";

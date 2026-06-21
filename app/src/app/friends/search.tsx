@@ -1,6 +1,7 @@
 // app/src/app/friends/search.tsx
 import React, { useState } from "react";
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, Share } from "react-native";
+import { View, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, Share } from "react-native";
+import { Text } from "../../components/ui/Text";
 import { Stack, router } from "expo-router";
 import { theme } from "../../theme";
 import { Input } from "../../components/ui/Input";

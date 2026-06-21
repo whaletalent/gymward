@@ -1,6 +1,7 @@
 // app/src/app/add-friend.tsx
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
+import { View, StyleSheet, ActivityIndicator } from "react-native";
+import { Text } from "../components/ui/Text";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { theme } from "../theme";
 import { Button } from "../components/ui/Button";

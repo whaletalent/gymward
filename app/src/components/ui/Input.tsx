@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { TextInput, View, Text, StyleSheet, TextInputProps, TouchableOpacity } from "react-native";
+import { TextInput, View, StyleSheet, TextInputProps, TouchableOpacity } from "react-native";
+import { Text } from "./Text";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "../../theme";
 

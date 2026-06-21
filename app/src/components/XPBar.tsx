@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
+import { View, StyleSheet, ActivityIndicator } from "react-native";
+import { Text } from "./ui/Text";
 import { theme } from "../theme";
 import { useUserStats, useWeekProgress } from "../hooks/useUserStats";
 import { levelProgress } from "../utils/xp";

@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, TouchableOpacity, StyleSheet } from "react-native";
+import { Text } from "./ui/Text";
 import { theme } from "../theme";
 import { Workout } from "../types";
 import { useAssessment } from "../hooks/useAssessment";

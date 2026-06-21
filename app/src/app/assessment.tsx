@@ -2,13 +2,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
+import { Text } from "../components/ui/Text";
 import { Stack, router } from "expo-router";
 import { theme } from "../theme";
 import { useAssessment, useSaveAssessment } from "../hooks/useAssessment";
