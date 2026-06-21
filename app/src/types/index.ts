@@ -171,3 +171,22 @@ export interface LeaderboardResult {
   me: { rank: number; totalXp: number; level: number } | null;
   totalCount: number;
 }
+
+export type BiologicalSex = "masculino" | "feminino";
+export type ActivityLevel = "sedentario" | "leve" | "moderado" | "ativo" | "muito_ativo";
+export type Goal = "perder" | "manter" | "ganhar";
+export type TrainingExperience = "nao_treino" | "ate_6m" | "6_12m" | "1_2a" | "2a_mais";
+
+export interface Assessment {
+  weightKg: number | null;
+  heightCm: number | null;
+  birthDate: string | null; // ISO YYYY-MM-DD
+  biologicalSex: BiologicalSex | null;
+  activityLevel: ActivityLevel | null;
+  goal: Goal | null;
+  trainingExperience: TrainingExperience | null;
+  posturalConditions: string[];
+  completedAt: string | null;
+}
+
+export type SaveAssessmentInput = Omit<Assessment, "completedAt">;
