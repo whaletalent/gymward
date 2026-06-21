@@ -2,6 +2,8 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { theme } from "../theme";
 import { Workout } from "../types";
+import { useAssessment } from "../hooks/useAssessment";
+import { workoutKcal } from "../utils/metrics";
 
 interface WorkoutCardProps {
   workout: Workout;
@@ -12,11 +14,17 @@ interface WorkoutCardProps {
 const DAY_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 export function WorkoutCard({ workout, onPress, onStart }: WorkoutCardProps) {
+  const { data: assessment } = useAssessment();
+  const weight = assessment?.weightKg ?? null;
+  const kcal = weight != null ? Math.round(workoutKcal(workout.exercises, weight)) : null;
+
   return (
     <TouchableOpacity style={styles.card} onPress={() => onPress(workout)} activeOpacity={0.7}>
       <View style={styles.header}>
         <Text style={styles.name}>{workout.name}</Text>
-        <Text style={styles.count}>{workout.exercises.length} exercícios</Text>
+        <Text style={styles.count}>
+          {workout.exercises.length} exercícios{kcal != null ? ` · ≈ ${kcal} kcal` : ""}
+        </Text>
       </View>
 
       {workout.dayOfWeek.length > 0 && (

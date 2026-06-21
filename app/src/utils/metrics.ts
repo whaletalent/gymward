@@ -67,3 +67,15 @@ export function exerciseKcalPerRep(met: number, weightKg: number): number {
 export function exerciseKcalPerSet(kcalPerRep: number, reps: number = 12): number {
   return kcalPerRep * reps;
 }
+
+// Total estimado de um treino planejado: soma de kcal/rep × reps × séries por exercício
+// (equivale ao modelo MET por tempo ativo). Param estrutural p/ não acoplar ao tipo de domínio.
+export function workoutKcal(
+  exercises: { exercise: { category: string; equipment: string }; targetSets: number; targetReps: number }[],
+  weightKg: number,
+): number {
+  return exercises.reduce((sum, we) => {
+    const met = exerciseMet(we.exercise.category, we.exercise.equipment);
+    return sum + exerciseKcalPerRep(met, weightKg) * we.targetReps * we.targetSets;
+  }, 0);
+}
