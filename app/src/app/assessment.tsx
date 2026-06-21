@@ -1,5 +1,5 @@
 // app/src/app/assessment.tsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -100,9 +100,12 @@ export default function AssessmentScreen() {
   const [posture, setPosture] = useState<string[]>([]);
   const [error, setError] = useState("");
 
-  // Pré-preenche com os dados existentes uma vez carregados.
+  // Pré-preenche com os dados existentes uma vez carregados. O guard evita que um
+  // refetch em background sobrescreva edições não salvas (preenche só uma vez por montagem).
+  const prefilled = useRef(false);
   useEffect(() => {
-    if (!existing) return;
+    if (prefilled.current || !existing) return;
+    prefilled.current = true;
     if (existing.weightKg != null) setWeight(String(existing.weightKg));
     if (existing.heightCm != null) setHeight(String(existing.heightCm));
     setBirth(isoToBr(existing.birthDate));
