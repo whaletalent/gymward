@@ -7,10 +7,13 @@ import {
   ScrollView,
   ActivityIndicator,
   useWindowDimensions,
+  TouchableOpacity,
 } from "react-native";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, router } from "expo-router";
 import { theme } from "../../theme";
 import { useExercise } from "../../hooks/useExercises";
+import { useAssessment } from "../../hooks/useAssessment";
+import { exerciseMet, exerciseKcalPerRep, exerciseKcalPerSet } from "../../utils/metrics";
 import { AnimatedExerciseImage } from "../../components/AnimatedExerciseImage";
 
 const difficultyColor: Record<string, string> = {
@@ -28,6 +31,7 @@ const headerOptions = {
 export default function ExerciseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: exercise, isLoading } = useExercise(String(id));
+  const { data: assessment } = useAssessment();
   const { width } = useWindowDimensions();
 
   if (isLoading || !exercise) {
@@ -42,6 +46,14 @@ export default function ExerciseDetailScreen() {
   const instructionParas = exercise.instructions
     ? exercise.instructions.split("\n").map((s) => s.trim()).filter(Boolean)
     : [];
+
+  const weight = assessment?.weightKg ?? null;
+  let calories: { perRep: string; perSet: string } | null = null;
+  if (weight != null) {
+    const met = exerciseMet(exercise.category, exercise.equipment);
+    const perRep = exerciseKcalPerRep(met, weight);
+    calories = { perRep: perRep.toFixed(2), perSet: exerciseKcalPerSet(perRep).toFixed(0) };
+  }
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -95,6 +107,21 @@ export default function ExerciseDetailScreen() {
             ))}
           </View>
         ) : null}
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Gasto calórico (estimativa)</Text>
+          {calories ? (
+            <>
+              <Text style={styles.paragraph}>≈ {calories.perRep} kcal por repetição</Text>
+              <Text style={styles.paragraph}>≈ {calories.perSet} kcal por série (12 reps)</Text>
+              <Text style={styles.calNote}>Estimativa baseada no seu peso e no tipo de exercício.</Text>
+            </>
+          ) : (
+            <TouchableOpacity style={styles.calCta} onPress={() => router.push("/assessment")} activeOpacity={0.8}>
+              <Text style={styles.calCtaText}>Complete sua avaliação física para ver as calorias estimadas</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
     </ScrollView>
   );
@@ -145,4 +172,7 @@ const styles = StyleSheet.create({
   tipRow: { flexDirection: "row", marginBottom: theme.spacing.xs },
   bullet: { color: theme.colors.primary, fontSize: theme.fontSize.md, marginRight: theme.spacing.sm },
   tipText: { flex: 1, fontSize: theme.fontSize.md, color: theme.colors.textSecondary, lineHeight: 22 },
+  calNote: { fontSize: theme.fontSize.xs, color: theme.colors.textMuted, marginTop: theme.spacing.xs, fontStyle: "italic" },
+  calCta: { backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: theme.spacing.md, borderWidth: 1, borderColor: theme.colors.primary },
+  calCtaText: { fontSize: theme.fontSize.sm, color: theme.colors.primary, fontWeight: theme.fontWeight.semibold },
 });
