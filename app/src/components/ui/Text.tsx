@@ -25,5 +25,8 @@ function familyForWeight(weight?: string | number): string {
 export function Text({ style, ...props }: TextProps) {
   const flat = StyleSheet.flatten(style) || {};
   const fontFamily = flat.fontFamily ?? familyForWeight(flat.fontWeight);
-  return <RNText style={[{ fontFamily }, style]} {...props} />;
+  // Fontes customizadas codificam o peso no nome da família. Manter o fontWeight da style
+  // faz o Android tentar resolver um peso inexistente (ex.: Bebas 800) e cair pro sistema —
+  // por isso forçamos "normal" depois da style (que ainda fornece fontSize/cor).
+  return <RNText style={[style, { fontFamily, fontWeight: "normal" }]} {...props} />;
 }
