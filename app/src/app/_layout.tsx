@@ -7,11 +7,28 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useAuthStore } from "../stores/authStore";
 import { initNotifications, syncStreakReminder } from "../services/notifications";
 import { theme } from "../theme";
+import { useFonts, BebasNeue_400Regular } from "@expo-google-fonts/bebas-neue";
+import {
+  BarlowCondensed_400Regular,
+  BarlowCondensed_500Medium,
+  BarlowCondensed_600SemiBold,
+  BarlowCondensed_700Bold,
+  BarlowCondensed_800ExtraBold,
+} from "@expo-google-fonts/barlow-condensed";
 
 const queryClient = new QueryClient();
 
 export default function RootLayout() {
   const bootstrap = useAuthStore((s) => s.bootstrap);
+
+  const [fontsLoaded] = useFonts({
+    BebasNeue_400Regular,
+    BarlowCondensed_400Regular,
+    BarlowCondensed_500Medium,
+    BarlowCondensed_600SemiBold,
+    BarlowCondensed_700Bold,
+    BarlowCondensed_800ExtraBold,
+  });
 
   useEffect(() => {
     bootstrap();
@@ -26,6 +43,8 @@ export default function RootLayout() {
     return () => sub.remove();
   }, []);
 
+  if (!fontsLoaded) return null;
+
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
@@ -34,6 +53,7 @@ export default function RootLayout() {
           screenOptions={{
             headerShown: false,
             contentStyle: { backgroundColor: theme.colors.background },
+            headerTitleStyle: { fontFamily: theme.fonts.title },
           }}
         />
       </QueryClientProvider>

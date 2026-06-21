@@ -32,6 +32,14 @@ export const theme = {
     bold: "700" as const,
     extrabold: "800" as const,
   },
+  fonts: {
+    title: "BebasNeue_400Regular",
+    body: "BarlowCondensed_400Regular",
+    bodyMedium: "BarlowCondensed_500Medium",
+    bodySemiBold: "BarlowCondensed_600SemiBold",
+    bodyBold: "BarlowCondensed_700Bold",
+    bodyExtraBold: "BarlowCondensed_800ExtraBold",
+  },
 } as const;
 
 export type Theme = typeof theme;
