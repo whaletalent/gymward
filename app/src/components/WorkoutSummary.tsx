@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
   content: { padding: theme.spacing.xl, alignItems: "center" },
   emoji: { fontSize: 64, marginBottom: theme.spacing.md },
-  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.xs },
+  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.xs, fontFamily: theme.fonts.title },
   workoutName: { fontSize: theme.fontSize.lg, color: theme.colors.textSecondary, marginBottom: theme.spacing.xl, textAlign: "center" },
   stats: { flexDirection: "row", gap: theme.spacing.xl, marginBottom: theme.spacing.xl },
   stat: { alignItems: "center" },

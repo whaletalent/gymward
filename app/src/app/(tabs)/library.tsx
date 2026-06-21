@@ -61,7 +61,7 @@ export default function LibraryScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
-  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, paddingHorizontal: theme.spacing.lg, marginBottom: theme.spacing.md },
+  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, paddingHorizontal: theme.spacing.lg, marginBottom: theme.spacing.md, fontFamily: theme.fonts.title },
   search: {
     backgroundColor: theme.colors.surface,
     color: theme.colors.text,

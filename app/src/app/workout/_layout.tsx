@@ -6,7 +6,7 @@ export default function WorkoutLayout() {
     <Stack screenOptions={{
       headerStyle: { backgroundColor: theme.colors.background },
       headerTintColor: theme.colors.text,
-      headerTitleStyle: { fontWeight: "700" },
+      headerTitleStyle: { fontFamily: theme.fonts.title },
     }} />
   );
 }

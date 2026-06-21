@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
     color: theme.colors.textSecondary,
     textAlign: "center",
     marginBottom: theme.spacing.md,
+    fontFamily: theme.fonts.title,
   },
   grid: {
     flexDirection: "row",

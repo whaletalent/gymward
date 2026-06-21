@@ -158,6 +158,7 @@ const styles = StyleSheet.create({
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.text,
     marginRight: theme.spacing.sm,
+    fontFamily: theme.fonts.title,
   },
   badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: theme.borderRadius.sm },
   badgeText: { fontSize: theme.fontSize.xs, fontWeight: theme.fontWeight.bold, color: theme.colors.background },
@@ -176,6 +177,7 @@ const styles = StyleSheet.create({
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.text,
     marginBottom: theme.spacing.sm,
+    fontFamily: theme.fonts.title,
   },
   paragraph: {
     fontSize: theme.fontSize.md,

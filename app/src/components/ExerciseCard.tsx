@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   content: { flex: 1, marginLeft: theme.spacing.md },
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: theme.spacing.sm },
-  name: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text, flex: 1 },
+  name: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text, flex: 1, fontFamily: theme.fonts.title },
   badge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: theme.borderRadius.sm, marginLeft: theme.spacing.sm },
   badgeText: { fontSize: theme.fontSize.xs, fontWeight: theme.fontWeight.bold, color: theme.colors.background },
   tags: { flexDirection: "row", gap: theme.spacing.sm },

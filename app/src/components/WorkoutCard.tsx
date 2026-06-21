@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.surfaceLight,
   },
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: theme.spacing.sm },
-  name: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
+  name: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text, fontFamily: theme.fonts.title },
   count: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted },
   days: { flexDirection: "row", gap: theme.spacing.xs, marginBottom: theme.spacing.sm },
   day: { fontSize: theme.fontSize.xs, color: theme.colors.primary, backgroundColor: theme.colors.card, paddingHorizontal: 6, paddingVertical: 2, borderRadius: theme.borderRadius.sm },

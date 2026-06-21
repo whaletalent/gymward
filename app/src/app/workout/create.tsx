@@ -126,8 +126,8 @@ export default function CreateWorkoutScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
   content: { padding: theme.spacing.lg },
-  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.lg },
-  sectionTitle: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text, marginTop: theme.spacing.lg, marginBottom: theme.spacing.md },
+  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.lg, fontFamily: theme.fonts.title },
+  sectionTitle: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text, marginTop: theme.spacing.lg, marginBottom: theme.spacing.md, fontFamily: theme.fonts.title },
   selectedRow: {
     flexDirection: "row", alignItems: "center", justifyContent: "space-between",
     backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md,

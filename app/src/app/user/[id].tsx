@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
   center: { alignItems: "center", justifyContent: "center" },
   content: { padding: theme.spacing.lg, paddingBottom: theme.spacing.xxl },
-  name: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text },
+  name: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, fontFamily: theme.fonts.title },
   username: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.xs },
   addBtn: { marginVertical: theme.spacing.lg },
   achievements: { marginTop: theme.spacing.lg },
