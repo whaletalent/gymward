@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Text, StyleSheet, FlatList, TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
 import { theme } from "../../theme";
 import { MuscleGroup } from "../../types";
 import { useExercises } from "../../hooks/useExercises";
@@ -41,7 +42,9 @@ export default function LibraryScreen() {
             <BodyMap onSelectMuscle={handleSelectMuscle} selectedMuscle={selectedMuscle} />
           ) : null
         }
-        renderItem={({ item }) => <ExerciseCard exercise={item} onPress={() => {}} />}
+        renderItem={({ item }) => (
+          <ExerciseCard exercise={item} onPress={(ex) => router.push(`/exercise/${ex.id}`)} />
+        )}
         ListEmptyComponent={
           !isLoading ? (
             <Text style={styles.empty}>
