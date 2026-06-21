@@ -12,11 +12,29 @@ import { StatBlocks } from "../../components/StatBlocks";
 import { Avatar } from "../../components/Avatar";
 import { useUploadAvatar } from "../../hooks/useAvatar";
 import { isStreakReminderEnabled, setStreakReminderEnabled } from "../../services/notifications";
+import { useAssessment } from "../../hooks/useAssessment";
+import { AssessmentReminderCard } from "../../components/AssessmentReminderCard";
+import { age, bmi, bmiClass, bmr, tdee } from "../../utils/metrics";
 
 export default function ProfileScreen() {
   const { user, profile, logout } = useAuthStore();
   const { data: stats } = useUserStats();
   const uploadAvatar = useUploadAvatar();
+  const { data: assessment } = useAssessment();
+
+  let metrics: { imc: string; imcClass: string; tdee: number } | null = null;
+  if (
+    assessment &&
+    assessment.weightKg != null &&
+    assessment.heightCm != null &&
+    assessment.birthDate &&
+    assessment.biologicalSex &&
+    assessment.activityLevel
+  ) {
+    const imc = bmi(assessment.weightKg, assessment.heightCm);
+    const b = bmr(assessment.weightKg, assessment.heightCm, age(assessment.birthDate), assessment.biologicalSex);
+    metrics = { imc: imc.toFixed(1), imcClass: bmiClass(imc), tdee: Math.round(tdee(b, assessment.activityLevel)) };
+  }
 
   const [reminderEnabled, setReminderEnabled] = useState(false);
 
@@ -69,6 +87,29 @@ export default function ProfileScreen() {
           uniqueExercises={stats?.uniqueExercises ?? 0}
           totalPrEvents={stats?.totalPrEvents ?? 0}
         />
+
+        {metrics ? (
+          <View style={styles.assessmentSection}>
+            <View style={styles.assessmentHeader}>
+              <Text style={styles.assessmentTitle}>Avaliação física</Text>
+              <TouchableOpacity onPress={() => router.push("/assessment")}>
+                <Text style={styles.assessmentEdit}>Editar</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.metricsRow}>
+              <View style={styles.metricBox}>
+                <Text style={styles.metricValue}>{metrics.imc}</Text>
+                <Text style={styles.metricLabel}>IMC · {metrics.imcClass}</Text>
+              </View>
+              <View style={styles.metricBox}>
+                <Text style={styles.metricValue}>{metrics.tdee}</Text>
+                <Text style={styles.metricLabel}>kcal/dia (estimado)</Text>
+              </View>
+            </View>
+          </View>
+        ) : (
+          <AssessmentReminderCard />
+        )}
 
         <View style={styles.achievementsSection}>
           <AchievementGrid />
@@ -123,4 +164,12 @@ const styles = StyleSheet.create({
   reminderInfo: { flex: 1, marginRight: theme.spacing.md },
   reminderTitle: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
   reminderSub: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted, marginTop: 2 },
+  assessmentSection: { marginTop: theme.spacing.lg, marginBottom: theme.spacing.md },
+  assessmentHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: theme.spacing.sm },
+  assessmentTitle: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
+  assessmentEdit: { fontSize: theme.fontSize.sm, color: theme.colors.primary, fontWeight: theme.fontWeight.semibold },
+  metricsRow: { flexDirection: "row", gap: theme.spacing.md },
+  metricBox: { flex: 1, backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: theme.spacing.md, alignItems: "center" },
+  metricValue: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.bold, color: theme.colors.primary },
+  metricLabel: { fontSize: theme.fontSize.xs, color: theme.colors.textMuted, marginTop: 2, textAlign: "center" },
 });

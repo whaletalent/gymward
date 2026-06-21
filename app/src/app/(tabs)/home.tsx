@@ -7,6 +7,7 @@ import { useAuthStore } from "../../stores/authStore";
 import { useWorkouts } from "../../hooks/useWorkouts";
 import { WorkoutCard } from "../../components/WorkoutCard";
 import { XPBar } from "../../components/XPBar";
+import { AssessmentReminderCard } from "../../components/AssessmentReminderCard";
 
 export default function HomeScreen() {
   const profile = useAuthStore((s) => s.profile);
@@ -23,6 +24,8 @@ export default function HomeScreen() {
         </View>
 
         <XPBar />
+
+        <AssessmentReminderCard />
 
         <TouchableOpacity
           style={styles.startButton}
