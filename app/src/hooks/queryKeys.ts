@@ -7,6 +7,7 @@ export const queryKeys = {
   unlockedAchievements: ["unlockedAchievements"] as const,
   workouts: ["workouts"] as const,
   exercises: ["exercises"] as const,
+  assessment: ["assessment"] as const,
   // Social
   myUsername: ["myUsername"] as const,
   leaderboard: ["leaderboard"] as const,
