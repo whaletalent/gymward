@@ -11,7 +11,7 @@ import {
 import { Stack, useLocalSearchParams } from "expo-router";
 import { theme } from "../../theme";
 import { useExercise } from "../../hooks/useExercises";
-import { ExerciseImage } from "../../components/ExerciseImage";
+import { AnimatedExerciseImage } from "../../components/AnimatedExerciseImage";
 
 const difficultyColor: Record<string, string> = {
   Iniciante: theme.colors.secondary,
@@ -47,7 +47,7 @@ export default function ExerciseDetailScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Stack.Screen options={{ ...headerOptions, title: exercise.name }} />
 
-      <ExerciseImage
+      <AnimatedExerciseImage
         imageUrl={exercise.imageUrl}
         muscleGroup={exercise.muscleGroup}
         size={width}
