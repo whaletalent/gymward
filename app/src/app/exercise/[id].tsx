@@ -13,7 +13,7 @@ import { Stack, useLocalSearchParams, router } from "expo-router";
 import { theme } from "../../theme";
 import { useExercise } from "../../hooks/useExercises";
 import { useAssessment } from "../../hooks/useAssessment";
-import { exerciseMet, exerciseKcalPerRep, exerciseKcalPerSet } from "../../utils/metrics";
+import { exerciseMet, exerciseKcalPerMin, exerciseKcalPerRep, exerciseKcalPerSet } from "../../utils/metrics";
 import { AnimatedExerciseImage } from "../../components/AnimatedExerciseImage";
 
 const difficultyColor: Record<string, string> = {
@@ -48,11 +48,19 @@ export default function ExerciseDetailScreen() {
     : [];
 
   const weight = assessment?.weightKg ?? null;
-  let calories: { perRep: string; perSet: string } | null = null;
+  // Cardio é baseado em tempo → kcal por minuto; demais (força/alongamento) → kcal por rep/série.
+  let calories:
+    | { mode: "min"; perMin: string }
+    | { mode: "rep"; perRep: string; perSet: string }
+    | null = null;
   if (weight != null) {
     const met = exerciseMet(exercise.category, exercise.equipment);
-    const perRep = exerciseKcalPerRep(met, weight);
-    calories = { perRep: perRep.toFixed(2), perSet: exerciseKcalPerSet(perRep).toFixed(0) };
+    if (exercise.category === "Cardio") {
+      calories = { mode: "min", perMin: exerciseKcalPerMin(met, weight).toFixed(1) };
+    } else {
+      const perRep = exerciseKcalPerRep(met, weight);
+      calories = { mode: "rep", perRep: perRep.toFixed(2), perSet: exerciseKcalPerSet(perRep).toFixed(0) };
+    }
   }
 
   return (
@@ -112,8 +120,14 @@ export default function ExerciseDetailScreen() {
           <Text style={styles.sectionTitle}>Gasto calórico (estimativa)</Text>
           {calories ? (
             <>
-              <Text style={styles.paragraph}>≈ {calories.perRep} kcal por repetição</Text>
-              <Text style={styles.paragraph}>≈ {calories.perSet} kcal por série (12 reps)</Text>
+              {calories.mode === "min" ? (
+                <Text style={styles.paragraph}>≈ {calories.perMin} kcal por minuto</Text>
+              ) : (
+                <>
+                  <Text style={styles.paragraph}>≈ {calories.perRep} kcal por repetição</Text>
+                  <Text style={styles.paragraph}>≈ {calories.perSet} kcal por série (12 reps)</Text>
+                </>
+              )}
               <Text style={styles.calNote}>Estimativa baseada no seu peso e no tipo de exercício.</Text>
             </>
           ) : (

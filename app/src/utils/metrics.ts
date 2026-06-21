@@ -55,10 +55,13 @@ export function exerciseMet(category: string, equipment: string): number {
 }
 
 const SECONDS_PER_REP = 3;
-// kcal/rep = (MET × 3.5 × peso / 200) por minuto, convertido p/ a duração de 1 rep.
+// kcal por minuto de atividade (base do cálculo). Usado direto p/ Cardio (baseado em tempo).
+export function exerciseKcalPerMin(met: number, weightKg: number): number {
+  return (met * 3.5 * weightKg) / 200;
+}
+// kcal/rep = kcal/min convertido p/ a duração de 1 rep (~3s). Usado p/ exercícios de força.
 export function exerciseKcalPerRep(met: number, weightKg: number): number {
-  const kcalPerMin = (met * 3.5 * weightKg) / 200;
-  return kcalPerMin * (SECONDS_PER_REP / 60);
+  return exerciseKcalPerMin(met, weightKg) * (SECONDS_PER_REP / 60);
 }
 
 export function exerciseKcalPerSet(kcalPerRep: number, reps: number = 12): number {
