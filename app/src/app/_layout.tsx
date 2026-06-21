@@ -21,7 +21,7 @@ const queryClient = new QueryClient();
 export default function RootLayout() {
   const bootstrap = useAuthStore((s) => s.bootstrap);
 
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     BebasNeue_400Regular,
     BarlowCondensed_400Regular,
     BarlowCondensed_500Medium,
@@ -43,7 +43,8 @@ export default function RootLayout() {
     return () => sub.remove();
   }, []);
 
-  if (!fontsLoaded) return null;
+  // Segura a render até as fontes carregarem; se falhar, segue com a fonte do sistema (sem travar).
+  if (!fontsLoaded && !fontError) return null;
 
   return (
     <SafeAreaProvider>
