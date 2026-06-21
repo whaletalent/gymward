@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     padding: theme.spacing.xs,
   },
   icon: { fontSize: 28, marginBottom: 4 },
-  name: { fontSize: 9, color: theme.colors.textSecondary, textAlign: "center", fontWeight: theme.fontWeight.semibold },
+  name: { fontSize: 10, color: theme.colors.textSecondary, textAlign: "center", fontWeight: theme.fontWeight.semibold },
   modalBg: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.7)",

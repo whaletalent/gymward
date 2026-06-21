@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     position: "absolute", top: -2, right: -4, backgroundColor: theme.colors.accent,
     borderRadius: 9, minWidth: 18, height: 18, alignItems: "center", justifyContent: "center", paddingHorizontal: 4,
   },
-  badgeText: { color: theme.colors.text, fontSize: 10, fontWeight: theme.fontWeight.bold },
+  badgeText: { color: theme.colors.text, fontSize: 11, fontWeight: theme.fontWeight.bold },
   toggle: {
     flexDirection: "row", marginHorizontal: theme.spacing.lg, marginBottom: theme.spacing.md,
     backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: 4,
