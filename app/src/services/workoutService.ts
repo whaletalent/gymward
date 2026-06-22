@@ -34,6 +34,8 @@ interface WorkoutExerciseRow {
   target_sets: number;
   target_reps: number;
   rest_seconds: number;
+  target_weight: number | null;
+  duration_minutes: number | null;
   notes: string;
   superset_group: number | null;
   exercise: ExerciseRow;
@@ -43,6 +45,7 @@ interface WorkoutRow {
   id: string;
   name: string;
   day_of_week: number[];
+  position: number;
   created_at: string;
   workout_exercises: WorkoutExerciseRow[];
 }
@@ -66,6 +69,8 @@ function mapWorkoutExercise(r: WorkoutExerciseRow): WorkoutExercise {
     targetSets: r.target_sets,
     targetReps: r.target_reps,
     restSeconds: r.rest_seconds,
+    targetWeight: r.target_weight,
+    durationMinutes: r.duration_minutes,
     notes: r.notes,
     supersetGroup: r.superset_group,
   };
@@ -77,6 +82,7 @@ function mapWorkout(r: WorkoutRow): Workout {
     name: r.name,
     dayOfWeek: r.day_of_week,
     createdAt: r.created_at,
+    position: r.position,
     exercises: (r.workout_exercises || [])
       .sort((a, b) => a.order - b.order)
       .map(mapWorkoutExercise),
@@ -84,9 +90,10 @@ function mapWorkout(r: WorkoutRow): Workout {
 }
 
 const WORKOUT_SELECT = `
-  id, name, day_of_week, created_at,
+  id, name, day_of_week, position, created_at,
   workout_exercises (
     id, exercise_id, "order", target_sets, target_reps, rest_seconds, notes, superset_group,
+    target_weight, duration_minutes,
     exercise:exercises (
       id, name, muscle_group, secondary_muscles, equipment, category, difficulty,
       instructions, tips, image_url, is_custom
@@ -98,7 +105,7 @@ export async function fetchWorkouts(): Promise<Workout[]> {
   const { data, error } = await supabase
     .from("workouts")
     .select(WORKOUT_SELECT)
-    .order("created_at", { ascending: false });
+    .order("position", { ascending: true });
   if (error) throw error;
   return (data as unknown as WorkoutRow[]).map(mapWorkout);
 }
@@ -134,6 +141,43 @@ export async function createWorkout(input: CreateWorkoutInput): Promise<Workout>
 
 export async function deleteWorkout(id: string): Promise<void> {
   const { error } = await supabase.from("workouts").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export interface SaveWorkoutItem {
+  exerciseId: string;
+  order: number;
+  targetSets: number;
+  targetReps: number;
+  restSeconds: number;
+  targetWeight: number | null;
+  durationMinutes: number | null;
+}
+
+export async function saveWorkout(input: {
+  id: string | null;
+  name: string;
+  items: SaveWorkoutItem[];
+}): Promise<string> {
+  const { data, error } = await supabase.rpc("save_workout", {
+    p_workout_id: input.id,
+    p_name: input.name,
+    p_items: input.items.map((it) => ({
+      exercise_id: it.exerciseId,
+      order: it.order,
+      target_sets: it.targetSets,
+      target_reps: it.targetReps,
+      rest_seconds: it.restSeconds,
+      target_weight: it.targetWeight,
+      duration_minutes: it.durationMinutes,
+    })),
+  });
+  if (error) throw error;
+  return data as string;
+}
+
+export async function reorderWorkouts(ids: string[]): Promise<void> {
+  const { error } = await supabase.rpc("reorder_workouts", { p_ids: ids });
   if (error) throw error;
 }
 

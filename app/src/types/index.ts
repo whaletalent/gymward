@@ -26,6 +26,8 @@ export interface WorkoutExercise {
   targetSets: number;
   targetReps: number;
   restSeconds: number;
+  targetWeight: number | null;
+  durationMinutes: number | null;
   notes: string;
   supersetGroup: number | null;
 }
@@ -36,6 +38,7 @@ export interface Workout {
   dayOfWeek: number[];
   exercises: WorkoutExercise[];
   createdAt: string;
+  position: number;
 }
 
 export interface SessionSet {
