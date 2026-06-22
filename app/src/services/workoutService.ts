@@ -1,18 +1,6 @@
 import { supabase } from "./supabase";
 import { Workout, WorkoutSession, SessionSet, WorkoutExercise, Exercise, FinishSessionResult } from "../types";
 
-interface CreateWorkoutInput {
-  name: string;
-  dayOfWeek?: number[];
-  exercises: {
-    exerciseId: string;
-    order: number;
-    targetSets: number;
-    targetReps: number;
-    restSeconds: number;
-  }[];
-}
-
 interface ExerciseRow {
   id: string;
   name: string;
@@ -118,25 +106,6 @@ export async function fetchWorkout(id: string): Promise<Workout> {
     .single();
   if (error) throw error;
   return mapWorkout(data as unknown as WorkoutRow);
-}
-
-export async function createWorkout(input: CreateWorkoutInput): Promise<Workout> {
-  const { data: workoutId, error } = await supabase.rpc(
-    "create_workout_with_exercises",
-    {
-      p_name: input.name,
-      p_day_of_week: input.dayOfWeek ?? [],
-      p_exercises: input.exercises.map((e) => ({
-        exercise_id: e.exerciseId,
-        order: e.order,
-        target_sets: e.targetSets,
-        target_reps: e.targetReps,
-        rest_seconds: e.restSeconds,
-      })),
-    }
-  );
-  if (error) throw error;
-  return fetchWorkout(workoutId as string);
 }
 
 export async function deleteWorkout(id: string): Promise<void> {
