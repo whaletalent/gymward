@@ -87,6 +87,7 @@ export default function WorkoutEditorScreen() {
         data={draft.items}
         keyExtractor={(item) => item.key}
         onDragEnd={({ data }) => draft.setItems(data)}
+        containerStyle={styles.listContainer}
         contentContainerStyle={styles.list}
         ListHeaderComponent={
           <View>
@@ -212,6 +213,7 @@ function EditorRow({
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
   center: { alignItems: "center", justifyContent: "center" },
+  listContainer: { flex: 1 },
   list: { padding: theme.spacing.lg, paddingBottom: theme.spacing.xxl },
   label: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.semibold, color: theme.colors.text, marginBottom: theme.spacing.sm },
   input: {

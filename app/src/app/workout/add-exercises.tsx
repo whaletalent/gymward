@@ -71,6 +71,7 @@ export default function AddExercisesScreen() {
       <FlatList
         data={exercises || []}
         keyExtractor={(item) => item.id}
+        style={styles.listFlex}
         ListHeaderComponent={!search ? <BodyMap onSelectMuscle={handleSelectMuscle} selectedMuscle={selectedMuscle} /> : null}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => {
@@ -133,6 +134,7 @@ const styles = StyleSheet.create({
     padding: theme.spacing.md, marginHorizontal: theme.spacing.lg, marginTop: theme.spacing.md,
     borderRadius: theme.borderRadius.md, borderWidth: 1, borderColor: theme.colors.surfaceLight,
   },
+  listFlex: { flex: 1 },
   list: { paddingHorizontal: theme.spacing.lg, paddingTop: theme.spacing.md, paddingBottom: theme.spacing.lg },
   row: { flexDirection: "row", alignItems: "center", marginBottom: theme.spacing.sm },
   check: { paddingRight: theme.spacing.sm },
