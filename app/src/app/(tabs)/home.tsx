@@ -6,6 +6,7 @@ import { router } from "expo-router";
 import { theme } from "../../theme";
 import { useAuthStore } from "../../stores/authStore";
 import { useWorkouts } from "../../hooks/useWorkouts";
+import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 import { WorkoutCard } from "../../components/WorkoutCard";
 import { XPBar } from "../../components/XPBar";
 import { AssessmentReminderCard } from "../../components/AssessmentReminderCard";
@@ -13,6 +14,7 @@ import { AssessmentReminderCard } from "../../components/AssessmentReminderCard"
 export default function HomeScreen() {
   const profile = useAuthStore((s) => s.profile);
   const { data: workouts, isLoading } = useWorkouts();
+  const startNew = useWorkoutDraft((s) => s.startNew);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -31,7 +33,7 @@ export default function HomeScreen() {
         <TouchableOpacity
           style={styles.startButton}
           activeOpacity={0.8}
-          onPress={() => router.push("/workout/create")}
+          onPress={() => { startNew(); router.push("/workout/create"); }}
         >
           <Text style={styles.startButtonText}>+ NOVO TREINO</Text>
         </TouchableOpacity>
