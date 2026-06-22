@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { View, StyleSheet, TextInput, TouchableOpacity, Alert, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import DraggableFlatList, { RenderItemParams, ScaleDecorator } from "react-native-draggable-flatlist";
@@ -19,6 +19,7 @@ const headerOptions = {
 
 export default function WorkoutEditorScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
+  const insets = useSafeAreaInsets();
   const draft = useWorkoutDraft();
   const save = useSaveWorkout();
   const [loading, setLoading] = React.useState(false);
@@ -79,7 +80,7 @@ export default function WorkoutEditorScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={["bottom"]}>
+    <View style={styles.container}>
       <Stack.Screen options={{ ...headerOptions, title: draft.id ? "Editar treino" : "Novo treino" }} />
 
       <DraggableFlatList<EditorItem>
@@ -118,7 +119,7 @@ export default function WorkoutEditorScreen() {
         }
       />
 
-      <View style={styles.footer}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + theme.spacing.lg }]}>
         <TouchableOpacity
           style={[styles.saveBtn, save.isPending && styles.saveBtnDisabled]}
           onPress={onSave}
@@ -128,7 +129,7 @@ export default function WorkoutEditorScreen() {
           <Text style={styles.saveText}>{save.isPending ? "Salvando..." : "Salvar treino"}</Text>
         </TouchableOpacity>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 

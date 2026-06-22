@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, StyleSheet, FlatList, TextInput, TouchableOpacity } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "../../theme";
@@ -19,6 +19,7 @@ const headerOptions = {
 };
 
 export default function AddExercisesScreen() {
+  const insets = useSafeAreaInsets();
   const [selectedMuscle, setSelectedMuscle] = useState<MuscleGroup | null>(null);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<Record<string, Exercise>>({});
@@ -52,7 +53,7 @@ export default function AddExercisesScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={["bottom"]}>
+    <View style={styles.container}>
       <Stack.Screen options={headerOptions} />
 
       <View style={styles.countBar}>
@@ -109,7 +110,7 @@ export default function AddExercisesScreen() {
         ListEmptyComponent={<Text style={styles.empty}>{search ? "Nenhum exercício encontrado" : "Selecione um músculo acima"}</Text>}
       />
 
-      <View style={styles.footer}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + theme.spacing.lg }]}>
         <TouchableOpacity
           style={[styles.confirmBtn, pickedCount === 0 && styles.confirmBtnDisabled]}
           onPress={onConfirm}
@@ -119,7 +120,7 @@ export default function AddExercisesScreen() {
           <Text style={styles.confirmText}>Adicionar ({pickedCount})</Text>
         </TouchableOpacity>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
