@@ -8,6 +8,7 @@ export const queryKeys = {
   workouts: ["workouts"] as const,
   exercises: ["exercises"] as const,
   assessment: ["assessment"] as const,
+  lastSessionWorkout: ["lastSessionWorkout"] as const,
   // Social
   myUsername: ["myUsername"] as const,
   leaderboard: ["leaderboard"] as const,

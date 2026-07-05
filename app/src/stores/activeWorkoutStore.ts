@@ -112,6 +112,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
       targetWeight: setData.targetWeight,
       actualReps: setData.actualReps,
       actualWeight: setData.actualWeight,
+      actualDurationMin: null,
       completed: true,
       rpe: setData.rpe,
     });

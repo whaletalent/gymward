@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { fetchWorkouts, deleteWorkout, saveWorkout, reorderWorkouts } from "../services/workoutService";
+import { fetchWorkouts, deleteWorkout, saveWorkout, reorderWorkouts, fetchLastFinishedWorkoutId } from "../services/workoutService";
+import { getNextWorkout } from "../utils/nextWorkout";
 import { queryKeys } from "./queryKeys";
 
 export function useWorkouts() {
@@ -31,4 +32,17 @@ export function useReorderWorkouts() {
     mutationFn: reorderWorkouts,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.workouts }),
   });
+}
+
+export function useNextWorkout() {
+  const workoutsQuery = useWorkouts();
+  const lastQuery = useQuery({
+    queryKey: queryKeys.lastSessionWorkout,
+    queryFn: fetchLastFinishedWorkoutId,
+  });
+  // Rotação é conveniência: erro no histórico degrada para o primeiro treino.
+  return {
+    nextWorkout: getNextWorkout(workoutsQuery.data ?? [], lastQuery.data ?? null),
+    isLoading: workoutsQuery.isLoading || lastQuery.isLoading,
+  };
 }

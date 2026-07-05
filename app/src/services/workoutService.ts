@@ -188,6 +188,7 @@ export async function recordSet(
       target_weight: set.targetWeight,
       actual_reps: set.actualReps,
       actual_weight: set.actualWeight,
+      actual_duration_min: set.actualDurationMin,
       completed: set.completed,
       rpe: set.rpe,
     })
@@ -204,6 +205,7 @@ export async function recordSet(
     targetWeight: data.target_weight,
     actualReps: data.actual_reps,
     actualWeight: data.actual_weight,
+    actualDurationMin: data.actual_duration_min,
     completed: data.completed,
     rpe: data.rpe,
   };
@@ -254,4 +256,17 @@ export async function finishSession(sessionId: string): Promise<FinishSessionRes
     sessionVolumeKg: Number(r.session_volume_kg),
     durationSec: r.duration_sec,
   };
+}
+
+export async function fetchLastFinishedWorkoutId(): Promise<string | null> {
+  // RLS já restringe às sessões do usuário autenticado.
+  const { data, error } = await supabase
+    .from("workout_sessions")
+    .select("workout_id")
+    .not("finished_at", "is", null)
+    .order("finished_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.workout_id ?? null;
 }

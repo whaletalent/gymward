@@ -50,6 +50,7 @@ export interface SessionSet {
   targetWeight: number | null;
   actualReps: number | null;
   actualWeight: number | null;
+  actualDurationMin: number | null;
   completed: boolean;
   rpe: number | null;
 }
