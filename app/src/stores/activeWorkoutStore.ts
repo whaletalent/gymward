@@ -8,8 +8,10 @@ interface ActiveSet {
   type: "Normal" | "Aquecimento" | "Drop" | "Falha";
   targetReps: number;
   targetWeight: number;
+  targetDurationMin: number | null;
   actualReps: number | null;
   actualWeight: number | null;
+  actualDurationMin: number | null;
   completed: boolean;
   rpe: number | null;
 }
@@ -72,15 +74,35 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   initializeSets: (exercises) => {
     const sets: ActiveSet[] = [];
     for (const we of exercises) {
+      if (we.exercise.category === "Cardio") {
+        // Cardio = 1 "set" único de duração. O editor salva targetSets/Reps
+        // default (3x12) invisíveis na UI — a sessão os ignora.
+        sets.push({
+          exerciseId: we.exerciseId,
+          setNumber: 1,
+          type: "Normal",
+          targetReps: 0,
+          targetWeight: 0,
+          targetDurationMin: we.durationMinutes ?? 10,
+          actualReps: null,
+          actualWeight: null,
+          actualDurationMin: null,
+          completed: false,
+          rpe: null,
+        });
+        continue;
+      }
       for (let i = 1; i <= we.targetSets; i++) {
         sets.push({
           exerciseId: we.exerciseId,
           setNumber: i,
           type: "Normal",
           targetReps: we.targetReps,
-          targetWeight: 0,
+          targetWeight: we.targetWeight ?? 0,
+          targetDurationMin: null,
           actualReps: null,
           actualWeight: null,
+          actualDurationMin: null,
           completed: false,
           rpe: null,
         });
@@ -104,20 +126,36 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     );
     if (!setData || !state.sessionId) return;
 
+    const isCardio = setData.targetDurationMin != null;
+
+    // "✓ aceita o alvo": campos vazios (null) assumem os valores do plano.
+    // Peso sem alvo cai em 0 (peso-corporal) — volume 0 nunca gera PR
+    // (guarda volume > 0 em registerPotentialPR).
+    const actualReps = isCardio ? null : setData.actualReps ?? setData.targetReps;
+    const actualWeight = isCardio ? null : setData.actualWeight ?? setData.targetWeight;
+    const actualDurationMin = isCardio
+      ? setData.actualDurationMin ?? setData.targetDurationMin
+      : null;
+
     await recordSet(state.sessionId, {
       exerciseId,
       setNumber,
       type: setData.type,
-      targetReps: setData.targetReps,
-      targetWeight: setData.targetWeight,
-      actualReps: setData.actualReps,
-      actualWeight: setData.actualWeight,
-      actualDurationMin: null,
+      targetReps: isCardio ? null : setData.targetReps,
+      targetWeight: isCardio ? null : setData.targetWeight,
+      actualReps,
+      actualWeight,
+      actualDurationMin,
       completed: true,
       rpe: setData.rpe,
     });
 
-    get().updateSet(exerciseId, setNumber, { completed: true });
+    get().updateSet(exerciseId, setNumber, {
+      completed: true,
+      actualReps,
+      actualWeight,
+      actualDurationMin,
+    });
   },
 
   registerPotentialPR: (exerciseId, volume) => {
