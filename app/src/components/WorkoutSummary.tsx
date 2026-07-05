@@ -10,6 +10,7 @@ import { TIER_BORDER } from "../utils/tiers";
 interface WorkoutSummaryProps {
   workoutName: string;
   result: FinishSessionResult;
+  kcalEstimate: number | null;
   onDone: () => void;
 }
 
@@ -81,7 +82,7 @@ function AchievementCard({ ach }: { ach: UnlockedAchievement }) {
   );
 }
 
-export function WorkoutSummary({ workoutName, result, onDone }: WorkoutSummaryProps) {
+export function WorkoutSummary({ workoutName, result, kcalEstimate, onDone }: WorkoutSummaryProps) {
   const mins = Math.floor(result.durationSec / 60);
   const totalSets = result.xpBreakdown.sets / 10;
   const animatedXp = useCountUp(result.xpTotalGained);
@@ -121,6 +122,10 @@ export function WorkoutSummary({ workoutName, result, onDone }: WorkoutSummaryPr
           <Text style={styles.statLabel}>kg volume</Text>
         </View>
       </View>
+
+      {kcalEstimate != null && (
+        <Text style={styles.kcalLine}>🔥 ≈ {Math.round(kcalEstimate)} kcal · estimativa</Text>
+      )}
 
       <View style={styles.xpCard}>
         <Text style={styles.xpTotal}>+{animatedXp} XP</Text>
@@ -174,6 +179,7 @@ const styles = StyleSheet.create({
   stat: { alignItems: "center" },
   statValue: { fontSize: theme.fontSize.xxxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.primary },
   statLabel: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted, marginTop: theme.spacing.xs },
+  kcalLine: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginBottom: theme.spacing.lg },
 
   xpCard: {
     backgroundColor: theme.colors.surface,

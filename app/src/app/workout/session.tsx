@@ -15,6 +15,8 @@ import { Toast } from "../../components/Toast";
 import { FinishSessionResult } from "../../types";
 import { queryKeys } from "../../hooks/queryKeys";
 import { syncStreakReminder } from "../../services/notifications";
+import { useAssessment } from "../../hooks/useAssessment";
+import { sessionKcal } from "../../utils/metrics";
 
 export default function SessionScreen() {
   const { workoutId } = useLocalSearchParams<{ workoutId: string }>();
@@ -22,6 +24,7 @@ export default function SessionScreen() {
   const queryClient = useQueryClient();
   const [finished, setFinished] = useState<FinishSessionResult | null>(null);
   const [prMessage, setPrMessage] = useState<string | null>(null);
+  const { data: assessment } = useAssessment();
 
   useEffect(() => {
     if (!workoutId) return;
@@ -84,10 +87,30 @@ export default function SessionScreen() {
   };
 
   if (finished) {
+    const weight = assessment?.weightKg ?? null;
+    const kcalEstimate =
+      weight != null
+        ? sessionKcal(
+            store.sets
+              .filter((s) => s.completed)
+              .map((s) => {
+                const we = store.exercises.find((e) => e.exerciseId === s.exerciseId);
+                return {
+                  category: we?.exercise.category ?? "",
+                  equipment: we?.exercise.equipment ?? "",
+                  actualReps: s.actualReps,
+                  actualDurationMin: s.actualDurationMin,
+                };
+              }),
+            finished.durationSec,
+            weight,
+          )
+        : null;
     return (
       <WorkoutSummary
         workoutName={store.workoutName}
         result={finished}
+        kcalEstimate={kcalEstimate}
         onDone={handleDone}
       />
     );
