@@ -6,16 +6,17 @@ import { theme } from "../theme";
 interface SetRowProps {
   setNumber: number;
   targetReps: number;
+  targetWeight: number;
   actualReps: number | null;
   actualWeight: number | null;
   completed: boolean;
-  onChangeReps: (reps: number) => void;
-  onChangeWeight: (weight: number) => void;
+  onChangeReps: (reps: number | null) => void;
+  onChangeWeight: (weight: number | null) => void;
   onComplete: () => void;
 }
 
 export function SetRow({
-  setNumber, targetReps, actualReps, actualWeight, completed,
+  setNumber, targetReps, targetWeight, actualReps, actualWeight, completed,
   onChangeReps, onChangeWeight, onComplete,
 }: SetRowProps) {
   return (
@@ -27,8 +28,8 @@ export function SetRow({
       <TextInput
         style={[styles.input, completed && styles.inputCompleted]}
         value={actualWeight?.toString() || ""}
-        onChangeText={(t) => onChangeWeight(Number(t) || 0)}
-        placeholder="kg"
+        onChangeText={(t) => onChangeWeight(t ? Number(t) || 0 : null)}
+        placeholder={targetWeight > 0 ? targetWeight.toString() : "kg"}
         placeholderTextColor={theme.colors.textMuted}
         keyboardType="numeric"
         editable={!completed}
@@ -39,7 +40,7 @@ export function SetRow({
       <TextInput
         style={[styles.input, completed && styles.inputCompleted]}
         value={actualReps?.toString() || ""}
-        onChangeText={(t) => onChangeReps(Number(t) || 0)}
+        onChangeText={(t) => onChangeReps(t ? Number(t) || 0 : null)}
         placeholder={targetReps.toString()}
         placeholderTextColor={theme.colors.textMuted}
         keyboardType="numeric"

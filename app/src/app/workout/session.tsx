@@ -8,6 +8,7 @@ import { theme } from "../../theme";
 import { useActiveWorkoutStore } from "../../stores/activeWorkoutStore";
 import { fetchWorkout } from "../../services/workoutService";
 import { SetRow } from "../../components/SetRow";
+import { CardioRow } from "../../components/CardioRow";
 import { RestTimer } from "../../components/RestTimer";
 import { WorkoutSummary } from "../../components/WorkoutSummary";
 import { Toast } from "../../components/Toast";
@@ -34,25 +35,24 @@ export default function SessionScreen() {
   const exerciseSets = store.sets.filter(
     (s) => s.exerciseId === currentExercise?.exerciseId
   );
+  const isCardio = currentExercise?.exercise.category === "Cardio";
 
   const handleCompleteSet = async (exerciseId: string, setNumber: number) => {
-    const setData = store.sets.find(
-      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
-    );
-    if (!setData?.actualReps || !setData?.actualWeight) {
-      Alert.alert("Preencha", "Informe o peso e as repetições antes de completar.");
-      return;
-    }
-
     await store.completeSet(exerciseId, setNumber);
 
     const we = store.exercises.find((e) => e.exerciseId === exerciseId);
     if (we) store.startRest(we.restSeconds);
 
-    const vol = setData.actualWeight * setData.actualReps;
-    if (store.registerPotentialPR(exerciseId, vol)) {
-      const name = we?.exercise.name ?? "Exercício";
-      setPrMessage(`🎉 Novo recorde! ${name} — ${setData.actualWeight} kg × ${setData.actualReps}`);
+    // Lê o set DEPOIS do completeSet: os fallbacks "✓ aceita o alvo" já foram aplicados.
+    const done = useActiveWorkoutStore.getState().sets.find(
+      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
+    );
+    if (done?.actualWeight && done?.actualReps) {
+      const vol = done.actualWeight * done.actualReps;
+      if (store.registerPotentialPR(exerciseId, vol)) {
+        const name = we?.exercise.name ?? "Exercício";
+        setPrMessage(`🎉 Novo recorde! ${name} — ${done.actualWeight} kg × ${done.actualReps}`);
+      }
     }
   };
 
@@ -63,6 +63,7 @@ export default function SessionScreen() {
       queryClient.invalidateQueries({ queryKey: queryKeys.unlockedAchievements });
       queryClient.invalidateQueries({ queryKey: queryKeys.weekProgress });
       queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
+      queryClient.invalidateQueries({ queryKey: queryKeys.lastSessionWorkout });
       setFinished(result);
       syncStreakReminder();
     } catch (e) {
@@ -131,31 +132,52 @@ export default function SessionScreen() {
         <View style={styles.exerciseHeader}>
           <Text style={styles.exerciseName}>{currentExercise.exercise.name}</Text>
           <Text style={styles.exerciseMeta}>
-            {currentExercise.targetSets}x{currentExercise.targetReps} — {currentExercise.restSeconds}s descanso
+            {isCardio
+              ? `${currentExercise.durationMinutes ?? 10} min — ${currentExercise.restSeconds}s descanso`
+              : `${currentExercise.targetSets}x${currentExercise.targetReps}${
+                  currentExercise.targetWeight ? ` @ ${currentExercise.targetWeight} kg` : ""
+                } — ${currentExercise.restSeconds}s descanso`}
           </Text>
         </View>
 
-        <View style={styles.setsHeader}>
-          <Text style={styles.setsHeaderText}>Série</Text>
-          <Text style={styles.setsHeaderText}>Peso</Text>
-          <Text style={styles.setsHeaderText}></Text>
-          <Text style={styles.setsHeaderText}>Reps</Text>
-          <Text style={styles.setsHeaderText}></Text>
-        </View>
+        {isCardio ? (
+          exerciseSets[0] && (
+            <CardioRow
+              targetDurationMin={exerciseSets[0].targetDurationMin ?? 10}
+              actualDurationMin={exerciseSets[0].actualDurationMin}
+              completed={exerciseSets[0].completed}
+              onChangeDuration={(m) =>
+                store.updateSet(currentExercise.exerciseId, 1, { actualDurationMin: m })
+              }
+              onComplete={() => handleCompleteSet(currentExercise.exerciseId, 1)}
+            />
+          )
+        ) : (
+          <>
+            <View style={styles.setsHeader}>
+              <Text style={styles.setsHeaderText}>Série</Text>
+              <Text style={styles.setsHeaderText}>Peso</Text>
+              <Text style={styles.setsHeaderText}></Text>
+              <Text style={styles.setsHeaderText}>Reps</Text>
+              <Text style={styles.setsHeaderText}></Text>
+            </View>
 
-        {exerciseSets.map((s) => (
-          <SetRow
-            key={`${s.exerciseId}-${s.setNumber}`}
-            setNumber={s.setNumber}
-            targetReps={s.targetReps}
-            actualReps={s.actualReps}
-            actualWeight={s.actualWeight}
-            completed={s.completed}
-            onChangeWeight={(w) => store.updateSet(s.exerciseId, s.setNumber, { actualWeight: w })}
-            onChangeReps={(r) => store.updateSet(s.exerciseId, s.setNumber, { actualReps: r })}
-            onComplete={() => handleCompleteSet(s.exerciseId, s.setNumber)}
-          />
-        ))}
+            {exerciseSets.map((s) => (
+              <SetRow
+                key={`${s.exerciseId}-${s.setNumber}`}
+                setNumber={s.setNumber}
+                targetReps={s.targetReps}
+                targetWeight={s.targetWeight}
+                actualReps={s.actualReps}
+                actualWeight={s.actualWeight}
+                completed={s.completed}
+                onChangeWeight={(w) => store.updateSet(s.exerciseId, s.setNumber, { actualWeight: w })}
+                onChangeReps={(r) => store.updateSet(s.exerciseId, s.setNumber, { actualReps: r })}
+                onComplete={() => handleCompleteSet(s.exerciseId, s.setNumber)}
+              />
+            ))}
+          </>
+        )}
 
         <View style={styles.nav}>
           {store.currentExerciseIndex > 0 && (
