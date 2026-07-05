@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { theme } from "../../theme";
 import { useAuthStore } from "../../stores/authStore";
-import { useWorkouts } from "../../hooks/useWorkouts";
+import { useNextWorkout } from "../../hooks/useWorkouts";
 import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 import { WorkoutCard } from "../../components/WorkoutCard";
 import { XPBar } from "../../components/XPBar";
@@ -13,7 +13,7 @@ import { AssessmentReminderCard } from "../../components/AssessmentReminderCard"
 
 export default function HomeScreen() {
   const profile = useAuthStore((s) => s.profile);
-  const { data: workouts, isLoading } = useWorkouts();
+  const { nextWorkout, isLoading } = useNextWorkout();
   const startNew = useWorkoutDraft((s) => s.startNew);
 
   return (
@@ -30,33 +30,30 @@ export default function HomeScreen() {
 
         <AssessmentReminderCard />
 
-        <TouchableOpacity
-          style={styles.startButton}
-          activeOpacity={0.8}
-          onPress={() => { startNew(); router.push("/workout/create"); }}
-        >
-          <Text style={styles.startButtonText}>+ NOVO TREINO</Text>
-        </TouchableOpacity>
-
-        <Text style={styles.sectionTitle}>Seus Treinos</Text>
+        <Text style={styles.sectionTitle}>Próximo Treino</Text>
 
         {isLoading ? (
           <ActivityIndicator color={theme.colors.primary} size="large" />
-        ) : workouts?.length ? (
-          workouts.map((w) => (
+        ) : nextWorkout ? (
+          <>
             <WorkoutCard
-              key={w.id}
-              workout={w}
+              workout={nextWorkout}
               onPress={() => {}}
-              onStart={(workout) => router.push(`/workout/session?workoutId=${workout.id}`)}
+              onStart={(w) => router.push(`/workout/session?workoutId=${w.id}`)}
             />
-          ))
+            <TouchableOpacity onPress={() => router.push("/workouts")} activeOpacity={0.7}>
+              <Text style={styles.seeAll}>Ver todos os treinos →</Text>
+            </TouchableOpacity>
+          </>
         ) : (
-          <View style={styles.placeholder}>
-            <Text style={styles.placeholderText}>
-              Nenhum treino ainda. Toque no botão acima para criar!
-            </Text>
-          </View>
+          <TouchableOpacity
+            style={styles.emptyCta}
+            activeOpacity={0.8}
+            onPress={() => { startNew(); router.push("/workout/create"); }}
+          >
+            <Text style={styles.emptyCtaTitle}>Criar seu primeiro treino</Text>
+            <Text style={styles.emptyCtaText}>Monte seu plano e comece a ganhar XP.</Text>
+          </TouchableOpacity>
         )}
       </ScrollView>
     </SafeAreaView>
@@ -69,15 +66,16 @@ const styles = StyleSheet.create({
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: theme.spacing.lg },
   greeting: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, fontFamily: theme.fonts.title },
   subtitle: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.xs },
-  startButton: {
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: 18,
-    alignItems: "center",
-    marginBottom: theme.spacing.xl,
-  },
-  startButtonText: { color: theme.colors.text, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.extrabold, letterSpacing: 2 },
   sectionTitle: { fontSize: theme.fontSize.xl, fontWeight: theme.fontWeight.bold, color: theme.colors.text, marginBottom: theme.spacing.md, fontFamily: theme.fonts.title },
-  placeholder: { backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: theme.spacing.lg, alignItems: "center" },
-  placeholderText: { color: theme.colors.textMuted, fontSize: theme.fontSize.md, textAlign: "center" },
+  seeAll: {
+    color: theme.colors.primary, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold,
+    textAlign: "center", paddingVertical: theme.spacing.md,
+  },
+  emptyCta: {
+    backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.lg,
+    borderWidth: 2, borderColor: theme.colors.primary, borderStyle: "dashed",
+    padding: theme.spacing.xl, alignItems: "center",
+  },
+  emptyCtaTitle: { color: theme.colors.primary, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.extrabold },
+  emptyCtaText: { color: theme.colors.textMuted, fontSize: theme.fontSize.md, marginTop: theme.spacing.xs, textAlign: "center" },
 });
