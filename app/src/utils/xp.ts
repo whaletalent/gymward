@@ -1,24 +1,11 @@
-// Single source of truth for XP/level calculations on the client side.
-// Mirrors the Postgres compute_level function:
-//   XP_total to start level N = 100 * (N-1)^1.7
-//   Level(xp) = floor((xp/100)^(1/1.7)) + 1, min 1.
+// A fórmula de level vive SÓ no Postgres (compute_level / xp_for_level_start).
+// O servidor entrega LevelInfo (via user_stats computed fields e public_profiles);
+// aqui só convertemos isso em progresso da barra — sem matemática de level.
+import type { LevelInfo } from "../types";
 
-export function xpForLevelStart(level: number): number {
-  if (level <= 1) return 0;
-  return Math.floor(100 * Math.pow(level - 1, 1.7));
-}
-
-export function computeLevel(xp: number): number {
-  if (xp <= 0) return 1;
-  return Math.floor(Math.pow(xp / 100, 1 / 1.7)) + 1;
-}
-
-export function levelProgress(xp: number) {
-  const level = computeLevel(xp);
-  const xpThisLevel = xpForLevelStart(level);
-  const xpNextLevel = xpForLevelStart(level + 1);
-  const xpInLevel = xp - xpThisLevel;
-  const xpToNext = xpNextLevel - xpThisLevel;
+export function levelProgress(totalXp: number, info: LevelInfo) {
+  const xpInLevel = Math.max(0, totalXp - info.levelXpStart);
+  const xpToNext = info.levelXpNext - info.levelXpStart;
   const progress = xpToNext > 0 ? Math.min(1, xpInLevel / xpToNext) : 0;
-  return { level, xpInLevel, xpToNext, progress };
+  return { level: info.level, xpInLevel, xpToNext, progress };
 }

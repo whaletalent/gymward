@@ -4,9 +4,11 @@ import { View, StyleSheet } from "react-native";
 import { Text } from "./ui/Text";
 import { theme } from "../theme";
 import { levelProgress } from "../utils/xp";
+import type { LevelInfo } from "../types";
 
 interface StatBlocksProps {
   totalXp: number;
+  levelInfo: LevelInfo;
   currentStreakWeeks: number;
   longestStreakWeeks: number;
   totalWorkouts: number;
@@ -16,7 +18,7 @@ interface StatBlocksProps {
 }
 
 export function StatBlocks(props: StatBlocksProps) {
-  const { level, xpInLevel, xpToNext, progress } = levelProgress(props.totalXp);
+  const { level, xpInLevel, xpToNext, progress } = levelProgress(props.totalXp, props.levelInfo);
 
   return (
     <View>

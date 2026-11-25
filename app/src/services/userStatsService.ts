@@ -12,6 +12,10 @@ interface UserStatsRow {
   muscle_groups: string[];
   total_pr_events: number;
   last_workout_at: string | null;
+  // computed fields do PostgREST (ver migration level_info_server_side)
+  level: number;
+  level_xp_start: number;
+  level_xp_next: number;
 }
 
 interface AchievementRow {
@@ -30,6 +34,7 @@ function mapStats(r: UserStatsRow): UserStats {
   return {
     userId: r.user_id,
     totalXp: r.total_xp,
+    levelInfo: { level: r.level, levelXpStart: r.level_xp_start, levelXpNext: r.level_xp_next },
     currentStreakWeeks: r.current_streak_weeks,
     longestStreakWeeks: r.longest_streak_weeks,
     totalWorkouts: r.total_workouts,
@@ -61,7 +66,7 @@ export async function fetchUserStats(): Promise<UserStats> {
 
   const { data, error } = await supabase
     .from("user_stats")
-    .select("*")
+    .select("*, level, level_xp_start, level_xp_next")
     .eq("user_id", user.id)
     .single();
   if (error) throw error;

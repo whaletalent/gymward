@@ -17,7 +17,7 @@ export function XPBar() {
     );
   }
 
-  const { level, xpInLevel, xpToNext, progress } = levelProgress(stats.totalXp);
+  const { level, xpInLevel, xpToNext, progress } = levelProgress(stats.totalXp, stats.levelInfo);
 
   return (
     <View style={styles.container}>

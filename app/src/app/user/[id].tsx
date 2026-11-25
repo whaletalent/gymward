@@ -55,6 +55,7 @@ export default function UserProfileScreen() {
 
       <StatBlocks
         totalXp={profile.totalXp}
+        levelInfo={profile.levelInfo}
         currentStreakWeeks={profile.currentStreakWeeks}
         longestStreakWeeks={profile.longestStreakWeeks}
         totalWorkouts={profile.totalWorkouts}

@@ -1,6 +1,5 @@
 // app/src/services/socialService.ts
 import { supabase } from "./supabase";
-import { computeLevel } from "../utils/xp";
 import {
   PublicProfile, Friendship, FriendRequests, SearchResult,
   FriendshipStatus, LeaderboardResult, LeaderboardEntry,
@@ -19,6 +18,9 @@ interface PublicProfileRow {
   total_pr_events: number;
   last_workout_at: string | null;
   avatar_url: string | null;
+  level: number;
+  level_xp_start: number;
+  level_xp_next: number;
 }
 
 interface FriendshipRow {
@@ -30,7 +32,7 @@ interface FriendshipRow {
 }
 
 const PUBLIC_PROFILE_COLS =
-  "id, username, name, total_xp, current_streak_weeks, longest_streak_weeks, total_workouts, total_volume_kg, unique_exercises, total_pr_events, last_workout_at, avatar_url";
+  "id, username, name, total_xp, current_streak_weeks, longest_streak_weeks, total_workouts, total_volume_kg, unique_exercises, total_pr_events, last_workout_at, avatar_url, level, level_xp_start, level_xp_next";
 
 function mapPublicProfile(r: PublicProfileRow): PublicProfile {
   return {
@@ -38,6 +40,7 @@ function mapPublicProfile(r: PublicProfileRow): PublicProfile {
     username: r.username,
     name: r.name,
     totalXp: r.total_xp,
+    levelInfo: { level: r.level, levelXpStart: r.level_xp_start, levelXpNext: r.level_xp_next },
     currentStreakWeeks: r.current_streak_weeks,
     longestStreakWeeks: r.longest_streak_weeks,
     totalWorkouts: r.total_workouts,
@@ -182,7 +185,7 @@ export async function searchUsers(
 
   const { data, error } = await supabase
     .from("public_profiles")
-    .select("id, username, name, total_xp, avatar_url")
+    .select("id, username, name, total_xp, avatar_url, level")
     .or(`name.ilike.%${safe}%,username.ilike.%${safe}%`)
     .neq("id", me)
     .order("total_xp", { ascending: false })
@@ -196,13 +199,13 @@ export async function searchUsers(
     byOther.set(other, f);
   }
 
-  return (data as Pick<PublicProfileRow, "id" | "username" | "name" | "total_xp" | "avatar_url">[]).map(
+  return (data as Pick<PublicProfileRow, "id" | "username" | "name" | "total_xp" | "avatar_url" | "level">[]).map(
     (r) => ({
       id: r.id,
       username: r.username,
       name: r.name,
       totalXp: r.total_xp,
-      level: computeLevel(r.total_xp),
+      level: r.level,
       status: statusFor(byOther.get(r.id), me),
       avatarUrl: r.avatar_url,
     })

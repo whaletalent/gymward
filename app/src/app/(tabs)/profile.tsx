@@ -79,15 +79,18 @@ export default function ProfileScreen() {
         <Text style={styles.name}>{profile?.name}</Text>
         <Text style={styles.email}>{user?.email}</Text>
 
-        <StatBlocks
-          totalXp={stats?.totalXp ?? 0}
-          currentStreakWeeks={stats?.currentStreakWeeks ?? 0}
-          longestStreakWeeks={stats?.longestStreakWeeks ?? 0}
-          totalWorkouts={stats?.totalWorkouts ?? 0}
-          totalVolumeKg={Number(stats?.totalVolumeKg ?? 0)}
-          uniqueExercises={stats?.uniqueExercises ?? 0}
-          totalPrEvents={stats?.totalPrEvents ?? 0}
-        />
+        {stats && (
+          <StatBlocks
+            totalXp={stats.totalXp}
+            levelInfo={stats.levelInfo}
+            currentStreakWeeks={stats.currentStreakWeeks}
+            longestStreakWeeks={stats.longestStreakWeeks}
+            totalWorkouts={stats.totalWorkouts}
+            totalVolumeKg={stats.totalVolumeKg}
+            uniqueExercises={stats.uniqueExercises}
+            totalPrEvents={stats.totalPrEvents}
+          />
+        )}
 
         {metrics ? (
           <View style={styles.assessmentSection}>

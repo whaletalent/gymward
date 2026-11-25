@@ -69,9 +69,17 @@ export type MuscleGroup =
   | "Antebraço" | "Abdômen" | "Quadríceps" | "Posterior"
   | "Glúteos" | "Panturrilha";
 
+// Calculado no servidor (fonte única da fórmula de level no Postgres).
+export interface LevelInfo {
+  level: number;
+  levelXpStart: number; // XP total em que o level atual começa
+  levelXpNext: number;  // XP total em que o próximo level começa
+}
+
 export interface UserStats {
   userId: string;
   totalXp: number;
+  levelInfo: LevelInfo;
   currentStreakWeeks: number;
   longestStreakWeeks: number;
   totalWorkouts: number;
@@ -124,6 +132,7 @@ export interface PublicProfile {
   username: string | null;
   name: string;
   totalXp: number;
+  levelInfo: LevelInfo;
   currentStreakWeeks: number;
   longestStreakWeeks: number;
   totalWorkouts: number;
