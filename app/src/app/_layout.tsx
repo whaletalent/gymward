@@ -8,14 +8,19 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useAuthStore } from "../stores/authStore";
 import { initNotifications, syncStreakReminder } from "../services/notifications";
 import { theme } from "../theme";
-import { useFonts, BebasNeue_400Regular } from "@expo-google-fonts/bebas-neue";
+import { useFonts } from "expo-font";
 import {
-  BarlowCondensed_400Regular,
-  BarlowCondensed_500Medium,
-  BarlowCondensed_600SemiBold,
-  BarlowCondensed_700Bold,
-  BarlowCondensed_800ExtraBold,
-} from "@expo-google-fonts/barlow-condensed";
+  Oxanium_500Medium,
+  Oxanium_600SemiBold,
+  Oxanium_700Bold,
+  Oxanium_800ExtraBold,
+} from "@expo-google-fonts/oxanium";
+import {
+  Barlow_400Regular,
+  Barlow_500Medium,
+  Barlow_600SemiBold,
+  Barlow_700Bold,
+} from "@expo-google-fonts/barlow";
 
 const queryClient = new QueryClient();
 
@@ -23,12 +28,14 @@ export default function RootLayout() {
   const bootstrap = useAuthStore((s) => s.bootstrap);
 
   const [fontsLoaded, fontError] = useFonts({
-    BebasNeue_400Regular,
-    BarlowCondensed_400Regular,
-    BarlowCondensed_500Medium,
-    BarlowCondensed_600SemiBold,
-    BarlowCondensed_700Bold,
-    BarlowCondensed_800ExtraBold,
+    Oxanium_500Medium,
+    Oxanium_600SemiBold,
+    Oxanium_700Bold,
+    Oxanium_800ExtraBold,
+    Barlow_400Regular,
+    Barlow_500Medium,
+    Barlow_600SemiBold,
+    Barlow_700Bold,
   });
 
   useEffect(() => {
@@ -55,7 +62,7 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: theme.colors.background },
+            contentStyle: { backgroundColor: theme.colors.ground },
             headerTitleStyle: { fontFamily: theme.fonts.title },
           }}
         />
