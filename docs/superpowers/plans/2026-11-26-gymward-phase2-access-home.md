@@ -134,3 +134,17 @@ Everything in Phase 1's Global Constraints still applies (`docs/superpowers/plan
   - Delete the local `Chip` function in favour of `ui/Chip`. Keep `useAssessment` and all validation and error strings unchanged.
 - [ ] **Step 2:** Keyboard handling as in Task 2. `riseIn` on the first 4 blocks only.
 - [ ] **Step 3:** Run tsc and the export. Commit: `feat(assessment): Gymward assessment form`.
+
+---
+
+## Outcome (2026-11-26)
+
+Executed via subagent-driven development, commits `5f4e6ff`→`eb5cc1e` on master. tsc + Android export pass; **device QA owed by the user**. Artboards overrode plan text where they differed (Register header is a yellow AccentCard + back button; Assessment uses accent chips per group, goal tiles, rounded fields; SegmentedControl thumb is light #F4F6F4 app-wide).
+
+**Carry into Phase 3/4** (deferred minors):
+- A shared `FormScreen` wrapper to unify safe-area and keyboard handling (Login has no insets, Register top only, Username and Assessment add bottom inset above the iOS keyboard).
+- Username status is derived from `available === null && !checking`, which gives a one-frame "Não foi possível verificar" flash; use an explicit `checkFailed` state. There is also a pre-existing stale frame of the previous availability.
+- Home: "Ver todos" shows in empty and loading states; a brief "0/3" week flash; hero image radius.
+- Assessment: the fade overlaps the last ~16px of scroll; md chip selected weight is 700 vs the artboard's 600.
+- Small fidelity gaps: Login field 54 vs 52, Register subtitle #3A3A2A vs inkYellow.
+- Plus the Phase 1 deferred list, except the items Phase 2 resolved: tabular nums, hitSlop, tokens, dark-button haptic, eye toggle, AccentCard resize mode.
