@@ -86,6 +86,10 @@ export default function DevUi() {
           <TextField label="Normal" placeholder="Digite aqui" />
           <TextField label="Erro" placeholder="Digite aqui" error="Campo obrigatório" />
           <TextField label="Senha" placeholder="Senha" secureTextEntry />
+          <TextField label="Prefixo" placeholder="usuario" prefix="@" />
+          <TextField label="Status ok" placeholder="usuario" prefix="@" status={{ tone: "ok", text: "Disponível" }} />
+          <TextField label="Status erro" placeholder="usuario" prefix="@" status={{ tone: "error", text: "Indisponível" }} />
+          <TextField label="Status muted" placeholder="usuario" prefix="@" status={{ tone: "muted", text: "Verificando..." }} />
         </Section>
 
         <Section title="AccentCard">

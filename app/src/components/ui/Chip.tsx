@@ -18,10 +18,10 @@ export function Chip({ label, selected, tone = "neutral", onPress }: ChipProps) 
   const blue = tone === "blue";
   const bg = selected ? c.text : "rgba(244,246,244,0)";
   const border = selected ? c.text : blue ? c.blue : c.borderStrong;
-  const color = selected ? c.onAccent : blue ? "#B7BBFA" : c.chipText;
+  const color = selected ? c.onAccent : blue ? c.blueLabel : c.chipText;
 
   return (
-    <PressableScale haptic="select" onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!selected }}>
+    <PressableScale haptic="select" hitSlop={{ top: 5, bottom: 5, left: 4, right: 4 }} onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!selected }}>
       <Animated.View
         style={[
           styles.chip,

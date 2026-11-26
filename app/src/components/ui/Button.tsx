@@ -52,7 +52,7 @@ export function Button({
   return (
     <PressableScale
       variant="button"
-      haptic={v === "primary" ? "light" : "none"}
+      haptic={v === "primary" || v === "dark" ? "light" : "none"}
       onPress={onPress}
       disabled={disabled || loading}
       accessibilityRole="button"

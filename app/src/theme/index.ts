@@ -10,6 +10,8 @@ export const theme = {
     textSecondary: "#A7B0AA",
     textMuted: "#7C857F",
     chipText: "#C9D0CB",
+    checkOff: "#4A524C",
+    blueLabel: "#B7BBFA",
 
     green: "#7DF4A3",
     yellow: "#F5DC7D",

@@ -1,17 +1,21 @@
 import React, { useState } from "react";
-import { StyleSheet, TextInput, TextInputProps, TouchableOpacity, View } from "react-native";
+import { StyleProp, StyleSheet, TextInput, TextInputProps, View, ViewStyle } from "react-native";
 import Animated, { useReducedMotion } from "react-native-reanimated";
 import { Text } from "./Text";
 import { Icon } from "./Icon";
+import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
 import { COLOR_TRANSITION, OPACITY_TRANSITION } from "../../theme/motion";
 
 interface TextFieldProps extends TextInputProps {
   label?: string;
   error?: string;
+  containerStyle?: StyleProp<ViewStyle>;
+  prefix?: string;
+  status?: { tone: "ok" | "error" | "muted"; text: string };
 }
 
-export function TextField({ label, error, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
+export function TextField({ label, error, containerStyle, prefix, status, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
   const [hidden, setHidden] = useState(true);
   const [focused, setFocused] = useState(false);
   const reduced = useReducedMotion();
@@ -19,7 +23,7 @@ export function TextField({ label, error, secureTextEntry, onFocus, onBlur, ...p
   const borderColor = error ? theme.colors.coral : focused ? theme.colors.green : theme.colors.border;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
       <View style={styles.wrapper}>
         <Animated.View
@@ -27,10 +31,11 @@ export function TextField({ label, error, secureTextEntry, onFocus, onBlur, ...p
           style={[styles.ring, { opacity: focused && !error ? 1 : 0 }, reduced ? null : OPACITY_TRANSITION]}
         />
         <Animated.View style={[styles.field, { borderColor }, reduced ? null : COLOR_TRANSITION]}>
+          {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
           <TextInput
             placeholderTextColor={theme.colors.textMuted}
             {...props}
-            style={[styles.input, isPassword && styles.inputWithIcon, props.style]}
+            style={[styles.input, prefix ? styles.inputWithPrefix : null, isPassword && styles.inputWithIcon, props.style]}
             secureTextEntry={isPassword ? hidden : false}
             onFocus={(e) => {
               setFocused(true);
@@ -42,7 +47,7 @@ export function TextField({ label, error, secureTextEntry, onFocus, onBlur, ...p
             }}
           />
           {isPassword ? (
-            <TouchableOpacity
+            <PressableScale
               style={styles.eyeButton}
               onPress={() => setHidden((h) => !h)}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -50,14 +55,24 @@ export function TextField({ label, error, secureTextEntry, onFocus, onBlur, ...p
               accessibilityLabel={hidden ? "Mostrar senha" : "Ocultar senha"}
             >
               <Icon name={hidden ? "eye" : "eye-off"} size={22} color={theme.colors.textMuted} strokeWidth={1.8} />
-            </TouchableOpacity>
+            </PressableScale>
           ) : null}
         </Animated.View>
       </View>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? (
+        <Text style={styles.error}>{error}</Text>
+      ) : status ? (
+        <Text style={[styles.error, { color: statusColor[status.tone] }]}>{status.text}</Text>
+      ) : null}
     </View>
   );
 }
+
+const statusColor = {
+  ok: theme.colors.green,
+  error: theme.colors.coral,
+  muted: theme.colors.textSecondary,
+} as const;
 
 const styles = StyleSheet.create({
   container: { marginBottom: theme.spacing.md },
@@ -84,7 +99,14 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.pill,
     borderWidth: 1.5,
     backgroundColor: theme.colors.surface,
-    justifyContent: "center",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  prefix: {
+    marginLeft: 20,
+    color: theme.colors.textMuted,
+    fontFamily: theme.fonts.body,
+    fontSize: 16,
   },
   input: {
     flex: 1,
@@ -93,6 +115,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.fonts.body,
     fontSize: 16,
   },
+  inputWithPrefix: { paddingLeft: 2 },
   inputWithIcon: { paddingRight: 52 },
   eyeButton: { position: "absolute", right: 18, height: "100%", justifyContent: "center" },
   error: {

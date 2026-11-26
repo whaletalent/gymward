@@ -27,7 +27,7 @@ export function Checkbox({ checked, onChange, disabled }: CheckboxProps) {
     reduced ? { opacity: p.value } : { opacity: p.value, transform: [{ scale: s.value }] },
   );
 
-  const borderColor = checked ? c.green : disabled ? c.borderStrong : "#4A524C";
+  const borderColor = checked ? c.green : disabled ? c.borderStrong : c.checkOff;
 
   const box = (
     <Animated.View
@@ -58,6 +58,7 @@ export function Checkbox({ checked, onChange, disabled }: CheckboxProps) {
   return (
     <PressableScale
       haptic="select"
+      hitSlop={{ top: 9, bottom: 9, left: 9, right: 9 }}
       disabled={disabled}
       onPress={() => onChange(!checked)}
       accessibilityRole="checkbox"
