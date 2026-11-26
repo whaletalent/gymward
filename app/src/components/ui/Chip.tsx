@@ -10,14 +10,18 @@ interface ChipProps {
   label: string;
   selected?: boolean;
   tone?: "neutral" | "blue";
+  accent?: string;
+  size?: "sm" | "md";
   onPress?: () => void;
 }
 
-export function Chip({ label, selected, tone = "neutral", onPress }: ChipProps) {
+export function Chip({ label, selected, tone = "neutral", accent, size = "sm", onPress }: ChipProps) {
   const c = theme.colors;
+  const md = size === "md";
   const blue = tone === "blue";
-  const bg = selected ? c.text : "rgba(244,246,244,0)";
-  const border = selected ? c.text : blue ? c.blue : c.borderStrong;
+  const fill = accent ?? c.text;
+  const bg = selected ? fill : "rgba(244,246,244,0)";
+  const border = selected ? fill : blue ? c.blue : c.borderStrong;
   const color = selected ? c.onAccent : blue ? c.blueLabel : c.chipText;
 
   return (
@@ -28,11 +32,12 @@ export function Chip({ label, selected, tone = "neutral", onPress }: ChipProps) 
           {
             backgroundColor: bg,
             borderColor: border,
+            height: md ? 36 : 34,
           },
           COLOR_TRANSITION,
         ]}
       >
-        <Text style={{ color, fontSize: 13.5, fontWeight: selected ? "700" : "400" }}>{label}</Text>
+        <Text style={{ color, fontSize: md ? 14 : 13.5, fontWeight: selected ? "700" : md ? "600" : "400" }}>{label}</Text>
       </Animated.View>
     </PressableScale>
   );

@@ -12,13 +12,15 @@ interface TextFieldProps extends TextInputProps {
   error?: string;
   containerStyle?: StyleProp<ViewStyle>;
   prefix?: string;
+  shape?: "pill" | "rounded";
   status?: { tone: "ok" | "error" | "muted"; text: string };
 }
 
-export function TextField({ label, error, containerStyle, prefix, status, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
+export function TextField({ label, error, containerStyle, prefix, shape = "pill", status, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
   const [hidden, setHidden] = useState(true);
   const [focused, setFocused] = useState(false);
   const reduced = useReducedMotion();
+  const rounded = shape === "rounded";
   const isPassword = !!secureTextEntry;
   const borderColor = error ? theme.colors.coral : focused ? theme.colors.green : theme.colors.border;
 
@@ -28,9 +30,9 @@ export function TextField({ label, error, containerStyle, prefix, status, secure
       <View style={styles.wrapper}>
         <Animated.View
           pointerEvents="none"
-          style={[styles.ring, { opacity: focused && !error ? 1 : 0 }, reduced ? null : OPACITY_TRANSITION]}
+          style={[styles.ring, rounded ? styles.ringRounded : null, { opacity: focused && !error ? 1 : 0 }, reduced ? null : OPACITY_TRANSITION]}
         />
-        <Animated.View style={[styles.field, { borderColor }, reduced ? null : COLOR_TRANSITION]}>
+        <Animated.View style={[styles.field, rounded ? styles.fieldRounded : null, { borderColor }, reduced ? null : COLOR_TRANSITION]}>
           {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
           <TextInput
             placeholderTextColor={theme.colors.textMuted}
@@ -113,6 +115,8 @@ const styles = StyleSheet.create({
     fontFamily: theme.fonts.body,
     fontSize: 16,
   },
+  fieldRounded: { borderRadius: 16, borderWidth: 1 },
+  ringRounded: { borderRadius: 20 },
   inputWithPrefix: { paddingLeft: 2 },
   inputWithIcon: { paddingRight: 52 },
   eyeButton: { position: "absolute", right: 18, height: "100%", justifyContent: "center" },

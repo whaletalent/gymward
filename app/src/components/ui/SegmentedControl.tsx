@@ -11,7 +11,7 @@ interface SegmentedControlProps {
   onChange: (index: number) => void;
 }
 
-const PAD = 4;
+const PAD = 5;
 
 export function SegmentedControl({ options, value, onChange }: SegmentedControlProps) {
   const reduced = useReducedMotion();
@@ -35,7 +35,7 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
 
   return (
     <View style={styles.track} onLayout={onLayout} accessibilityRole="tablist">
-      {segW > 0 ? <Animated.View style={[styles.thumb, { width: segW }, thumbStyle]} /> : null}
+      {segW > 0 && value >= 0 ? <Animated.View style={[styles.thumb, { width: segW }, thumbStyle]} /> : null}
       {options.map((label, i) => {
         const active = i === value;
         return (
@@ -52,7 +52,7 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
             <Animated.Text
               style={[
                 styles.label,
-                { color: active ? theme.colors.onAccent : theme.colors.textSecondary },
+                { color: active ? theme.colors.onAccent : theme.colors.chipText },
                 reduced ? null : TEXT_COLOR_TRANSITION,
               ]}
               numberOfLines={1}
@@ -71,7 +71,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     padding: PAD,
     borderRadius: theme.radius.pill,
-    backgroundColor: theme.colors.elevated,
+    backgroundColor: theme.colors.surface,
+    overflow: "hidden",
   },
   thumb: {
     position: "absolute",
@@ -79,8 +80,8 @@ const styles = StyleSheet.create({
     bottom: PAD,
     left: PAD,
     borderRadius: theme.radius.pill,
-    backgroundColor: theme.colors.green,
+    backgroundColor: theme.colors.text,
   },
   segment: { flex: 1, height: 40, alignItems: "center", justifyContent: "center" },
-  label: { fontFamily: theme.fonts.display700, fontSize: 14 },
+  label: { fontFamily: theme.fonts.bodySemiBold, fontSize: 14 },
 });

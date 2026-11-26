@@ -180,7 +180,7 @@ export default function AssessmentScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.scroll,
-          { paddingTop: insets.top + 12, paddingBottom: FOOTER_FADE + FOOTER_BTN + footerBottom + 8 },
+          { paddingTop: insets.top + 12, paddingBottom: 24 },
         ]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -212,6 +212,7 @@ export default function AssessmentScreen() {
             onChangeText={setWeight}
             keyboardType="numeric"
             placeholder="ex.: 80"
+            shape="rounded"
             style={styles.numInput}
             containerStyle={styles.fieldCell}
           />
@@ -221,6 +222,7 @@ export default function AssessmentScreen() {
             onChangeText={setHeight}
             keyboardType="numeric"
             placeholder="ex.: 180"
+            shape="rounded"
             style={styles.numInput}
             containerStyle={styles.fieldCell}
           />
@@ -231,6 +233,7 @@ export default function AssessmentScreen() {
             keyboardType="numeric"
             placeholder="DD/MM/AAAA"
             maxLength={10}
+            shape="rounded"
             style={styles.dateInput}
             containerStyle={styles.fieldCell}
           />
@@ -249,17 +252,29 @@ export default function AssessmentScreen() {
           <SectionLabel>Nível de atividade</SectionLabel>
           <View style={styles.optsRow}>
             {ACTIVITY_OPTS.map((o) => (
-              <Chip key={o.key} label={o.label} selected={activity === o.key} onPress={() => setActivity(o.key)} />
+              <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={activity === o.key} onPress={() => setActivity(o.key)} />
             ))}
           </View>
         </View>
 
         <View style={styles.group}>
           <SectionLabel optional>Objetivo</SectionLabel>
-          <View style={styles.optsRow}>
-            {GOAL_OPTS.map((o) => (
-              <Chip key={o.key} label={o.label} selected={goal === o.key} onPress={() => setGoal(goal === o.key ? null : o.key)} />
-            ))}
+          <View style={styles.goalGrid}>
+            {GOAL_OPTS.map((o) => {
+              const on = goal === o.key;
+              return (
+                <PressableScale
+                  key={o.key}
+                  haptic="select"
+                  style={[styles.goalTile, on ? styles.goalTileOn : null]}
+                  onPress={() => setGoal(on ? null : o.key)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: on }}
+                >
+                  <Text style={[styles.goalText, on ? styles.goalTextOn : null]}>{o.label}</Text>
+                </PressableScale>
+              );
+            })}
           </View>
         </View>
 
@@ -267,7 +282,7 @@ export default function AssessmentScreen() {
           <SectionLabel optional>Experiência de treino</SectionLabel>
           <View style={styles.optsRow}>
             {EXP_OPTS.map((o) => (
-              <Chip key={o.key} label={o.label} selected={exp === o.key} onPress={() => setExp(exp === o.key ? null : o.key)} />
+              <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={exp === o.key} onPress={() => setExp(exp === o.key ? null : o.key)} />
             ))}
           </View>
         </View>
@@ -276,14 +291,16 @@ export default function AssessmentScreen() {
           <SectionLabel optional>Condições posturais</SectionLabel>
           <View style={styles.optsRow}>
             {POSTURE_OPTS.map((o) => (
-              <Chip key={o.key} label={o.label} selected={posture.includes(o.key)} onPress={() => togglePosture(o.key)} />
+              <Chip key={o.key} label={o.label} accent={theme.colors.coral} size="md" selected={posture.includes(o.key)} onPress={() => togglePosture(o.key)} />
             ))}
           </View>
         </View>
+
+        {error ? <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: footerBottom }]} pointerEvents="box-none">
-        <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+      <View style={[styles.footer, { paddingBottom: footerBottom }]}>
+        <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
           <Defs>
             <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
               <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
@@ -293,7 +310,6 @@ export default function AssessmentScreen() {
           </Defs>
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
         </Svg>
-        {error ? <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}
         <Button title="Salvar" size="lg" onPress={handleSave} loading={save.isPending} />
       </View>
     </KeyboardAvoidingView>
@@ -310,7 +326,6 @@ function SectionLabel({ children, optional }: { children: string; optional?: boo
 }
 
 const FOOTER_FADE = 40;
-const FOOTER_BTN = 58;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.ground },
@@ -344,13 +359,20 @@ const styles = StyleSheet.create({
   sectionLabel: { fontSize: 13, fontWeight: "600", color: theme.colors.chipText },
   optional: { color: theme.colors.textMuted, fontWeight: "500" },
   optsRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  footer: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingTop: FOOTER_FADE,
-    paddingHorizontal: 20,
+  footer: { paddingHorizontal: 20, paddingTop: 8, backgroundColor: theme.colors.ground },
+  fade: { position: "absolute", left: 0, right: 0, top: -FOOTER_FADE, height: FOOTER_FADE + 8 },
+  goalGrid: { flexDirection: "row", gap: 8 },
+  goalTile: {
+    flex: 1,
+    height: 64,
+    borderRadius: 20,
+    backgroundColor: theme.colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 6,
   },
-  error: { color: theme.colors.coral, fontSize: theme.fontSize.sm, marginBottom: 10, textAlign: "center" },
+  goalTileOn: { backgroundColor: theme.colors.yellow },
+  goalText: { fontSize: 14, fontWeight: "600", color: theme.colors.chipText, textAlign: "center" },
+  goalTextOn: { color: theme.colors.onAccent, fontWeight: "700" },
+  error: { color: theme.colors.coral, fontSize: theme.fontSize.sm, textAlign: "center" },
 });
