@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { LayoutChangeEvent, Pressable, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { Text } from "./Text";
@@ -19,9 +19,14 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
   const [segW, setSegW] = useState(0);
   const x = useSharedValue(0);
 
+  const prev = useRef({ value, segW });
+
   useEffect(() => {
     const to = value * segW;
-    x.value = reduced || segW === 0 ? to : withTiming(to, { duration: DUR.thumb, easing: EASE_OUT });
+    const valueChanged = prev.current.value !== value;
+    prev.current = { value, segW };
+    // jump on first layout / width change; animate only when the selection changed
+    x.value = reduced || segW === 0 || !valueChanged ? to : withTiming(to, { duration: DUR.thumb, easing: EASE_OUT });
   }, [value, segW, reduced, x]);
 
   const thumbStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
@@ -36,7 +41,7 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
         const active = i === value;
         return (
           <Pressable
-            key={label}
+            key={i}
             style={styles.segment}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}

@@ -9,5 +9,6 @@ const VISUALS: { color: string; ink: string; image: ImageSourcePropType }[] = [
 
 export function workoutVisual(index: number) {
   const n = VISUALS.length;
+  index = Number.isFinite(index) ? index : 0;
   return VISUALS[((Math.trunc(index) % n) + n) % n];
 }
