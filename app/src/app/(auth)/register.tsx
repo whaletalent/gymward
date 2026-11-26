@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { View, Image, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
+import { View, Image, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import Animated from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
 import { Link, router } from "expo-router";
 import { useAuthStore } from "../../stores/authStore";
 import { Button } from "../../components/ui/Button";
-import { Input } from "../../components/ui/Input";
+import { TextField } from "../../components/ui/TextField";
+import { AccentCard } from "../../components/ui/AccentCard";
+import { PressableScale } from "../../components/ui/PressableScale";
+import { Icon } from "../../components/ui/Icon";
+import { riseIn } from "../../components/ui/entering";
 import { isUsernameAvailable } from "../../hooks/useSocial";
 import { theme } from "../../theme";
 
@@ -19,6 +25,7 @@ export default function RegisterScreen() {
   const [loading, setLoading] = useState(false);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [checking, setChecking] = useState(false);
+  const insets = useSafeAreaInsets();
   const register = useAuthStore((s) => s.register);
 
   const normalizedUsername = username.trim().toLowerCase();
@@ -45,17 +52,17 @@ export default function RegisterScreen() {
     };
   }, [normalizedUsername, usernameFormatOk]);
 
-  const usernameHint = !username
-    ? "3-20 caracteres: letras minúsculas, números e _"
+  const usernameStatus: { tone: "ok" | "error" | "muted"; text: string } | undefined = !username
+    ? { tone: "muted", text: "3-20 caracteres: letras minúsculas, números e _" }
     : !usernameFormatOk
-    ? "Inválido: use 3-20 chars (a-z, 0-9, _)"
+    ? { tone: "muted", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
     : checking
-    ? "Verificando disponibilidade..."
+    ? { tone: "muted", text: "Verificando disponibilidade..." }
     : available === false
-    ? "Já está em uso"
+    ? { tone: "error", text: "Já está em uso" }
     : available === true
-    ? "Disponível ✓"
-    : "";
+    ? { tone: "ok", text: "Disponível ✓" }
+    : undefined;
 
   const handleRegister = async () => {
     setError("");
@@ -81,65 +88,118 @@ export default function RegisterScreen() {
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <View style={styles.header}>
-        <Image source={require("../../../assets/images/wordmark.png")} style={styles.logo} resizeMode="contain" accessibilityRole="image" accessibilityLabel="Gymward" />
-        <Text style={styles.subtitle}>Crie sua conta e comece a treinar</Text>
-      </View>
+      <ScrollView
+        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 12 }]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <Animated.View entering={riseIn(0)} style={styles.topRow}>
+          <PressableScale
+            style={styles.back}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(auth)/login"))}
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
+          >
+            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          </PressableScale>
+          <Image
+            source={require("../../../assets/images/icon-w.png")}
+            style={styles.logo}
+            resizeMode="contain"
+            accessibilityRole="image"
+            accessibilityLabel="Gymward"
+          />
+        </Animated.View>
 
-      <View style={styles.form}>
-        <Input label="Nome" placeholder="Seu nome" value={name} onChangeText={setName} />
-        <View>
-          <Input
+        <Animated.View entering={riseIn(1)}>
+          <AccentCard
+            color={theme.colors.yellow}
+            radius={theme.radius.card}
+            image={require("../../../assets/images/register.webp")}
+            imageStyle={styles.heroImage}
+            style={styles.hero}
+          >
+            <View style={styles.heroText}>
+              <Text variant="display" style={styles.title}>Criar conta</Text>
+              <Text style={styles.subtitle}>Crie sua conta e comece a treinar</Text>
+            </View>
+          </AccentCard>
+        </Animated.View>
+
+        <Animated.View entering={riseIn(2)}>
+          <TextField label="Nome" placeholder="Seu nome" value={name} onChangeText={setName} containerStyle={styles.field} />
+          <TextField
             label="Username"
             placeholder="ex: joao_silva"
             value={username}
             onChangeText={setUsername}
             autoCapitalize="none"
             autoCorrect={false}
+            prefix="@"
+            status={usernameStatus}
+            containerStyle={styles.field}
           />
-          <Text style={styles.hint}>{usernameHint}</Text>
-        </View>
-        <Input
-          label="Email"
-          placeholder="seu@email.com"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-        <Input
-          label="Senha"
-          placeholder="••••••••"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-        />
-        {error ? <Text style={styles.error}>{error}</Text> : null}
+          <TextField
+            label="Email"
+            placeholder="seu@email.com"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            containerStyle={styles.field}
+          />
+          <TextField
+            label="Senha"
+            placeholder="••••••••"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            containerStyle={styles.field}
+          />
+          {error ? <Text style={styles.error}>{error}</Text> : null}
+        </Animated.View>
 
-        <Button
-          title="Criar Conta"
-          onPress={handleRegister}
-          loading={loading}
-          disabled={!usernameFormatOk || available === false || checking}
-        />
-
-        <Link href="/(auth)/login" style={styles.link}>
-          <Text style={styles.linkText}>Já tem conta? <Text style={styles.linkHighlight}>Entrar</Text></Text>
-        </Link>
-      </View>
+        <Animated.View entering={riseIn(3)} style={styles.actions}>
+          <Button
+            title="Criar conta"
+            onPress={handleRegister}
+            loading={loading}
+            disabled={!usernameFormatOk || available === false || checking}
+            size="lg"
+          />
+          <Link href="/(auth)/login" style={styles.link}>
+            <Text style={styles.linkText}>
+              Já tem conta? <Text style={styles.linkHighlight}>Entrar</Text>
+            </Text>
+          </Link>
+        </Animated.View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", padding: theme.spacing.lg, backgroundColor: theme.colors.background },
-  header: { alignItems: "center", marginBottom: theme.spacing.xxl },
-  logo: { width: 200, aspectRatio: 1200 / 188 },
-  subtitle: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.sm },
-  form: { gap: theme.spacing.sm },
-  hint: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, marginTop: -theme.spacing.sm, marginBottom: theme.spacing.sm },
+  container: { flex: 1, backgroundColor: theme.colors.background },
+  scroll: { flexGrow: 1, paddingHorizontal: 24, paddingBottom: theme.spacing.xl, gap: 22 },
+  topRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  back: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: theme.colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logo: { width: 42, aspectRatio: 512 / 300 },
+  hero: { height: 150, padding: 22, justifyContent: "center" },
+  heroImage: { right: -24, top: 0, width: 180, height: 190, bottom: undefined },
+  heroText: { maxWidth: 170, gap: 6 },
+  title: { fontSize: 26, lineHeight: 27, color: theme.colors.onAccent, fontWeight: theme.fontWeight.bold },
+  subtitle: { fontSize: 15, lineHeight: 20, color: theme.colors.inkYellow },
+  field: { marginBottom: 12 },
   error: { color: theme.colors.danger, fontSize: theme.fontSize.sm, textAlign: "center" },
-  link: { alignSelf: "center", marginTop: theme.spacing.lg },
-  linkText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.md },
-  linkHighlight: { color: theme.colors.primary, fontWeight: theme.fontWeight.bold },
+  actions: { gap: 22 },
+  link: { alignSelf: "center" },
+  linkText: { color: theme.colors.textSecondary, fontSize: 15 },
+  linkHighlight: { color: theme.colors.green, fontWeight: theme.fontWeight.bold },
 });

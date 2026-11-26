@@ -62,7 +62,7 @@ export function TextField({ label, error, containerStyle, prefix, status, secure
       {error ? (
         <Text style={styles.error}>{error}</Text>
       ) : status ? (
-        <Text style={[styles.error, { color: statusColor[status.tone] }]}>{status.text}</Text>
+        <Text accessibilityLiveRegion="polite" style={[styles.error, { color: statusColor[status.tone] }]}>{status.text}</Text>
       ) : null}
     </View>
   );
