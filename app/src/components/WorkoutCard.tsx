@@ -1,76 +1,117 @@
-import React from "react";
-import { View, TouchableOpacity, StyleSheet } from "react-native";
+import React, { useEffect } from "react";
+import { StyleSheet, View } from "react-native";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
 import { Text } from "./ui/Text";
+import { AccentCard } from "./ui/AccentCard";
+import { Button } from "./ui/Button";
+import { Icon } from "./ui/Icon";
+import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
 import { Workout } from "../types";
 import { useAssessment } from "../hooks/useAssessment";
 import { workoutKcal } from "../utils/metrics";
+import { workoutVisual } from "../utils/workoutVisual";
+import { tapLight } from "../utils/haptics";
 
 interface WorkoutCardProps {
   workout: Workout;
+  index: number;
+  drag?: () => void;
+  isActive?: boolean;
   onPress: (workout: Workout) => void;
   onStart: (workout: Workout) => void;
 }
 
-const DAY_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+// Soltar: mola de release (gestures skill) — segue o dedo 1:1 enquanto ativo, mola ao soltar.
+const RELEASE_SPRING = { duration: 400, dampingRatio: 0.8 };
 
-export function WorkoutCard({ workout, onPress, onStart }: WorkoutCardProps) {
+export function WorkoutCard({ workout, index, drag, isActive = false, onPress, onStart }: WorkoutCardProps) {
   const { data: assessment } = useAssessment();
   const weight = assessment?.weightKg ?? null;
   const kcal = weight != null ? Math.round(workoutKcal(workout.exercises, weight)) : null;
+  const visual = workoutVisual(index);
+  const count = workout.exercises.length;
+
+  const reduced = useReducedMotion();
+  const lift = useSharedValue(0);
+  useEffect(() => {
+    lift.value = withSpring(isActive ? 1 : 0, RELEASE_SPRING);
+  }, [isActive, lift]);
+
+  const scaleStyle = useAnimatedStyle(() => (reduced ? {} : { transform: [{ scale: 1 + 0.02 * lift.value }] }));
+  const shadowStyle = useAnimatedStyle(() => ({ opacity: lift.value }));
 
   return (
-    <TouchableOpacity style={styles.card} onPress={() => onPress(workout)} activeOpacity={0.7}>
-      <View style={styles.header}>
-        <Text style={styles.name}>{workout.name}</Text>
-        <Text style={styles.count}>
-          {workout.exercises.length} exercícios{kcal != null ? ` · ≈ ${kcal} kcal` : ""}
-        </Text>
-      </View>
-
-      {workout.dayOfWeek.length > 0 && (
-        <View style={styles.days}>
-          {workout.dayOfWeek.map((d) => (
-            <Text key={d} style={styles.day}>{DAY_LABELS[d]}</Text>
-          ))}
-        </View>
-      )}
-
-      <View style={styles.exercises}>
-        {workout.exercises.slice(0, 3).map((we) => (
-          <Text key={we.id} style={styles.exerciseName}>
-            {we.exercise.name} — {we.targetSets}x{we.targetReps}
+    <Animated.View style={[styles.wrap, scaleStyle]}>
+      <Animated.View pointerEvents="none" style={[styles.shadow, shadowStyle]} />
+      <PressableScale
+        variant="card"
+        onPress={() => onPress(workout)}
+        onLongPress={() => {
+          if (!drag) return;
+          tapLight();
+          drag();
+        }}
+        disabled={isActive}
+        accessibilityRole="button"
+        accessibilityLabel={workout.name}
+      >
+        <AccentCard
+          color={visual.color}
+          ink={visual.ink}
+          radius={theme.radius.card}
+          image={visual.image}
+          imageStyle={styles.tile}
+          style={styles.card}
+        >
+          <View style={styles.top}>
+            <Text variant="display" style={styles.name} numberOfLines={2}>{workout.name}</Text>
+            <Icon name="drag" size={20} color={visual.ink} />
+          </View>
+          <Text tabular style={[styles.meta, { color: visual.ink }]}>
+            {count} exercícios{kcal != null ? ` · ≈ ${kcal} kcal` : ""}
           </Text>
-        ))}
-        {workout.exercises.length > 3 && (
-          <Text style={styles.more}>+{workout.exercises.length - 3} mais</Text>
-        )}
-      </View>
-
-      <TouchableOpacity style={styles.startBtn} onPress={() => onStart(workout)} activeOpacity={0.8}>
-        <Text style={styles.startBtnText}>INICIAR</Text>
-      </TouchableOpacity>
-    </TouchableOpacity>
+          <Button
+            title="INICIAR"
+            variant="dark"
+            accent={visual.color}
+            onPress={() => onStart(workout)}
+            style={styles.start}
+            labelStyle={styles.startLabel}
+          />
+        </AccentCard>
+      </PressableScale>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: theme.colors.surface,
-    borderRadius: theme.borderRadius.lg,
-    padding: theme.spacing.md,
-    marginBottom: theme.spacing.md,
-    borderWidth: 1,
-    borderColor: theme.colors.surfaceLight,
+  wrap: { marginBottom: 16 },
+  shadow: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: theme.radius.card,
+    backgroundColor: theme.colors.onAccent,
+    shadowColor: theme.colors.onAccent,
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.6,
+    shadowRadius: 24,
+    elevation: 12,
   },
-  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: theme.spacing.sm },
-  name: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text, fontFamily: theme.fonts.title },
-  count: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted },
-  days: { flexDirection: "row", gap: theme.spacing.xs, marginBottom: theme.spacing.sm },
-  day: { fontSize: theme.fontSize.xs, color: theme.colors.primary, backgroundColor: theme.colors.card, paddingHorizontal: 6, paddingVertical: 2, borderRadius: theme.borderRadius.sm },
-  exercises: { marginBottom: theme.spacing.md },
-  exerciseName: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary, marginBottom: 2 },
-  more: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted, fontStyle: "italic" },
-  startBtn: { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.md, paddingVertical: 10, alignItems: "center" },
-  startBtnText: { color: theme.colors.onAccent, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.extrabold, letterSpacing: 1 },
+  card: { height: 196, paddingTop: 18, paddingRight: 18, paddingBottom: 18, paddingLeft: 156, gap: 8 },
+  // Ilustração 128px, recuo 14 (prancha: left/top/bottom 14, raio 22).
+  tile: {
+    left: 14,
+    top: 14,
+    bottom: 14,
+    right: undefined,
+    width: 128,
+    height: undefined,
+    borderRadius: theme.radius.tile,
+    backgroundColor: theme.colors.surface,
+  },
+  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 6 },
+  name: { flex: 1, fontSize: 18, lineHeight: 20, fontWeight: "700", color: theme.colors.onAccent },
+  meta: { fontSize: 13, fontWeight: "600" },
+  startLabel: { letterSpacing: 0.6 },
+  start: { marginTop: "auto", height: 42 },
 });
