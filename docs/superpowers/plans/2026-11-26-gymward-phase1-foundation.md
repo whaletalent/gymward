@@ -203,3 +203,23 @@
 - [ ] **Step 4:** Run tsc and the export. Expected: both succeed.
 - [ ] **Step 5:** Commit: `feat(ui): floating pill tab bar + dev-ui gallery`.
 - [ ] **Step 6 (user, on device):** Open `gymward://dev-ui`. Check Review Focus items 3–5 (rapid taps, reduced motion on, tab bar above the gesture area) and that every tab screen's last item clears the bar.
+
+---
+
+## Outcome (2026-11-26)
+
+Executed via subagent-driven development, commits `24b69e8`→`f4311d7` on master. tsc + Android export pass; **device QA (Task 6 Step 6) owed by the user**. `/dev-ui` in Expo Go: long-press the Profile title (dev only).
+
+**Carry into Phase 2/3** (deferred minors from reviews):
+- Chip: label turns dark before bg fades in; 400→700 weight shifts width on toggle.
+- Text: add a tabular-nums option (timer/XP/stats); `display` + weight 400 maps to Oxanium 700.
+- Icon default colour is `onAccent` (invisible on ground) — pass colour or change default.
+- Tokenize `#4A524C` (Checkbox off border) and `#B7BBFA` (Chip blue label).
+- hitSlop on Checkbox (26) and Chip (34); TextField eye toggle → PressableScale.
+- Button `dark` variant has no haptic (spec: light haptic on primary CTAs).
+- AccentCard `ink` prop unused — use or drop in Phase 3.
+- TextField fixed 52 height + marginBottom, no containerStyle / multiline.
+- ProgressBar reveal runs once per mount — mount only after data loads.
+- Reduced-motion is read once by Reanimated; changing the OS setting needs an app restart.
+- Android 12+ splash masks icon to a circle — revisit wordmark splash on first dev/EAS build.
+- Trivial: `as Def` cast in Icon.tsx; render.mjs mask regex silent on SVG changes; tab labels duplicated in TABS and _layout.
