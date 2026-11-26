@@ -1,5 +1,5 @@
 import React from "react";
-import { ActivityIndicator, StyleProp, StyleSheet, ViewStyle } from "react-native";
+import { ActivityIndicator, StyleProp, StyleSheet, TextStyle, ViewStyle } from "react-native";
 import { Text } from "./Text";
 import { Icon, IconName } from "./Icon";
 import { PressableScale } from "./PressableScale";
@@ -13,8 +13,10 @@ interface ButtonProps {
   loading?: boolean;
   disabled?: boolean;
   icon?: IconName;
+  iconPosition?: "start" | "end";
   accent?: string;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
 }
 
 export function Button({
@@ -25,8 +27,10 @@ export function Button({
   loading,
   disabled,
   icon,
+  iconPosition = "start",
   accent,
   style,
+  labelStyle,
 }: ButtonProps) {
   const v = variant === "secondary" ? "ghost" : variant;
   const c = theme.colors;
@@ -68,13 +72,14 @@ export function Button({
         <ActivityIndicator color={label} />
       ) : (
         <>
-          {icon ? <Icon name={icon} size={lg ? 20 : 18} color={label} /> : null}
+          {icon && iconPosition === "start" ? <Icon name={icon} size={lg ? 20 : 18} color={label} /> : null}
           <Text
             variant="display"
-            style={{ color: label, fontSize: lg ? 17 : 15, fontWeight: "700" }}
+            style={[{ color: label, fontSize: lg ? 17 : 15, fontWeight: "700" }, labelStyle]}
           >
             {title}
           </Text>
+          {icon && iconPosition === "end" ? <Icon name={icon} size={lg ? 20 : 18} color={label} /> : null}
         </>
       )}
     </PressableScale>

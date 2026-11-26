@@ -55,7 +55,7 @@ export function NextWorkoutCard({ workout, index, onStart }: NextWorkoutCardProp
         ) : null}
       </View>
 
-      <Button title="INICIAR" icon="play" variant="dark" onPress={() => onStart(workout)} style={styles.start} />
+      <Button title="INICIAR" icon="play" iconPosition="end" variant="dark" onPress={() => onStart(workout)} style={styles.start} labelStyle={styles.startLabel} />
     </AccentCard>
   );
 }
@@ -92,5 +92,6 @@ const styles = StyleSheet.create({
   list: { marginLeft: 140, gap: 4 },
   exercise: { fontSize: 14, fontWeight: "600" },
   more: { opacity: 0.75 },
+  startLabel: { letterSpacing: 0.6 },
   start: { marginLeft: 140, marginTop: "auto", height: 48, paddingHorizontal: 16 },
 });
