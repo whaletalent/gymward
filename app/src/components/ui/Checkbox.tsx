@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { Icon } from "./Icon";
 import { PressableScale } from "./PressableScale";
@@ -29,28 +29,41 @@ export function Checkbox({ checked, onChange, disabled }: CheckboxProps) {
 
   const borderColor = checked ? c.green : disabled ? c.borderStrong : "#4A524C";
 
+  const box = (
+    <Animated.View
+      style={[
+        styles.box,
+        {
+          backgroundColor: checked ? c.green : "rgba(125,244,163,0)",
+          borderColor,
+        },
+        COLOR_TRANSITION,
+      ]}
+    >
+      <Animated.View style={iconStyle}>
+        <Icon name="check" size={16} strokeWidth={3} color={c.onAccent} />
+      </Animated.View>
+    </Animated.View>
+  );
+
+  // Display-only: no handler, so let a parent tappable row receive the tap.
+  if (!onChange) {
+    return (
+      <View pointerEvents="none" accessibilityRole="checkbox" accessibilityState={{ checked, disabled: !!disabled }}>
+        {box}
+      </View>
+    );
+  }
+
   return (
     <PressableScale
       haptic="select"
       disabled={disabled}
-      onPress={() => onChange?.(!checked)}
+      onPress={() => onChange(!checked)}
       accessibilityRole="checkbox"
       accessibilityState={{ checked, disabled: !!disabled }}
     >
-      <Animated.View
-        style={[
-          styles.box,
-          {
-            backgroundColor: checked ? c.green : "rgba(125,244,163,0)",
-            borderColor,
-          },
-          COLOR_TRANSITION,
-        ]}
-      >
-        <Animated.View style={iconStyle}>
-          <Icon name="check" size={16} strokeWidth={3} color={c.onAccent} />
-        </Animated.View>
-      </Animated.View>
+      {box}
     </PressableScale>
   );
 }

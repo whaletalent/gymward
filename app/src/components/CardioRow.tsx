@@ -35,7 +35,7 @@ export function CardioRow({
         onPress={onComplete}
         disabled={completed}
       >
-        <Text style={styles.checkText}>{completed ? "✓" : "○"}</Text>
+        <Text style={[styles.checkText, completed && styles.checkTextCompleted]}>{completed ? "✓" : "○"}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -64,5 +64,6 @@ const styles = StyleSheet.create({
     marginLeft: "auto",
   },
   checkBtnCompleted: { backgroundColor: theme.colors.secondary, borderColor: theme.colors.secondary },
+  checkTextCompleted: { color: theme.colors.onAccent },
   checkText: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
 });

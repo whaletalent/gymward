@@ -11,7 +11,7 @@ import { ProgressBar } from "../components/ui/ProgressBar";
 import { TextField } from "../components/ui/TextField";
 import { AccentCard } from "../components/ui/AccentCard";
 import { Icon, ICON_NAMES } from "../components/ui/Icon";
-import { riseIn } from "../components/ui/entering";
+import { popIn, riseIn } from "../components/ui/entering";
 import { workoutVisual } from "../utils/workoutVisual";
 import { theme } from "../theme";
 
@@ -34,6 +34,7 @@ export default function DevUi() {
   const [chip, setChip] = useState(true);
   const [barKey, setBarKey] = useState(0);
   const [listKey, setListKey] = useState(0);
+  const [popKey, setPopKey] = useState(0);
 
   if (!__DEV__) return null;
 
@@ -109,6 +110,17 @@ export default function DevUi() {
             ))}
           </View>
           <Button title="replay" variant="ghost" onPress={() => setListKey((k) => k + 1)} />
+        </Section>
+
+        <Section title="popIn">
+          <View key={popKey} style={{ flexDirection: "row", gap: 8 }}>
+            {[0, 1, 2].map((i) => (
+              <Animated.View key={i} entering={popIn(i)} style={[styles.rise, { flex: 1 }]}>
+                <Text>Pop {i + 1}</Text>
+              </Animated.View>
+            ))}
+          </View>
+          <Button title="replay" variant="ghost" onPress={() => setPopKey((k) => k + 1)} />
         </Section>
 
         <Section title="Icon">

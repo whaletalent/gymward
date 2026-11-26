@@ -18,7 +18,7 @@ interface ProgressBarProps {
   animateOnMount?: boolean;
 }
 
-const clamp = (n: number) => Math.min(1, Math.max(0, n));
+const clamp = (n: number) => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
 
 export function ProgressBar({
   progress,

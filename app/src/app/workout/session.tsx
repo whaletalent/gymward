@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
   },
   tabActive: { backgroundColor: theme.colors.primary },
   tabText: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, fontWeight: theme.fontWeight.semibold },
-  tabTextActive: { color: theme.colors.text },
+  tabTextActive: { color: theme.colors.onAccent },
   exerciseHeader: { marginBottom: theme.spacing.lg },
   exerciseName: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text },
   exerciseMeta: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.xs },
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   },
   navBtnPrimary: { backgroundColor: theme.colors.primary },
   navBtnText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
-  navBtnTextPrimary: { color: theme.colors.text },
+  navBtnTextPrimary: { color: theme.colors.onAccent },
   finishBtn: { backgroundColor: theme.colors.secondary },
   finishBtnText: { color: theme.colors.background, fontWeight: theme.fontWeight.extrabold, letterSpacing: 1 },
 });

@@ -1,4 +1,4 @@
-import type { ViewStyle } from "react-native";
+import type { TextStyle, ViewStyle } from "react-native";
 import { Easing, cubicBezier } from "react-native-reanimated";
 import type { CSSTransitionProperties } from "react-native-reanimated";
 
@@ -25,3 +25,10 @@ export const OPACITY_TRANSITION = {
   transitionDuration: DUR.state,
   transitionTimingFunction: EASE_OUT_CSS,
 } satisfies CSSTransitionProperties as unknown as ViewStyle;
+
+// Text colour cross-fade for Reanimated CSS transitions (same typing note as COLOR_TRANSITION).
+export const TEXT_COLOR_TRANSITION = {
+  transitionProperty: "color",
+  transitionDuration: DUR.state,
+  transitionTimingFunction: EASE_OUT_CSS,
+} satisfies CSSTransitionProperties as unknown as TextStyle;

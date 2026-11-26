@@ -72,5 +72,5 @@ const styles = StyleSheet.create({
   exerciseName: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary, marginBottom: 2 },
   more: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted, fontStyle: "italic" },
   startBtn: { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.md, paddingVertical: 10, alignItems: "center" },
-  startBtnText: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.extrabold, letterSpacing: 1 },
+  startBtnText: { color: theme.colors.onAccent, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.extrabold, letterSpacing: 1 },
 });

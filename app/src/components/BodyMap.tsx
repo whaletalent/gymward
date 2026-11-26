@@ -81,5 +81,5 @@ const styles = StyleSheet.create({
   muscleSelected: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
   muscleTrained: { borderColor: theme.colors.secondary },
   muscleText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.sm, fontWeight: theme.fontWeight.semibold },
-  muscleTextSelected: { color: theme.colors.text },
+  muscleTextSelected: { color: theme.colors.onAccent },
 });

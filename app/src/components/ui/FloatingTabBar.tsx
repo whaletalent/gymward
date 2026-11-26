@@ -9,6 +9,12 @@ import { theme } from "../../theme";
 // Bottom padding tab screens add to their scroll content (plus insets.bottom).
 export const TAB_BAR_SPACE = 56 + 12 + 22;
 
+// Bottom padding for tab screen content. Tab roots use SafeAreaView edges={["top"]}, so insets.bottom is added here.
+export function useTabBarSpace() {
+  const insets = useSafeAreaInsets();
+  return TAB_BAR_SPACE + insets.bottom;
+}
+
 const TABS: { name: string; icon: IconName; label: string }[] = [
   { name: "home", icon: "home", label: "Início" },
   { name: "workouts", icon: "dumbbell", label: "Meu Treino" },
@@ -36,7 +42,7 @@ export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
 
   return (
     <View pointerEvents="box-none" style={[styles.wrap, { bottom: 22 + insets.bottom }]}>
-      <View style={styles.bar}>
+      <View style={styles.bar} accessibilityRole="tablist">
         {TABS.map((tab) => {
           const route = state.routes.find((r) => r.name === tab.name);
           if (!route) return null;
@@ -48,9 +54,9 @@ export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
           return (
             <PressableScale
               key={route.key}
-              haptic="select"
+              haptic={focused ? "none" : "select"}
               onPress={onPress}
-              accessibilityRole="button"
+              accessibilityRole="tab"
               accessibilityLabel={tab.label}
               accessibilityState={{ selected: focused }}
               style={[styles.btn, { backgroundColor: focused ? c.green : c.text }]}

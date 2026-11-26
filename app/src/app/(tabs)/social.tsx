@@ -2,8 +2,8 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { TAB_BAR_SPACE } from "../../components/ui/FloatingTabBar";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { theme } from "../../theme";
@@ -13,7 +13,7 @@ import { LeaderboardRow } from "../../components/LeaderboardRow";
 type Scope = "global" | "friends";
 
 export default function SocialScreen() {
-  const insets = useSafeAreaInsets();
+  const tabSpace = useTabBarSpace();
   const { data: username, isLoading: loadingUsername } = useMyUsername();
   const [scope, setScope] = useState<Scope>("global");
   const { data: board, isLoading } = useLeaderboard(scope);
@@ -23,7 +23,7 @@ export default function SocialScreen() {
 
   if (loadingUsername) {
     return (
-      <SafeAreaView style={[styles.container, styles.center]}>
+      <SafeAreaView edges={["top"]} style={[styles.container, styles.center]}>
         <ActivityIndicator color={theme.colors.primary} size="large" />
       </SafeAreaView>
     );
@@ -31,7 +31,7 @@ export default function SocialScreen() {
 
   if (!username) {
     return (
-      <SafeAreaView style={[styles.container, styles.center]}>
+      <SafeAreaView edges={["top"]} style={[styles.container, styles.center]}>
         <Text style={styles.gateEmoji}>👋</Text>
         <Text style={styles.gateTitle}>Defina seu @username</Text>
         <Text style={styles.gateText}>
@@ -45,7 +45,7 @@ export default function SocialScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Ranking</Text>
         <View style={styles.headerActions}>
@@ -77,7 +77,7 @@ export default function SocialScreen() {
         ))}
       </View>
 
-      <ScrollView contentContainerStyle={[styles.list, { paddingBottom: TAB_BAR_SPACE + insets.bottom }]}>
+      <ScrollView contentContainerStyle={[styles.list, { paddingBottom: tabSpace }]}>
         {isLoading ? (
           <ActivityIndicator color={theme.colors.primary} size="large" style={{ marginTop: theme.spacing.xl }} />
         ) : board && board.entries.length > 0 ? (
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   toggleBtn: { flex: 1, paddingVertical: 8, alignItems: "center", borderRadius: theme.borderRadius.sm },
   toggleBtnActive: { backgroundColor: theme.colors.primary },
   toggleText: { color: theme.colors.textSecondary, fontWeight: theme.fontWeight.bold },
-  toggleTextActive: { color: theme.colors.text },
+  toggleTextActive: { color: theme.colors.onAccent },
   list: { paddingHorizontal: theme.spacing.lg, paddingBottom: theme.spacing.xl },
   empty: { color: theme.colors.textMuted, textAlign: "center", marginTop: theme.spacing.xl, fontSize: theme.fontSize.md },
   meFooter: {
@@ -136,5 +136,5 @@ const styles = StyleSheet.create({
   gateTitle: { fontSize: theme.fontSize.xl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.sm },
   gateText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.md, textAlign: "center", marginBottom: theme.spacing.lg },
   gateButton: { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.md, paddingVertical: 14, paddingHorizontal: 24 },
-  gateButtonText: { color: theme.colors.text, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold },
+  gateButtonText: { color: theme.colors.onAccent, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold },
 });

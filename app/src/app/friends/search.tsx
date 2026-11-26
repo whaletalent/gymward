@@ -76,7 +76,7 @@ export default function SearchScreen() {
                 disabled={item.status === "friends" || item.status === "outgoing" || sendReq.isPending}
                 onPress={() => handleAction(item)}
               >
-                <Text style={styles.actionText}>{STATUS_LABEL[item.status]}</Text>
+                <Text style={[styles.actionText, (item.status === "friends" || item.status === "outgoing") && styles.actionTextDisabled]}>{STATUS_LABEL[item.status]}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -101,5 +101,6 @@ const styles = StyleSheet.create({
   username: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm },
   actionBtn: { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.sm, paddingVertical: 8, paddingHorizontal: 14 },
   actionBtnDisabled: { backgroundColor: theme.colors.surfaceLight },
-  actionText: { color: theme.colors.text, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.sm },
+  actionTextDisabled: { color: theme.colors.textMuted },
+  actionText: { color: theme.colors.onAccent, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.sm },
 });

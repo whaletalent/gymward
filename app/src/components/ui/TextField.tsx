@@ -28,9 +28,9 @@ export function TextField({ label, error, secureTextEntry, onFocus, onBlur, ...p
         />
         <Animated.View style={[styles.field, { borderColor }, reduced ? null : COLOR_TRANSITION]}>
           <TextInput
+            placeholderTextColor={theme.colors.textMuted}
             {...props}
             style={[styles.input, isPassword && styles.inputWithIcon, props.style]}
-            placeholderTextColor={theme.colors.textMuted}
             secureTextEntry={isPassword ? hidden : false}
             onFocus={(e) => {
               setFocused(true);

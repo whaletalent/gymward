@@ -1,8 +1,8 @@
 import React from "react";
 import { View, StyleSheet, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { TAB_BAR_SPACE } from "../../components/ui/FloatingTabBar";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
 import { router } from "expo-router";
 import DraggableFlatList, { RenderItemParams, ScaleDecorator } from "react-native-draggable-flatlist";
 import { theme } from "../../theme";
@@ -12,7 +12,7 @@ import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 import { Workout } from "../../types";
 
 export default function WorkoutsScreen() {
-  const insets = useSafeAreaInsets();
+  const tabSpace = useTabBarSpace();
   const { data: workouts, isLoading } = useWorkouts();
   const reorder = useReorderWorkouts();
   const startNew = useWorkoutDraft((s) => s.startNew);
@@ -23,7 +23,7 @@ export default function WorkoutsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Meu Treino</Text>
         <TouchableOpacity style={styles.newBtn} onPress={onNew} activeOpacity={0.8}>
@@ -38,7 +38,7 @@ export default function WorkoutsScreen() {
           data={workouts || []}
           keyExtractor={(w) => w.id}
           onDragEnd={({ data }) => reorder.mutate(data.map((w) => w.id))}
-          contentContainerStyle={[styles.list, { paddingBottom: TAB_BAR_SPACE + insets.bottom }]}
+          contentContainerStyle={[styles.list, { paddingBottom: tabSpace }]}
           ListEmptyComponent={<Text style={styles.empty}>Nenhum treino ainda. Toque em "+ Novo treino".</Text>}
           renderItem={({ item, drag, isActive }: RenderItemParams<Workout>) => (
             <ScaleDecorator>

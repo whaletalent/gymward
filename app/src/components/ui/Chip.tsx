@@ -4,7 +4,7 @@ import Animated from "react-native-reanimated";
 import { Text } from "./Text";
 import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
-import { DUR, COLOR_TRANSITION } from "../../theme/motion";
+import { COLOR_TRANSITION } from "../../theme/motion";
 
 interface ChipProps {
   label: string;

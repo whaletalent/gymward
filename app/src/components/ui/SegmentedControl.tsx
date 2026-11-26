@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { LayoutChangeEvent, Pressable, StyleSheet, View } from "react-native";
+import { LayoutChangeEvent, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
-import { Text } from "./Text";
+import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
-import { DUR, EASE_OUT } from "../../theme/motion";
-import { select } from "../../utils/haptics";
+import { DUR, EASE_OUT, TEXT_COLOR_TRANSITION } from "../../theme/motion";
 
 interface SegmentedControlProps {
   options: string[];
@@ -40,25 +39,27 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
       {options.map((label, i) => {
         const active = i === value;
         return (
-          <Pressable
+          <PressableScale
             key={i}
+            haptic={active ? "none" : "select"}
             style={styles.segment}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             onPress={() => {
-              if (active) return;
-              select();
-              onChange(i);
+              if (!active) onChange(i);
             }}
           >
-            <Text
-              variant="display"
-              style={[styles.label, { color: active ? theme.colors.onAccent : theme.colors.textSecondary }]}
+            <Animated.Text
+              style={[
+                styles.label,
+                { color: active ? theme.colors.onAccent : theme.colors.textSecondary },
+                reduced ? null : TEXT_COLOR_TRANSITION,
+              ]}
               numberOfLines={1}
             >
               {label}
-            </Text>
-          </Pressable>
+            </Animated.Text>
+          </PressableScale>
         );
       })}
     </View>
@@ -81,5 +82,5 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.green,
   },
   segment: { flex: 1, height: 40, alignItems: "center", justifyContent: "center" },
-  label: { fontSize: 14, fontWeight: "700" },
+  label: { fontFamily: theme.fonts.display700, fontSize: 14 },
 });

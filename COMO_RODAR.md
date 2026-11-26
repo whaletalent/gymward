@@ -80,6 +80,8 @@ O IP do PC na LAN está **hardcoded em dois lugares**. Se ele mudar (roteador no
 cd ~/Work/Pessoal/maxxrep && supabase stop   # dados preservados em volumes
 ```
 
+Galeria de componentes (dev): segure o título do Perfil, ou abra `exp://<IP>:8081/--/dev-ui`.
+
 ## Verificações rápidas (sem device)
 
 ```bash

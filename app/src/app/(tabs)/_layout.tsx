@@ -9,7 +9,6 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         animation: "none",
-        tabBarHideOnKeyboard: true,
         sceneStyle: { backgroundColor: theme.colors.background },
       }}
     >

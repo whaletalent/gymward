@@ -1,13 +1,13 @@
 // app/src/app/(tabs)/profile.tsx
 import React, { useState, useEffect } from "react";
-import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Switch } from "react-native";
+import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Switch, Pressable } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { TAB_BAR_SPACE } from "../../components/ui/FloatingTabBar";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
 import { theme } from "../../theme";
 import { Button } from "../../components/ui/Button";
 import { useAuthStore } from "../../stores/authStore";
-import { router } from "expo-router";
+import { router, type Href } from "expo-router";
 import { useUserStats } from "../../hooks/useUserStats";
 import { AchievementGrid } from "../../components/AchievementGrid";
 import { StatBlocks } from "../../components/StatBlocks";
@@ -19,7 +19,7 @@ import { AssessmentReminderCard } from "../../components/AssessmentReminderCard"
 import { age, bmi, bmiClass, bmr, tdee } from "../../utils/metrics";
 
 export default function ProfileScreen() {
-  const insets = useSafeAreaInsets();
+  const tabSpace = useTabBarSpace();
   const { user, profile, logout } = useAuthStore();
   const { data: stats } = useUserStats();
   const uploadAvatar = useUploadAvatar();
@@ -64,9 +64,14 @@ export default function ProfileScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_SPACE + insets.bottom }]}>
-        <Text style={styles.title}>Perfil</Text>
+    <SafeAreaView edges={["top"]} style={styles.container}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabSpace }]}>
+        <Pressable
+          onLongPress={__DEV__ ? () => router.push("/dev-ui" as Href) : undefined}
+          delayLongPress={600}
+        >
+          <Text style={styles.title}>Perfil</Text>
+        </Pressable>
         <TouchableOpacity style={styles.avatarSection} onPress={handleChangeAvatar} activeOpacity={0.8} disabled={uploadAvatar.isPending}>
           <View>
             <Avatar uri={profile?.avatarUrl} name={profile?.name ?? "?"} size={96} />
