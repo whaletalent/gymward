@@ -117,6 +117,7 @@ export default function RegisterScreen() {
             radius={theme.radius.card}
             image={require("../../../assets/images/register.webp")}
             imageStyle={styles.heroImage}
+            imageResizeMode="contain"
             style={styles.hero}
           >
             <View style={styles.heroText}>

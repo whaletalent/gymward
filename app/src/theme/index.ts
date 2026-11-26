@@ -24,6 +24,8 @@ export const theme = {
     inkSage: "#1F2E24",
     inkYellow: "#4A4630",
     onAccent: "#0E0F0E",
+    // Track for ink progress bars on accent cards (Home XP hero)
+    xpTrack: "rgba(14,15,14,0.14)",
 
     // Legacy keys (remapped to the Gymward palette)
     background: "#0E0F0E",

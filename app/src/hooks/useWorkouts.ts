@@ -41,8 +41,13 @@ export function useNextWorkout() {
     queryFn: fetchLastFinishedWorkoutId,
   });
   // Rotação é conveniência: erro no histórico degrada para o primeiro treino.
+  const workouts = workoutsQuery.data ?? [];
+  const nextWorkout = getNextWorkout(workouts, lastQuery.data ?? null);
+  // Posição na lista: escolhe a cor/ilustração do card (workoutVisual) igual à lista de treinos.
+  const nextIndex = nextWorkout ? Math.max(0, workouts.indexOf(nextWorkout)) : 0;
   return {
-    nextWorkout: getNextWorkout(workoutsQuery.data ?? [], lastQuery.data ?? null),
+    nextWorkout,
+    nextIndex,
     isLoading: workoutsQuery.isLoading || lastQuery.isLoading,
   };
 }

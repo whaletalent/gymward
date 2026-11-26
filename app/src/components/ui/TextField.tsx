@@ -77,12 +77,10 @@ const statusColor = {
 const styles = StyleSheet.create({
   container: { marginBottom: theme.spacing.md },
   label: {
-    color: theme.colors.textSecondary,
-    fontSize: theme.fontSize.sm,
+    color: theme.colors.chipText,
+    fontSize: 14,
     fontWeight: theme.fontWeight.semibold,
-    marginBottom: theme.spacing.xs,
-    textTransform: "uppercase",
-    letterSpacing: 1,
+    marginBottom: 6,
   },
   wrapper: { height: 52 },
   ring: {
