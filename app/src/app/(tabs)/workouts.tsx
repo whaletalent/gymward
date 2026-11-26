@@ -40,10 +40,10 @@ export default function WorkoutsScreen() {
           onDragEnd={({ data }) => reorder.mutate(data.map((w) => w.id))}
           contentContainerStyle={[styles.list, { paddingBottom: tabSpace }]}
           ListEmptyComponent={<Text style={styles.empty}>Nenhum treino ainda. Toque em "Novo treino".</Text>}
-          renderItem={({ item, drag, isActive, getIndex }: RenderItemParams<Workout>) => (
+          renderItem={({ item, drag, isActive }: RenderItemParams<Workout>) => (
             <WorkoutCard
               workout={item}
-              index={getIndex() ?? 0}
+              index={Math.max(0, (workouts ?? []).findIndex((w) => w.id === item.id))}
               drag={drag}
               isActive={isActive}
               onPress={(w) => router.push({ pathname: "/workout/create", params: { id: w.id } })}

@@ -53,6 +53,7 @@ export function WorkoutCard({ workout, index, drag, isActive = false, onPress, o
           drag();
         }}
         disabled={isActive}
+        style={styles.front}
         accessibilityRole="button"
         accessibilityLabel={workout.name}
       >
@@ -97,6 +98,9 @@ const styles = StyleSheet.create({
     shadowRadius: 24,
     elevation: 12,
   },
+  // Android: o Z-order segue o elevation. A camada de sombra tem 12; a frente tem 13 (estático, nunca animado).
+  // A frente não tem fundo próprio, então não projeta sombra — só garante que o cartão fique acima da camada.
+  front: { elevation: 13 },
   card: { height: 196, paddingTop: 18, paddingRight: 18, paddingBottom: 18, paddingLeft: 156, gap: 8 },
   // Ilustração 128px, recuo 14 (prancha: left/top/bottom 14, raio 22).
   tile: {
