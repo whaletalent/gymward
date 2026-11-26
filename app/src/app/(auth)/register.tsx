@@ -55,14 +55,14 @@ export default function RegisterScreen() {
   const usernameStatus: { tone: "ok" | "error" | "muted"; text: string } | undefined = !username
     ? { tone: "muted", text: "3-20 caracteres: letras minúsculas, números e _" }
     : !usernameFormatOk
-    ? { tone: "muted", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
+    ? { tone: "error", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
     : checking
     ? { tone: "muted", text: "Verificando disponibilidade..." }
     : available === false
     ? { tone: "error", text: "Já está em uso" }
     : available === true
     ? { tone: "ok", text: "Disponível ✓" }
-    : undefined;
+    : { tone: "muted", text: "Não foi possível verificar agora" };
 
   const handleRegister = async () => {
     setError("");

@@ -166,6 +166,17 @@ export default function AssessmentScreen() {
     return (
       <View style={[styles.container, styles.center]}>
         <Stack.Screen options={{ headerShown: false }} />
+        <View style={[styles.topRow, styles.loadingTop, { top: insets.top + 12 }]}>
+          <PressableScale
+            style={styles.back}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"))}
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
+          >
+            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          </PressableScale>
+          <Text variant="display" accessibilityRole="header" style={styles.title}>Avaliação física</Text>
+        </View>
         <ActivityIndicator color={theme.colors.green} size="large" />
       </View>
     );
@@ -296,7 +307,6 @@ export default function AssessmentScreen() {
           </View>
         </View>
 
-        {error ? <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: footerBottom }]}>
@@ -310,6 +320,13 @@ export default function AssessmentScreen() {
           </Defs>
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
         </Svg>
+        <View style={styles.errorSlot}>
+          {error ? (
+            <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>
+              {error}
+            </Text>
+          ) : null}
+        </View>
         <Button title="Salvar" size="lg" onPress={handleSave} loading={save.isPending} />
       </View>
     </KeyboardAvoidingView>
@@ -331,6 +348,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.ground },
   center: { alignItems: "center", justifyContent: "center" },
   scroll: { paddingHorizontal: 20, gap: 16 },
+  loadingTop: { position: "absolute", left: 20, right: 20 },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
   back: {
     width: 44,
@@ -374,5 +392,6 @@ const styles = StyleSheet.create({
   goalTileOn: { backgroundColor: theme.colors.yellow },
   goalText: { fontSize: 14, fontWeight: "600", color: theme.colors.chipText, textAlign: "center" },
   goalTextOn: { color: theme.colors.onAccent, fontWeight: "700" },
+  errorSlot: { minHeight: 20, justifyContent: "center", marginBottom: 8 },
   error: { color: theme.colors.coral, fontSize: theme.fontSize.sm, textAlign: "center" },
 });

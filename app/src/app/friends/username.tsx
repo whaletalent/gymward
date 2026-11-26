@@ -72,7 +72,7 @@ export default function UsernameScreen() {
     ? { tone: "error", text: "Já está em uso" }
     : available === true
     ? { tone: "ok", text: "Disponível ✓" }
-    : undefined;
+    : { tone: "muted", text: "Não foi possível verificar agora" };
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>

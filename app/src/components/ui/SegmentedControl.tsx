@@ -23,9 +23,10 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
   useEffect(() => {
     const to = value * segW;
     const valueChanged = prev.current.value !== value;
+    const wasUnselected = prev.current.value < 0;
     prev.current = { value, segW };
     // jump on first layout / width change; animate only when the selection changed
-    x.value = reduced || segW === 0 || !valueChanged ? to : withTiming(to, { duration: DUR.thumb, easing: EASE_OUT });
+    x.value = reduced || segW === 0 || !valueChanged || wasUnselected ? to : withTiming(to, { duration: DUR.thumb, easing: EASE_OUT });
   }, [value, segW, reduced, x]);
 
   const thumbStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
