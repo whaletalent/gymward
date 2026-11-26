@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { View, StyleSheet, TextInput, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from "react-native";
-import Animated, { FadeIn, FadeOut, LinearTransition, ReduceMotion } from "react-native-reanimated";
+import Animated, { FadeIn, FadeOut, LayoutAnimationConfig, ReduceMotion } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, router, useLocalSearchParams } from "expo-router";
@@ -12,12 +12,10 @@ import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
 import { Stepper, tileStyles } from "../../components/workout/Stepper";
 import { theme } from "../../theme";
-import { EASE_OUT } from "../../theme/motion";
 import { useWorkoutDraft, EditorItem } from "../../stores/workoutDraftStore";
 import { useSaveWorkout } from "../../hooks/useWorkouts";
 import { fetchWorkout } from "../../services/workoutService";
 
-const LAYOUT = LinearTransition.duration(240).easing(EASE_OUT).reduceMotion(ReduceMotion.System);
 const BODY_IN = FadeIn.duration(200).reduceMotion(ReduceMotion.System);
 const BODY_OUT = FadeOut.duration(120).reduceMotion(ReduceMotion.System);
 
@@ -107,6 +105,7 @@ export default function WorkoutEditorScreen() {
         </Text>
       </View>
 
+      <LayoutAnimationConfig skipEntering>
       <DraggableFlatList<EditorItem>
         data={draft.items}
         keyExtractor={(item) => item.key}
@@ -155,6 +154,7 @@ export default function WorkoutEditorScreen() {
           </ScaleDecorator>
         )}
       />
+      </LayoutAnimationConfig>
 
       <View style={[styles.footer, { paddingBottom: footerBottom }]}>
         <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
@@ -196,7 +196,6 @@ function EditorRow({
 
   return (
     <Animated.View
-      layout={LAYOUT}
       style={[styles.card, expanded ? styles.cardOpen : styles.cardClosed, isActive && styles.cardActive]}
     >
       <View style={styles.cardHead}>
