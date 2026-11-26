@@ -1,21 +1,25 @@
-import React, { useEffect, useRef } from "react";
-import { View, StyleSheet, TextInput, TouchableOpacity, Alert, ActivityIndicator } from "react-native";
-import { Text } from "../../components/ui/Text";
+import React, { useEffect, useRef, useState } from "react";
+import { View, StyleSheet, TextInput, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from "react-native";
+import Animated, { FadeIn, FadeOut, LinearTransition, ReduceMotion } from "react-native-reanimated";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
 import DraggableFlatList, { RenderItemParams, ScaleDecorator } from "react-native-draggable-flatlist";
+import { Text } from "../../components/ui/Text";
+import { TextField } from "../../components/ui/TextField";
+import { Button } from "../../components/ui/Button";
+import { Icon } from "../../components/ui/Icon";
+import { PressableScale } from "../../components/ui/PressableScale";
+import { Stepper, tileStyles } from "../../components/workout/Stepper";
 import { theme } from "../../theme";
+import { EASE_OUT } from "../../theme/motion";
 import { useWorkoutDraft, EditorItem } from "../../stores/workoutDraftStore";
 import { useSaveWorkout } from "../../hooks/useWorkouts";
 import { fetchWorkout } from "../../services/workoutService";
 
-const headerOptions = {
-  headerShown: true,
-  title: "Editar treino",
-  headerStyle: { backgroundColor: theme.colors.surface },
-  headerTintColor: theme.colors.text,
-};
+const LAYOUT = LinearTransition.duration(240).easing(EASE_OUT).reduceMotion(ReduceMotion.System);
+const BODY_IN = FadeIn.duration(200).reduceMotion(ReduceMotion.System);
+const BODY_OUT = FadeOut.duration(120).reduceMotion(ReduceMotion.System);
 
 export default function WorkoutEditorScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -24,6 +28,9 @@ export default function WorkoutEditorScreen() {
   const save = useSaveWorkout();
   const [loading, setLoading] = React.useState(false);
   const loadedFor = useRef<string | null>(null);
+  // undefined = padrão (primeiro exercício aberto); null = todos recolhidos.
+  const [expandedKey, setExpandedKey] = useState<string | null | undefined>(undefined);
+  const openKey = expandedKey === undefined ? draft.items[0]?.key ?? null : expandedKey;
 
   // Ao abrir para editar (id presente) e o rascunho não for desse treino, carrega do banco.
   useEffect(() => {
@@ -70,18 +77,35 @@ export default function WorkoutEditorScreen() {
     }
   };
 
+  const onBack = () => (router.canGoBack() ? router.back() : router.replace("/workouts"));
+  const footerBottom = Math.max(insets.bottom, 12) + 16;
+
   if (loading) {
     return (
       <View style={[styles.container, styles.center]}>
-        <Stack.Screen options={headerOptions} />
-        <ActivityIndicator color={theme.colors.primary} size="large" />
+        <Stack.Screen options={{ headerShown: false }} />
+        <ActivityIndicator color={theme.colors.green} size="large" />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={{ ...headerOptions, title: draft.id ? "Editar treino" : "Novo treino" }} />
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Stack.Screen options={{ headerShown: false }} />
+
+      <View style={[styles.top, { paddingTop: insets.top + 12 }]}>
+        <PressableScale
+          style={styles.back}
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+        >
+          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+        </PressableScale>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>
+          {draft.id ? "Editar treino" : "Novo treino"}
+        </Text>
+      </View>
 
       <DraggableFlatList<EditorItem>
         data={draft.items}
@@ -89,17 +113,32 @@ export default function WorkoutEditorScreen() {
         onDragEnd={({ data }) => draft.setItems(data)}
         containerStyle={styles.listContainer}
         contentContainerStyle={styles.list}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          <View>
-            <Text style={styles.label}>Nome do treino</Text>
-            <TextInput
-              style={styles.input}
+          <View style={styles.header}>
+            <TextField
+              label="Nome do treino"
+              shape="rounded"
               placeholder="Ex: Treino A — Peito + Tríceps"
-              placeholderTextColor={theme.colors.textMuted}
               value={draft.name}
               onChangeText={draft.setName}
+              containerStyle={styles.nameField}
+              style={styles.nameInput}
             />
-            <Text style={styles.sectionTitle}>Exercícios ({draft.items.length})</Text>
+            <View style={styles.sectionRow}>
+              <Text variant="display" accessibilityRole="header" style={styles.sectionTitle}>
+                Exercícios <Text variant="display" style={styles.sectionCount}>({draft.items.length})</Text>
+              </Text>
+              <PressableScale
+                onPress={onAddExercises}
+                hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
+                accessibilityRole="button"
+                accessibilityLabel="Adicionar exercícios"
+              >
+                <Text style={styles.addLink}>+ Adicionar exercícios</Text>
+              </PressableScale>
+            </View>
           </View>
         }
         renderItem={({ item, drag, isActive }: RenderItemParams<EditorItem>) => (
@@ -108,139 +147,165 @@ export default function WorkoutEditorScreen() {
               item={item}
               drag={drag}
               isActive={isActive}
+              expanded={openKey === item.key}
+              onToggle={() => setExpandedKey(openKey === item.key ? null : item.key)}
               onChange={(patch) => draft.updateItem(item.key, patch)}
               onRemove={() => draft.removeItem(item.key)}
             />
           </ScaleDecorator>
         )}
-        ListFooterComponent={
-          <TouchableOpacity style={styles.addBtn} onPress={onAddExercises} activeOpacity={0.8}>
-            <Text style={styles.addBtnText}>+ Adicionar exercícios</Text>
-          </TouchableOpacity>
-        }
       />
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + theme.spacing.lg }]}>
-        <TouchableOpacity
-          style={[styles.saveBtn, save.isPending && styles.saveBtnDisabled]}
+      <View style={[styles.footer, { paddingBottom: footerBottom }]}>
+        <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+          <Defs>
+            <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
+              <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
+              <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
+            </LinearGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
+        </Svg>
+        <Button
+          title={save.isPending ? "Salvando..." : "Salvar treino"}
+          size="lg"
           onPress={onSave}
           disabled={save.isPending}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.saveText}>{save.isPending ? "Salvando..." : "Salvar treino"}</Text>
-        </TouchableOpacity>
+        />
       </View>
-    </View>
-  );
-}
-
-function Stepper({ value, onChange, min = 1 }: { value: number; onChange: (v: number) => void; min?: number }) {
-  return (
-    <View style={styles.stepper}>
-      <TouchableOpacity onPress={() => onChange(Math.max(min, value - 1))} style={styles.stepBtn}>
-        <Text style={styles.stepBtnText}>−</Text>
-      </TouchableOpacity>
-      <Text style={styles.stepValue}>{value}</Text>
-      <TouchableOpacity onPress={() => onChange(value + 1)} style={styles.stepBtn}>
-        <Text style={styles.stepBtnText}>+</Text>
-      </TouchableOpacity>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
 function EditorRow({
-  item, drag, isActive, onChange, onRemove,
+  item, drag, isActive, expanded, onToggle, onChange, onRemove,
 }: {
   item: EditorItem;
   drag: () => void;
   isActive: boolean;
+  expanded: boolean;
+  onToggle: () => void;
   onChange: (patch: Partial<EditorItem>) => void;
   onRemove: () => void;
 }) {
   const isCardio = item.exercise.category === "Cardio";
+  const summary = isCardio
+    ? `${item.durationMinutes ?? 10} min · ${item.restSeconds}s`
+    : `${item.targetSets}x${item.targetReps} · ${item.restSeconds}s`;
+
   return (
-    <View style={[styles.row, isActive && styles.rowActive]}>
-      <View style={styles.rowHead}>
-        <TouchableOpacity onLongPress={drag} delayLongPress={150} style={styles.dragHandle}>
-          <Ionicons name="reorder-three" size={22} color={theme.colors.textMuted} />
-        </TouchableOpacity>
-        <Text style={styles.rowName} numberOfLines={1}>{item.exercise.name}</Text>
-        <TouchableOpacity onPress={onRemove}>
-          <Text style={styles.removeBtn}>✕</Text>
-        </TouchableOpacity>
+    <Animated.View
+      layout={LAYOUT}
+      style={[styles.card, expanded ? styles.cardOpen : styles.cardClosed, isActive && styles.cardActive]}
+    >
+      <View style={styles.cardHead}>
+        <PressableScale
+          onLongPress={drag}
+          delayLongPress={150}
+          style={styles.dragHandle}
+          accessibilityRole="button"
+          accessibilityLabel={`Arrastar ${item.exercise.name}`}
+        >
+          <Icon name="drag" size={20} color={theme.colors.textMuted} strokeWidth={2} />
+        </PressableScale>
+        <PressableScale
+          variant="card"
+          onPress={onToggle}
+          style={styles.headMain}
+          accessibilityRole="button"
+          accessibilityState={{ expanded }}
+          accessibilityLabel={`${item.exercise.name}, ${expanded ? "recolher" : "expandir"}`}
+        >
+          <Text variant="display" style={styles.name} numberOfLines={1}>{item.exercise.name}</Text>
+          {isCardio ? (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>Cardio</Text>
+            </View>
+          ) : null}
+          {expanded ? null : <Text style={styles.summary}>{summary}</Text>}
+        </PressableScale>
+        {expanded ? (
+          <PressableScale
+            onPress={onRemove}
+            style={styles.remove}
+            accessibilityRole="button"
+            accessibilityLabel={`Remover ${item.exercise.name}`}
+          >
+            <Icon name="close" size={14} color={theme.colors.coral} strokeWidth={2.6} />
+          </PressableScale>
+        ) : null}
       </View>
 
-      {isCardio ? (
-        <View style={styles.field}>
-          <Text style={styles.fieldLabel}>Minutos</Text>
-          <Stepper value={item.durationMinutes ?? 10} onChange={(v) => onChange({ durationMinutes: v })} />
-        </View>
-      ) : (
-        <>
-          <View style={styles.field}>
-            <Text style={styles.fieldLabel}>Séries</Text>
-            <Stepper value={item.targetSets} onChange={(v) => onChange({ targetSets: v })} />
-          </View>
-          <View style={styles.field}>
-            <Text style={styles.fieldLabel}>Reps</Text>
-            <Stepper value={item.targetReps} onChange={(v) => onChange({ targetReps: v })} />
-          </View>
-          <View style={styles.field}>
-            <Text style={styles.fieldLabel}>Peso (kg)</Text>
-            <TextInput
-              style={styles.numInput}
-              keyboardType="numeric"
-              placeholder="—"
-              placeholderTextColor={theme.colors.textMuted}
-              value={item.targetWeight != null ? String(item.targetWeight) : ""}
-              onChangeText={(t) => {
-                const n = t ? Number(t.replace(",", ".")) : null;
-                onChange({ targetWeight: n != null && Number.isFinite(n) ? n : null });
-              }}
-            />
-          </View>
-        </>
-      )}
-
-      <View style={styles.field}>
-        <Text style={styles.fieldLabel}>Descanso (s)</Text>
-        <Stepper value={item.restSeconds} min={0} onChange={(v) => onChange({ restSeconds: v })} />
-      </View>
-    </View>
+      {expanded ? (
+        <Animated.View entering={BODY_IN} exiting={BODY_OUT} style={styles.grid}>
+          {isCardio ? (
+            <Stepper label="Minutos" value={item.durationMinutes ?? 10} max={120} onChange={(v) => onChange({ durationMinutes: v })} />
+          ) : (
+            <>
+              <Stepper label="Séries" value={item.targetSets} max={10} onChange={(v) => onChange({ targetSets: v })} />
+              <Stepper label="Reps" value={item.targetReps} max={50} onChange={(v) => onChange({ targetReps: v })} />
+              <View style={tileStyles.tile}>
+                <Text style={tileStyles.label}>Peso (kg)</Text>
+                <TextInput
+                  style={styles.weightInput}
+                  keyboardType="numeric"
+                  placeholder="—"
+                  placeholderTextColor={theme.colors.textMuted}
+                  accessibilityLabel="Peso em quilos"
+                  value={item.targetWeight != null ? String(item.targetWeight) : ""}
+                  onChangeText={(t) => {
+                    const n = t ? Number(t.replace(",", ".")) : null;
+                    onChange({ targetWeight: n != null && Number.isFinite(n) ? n : null });
+                  }}
+                />
+              </View>
+            </>
+          )}
+          <Stepper label="Descanso (s)" value={item.restSeconds} step={15} min={0} max={300} onChange={(v) => onChange({ restSeconds: v })} />
+        </Animated.View>
+      ) : null}
+    </Animated.View>
   );
 }
 
+const FOOTER_FADE = 40;
+
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { flex: 1, backgroundColor: theme.colors.ground },
   center: { alignItems: "center", justifyContent: "center" },
+  top: { paddingHorizontal: 20, paddingBottom: 14, flexDirection: "row", alignItems: "center", gap: 14 },
+  back: {
+    width: 44, height: 44, borderRadius: 22, backgroundColor: theme.colors.surface,
+    alignItems: "center", justifyContent: "center",
+  },
+  title: { flex: 1, fontSize: 24, color: theme.colors.text, fontWeight: "700" },
   listContainer: { flex: 1 },
-  list: { padding: theme.spacing.lg, paddingBottom: theme.spacing.xxl },
-  label: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.semibold, color: theme.colors.text, marginBottom: theme.spacing.sm },
-  input: {
-    backgroundColor: theme.colors.surface, color: theme.colors.text, fontSize: theme.fontSize.md,
-    padding: theme.spacing.md, borderRadius: theme.borderRadius.md, borderWidth: 1, borderColor: theme.colors.surfaceLight,
+  list: { paddingHorizontal: 20, paddingBottom: 24 },
+  header: { gap: 14, marginBottom: 14 },
+  nameField: { marginBottom: 0 },
+  nameInput: { fontFamily: theme.fonts.display600, fontSize: 17 },
+  sectionRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" },
+  sectionTitle: { fontSize: 18, fontWeight: "700", color: theme.colors.text },
+  sectionCount: { fontSize: 18, fontWeight: "700", color: theme.colors.green },
+  addLink: { fontSize: 14, fontWeight: "700", color: theme.colors.green },
+  card: { backgroundColor: theme.colors.surface, padding: 14, marginBottom: 14, gap: 12, borderWidth: 1, borderColor: theme.colors.greenClear },
+  cardOpen: { borderRadius: 26 },
+  cardClosed: { borderRadius: 22 },
+  cardActive: { borderColor: theme.colors.green },
+  cardHead: { flexDirection: "row", alignItems: "center", gap: 10 },
+  dragHandle: { width: 28, height: 36, alignItems: "center", justifyContent: "center" },
+  headMain: { flex: 1, minWidth: 0, minHeight: 36, flexDirection: "row", alignItems: "center", gap: 10 },
+  name: { flex: 1, fontSize: 16, fontWeight: "700", color: theme.colors.text },
+  summary: { fontSize: 13, fontWeight: "600", color: theme.colors.textSecondary },
+  badge: { height: 24, paddingHorizontal: 10, borderRadius: 12, backgroundColor: theme.colors.sage, alignItems: "center", justifyContent: "center" },
+  badgeText: { fontSize: 12, fontWeight: "700", color: theme.colors.onAccent },
+  remove: { width: 36, height: 36, borderRadius: 18, backgroundColor: theme.colors.elevated, alignItems: "center", justifyContent: "center" },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  weightInput: {
+    height: 44, padding: 0, fontFamily: theme.fonts.display700, fontSize: 20, color: theme.colors.text,
+    fontVariant: ["tabular-nums"],
   },
-  sectionTitle: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text, marginTop: theme.spacing.lg, marginBottom: theme.spacing.md, fontFamily: theme.fonts.title },
-  row: { backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: theme.spacing.md, marginBottom: theme.spacing.sm, borderWidth: 1, borderColor: theme.colors.surfaceLight },
-  rowActive: { borderColor: theme.colors.primary },
-  rowHead: { flexDirection: "row", alignItems: "center", marginBottom: theme.spacing.sm },
-  dragHandle: { paddingRight: theme.spacing.sm },
-  rowName: { flex: 1, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
-  removeBtn: { color: theme.colors.danger, fontSize: theme.fontSize.lg, paddingHorizontal: theme.spacing.sm },
-  field: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: theme.spacing.xs },
-  fieldLabel: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary },
-  stepper: { flexDirection: "row", alignItems: "center", gap: theme.spacing.sm },
-  stepBtn: { width: 34, height: 34, borderRadius: theme.borderRadius.sm, backgroundColor: theme.colors.surfaceLight, alignItems: "center", justifyContent: "center" },
-  stepBtnText: { color: theme.colors.text, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold },
-  stepValue: { minWidth: 28, textAlign: "center", color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
-  numInput: {
-    minWidth: 70, textAlign: "center", backgroundColor: theme.colors.surfaceLight, color: theme.colors.text,
-    fontSize: theme.fontSize.md, paddingVertical: 6, paddingHorizontal: theme.spacing.sm, borderRadius: theme.borderRadius.sm,
-  },
-  addBtn: { borderWidth: 2, borderColor: theme.colors.primary, borderStyle: "dashed", borderRadius: theme.borderRadius.md, padding: theme.spacing.md, alignItems: "center", marginTop: theme.spacing.sm },
-  addBtnText: { color: theme.colors.primary, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
-  footer: { padding: theme.spacing.lg, borderTopWidth: 1, borderTopColor: theme.colors.surfaceLight, backgroundColor: theme.colors.surface },
-  saveBtn: { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.md, paddingVertical: theme.spacing.md, alignItems: "center" },
-  saveBtnDisabled: { opacity: 0.6 },
-  saveText: { color: theme.colors.background, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.md },
+  footer: { paddingHorizontal: 20, paddingTop: 8, backgroundColor: theme.colors.ground },
+  fade: { position: "absolute", left: 0, right: 0, top: -FOOTER_FADE, height: FOOTER_FADE + 8 },
 });
