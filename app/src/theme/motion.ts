@@ -18,3 +18,10 @@ export const COLOR_TRANSITION = {
   transitionDuration: DUR.state,
   transitionTimingFunction: EASE_OUT_CSS,
 } satisfies CSSTransitionProperties as unknown as ViewStyle;
+
+// Opacity cross-fade for Reanimated CSS transitions (same typing note as COLOR_TRANSITION).
+export const OPACITY_TRANSITION = {
+  transitionProperty: "opacity",
+  transitionDuration: DUR.state,
+  transitionTimingFunction: EASE_OUT_CSS,
+} satisfies CSSTransitionProperties as unknown as ViewStyle;

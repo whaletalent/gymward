@@ -1,0 +1,105 @@
+import React, { useState } from "react";
+import { StyleSheet, TextInput, TextInputProps, TouchableOpacity, View } from "react-native";
+import Animated, { useReducedMotion } from "react-native-reanimated";
+import { Text } from "./Text";
+import { Icon } from "./Icon";
+import { theme } from "../../theme";
+import { COLOR_TRANSITION, OPACITY_TRANSITION } from "../../theme/motion";
+
+interface TextFieldProps extends TextInputProps {
+  label?: string;
+  error?: string;
+}
+
+export function TextField({ label, error, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
+  const [hidden, setHidden] = useState(true);
+  const [focused, setFocused] = useState(false);
+  const reduced = useReducedMotion();
+  const isPassword = !!secureTextEntry;
+  const borderColor = error ? theme.colors.coral : focused ? theme.colors.green : theme.colors.border;
+
+  return (
+    <View style={styles.container}>
+      {label ? <Text style={styles.label}>{label}</Text> : null}
+      <View style={styles.wrapper}>
+        <Animated.View
+          pointerEvents="none"
+          style={[styles.ring, { opacity: focused && !error ? 1 : 0 }, reduced ? null : OPACITY_TRANSITION]}
+        />
+        <Animated.View style={[styles.field, { borderColor }, reduced ? null : COLOR_TRANSITION]}>
+          <TextInput
+            {...props}
+            style={[styles.input, isPassword && styles.inputWithIcon, props.style]}
+            placeholderTextColor={theme.colors.textMuted}
+            secureTextEntry={isPassword ? hidden : false}
+            onFocus={(e) => {
+              setFocused(true);
+              onFocus?.(e);
+            }}
+            onBlur={(e) => {
+              setFocused(false);
+              onBlur?.(e);
+            }}
+          />
+          {isPassword ? (
+            <TouchableOpacity
+              style={styles.eyeButton}
+              onPress={() => setHidden((h) => !h)}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel={hidden ? "Mostrar senha" : "Ocultar senha"}
+            >
+              <Icon name={hidden ? "eye" : "eye-off"} size={22} color={theme.colors.textMuted} strokeWidth={1.8} />
+            </TouchableOpacity>
+          ) : null}
+        </Animated.View>
+      </View>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { marginBottom: theme.spacing.md },
+  label: {
+    color: theme.colors.textSecondary,
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.semibold,
+    marginBottom: theme.spacing.xs,
+    textTransform: "uppercase",
+    letterSpacing: 1,
+  },
+  wrapper: { height: 52 },
+  ring: {
+    position: "absolute",
+    top: -4,
+    left: -4,
+    right: -4,
+    bottom: -4,
+    borderRadius: theme.radius.pill,
+    backgroundColor: "rgba(125,244,163,0.14)",
+  },
+  field: {
+    height: 52,
+    borderRadius: theme.radius.pill,
+    borderWidth: 1.5,
+    backgroundColor: theme.colors.surface,
+    justifyContent: "center",
+  },
+  input: {
+    flex: 1,
+    paddingHorizontal: 20,
+    color: theme.colors.text,
+    fontFamily: theme.fonts.body,
+    fontSize: 16,
+  },
+  inputWithIcon: { paddingRight: 52 },
+  eyeButton: { position: "absolute", right: 18, height: "100%", justifyContent: "center" },
+  error: {
+    color: theme.colors.coral,
+    fontFamily: theme.fonts.body,
+    fontSize: theme.fontSize.sm,
+    marginTop: theme.spacing.xs + 2,
+    marginLeft: 20,
+  },
+});
