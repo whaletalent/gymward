@@ -1,48 +1,93 @@
 import React from "react";
-import { TouchableOpacity, ActivityIndicator, StyleSheet } from "react-native";
+import { ActivityIndicator, StyleProp, StyleSheet, ViewStyle } from "react-native";
 import { Text } from "./Text";
+import { Icon, IconName } from "./Icon";
+import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
 
 interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "ghost" | "dark" | "secondary";
+  size?: "md" | "lg";
   loading?: boolean;
   disabled?: boolean;
+  icon?: IconName;
+  accent?: string;
+  style?: StyleProp<ViewStyle>;
 }
 
-export function Button({ title, onPress, variant = "primary", loading, disabled }: ButtonProps) {
-  const bg =
-    variant === "primary" ? theme.colors.primary :
-    variant === "secondary" ? theme.colors.surface : "transparent";
-  const textColor =
-    variant === "ghost" ? theme.colors.primary : theme.colors.text;
+export function Button({
+  title,
+  onPress,
+  variant = "primary",
+  size = "md",
+  loading,
+  disabled,
+  icon,
+  accent,
+  style,
+}: ButtonProps) {
+  const v = variant === "secondary" ? "ghost" : variant;
+  const c = theme.colors;
 
+  let bg: string = c.green;
+  let label: string = c.onAccent;
+  let border: string | undefined;
+  if (v === "ghost") {
+    bg = "transparent";
+    label = c.text;
+    border = c.borderStrong;
+  } else if (v === "dark") {
+    bg = c.onAccent;
+    label = accent ?? c.green;
+  }
+  if (disabled) {
+    bg = c.elevated;
+    label = c.textMuted;
+    border = undefined;
+  }
+
+  const lg = size === "lg";
   return (
-    <TouchableOpacity
+    <PressableScale
+      variant="button"
+      haptic={v === "primary" ? "light" : "none"}
       onPress={onPress}
       disabled={disabled || loading}
-      style={[styles.button, { backgroundColor: bg, opacity: disabled ? 0.5 : 1 }]}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!(disabled || loading), busy: !!loading }}
+      style={[
+        styles.base,
+        { height: lg ? 58 : 52, backgroundColor: bg },
+        border ? { borderWidth: 1, borderColor: border } : null,
+        style,
+      ]}
     >
       {loading ? (
-        <ActivityIndicator color={textColor} />
+        <ActivityIndicator color={label} />
       ) : (
-        <Text style={[styles.text, { color: textColor }]}>{title}</Text>
+        <>
+          {icon ? <Icon name={icon} size={lg ? 20 : 18} color={label} /> : null}
+          <Text
+            variant="display"
+            style={{ color: label, fontSize: lg ? 17 : 15, fontWeight: "700" }}
+          >
+            {title}
+          </Text>
+        </>
       )}
-    </TouchableOpacity>
+    </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    paddingVertical: 14,
+  base: {
+    borderRadius: theme.radius.pill,
     paddingHorizontal: 24,
-    borderRadius: theme.borderRadius.md,
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-  },
-  text: {
-    fontSize: theme.fontSize.lg,
-    fontWeight: theme.fontWeight.bold,
+    gap: 8,
   },
 });
