@@ -1,7 +1,8 @@
 import React from "react";
 import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { TAB_BAR_SPACE } from "../../components/ui/FloatingTabBar";
 import { router } from "expo-router";
 import { theme } from "../../theme";
 import { useAuthStore } from "../../stores/authStore";
@@ -12,13 +13,14 @@ import { XPBar } from "../../components/XPBar";
 import { AssessmentReminderCard } from "../../components/AssessmentReminderCard";
 
 export default function HomeScreen() {
+  const insets = useSafeAreaInsets();
   const profile = useAuthStore((s) => s.profile);
   const { nextWorkout, isLoading } = useNextWorkout();
   const startNew = useWorkoutDraft((s) => s.startNew);
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_SPACE + insets.bottom }]}>
         <View style={styles.header}>
           <View>
             <Text style={styles.greeting}>Fala, {profile?.name?.split(" ")[0] || "Atleta"}!</Text>

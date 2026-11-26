@@ -2,7 +2,8 @@
 import React, { useState, useEffect } from "react";
 import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Switch } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { TAB_BAR_SPACE } from "../../components/ui/FloatingTabBar";
 import { theme } from "../../theme";
 import { Button } from "../../components/ui/Button";
 import { useAuthStore } from "../../stores/authStore";
@@ -18,6 +19,7 @@ import { AssessmentReminderCard } from "../../components/AssessmentReminderCard"
 import { age, bmi, bmiClass, bmr, tdee } from "../../utils/metrics";
 
 export default function ProfileScreen() {
+  const insets = useSafeAreaInsets();
   const { user, profile, logout } = useAuthStore();
   const { data: stats } = useUserStats();
   const uploadAvatar = useUploadAvatar();
@@ -63,7 +65,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_SPACE + insets.bottom }]}>
         <Text style={styles.title}>Perfil</Text>
         <TouchableOpacity style={styles.avatarSection} onPress={handleChangeAvatar} activeOpacity={0.8} disabled={uploadAvatar.isPending}>
           <View>

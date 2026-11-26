@@ -1,7 +1,8 @@
 import React from "react";
 import { View, StyleSheet, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { TAB_BAR_SPACE } from "../../components/ui/FloatingTabBar";
 import { router } from "expo-router";
 import DraggableFlatList, { RenderItemParams, ScaleDecorator } from "react-native-draggable-flatlist";
 import { theme } from "../../theme";
@@ -11,6 +12,7 @@ import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 import { Workout } from "../../types";
 
 export default function WorkoutsScreen() {
+  const insets = useSafeAreaInsets();
   const { data: workouts, isLoading } = useWorkouts();
   const reorder = useReorderWorkouts();
   const startNew = useWorkoutDraft((s) => s.startNew);
@@ -36,7 +38,7 @@ export default function WorkoutsScreen() {
           data={workouts || []}
           keyExtractor={(w) => w.id}
           onDragEnd={({ data }) => reorder.mutate(data.map((w) => w.id))}
-          contentContainerStyle={styles.list}
+          contentContainerStyle={[styles.list, { paddingBottom: TAB_BAR_SPACE + insets.bottom }]}
           ListEmptyComponent={<Text style={styles.empty}>Nenhum treino ainda. Toque em "+ Novo treino".</Text>}
           renderItem={({ item, drag, isActive }: RenderItemParams<Workout>) => (
             <ScaleDecorator>

@@ -2,7 +2,8 @@
 import React, { useState } from "react";
 import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { TAB_BAR_SPACE } from "../../components/ui/FloatingTabBar";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { theme } from "../../theme";
@@ -12,6 +13,7 @@ import { LeaderboardRow } from "../../components/LeaderboardRow";
 type Scope = "global" | "friends";
 
 export default function SocialScreen() {
+  const insets = useSafeAreaInsets();
   const { data: username, isLoading: loadingUsername } = useMyUsername();
   const [scope, setScope] = useState<Scope>("global");
   const { data: board, isLoading } = useLeaderboard(scope);
@@ -75,7 +77,7 @@ export default function SocialScreen() {
         ))}
       </View>
 
-      <ScrollView contentContainerStyle={styles.list}>
+      <ScrollView contentContainerStyle={[styles.list, { paddingBottom: TAB_BAR_SPACE + insets.bottom }]}>
         {isLoading ? (
           <ActivityIndicator color={theme.colors.primary} size="large" style={{ marginTop: theme.spacing.xl }} />
         ) : board && board.entries.length > 0 ? (
