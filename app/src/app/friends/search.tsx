@@ -31,7 +31,7 @@ export default function SearchScreen() {
   const handleInvite = async () => {
     if (!myUsername) return;
     await Share.share({
-      message: `Bora treinar junto no MaxxRep! Me adiciona: maxxrep://add-friend?u=${myUsername}`,
+      message: `Bora treinar junto no Gymward! Me adiciona: gymward://add-friend?u=${myUsername}`,
     });
   };
 

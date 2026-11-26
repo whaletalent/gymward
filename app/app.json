@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "MaxxRep",
-    "slug": "maxxrep",
-    "scheme": "maxxrep",
+    "name": "Gymward",
+    "slug": "gymward",
+    "scheme": "gymward",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,7 +11,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#1a1028"
+      "backgroundColor": "#0E0F0E"
     },
     "ios": {
       "supportsTablet": true
@@ -19,7 +19,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1a1028"
+        "backgroundColor": "#0E0F0E"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
@@ -32,7 +32,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "O MaxxRep usa suas fotos para definir seu avatar."
+          "photosPermission": "O Gymward usa suas fotos para definir seu avatar."
         }
       ],
       "expo-notifications"

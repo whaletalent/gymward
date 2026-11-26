@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
+import { View, Image, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
 import { Text } from "../../components/ui/Text";
 import { Link, router } from "expo-router";
 import { useAuthStore } from "../../stores/authStore";
@@ -82,7 +82,7 @@ export default function RegisterScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <View style={styles.header}>
-        <Text style={styles.logo}>MaxxRep</Text>
+        <Image source={require("../../../assets/images/wordmark.png")} style={styles.logo} resizeMode="contain" />
         <Text style={styles.subtitle}>Crie sua conta e comece a treinar</Text>
       </View>
 
@@ -134,7 +134,7 @@ export default function RegisterScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: "center", padding: theme.spacing.lg, backgroundColor: theme.colors.background },
   header: { alignItems: "center", marginBottom: theme.spacing.xxl },
-  logo: { fontSize: theme.fontSize.xxxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.primary },
+  logo: { width: 200, aspectRatio: 1200 / 188 },
   subtitle: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginTop: theme.spacing.sm },
   form: { gap: theme.spacing.sm },
   hint: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, marginTop: -theme.spacing.sm, marginBottom: theme.spacing.sm },
