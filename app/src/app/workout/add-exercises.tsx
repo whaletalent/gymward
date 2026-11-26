@@ -1,22 +1,27 @@
 import React, { useState } from "react";
-import { View, StyleSheet, FlatList, TextInput, TouchableOpacity } from "react-native";
-import { Text } from "../../components/ui/Text";
+import { View, StyleSheet, FlatList, KeyboardAvoidingView, Platform } from "react-native";
+import Animated from "react-native-reanimated";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Text } from "../../components/ui/Text";
+import { TextField } from "../../components/ui/TextField";
+import { Chip } from "../../components/ui/Chip";
+import { Checkbox } from "../../components/ui/Checkbox";
+import { Button } from "../../components/ui/Button";
+import { Icon } from "../../components/ui/Icon";
+import { PressableScale } from "../../components/ui/PressableScale";
 import { theme } from "../../theme";
+import { COLOR_TRANSITION } from "../../theme/motion";
 import { MuscleGroup, Exercise } from "../../types";
 import { useExercises } from "../../hooks/useExercises";
-import { BodyMap } from "../../components/BodyMap";
 import { ExerciseImage } from "../../components/ExerciseImage";
 import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 
-const headerOptions = {
-  headerShown: true,
-  title: "Adicionar exercícios",
-  headerStyle: { backgroundColor: theme.colors.surface },
-  headerTintColor: theme.colors.text,
-};
+const MUSCLES: MuscleGroup[] = [
+  "Peito", "Costas", "Ombros", "Bíceps", "Tríceps", "Antebraço",
+  "Abdômen", "Quadríceps", "Posterior", "Glúteos", "Panturrilha",
+];
 
 export default function AddExercisesScreen() {
   const insets = useSafeAreaInsets();
@@ -52,103 +57,193 @@ export default function AddExercisesScreen() {
     setSearch("");
   };
 
+  const footerBottom = Math.max(insets.bottom, 12) + 16;
+
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={headerOptions} />
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Stack.Screen options={{ headerShown: false }} />
 
-      <View style={styles.countBar}>
-        <Text style={styles.countText}>{pickedCount} selecionado{pickedCount === 1 ? "" : "s"}</Text>
+      <View style={[styles.top, { paddingTop: insets.top + 12 }]}>
+        <View style={styles.topRow}>
+          <PressableScale
+            style={styles.back}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/workout/create"))}
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
+          >
+            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          </PressableScale>
+          <Text variant="display" accessibilityRole="header" style={styles.title}>Adicionar exercícios</Text>
+        </View>
+
+        <View>
+          <TextField
+            placeholder="Buscar exercício..."
+            value={search}
+            onChangeText={(t) => { setSearch(t); setSelectedMuscle(null); }}
+            accessibilityLabel="Buscar exercício"
+            returnKeyType="search"
+            style={styles.searchInput}
+            containerStyle={styles.searchField}
+          />
+          <View pointerEvents="none" style={styles.searchIcon}>
+            <Icon name="search" size={18} color={theme.colors.textSecondary} strokeWidth={2} />
+          </View>
+        </View>
       </View>
-
-      <TextInput
-        style={styles.search}
-        placeholder="Buscar exercício..."
-        placeholderTextColor={theme.colors.textMuted}
-        value={search}
-        onChangeText={(t) => { setSearch(t); setSelectedMuscle(null); }}
-      />
 
       <FlatList
         data={exercises || []}
         keyExtractor={(item) => item.id}
         style={styles.listFlex}
-        ListHeaderComponent={!search ? <BodyMap onSelectMuscle={handleSelectMuscle} selectedMuscle={selectedMuscle} /> : null}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        ListHeaderComponent={
+          !search ? (
+            <View style={styles.musclesBlock}>
+              <Text variant="display" style={styles.sectionLabel}>Toque em um músculo</Text>
+              <View style={styles.chips}>
+                {MUSCLES.map((m) => (
+                  <Chip key={m} label={m} selected={selectedMuscle === m} onPress={() => handleSelectMuscle(m)} />
+                ))}
+              </View>
+            </View>
+          ) : null
+        }
         contentContainerStyle={styles.list}
         renderItem={({ item }) => {
           const isPicked = !!picked[item.id];
           const isInWorkout = alreadyIn.has(item.id);
           return (
-            <View style={styles.row}>
-              <TouchableOpacity
-                style={styles.check}
+            <Animated.View
+              style={[
+                styles.row,
+                { borderColor: isPicked ? theme.colors.green : "rgba(125,244,163,0)" },
+                isInWorkout ? styles.rowLocked : null,
+                COLOR_TRANSITION,
+              ]}
+            >
+              <PressableScale
+                variant="card"
+                haptic="select"
+                style={styles.rowMain}
                 onPress={() => toggle(item)}
                 disabled={isInWorkout}
-                activeOpacity={0.7}
+                accessibilityRole="button"
+                accessibilityState={{ selected: isPicked, disabled: isInWorkout }}
+                accessibilityLabel={item.name}
               >
-                <Ionicons
-                  name={isPicked || isInWorkout ? "checkbox" : "square-outline"}
-                  size={26}
-                  color={isInWorkout ? theme.colors.textMuted : isPicked ? theme.colors.primary : theme.colors.textSecondary}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.cardArea}
-                onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: item.id } })}
-                activeOpacity={0.7}
-              >
-                <ExerciseImage imageUrl={item.imageUrl} muscleGroup={item.muscleGroup} size={48} />
+                <Checkbox checked={isPicked || isInWorkout} disabled={isInWorkout} />
+                <View style={styles.tile}>
+                  <ExerciseImage imageUrl={item.imageUrl} muscleGroup={item.muscleGroup} size={52} />
+                </View>
                 <View style={styles.info}>
                   <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
                   <Text style={styles.meta} numberOfLines={1}>
                     {item.muscleGroup} · {item.equipment}{isInWorkout ? " · já no treino" : ""}
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={18} color={theme.colors.textMuted} />
-              </TouchableOpacity>
-            </View>
+              </PressableScale>
+              <PressableScale
+                style={styles.detail}
+                onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: item.id } })}
+                accessibilityRole="button"
+                accessibilityLabel={`Ver detalhes do ${item.name}`}
+              >
+                <Icon name="chevron-right" size={18} color={theme.colors.textSecondary} strokeWidth={2} />
+              </PressableScale>
+            </Animated.View>
           );
         }}
         ListEmptyComponent={<Text style={styles.empty}>{search ? "Nenhum exercício encontrado" : "Selecione um músculo acima"}</Text>}
       />
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + theme.spacing.lg }]}>
-        <TouchableOpacity
-          style={[styles.confirmBtn, pickedCount === 0 && styles.confirmBtnDisabled]}
+      <View style={[styles.footer, { paddingBottom: footerBottom }]}>
+        <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+          <Defs>
+            <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
+              <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
+              <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
+            </LinearGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
+        </Svg>
+        <Text variant="display" style={styles.count}>
+          <Text variant="display" style={styles.countNum}>{pickedCount}</Text>
+          {" "}{pickedCount === 1 ? "selecionado" : "selecionados"}
+        </Text>
+        <Button
+          title={pickedCount === 0 ? "Selecione exercícios" : `Adicionar (${pickedCount})`}
+          size="lg"
           onPress={onConfirm}
           disabled={pickedCount === 0}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.confirmText}>Adicionar ({pickedCount})</Text>
-        </TouchableOpacity>
+          style={styles.cta}
+        />
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
+const FOOTER_FADE = 40;
+
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  countBar: { paddingHorizontal: theme.spacing.lg, paddingVertical: theme.spacing.sm, backgroundColor: theme.colors.surface },
-  countText: { color: theme.colors.text, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.md },
-  search: {
-    backgroundColor: theme.colors.surface, color: theme.colors.text, fontSize: theme.fontSize.md,
-    padding: theme.spacing.md, marginHorizontal: theme.spacing.lg, marginTop: theme.spacing.md,
-    borderRadius: theme.borderRadius.md, borderWidth: 1, borderColor: theme.colors.surfaceLight,
+  container: { flex: 1, backgroundColor: theme.colors.ground },
+  top: { paddingHorizontal: 20, gap: 14, paddingBottom: 14 },
+  topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
+  back: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: theme.colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
   },
+  title: { flex: 1, fontSize: 22, color: theme.colors.text, fontWeight: "700" },
+  searchField: { marginBottom: 0 },
+  searchInput: { paddingLeft: 46 },
+  searchIcon: { position: "absolute", left: 18, top: 0, height: 52, justifyContent: "center" },
   listFlex: { flex: 1 },
-  list: { paddingHorizontal: theme.spacing.lg, paddingTop: theme.spacing.md, paddingBottom: theme.spacing.lg },
-  row: { flexDirection: "row", alignItems: "center", marginBottom: theme.spacing.sm },
-  check: { paddingRight: theme.spacing.sm },
-  cardArea: {
-    flex: 1, flexDirection: "row", alignItems: "center", gap: theme.spacing.md,
-    backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md,
-    padding: theme.spacing.md, borderWidth: 1, borderColor: theme.colors.surfaceLight,
+  list: { paddingHorizontal: 20, paddingBottom: 24 },
+  musclesBlock: { gap: 10, marginBottom: 14 },
+  sectionLabel: {
+    fontSize: 13,
+    fontWeight: "600",
+    letterSpacing: 1.56,
+    textTransform: "uppercase",
+    color: theme.colors.textSecondary,
   },
-  info: { flex: 1 },
-  name: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
-  meta: { fontSize: theme.fontSize.xs, color: theme.colors.textMuted, marginTop: 2 },
-  empty: { color: theme.colors.textMuted, textAlign: "center", marginTop: theme.spacing.xl, fontSize: theme.fontSize.md },
-  footer: { padding: theme.spacing.lg, borderTopWidth: 1, borderTopColor: theme.colors.surfaceLight, backgroundColor: theme.colors.surface },
-  confirmBtn: { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.md, paddingVertical: theme.spacing.md, alignItems: "center" },
-  confirmBtnDisabled: { opacity: 0.5 },
-  confirmText: { color: theme.colors.background, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.md },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.radius.tile,
+    borderWidth: 1,
+    paddingVertical: 10,
+    paddingLeft: 12,
+    paddingRight: 4,
+    marginBottom: 8,
+  },
+  rowLocked: { opacity: 0.55 },
+  rowMain: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 12 },
+  tile: { width: 52, height: 52, borderRadius: theme.radius.tileSm, overflow: "hidden" },
+  info: { flex: 1, gap: 2 },
+  name: { fontSize: 15, fontWeight: "700", color: theme.colors.text },
+  meta: { fontSize: 13, color: theme.colors.textSecondary },
+  detail: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+  empty: { color: theme.colors.textMuted, textAlign: "center", marginTop: 24, fontSize: theme.fontSize.md },
+  footer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    backgroundColor: theme.colors.ground,
+  },
+  fade: { position: "absolute", left: 0, right: 0, top: -FOOTER_FADE, height: FOOTER_FADE + 8 },
+  count: { fontSize: 15, fontWeight: "700", color: theme.colors.textSecondary },
+  countNum: { fontSize: 20, fontWeight: "700", color: theme.colors.green },
+  cta: { flex: 1 },
 });
