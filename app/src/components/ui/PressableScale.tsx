@@ -41,7 +41,7 @@ export function PressableScale({
   });
 
   const animate = (to: 0 | 1) => {
-    if (disabled) return;
+    if (disabled && to === 1) return;
     pressed.value = withTiming(to, { duration: DUR.press, easing: EASE_OUT });
   };
 

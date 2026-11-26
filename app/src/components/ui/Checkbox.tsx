@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTimin
 import { Icon } from "./Icon";
 import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
-import { DUR, EASE_OUT } from "../../theme/motion";
+import { DUR, EASE_OUT, COLOR_TRANSITION } from "../../theme/motion";
 
 interface CheckboxProps {
   checked: boolean;
@@ -38,16 +38,14 @@ export function Checkbox({ checked, onChange, disabled }: CheckboxProps) {
       accessibilityState={{ checked, disabled: !!disabled }}
     >
       <Animated.View
-        style={{
-          ...styles.box,
-          ...{
-            backgroundColor: checked ? c.green : "transparent",
+        style={[
+          styles.box,
+          {
+            backgroundColor: checked ? c.green : "rgba(125,244,163,0)",
             borderColor,
-            transitionProperty: ["backgroundColor", "borderColor"],
-            transitionDuration: `${DUR.state}ms`,
-            transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
           },
-        }}
+          COLOR_TRANSITION,
+        ]}
       >
         <Animated.View style={iconStyle}>
           <Icon name="check" size={16} strokeWidth={3} color={c.onAccent} />
