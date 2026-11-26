@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Pedidos de amizade</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a class="gw-press" href="Social.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; border-radius: 50%; background: #1A1C1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 24px">Pedidos</h1>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-family: Oxanium, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; color: #A7B0AA">RECEBIDOS <span style="color: #F57F7D">(2)</span></h2>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="background: #F5DC7D; color: #0E0F0E; border-radius: 26px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="width: 48px; height: 48px; border-radius: 50%; background: #F3F4F2; border: 2px dashed #BFC6C0; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-size: 8px; font-weight: 700; color: #4A524C">AV</span>
+        <span style="display: flex; flex-direction: column"><b style="font-size: 16px">Ana Lúcia</b><span style="font-size: 13px; font-weight: 600; color: #4A4630">@analu</span></span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button class="gw-press" type="button" style="height: 46px; border: 0; border-radius: 999px; background: #0E0F0E; color: #7DF4A3; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 14px">Aceitar</button>
+        <button class="gw-press" type="button" style="height: 46px; border: 2px solid #0E0F0E; border-radius: 999px; background: transparent; color: #0E0F0E; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 14px">Recusar</button>
+      </div>
+    </div>
+    <div style="background: #1A1C1B; border-radius: 26px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="width: 48px; height: 48px; border-radius: 50%; background: #F3F4F2; border: 2px dashed #BFC6C0; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-size: 8px; font-weight: 700; color: #4A524C">AV</span>
+        <span style="display: flex; flex-direction: column"><b style="font-size: 16px">Pedro Henrique</b><span style="font-size: 13px; color: #A7B0AA">@pedroh</span></span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button class="gw-press" type="button" style="height: 46px; border: 0; border-radius: 999px; background: #7DF4A3; color: #0E0F0E; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 14px">Aceitar</button>
+        <button class="gw-press" type="button" style="height: 46px; border: 1px solid #3A403C; border-radius: 999px; background: transparent; color: #F4F6F4; font-family: Oxanium, sans-serif; font-weight: 600; font-size: 14px">Recusar</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin: 8px 0 0; font-family: Oxanium, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; color: #A7B0AA">ENVIADOS (1)</h2>
+  <div style="background: #1A1C1B; border-radius: 22px; padding: 10px 12px; display: flex; align-items: center; gap: 12px">
+    <span style="width: 44px; height: 44px; border-radius: 50%; background: #F3F4F2; border: 2px dashed #BFC6C0; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-size: 8px; font-weight: 700; color: #4A524C">AV</span>
+    <span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 15px">Mariana Reis</b><span style="font-size: 13px; color: #A7B0AA">@mari</span></span>
+    <button class="gw-press" type="button" style="height: 40px; padding: 0 16px; border: 1px solid #F57F7D; border-radius: 999px; background: transparent; color: #F57F7D; font-family: Oxanium, sans-serif; font-weight: 600; font-size: 13px">Cancelar</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

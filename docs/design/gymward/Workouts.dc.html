@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Meu Treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <h1 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 28px">Meu Treino</h1>
+    <a class="gw-press" href="AddExercises.dc.html" style="height: 44px; padding: 0 18px; border-radius: 999px; background: #7DF4A3; color: #0E0F0E; text-decoration: none; display: flex; align-items: center; gap: 6px; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo treino</a>
+  </div>
+  <p style="margin: -6px 0 0; font-size: 14px; color: #A7B0AA">Segure e arraste para reordenar a rotação.</p>
+
+  <div style="background: #7D84F5; color: #0E0F0E; border-radius: 30px; padding: 18px 18px 18px 156px; position: relative; overflow: hidden; height: 196px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="position: absolute; left: 14px; top: 14px; bottom: 14px; width: 128px; border-radius: 22px; background: #1A1C1B url(/_blob/836f6e40f3484b2fb46088983581b57e) center/cover no-repeat; box-sizing: border-box">
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px">
+      <span style="font-family: Oxanium, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.1">Treino A<br>Peito + Tríceps</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22264A" stroke-width="2" stroke-linecap="round" aria-label="Arrastar" role="img"><path d="M4 8h16M4 12h16M4 16h16"/></svg>
+    </div>
+    <span style="font-size: 13px; font-weight: 600; color: #22264A">6 exercícios · ≈ 420 kcal</span>
+    <div style="display: flex; gap: 4px">
+      <span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #0E0F0E; color: #F4F6F4; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Seg</span>
+      <span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #0E0F0E; color: #F4F6F4; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Qui</span>
+    </div>
+    <a class="gw-press" href="Session.dc.html" style="margin-top: auto; height: 42px; border-radius: 999px; background: #0E0F0E; color: #7DF4A3; text-decoration: none; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em">INICIAR</a>
+  </div>
+
+  <div style="background: #F57F7D; color: #0E0F0E; border-radius: 30px; padding: 18px 18px 18px 156px; position: relative; overflow: hidden; height: 196px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="position: absolute; left: 14px; top: 14px; bottom: 14px; width: 128px; border-radius: 22px; background: #1A1C1B url(/_blob/d4895a10ab89fd6dd860d6446e9e9c49) center/cover no-repeat; box-sizing: border-box">
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px">
+      <span style="font-family: Oxanium, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.1">Treino B<br>Costas + Bíceps</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A1F1E" stroke-width="2" stroke-linecap="round" aria-label="Arrastar" role="img"><path d="M4 8h16M4 12h16M4 16h16"/></svg>
+    </div>
+    <span style="font-size: 13px; font-weight: 600; color: #4A1F1E">5 exercícios · ≈ 380 kcal</span>
+    <div style="display: flex; gap: 4px">
+      <span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #0E0F0E; color: #F4F6F4; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Ter</span>
+      <span style="height: 22px; padding: 0 8px; border-radius: 999px; background: #0E0F0E; color: #F4F6F4; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">Sex</span>
+    </div>
+    <a class="gw-press" href="Session.dc.html" style="margin-top: auto; height: 42px; border-radius: 999px; background: #0E0F0E; color: #F57F7D; text-decoration: none; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em">INICIAR</a>
+  </div>
+
+  <div style="background: #87A08F; color: #0E0F0E; border-radius: 30px; padding: 18px 18px 18px 156px; position: relative; overflow: hidden; height: 196px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="position: absolute; left: 14px; top: 14px; bottom: 14px; width: 128px; border-radius: 22px; background: #1A1C1B url(/_blob/3d8bcd199313937159610f3c9bec4ac1) center/cover no-repeat; box-sizing: border-box">
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px">
+      <span style="font-family: Oxanium, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.1">Treino C<br>Pernas + Cardio</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2E24" stroke-width="2" stroke-linecap="round" aria-label="Arrastar" role="img"><path d="M4 8h16M4 12h16M4 16h16"/></svg>
+    </div>
+    <span style="font-size: 13px; font-weight: 600; color: #1F2E24">7 exercícios · ≈ 510 kcal</span>
+  </div>
+
+  <nav aria-label="Navegação principal" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; background: #242725; border-radius: 999px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.5)">
+    <a class="gw-press" href="Home.dc.html" aria-label="Início" style="width: 56px; height: 56px; border-radius: 50%; background: #F4F6F4; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <a class="gw-press" href="Workouts.dc.html" aria-label="Meu Treino" aria-current="page" style="width: 56px; height: 56px; border-radius: 50%; background: #7DF4A3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></a>
+    <a class="gw-press" href="Social.dc.html" aria-label="Social" style="width: 56px; height: 56px; border-radius: 50%; background: #F4F6F4; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></a>
+    <a class="gw-press" href="Profile.dc.html" aria-label="Perfil" style="width: 56px; height: 56px; border-radius: 50%; background: #F4F6F4; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.1-6.5 8-6.5s7 2.3 8 6.5"/></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

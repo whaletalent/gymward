@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Detalhe do exercício</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <div style="height: 390px; flex-shrink: 0; background: #F3F4F2; border: 2px dashed #BFC6C0; border-top: 0; box-sizing: border-box; border-radius: 0 0 40px 40px; position: relative">
+    <a class="gw-press" href="AddExercises.dc.html" aria-label="Voltar" style="position: absolute; left: 20px; top: 52px; width: 44px; height: 44px; border-radius: 50%; background: #0E0F0E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span style="position: absolute; right: 20px; top: 60px; height: 30px; padding: 0 12px; border-radius: 999px; background: #0E0F0E; color: #F4F6F4; font-family: Oxanium, sans-serif; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7DF4A3"></span>0 ↔ 1</span>
+    <span style="position: absolute; left: 16px; bottom: 16px; font-family: Oxanium, sans-serif; font-size: 11px; font-weight: 600; color: #4A524C; background: #FFFFFF; border-radius: 999px; padding: 4px 10px">EX · frames 0 e 1 do exercício</span>
+  </div>
+
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <h1 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1">Supino Reto</h1>
+      <span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #F5DC7D; color: #0E0F0E; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center">Intermediário</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 7px">
+      <span style="height: 32px; padding: 0 12px; border-radius: 999px; background: #7D84F5; color: #0E0F0E; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center">Peito</span>
+      <span style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13px; display: inline-flex; align-items: center">Tríceps</span>
+      <span style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13px; display: inline-flex; align-items: center">Ombros</span>
+      <span style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13px; display: inline-flex; align-items: center">Barra</span>
+      <span style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13px; display: inline-flex; align-items: center">Força</span>
+    </div>
+
+    <div style="background: #F57F7D; color: #0E0F0E; border-radius: 26px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 700; color: #4A1F1E">Gasto calórico (estimativa)</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="display: flex; flex-direction: column"><b style="font-family: Oxanium, sans-serif; font-size: 28px; line-height: 1">≈ 0.45</b><span style="font-size: 13px; font-weight: 600">kcal por repetição</span></div>
+        <div style="display: flex; flex-direction: column"><b style="font-family: Oxanium, sans-serif; font-size: 28px; line-height: 1">≈ 5</b><span style="font-size: 13px; font-weight: 600">kcal por série (12 reps)</span></div>
+      </div>
+      <span style="font-size: 12px; font-weight: 600; color: #4A1F1E">Estimativa baseada no seu peso e no tipo de exercício.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px">Instruções</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9D0CB">Deite no banco com os pés firmes no chão. Segure a barra um pouco além da largura dos ombros, desça até o peito e empurre de volta até estender os braços.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px">Dicas</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9D0CB">• Mantenha as escápulas retraídas<br>• Não tire o quadril do banco</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

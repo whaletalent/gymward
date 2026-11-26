@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Treino concluído</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+.gw-in{animation:gw-rise 420ms var(--ease-out) both}
+.gw-pop{animation:gw-pop 520ms var(--ease-out) both}
+@keyframes gw-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes gw-pop{from{opacity:0;transform:scale(0.94)}}
+@media (prefers-reduced-motion:reduce){.gw-in,.gw-pop{animation:gw-fade 240ms ease both}}
+@keyframes gw-fade{from{opacity:0}}
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; padding: 52px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+  <div style="display: flex; gap: 12px; align-items: stretch; height: 150px; margin-bottom: -12px">
+    <div class="gw-in" style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+      <h1 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 800; font-size: 30px; line-height: 1">Treino<br>concluído!</h1>
+      <span style="font-size: 14px; color: #A7B0AA">Treino A — Peito + Tríceps</span>
+    </div>
+    <div class="gw-pop" style="animation-delay: 60ms; transform-origin: 50% 100%; width: 150px; background: url(/_blob/d11bbfb1d1f24e3a48629ac1c2ea42b2) center bottom/contain no-repeat; box-sizing: border-box; position: relative">
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <div class="gw-in" style="animation-delay: 140ms; background: #1A1C1B; border-radius: 20px; padding: 12px; display: flex; flex-direction: column"><b style="font-family: Oxanium, sans-serif; font-size: 24px">52</b><span style="font-size: 13px; color: #A7B0AA">minutos</span></div>
+    <div class="gw-in" style="animation-delay: 180ms; background: #1A1C1B; border-radius: 20px; padding: 12px; display: flex; flex-direction: column"><b style="font-family: Oxanium, sans-serif; font-size: 24px">20</b><span style="font-size: 13px; color: #A7B0AA">séries</span></div>
+    <div class="gw-in" style="animation-delay: 210ms; background: #1A1C1B; border-radius: 20px; padding: 12px; display: flex; flex-direction: column"><b style="font-family: Oxanium, sans-serif; font-size: 24px">4.210</b><span style="font-size: 13px; color: #A7B0AA">kg volume</span></div>
+  </div>
+  <div class="gw-in" style="animation-delay: 240ms; height: 40px; border-radius: 999px; background: #1A1C1B; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; color: #F57F7D">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F57F7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.5 2 2.5 0-3 .2-5.6 1-8z"/></svg>
+    ≈ 350 kcal · estimativa
+  </div>
+
+  <div class="gw-pop" style="animation-delay: 300ms; background: #7DF4A3; color: #0E0F0E; border-radius: 28px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+    <b style="font-family: Oxanium, sans-serif; font-weight: 800; font-size: 34px; line-height: 1" aria-label="+330 XP">+{{ xp }} XP</b>
+    <div style="height: 1px; background: rgba(14,15,14,0.2)"></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Séries (20×10)</span><span>+200</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Treino finalizado</span><span>+100</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Conquistas desbloqueadas</span><span>+30</span></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div class="gw-in" style="animation-delay: 420ms; background: #F5DC7D; color: #0E0F0E; border-radius: 24px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 700; color: #4A4630">Subiu de nível</span>
+      <b style="font-family: Oxanium, sans-serif; font-size: 22px; line-height: 1.1">Level 5 → 6</b>
+    </div>
+    <div class="gw-in" style="animation-delay: 470ms; background: #7D84F5; color: #0E0F0E; border-radius: 24px; padding: 14px; display: flex; flex-direction: column; gap: 4px; position: relative">
+      <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #22264A">BRONZE — +30 XP</span>
+      <b style="font-family: Oxanium, sans-serif; font-size: 18px; line-height: 1.1">Levantando Pesos</b>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; padding-bottom: 28px">
+    <a class="gw-press" href="Home.dc.html" style="height: 58px; border-radius: 999px; background: #F4F6F4; color: #0E0F0E; text-decoration: none; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px">Fechar</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const target = 330, delay = 360, dur = 900;
+    const t0 = performance.now() + delay;
+    this.setState({ xp: 0 });
+    const step = (now) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / dur));
+      const eased = 1 - Math.pow(1 - k, 3);
+      this.setState({ xp: Math.round(target * eased) });
+      if (k < 1) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  renderVals() {
+    return { xp: this.state && this.state.xp != null ? this.state.xp : 330 };
+  }
+}
+</script>
+</body>
+</html>

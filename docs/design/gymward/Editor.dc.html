@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Editor de treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; padding: 56px 20px 0; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a class="gw-press" href="Workouts.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; border-radius: 50%; background: #1A1C1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 24px">Editar treino</h1>
+  </div>
+
+  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #C9D0CB">Nome do treino
+    <input type="text" value="Treino A — Peito + Tríceps" style="height: 54px; border-radius: 18px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 18px; font-family: Oxanium, sans-serif; font-weight: 600; font-size: 17px; outline: none">
+  </label>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between">
+    <h2 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 18px">Exercícios <span style="color: #7DF4A3">(4)</span></h2>
+    <a href="AddExercises.dc.html" style="font-size: 14px; font-weight: 700; text-decoration: none">+ Adicionar exercícios</a>
+  </div>
+
+  <div style="background: #1A1C1B; border-radius: 26px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C857F" stroke-width="2" stroke-linecap="round" role="img" aria-label="Arrastar"><path d="M4 8h16M4 12h16M4 16h16"/></svg>
+      <span style="flex: 1; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 16px">Supino Reto</span>
+      <button class="gw-press" type="button" aria-label="Remover Supino Reto" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: #242725; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F57F7D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #242725; border-radius: 18px; padding: 8px 8px 6px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #A7B0AA">Séries</span><div style="display: flex; align-items: center; justify-content: space-between"><button type="button" class="gw-press" aria-label="Diminuir séries" onClick="{{ setsDec }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #0E0F0E; color: #F4F6F4">−</button><b style="font-family: Oxanium, sans-serif; font-size: 20px" aria-live="polite">{{ sets }}</b><button type="button" class="gw-press" aria-label="Aumentar séries" onClick="{{ setsInc }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #7DF4A3; color: #0E0F0E">+</button></div></div>
+      <div style="background: #242725; border-radius: 18px; padding: 8px 8px 6px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #A7B0AA">Reps</span><div style="display: flex; align-items: center; justify-content: space-between"><button type="button" class="gw-press" aria-label="Diminuir repetições" onClick="{{ repsDec }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #0E0F0E; color: #F4F6F4">−</button><b style="font-family: Oxanium, sans-serif; font-size: 20px" aria-live="polite">{{ reps }}</b><button type="button" class="gw-press" aria-label="Aumentar repetições" onClick="{{ repsInc }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #7DF4A3; color: #0E0F0E">+</button></div></div>
+      <div style="background: #242725; border-radius: 18px; padding: 8px 8px 6px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #A7B0AA">Peso (kg)</span><b style="font-family: Oxanium, sans-serif; font-size: 20px; line-height: 44px">60</b></div>
+      <div style="background: #242725; border-radius: 18px; padding: 8px 8px 6px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #A7B0AA">Descanso (s)</span><div style="display: flex; align-items: center; justify-content: space-between"><button type="button" class="gw-press" aria-label="Diminuir descanso" onClick="{{ restDec }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #0E0F0E; color: #F4F6F4">−</button><b style="font-family: Oxanium, sans-serif; font-size: 20px" aria-live="polite">{{ rest }}</b><button type="button" class="gw-press" aria-label="Aumentar descanso" onClick="{{ restInc }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #7DF4A3; color: #0E0F0E">+</button></div></div>
+    </div>
+  </div>
+
+  <div style="background: #1A1C1B; border-radius: 26px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C857F" stroke-width="2" stroke-linecap="round" role="img" aria-label="Arrastar"><path d="M4 8h16M4 12h16M4 16h16"/></svg>
+      <span style="flex: 1; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 16px">Esteira</span>
+      <span style="height: 24px; padding: 0 10px; border-radius: 999px; background: #87A08F; color: #0E0F0E; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Cardio</span>
+      <button class="gw-press" type="button" aria-label="Remover Esteira" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: #242725; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F57F7D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #242725; border-radius: 18px; padding: 8px 8px 6px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #A7B0AA">Minutos</span><div style="display: flex; align-items: center; justify-content: space-between"><button type="button" class="gw-press" aria-label="Diminuir minutos" onClick="{{ minsDec }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #0E0F0E; color: #F4F6F4">−</button><b style="font-family: Oxanium, sans-serif; font-size: 20px" aria-live="polite">{{ mins }}</b><button type="button" class="gw-press" aria-label="Aumentar minutos" onClick="{{ minsInc }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #7DF4A3; color: #0E0F0E">+</button></div></div>
+      <div style="background: #242725; border-radius: 18px; padding: 8px 8px 6px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #A7B0AA">Descanso (s)</span><div style="display: flex; align-items: center; justify-content: space-between"><button type="button" class="gw-press" aria-label="Diminuir descanso" onClick="{{ cardioRestDec }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #0E0F0E; color: #F4F6F4">−</button><b style="font-family: Oxanium, sans-serif; font-size: 20px" aria-live="polite">{{ cardioRest }}</b><button type="button" class="gw-press" aria-label="Aumentar descanso" onClick="{{ cardioRestInc }}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 20px; padding: 0; background: #7DF4A3; color: #0E0F0E">+</button></div></div>
+    </div>
+  </div>
+
+  <div style="background: #1A1C1B; border-radius: 22px; padding: 14px; display: flex; align-items: center; gap: 10px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C857F" stroke-width="2" stroke-linecap="round" role="img" aria-label="Arrastar"><path d="M4 8h16M4 12h16M4 16h16"/></svg>
+    <span style="flex: 1; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 16px">Tríceps Corda</span>
+    <span style="font-size: 13px; font-weight: 600; color: #A7B0AA">4x10 · 60s</span>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 28px; background: linear-gradient(to bottom, rgba(14,15,14,0), #0E0F0E 40%)">
+    <a class="gw-press" href="Workouts.dc.html" style="height: 58px; border-radius: 999px; background: #7DF4A3; color: #0E0F0E; text-decoration: none; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px">Salvar treino</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const spec = { sets: [4, 1, 1, 10], reps: [12, 1, 1, 50], rest: [90, 15, 0, 300], mins: [15, 1, 1, 120], cardioRest: [60, 15, 0, 300] };
+    const out = {};
+    Object.keys(spec).forEach((k) => {
+      const [def, step, min, max] = spec[k];
+      const v = this.state && this.state[k] != null ? this.state[k] : def;
+      out[k] = v;
+      out[k + 'Dec'] = () => this.setState({ [k]: Math.max(min, v - step) });
+      out[k + 'Inc'] = () => this.setState({ [k]: Math.min(max, v + step) });
+    });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

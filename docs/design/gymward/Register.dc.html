@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Criar conta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+input::placeholder{color:#7C857F}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; padding: 56px 24px 0; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a class="gw-press" href="Login.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; border-radius: 50%; background: #1A1C1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <img src="/_blob/5c0c0d6361cb3331e79b73ade913db58" alt="Gymward" style="width: 42px; height: auto; display: block">
+  </div>
+
+  <div style="background: #F5DC7D; color: #0E0F0E; border-radius: 30px; padding: 22px; display: flex; gap: 12px; align-items: stretch; height: 150px; box-sizing: border-box; position: relative; overflow: hidden">
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; max-width: 170px">
+      <h1 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.05">Criar conta</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.35; color: #3A3A2A">Crie sua conta e comece a treinar</p>
+    </div>
+    <div style="position: absolute; right: -24px; top: 0; width: 180px; height: 190px; background: url(/_blob/7d8842eb682005acf348b12ca40d1306) center bottom/contain no-repeat">
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #C9D0CB">Nome
+      <input type="text" placeholder="Seu nome" style="height: 52px; border-radius: 18px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 18px; font-family: Barlow, sans-serif; font-size: 16px; outline: none">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #C9D0CB">Username
+      <span style="height: 52px; border-radius: 18px; border: 1px solid #7DF4A3; background: #1A1C1B; padding: 0 18px; display: flex; align-items: center; gap: 2px; font-size: 16px; font-weight: 500; color: #F4F6F4"><span style="color: #7C857F">@</span>joao_silva</span>
+      <span style="font-size: 13px; font-weight: 600; color: #7DF4A3">Disponível ✓</span>
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #C9D0CB">Email
+      <input type="email" placeholder="seu@email.com" style="height: 52px; border-radius: 18px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 18px; font-family: Barlow, sans-serif; font-size: 16px; outline: none">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #C9D0CB">Senha
+      <input type="password" placeholder="••••••••" style="height: 52px; border-radius: 18px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 18px; font-family: Barlow, sans-serif; font-size: 16px; outline: none">
+    </label>
+  </div>
+
+  <button class="gw-press" type="button" style="height: 58px; border: 0; border-radius: 999px; background: #7DF4A3; color: #0E0F0E; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px">Criar conta</button>
+  <p style="margin: 0; text-align: center; font-size: 15px; color: #A7B0AA">Já tem conta? <a href="Login.dc.html" style="font-weight: 700; text-decoration: none">Entrar</a></p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

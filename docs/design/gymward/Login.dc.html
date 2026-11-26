@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Entrar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+input::placeholder{color:#7C857F}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <div style="height: 330px; background: #1A1C1B url(/_blob/be06a7c1ff1192a2c7ffbca9638ef641) center/cover no-repeat; border-radius: 0 0 40px 40px; position: relative; flex-shrink: 0">
+  </div>
+
+  <div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <img src="/_blob/aae9519f8e202f6f0d86d296e200ae35" alt="Gymward" style="width: 220px; height: auto; display: block">
+      <p style="margin: 0; font-size: 17px; color: #A7B0AA">Sua jornada fitness começa aqui</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #C9D0CB">Email
+        <input type="email" placeholder="seu@email.com" style="height: 54px; border-radius: 18px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 18px; font-family: Barlow, sans-serif; font-size: 16px; outline: none">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #C9D0CB">Senha
+        <input type="password" placeholder="••••••••" style="height: 54px; border-radius: 18px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 18px; font-family: Barlow, sans-serif; font-size: 16px; outline: none">
+      </label>
+    </div>
+
+    <button class="gw-press" type="button" style="height: 58px; border: 0; border-radius: 999px; background: #7DF4A3; color: #0E0F0E; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.02em">Entrar</button>
+
+    <p style="margin: 0; text-align: center; font-size: 15px; color: #A7B0AA">Não tem conta? <a href="Register.dc.html" style="font-weight: 700; text-decoration: none">Cadastre-se</a></p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Adicionar exercícios</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+.gw-row{transition:border-color 200ms ease,opacity 200ms ease}
+.gw-box{transition:background-color 160ms ease,border-color 160ms ease}
+.gw-check{opacity:0;transform:scale(0.6);transition:opacity 150ms ease,transform 240ms var(--ease-out)}
+.gw-check.is-on{opacity:1;transform:none}
+.gw-cta[aria-disabled="true"]{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gw-check{transform:none}}
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+input::placeholder{color:#7C857F}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; padding: 56px 20px 0; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a class="gw-press" href="Workouts.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; border-radius: 50%; background: #1A1C1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; flex: 1; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 22px">Adicionar exercícios</h1>
+  </div>
+
+  <label style="height: 52px; border-radius: 999px; background: #1A1C1B; display: flex; align-items: center; gap: 10px; padding: 0 18px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A7B0AA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" placeholder="Buscar exercício..." aria-label="Buscar exercício" style="flex: 1; border: 0; background: transparent; color: #F4F6F4; font-family: Barlow, sans-serif; font-size: 16px; outline: none">
+  </label>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <span style="font-family: Oxanium, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A7B0AA">Toque em um músculo</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 7px">
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; background: #F4F6F4; color: #0E0F0E; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center">Peito</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #7D84F5; color: #B7BBFA; font-size: 13.5px; display: inline-flex; align-items: center">Costas</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Ombros</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Bíceps</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #7D84F5; color: #B7BBFA; font-size: 13.5px; display: inline-flex; align-items: center">Tríceps</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Antebraço</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Abdômen</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Quadríceps</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Posterior</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Glúteos</span>
+      <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #3A403C; color: #C9D0CB; font-size: 13.5px; display: inline-flex; align-items: center">Panturrilha</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+      <div class="gw-row" style="{{ r.rowStyle }}">
+        <button type="button" class="gw-press gw-card" aria-pressed="{{ r.on }}" disabled="{{ r.locked }}" onClick="{{ r.toggle }}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; padding: 0; text-align: left; font-family: Barlow, sans-serif; display: flex; align-items: center; gap: 12px">
+          <span class="gw-box" style="{{ r.boxStyle }}"><svg class="{{ r.checkClass }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <span style="width: 52px; height: 52px; border-radius: 16px; background: #F3F4F2; border: 2px dashed #BFC6C0; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-size: 9px; font-weight: 700; color: #4A524C">EX</span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">{{ r.name }}</span><span style="font-size: 13px; color: #A7B0AA">{{ r.meta }}</span></span>
+        </button>
+        <a class="gw-press" href="Exercise.dc.html" aria-label="{{ r.detailLabel }}" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A7B0AA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 28px; background: linear-gradient(to bottom, rgba(14,15,14,0), #0E0F0E 40%); display: flex; align-items: center; gap: 12px">
+    <span style="font-family: Oxanium, sans-serif; font-weight: 700; font-size: 15px; color: #A7B0AA; white-space: nowrap"><b style="color: #7DF4A3; font-size: 20px">{{ count }}</b> {{ countLabel }}</span>
+    <a class="gw-press gw-cta" href="Editor.dc.html" aria-disabled="{{ empty }}" style="flex: 1; height: 58px; border-radius: 999px; background: {{ ctaBg }}; color: {{ ctaColor }}; text-decoration: none; display: flex; align-items: center; justify-content: center; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px">{{ ctaLabel }}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  picked() { return (this.state && this.state.picked) || ['Supino Reto', 'Supino Inclinado']; }
+  renderVals() {
+    const picked = this.picked();
+    const data = [
+      ['Supino Reto', 'Peito · Barra', false],
+      ['Supino Inclinado', 'Peito · Haltere', false],
+      ['Crucifixo', 'Peito · Haltere · já no treino', true],
+      ['Crossover no Cabo', 'Peito · Cabo', false],
+    ];
+    const rows = data.map(([name, meta, locked]) => {
+      const on = picked.includes(name);
+      return {
+        name, meta, locked, on,
+        detailLabel: 'Ver detalhes do ' + name,
+        rowStyle: 'background: #1A1C1B; border-radius: 22px; padding: 10px 4px 10px 12px; display: flex; align-items: center; gap: 4px; border: 1px solid ' +
+          (on ? '#7DF4A3' : 'transparent') + (locked ? '; opacity: 0.55' : ''),
+        boxStyle: 'width: 26px; height: 26px; border-radius: 9px; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 2px solid ' +
+          (on ? '#7DF4A3; background: #7DF4A3' : (locked ? '#3A403C' : '#4A524C') + '; background: transparent'),
+        checkClass: on ? 'gw-check is-on' : 'gw-check',
+        toggle: () => {
+          const cur = this.picked();
+          this.setState({ picked: cur.includes(name) ? cur.filter((x) => x !== name) : cur.concat(name) });
+        },
+      };
+    });
+    const count = picked.length, empty = count === 0;
+    return {
+      rows, count, empty,
+      countLabel: count === 1 ? 'selecionado' : 'selecionados',
+      ctaLabel: empty ? 'Selecione exercícios' : 'Adicionar (' + count + ')',
+      ctaBg: empty ? '#242725' : '#7DF4A3',
+      ctaColor: empty ? '#7C857F' : '#0E0F0E',
+    };
+  }
+}
+</script>
+</body>
+</html>

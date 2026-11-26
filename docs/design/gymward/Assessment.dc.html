@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gymward — Avaliação física</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* gw-feel: motion tokens + press/hover/focus (Emil Kowalski) */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.gw-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+.gw-root h1,.gw-root h2{text-wrap:balance}.gw-root p{text-wrap:pretty}
+.gw-press{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform 160ms var(--ease-out),filter 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.gw-press:active:not(:disabled){transform:scale(0.97)}
+.gw-press.gw-card:active{transform:scale(0.985)}
+.gw-press:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.gw-press:hover:not(:disabled){filter:brightness(1.07)}}
+.gw-press:focus-visible,.gw-root input:focus-visible{outline:2px solid #7DF4A3;outline-offset:3px}
+.gw-root input{transition:border-color 200ms ease,box-shadow 200ms ease}
+.gw-root input:focus{border-color:#7DF4A3 !important;box-shadow:0 0 0 4px rgba(125,244,163,0.14)}
+@media (prefers-reduced-motion:reduce){.gw-press,.gw-press:active{transition:filter 200ms ease,background-color 200ms ease,color 200ms ease;transform:none !important}}
+/* /gw-feel */
+.gw-seg-thumb{transition:transform 240ms var(--ease-out)}
+.gw-seg-btn{transition:color 200ms ease}
+@media (prefers-reduced-motion:reduce){.gw-seg-thumb{transition:none}}
+
+a{color:#7DF4A3}a:hover{color:#B5FAC9}
+input::placeholder{color:#7C857F}
+</style>
+</helmet>
+<div class="gw-root" style="width: 390px; height: 844px; box-sizing: border-box; background: #0E0F0E; color: #F4F6F4; font-family: Barlow, sans-serif; position: relative; overflow: hidden; padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a class="gw-press" href="Home.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; border-radius: 50%; background: #1A1C1B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F6F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 style="margin: 0; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 24px">Avaliação física</h1>
+  </div>
+
+  <div style="background: #87A08F; color: #0E0F0E; border-radius: 24px; padding: 14px 16px; display: flex; gap: 12px; align-items: center">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+    <p style="margin: 0; font-size: 13.5px; line-height: 1.35; font-weight: 500">Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico) e calorias por exercício. São privados — só você vê.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #C9D0CB">Peso (kg)
+      <input type="text" value="80" style="height: 52px; width: 100%; box-sizing: border-box; border-radius: 16px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 14px; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 18px; outline: none">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #C9D0CB">Altura (cm)
+      <input type="text" value="180" style="height: 52px; width: 100%; box-sizing: border-box; border-radius: 16px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 14px; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 18px; outline: none">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #C9D0CB">Nascimento
+      <input type="text" placeholder="DD/MM/AAAA" style="height: 52px; width: 100%; box-sizing: border-box; border-radius: 16px; border: 1px solid #2E3230; background: #1A1C1B; color: #F4F6F4; padding: 0 10px; font-family: Barlow, sans-serif; font-size: 14px; outline: none">
+    </label>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #C9D0CB">Sexo biológico</span>
+    <div role="group" aria-label="Sexo biológico" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #1A1C1B; border-radius: 999px; padding: 5px; position: relative">
+      <span class="gw-seg-thumb" aria-hidden="true" style="position: absolute; left: 5px; top: 5px; width: calc(50% - 5px); height: 40px; border-radius: 999px; background: #F4F6F4; transform: {{ sexThumb }}"></span>
+      <button type="button" class="gw-press gw-seg-btn" aria-pressed="{{ sexA }}" onClick="{{ sexPickA }}" style="position: relative; height: 40px; border: 0; border-radius: 999px; background: transparent; font-family: Barlow, sans-serif; font-weight: 600; font-size: 14px; color: {{ sexColorA }}">Masculino</button>
+      <button type="button" class="gw-press gw-seg-btn" aria-pressed="{{ sexB }}" onClick="{{ sexPickB }}" style="position: relative; height: 40px; border: 0; border-radius: 999px; background: transparent; font-family: Barlow, sans-serif; font-weight: 600; font-size: 14px; color: {{ sexColorB }}">Feminino</button>
+    </div>
+  </div>
+
+  <div role="group" aria-label="Nível de atividade" style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #C9D0CB">Nível de atividade</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ activity }}" as="o" hint-placeholder-count="4"><button type="button" class="gw-press" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+    </div>
+  </div>
+
+  <div role="group" aria-label="Objetivo" style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #C9D0CB">Objetivo <span style="color: #7C857F; font-weight: 500">(opcional)</span></span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ goal }}" as="o" hint-placeholder-count="4"><button type="button" class="gw-press" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+    </div>
+  </div>
+
+  <div role="group" aria-label="Experiência de treino" style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #C9D0CB">Experiência de treino <span style="color: #7C857F; font-weight: 500">(opcional)</span></span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ experience }}" as="o" hint-placeholder-count="4"><button type="button" class="gw-press" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+    </div>
+  </div>
+
+  <div role="group" aria-label="Condições posturais" style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #C9D0CB">Condições posturais <span style="color: #7C857F; font-weight: 500">(opcional)</span></span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ posture }}" as="o" hint-placeholder-count="4"><button type="button" class="gw-press" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 28px; background: linear-gradient(to bottom, rgba(14,15,14,0), #0E0F0E 45%)">
+    <button class="gw-press" type="button" style="width: 100%; height: 58px; border: 0; border-radius: 999px; background: #7DF4A3; color: #0E0F0E; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px">Salvar</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  get(key, fallback) { return this.state && this.state[key] != null ? this.state[key] : fallback; }
+  chips(key, labels, fallback, accent, multi) {
+    const value = this.get(key, fallback);
+    return labels.map((label) => {
+      const on = multi ? value.includes(label) : value === label;
+      const pick = () => {
+        if (!multi) return this.setState({ [key]: on ? null : label });
+        const cur = this.get(key, fallback);
+        this.setState({ [key]: on ? cur.filter((x) => x !== label) : cur.concat(label) });
+      };
+      const style = 'height: 36px; padding: 0 14px; border-radius: 999px; font-family: Barlow, sans-serif; font-size: 14px; display: inline-flex; align-items: center; border: 1px solid ' +
+        (on ? accent + '; background: ' + accent + '; color: #0E0F0E; font-weight: 600' : '#3A403C; background: transparent; color: #C9D0CB; font-weight: 600');
+      return { label, on, pick, style };
+    });
+  }
+  renderVals() {
+    const sexA = this.get('sex', 0) === 0;
+    const goal = this.chips('goal', ['Perder peso', 'Manter', 'Ganhar massa'], 'Ganhar massa', '#F5DC7D', false).map((o) => ({
+      ...o,
+      style: 'height: 64px; border: 0; border-radius: 20px; font-family: Barlow, sans-serif; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center; ' +
+        (o.on ? 'background: #F5DC7D; color: #0E0F0E; font-weight: 700' : 'background: #1A1C1B; color: #C9D0CB; font-weight: 600'),
+    }));
+    return {
+      sexA, sexB: !sexA,
+      sexThumb: sexA ? 'translateX(0)' : 'translateX(100%)',
+      sexColorA: sexA ? '#0E0F0E' : '#C9D0CB', sexColorB: sexA ? '#C9D0CB' : '#0E0F0E',
+      sexPickA: () => this.setState({ sex: 0 }), sexPickB: () => this.setState({ sex: 1 }),
+      activity: this.chips('activity', ['Sedentário', 'Levemente ativo', 'Moderadamente ativo', 'Ativo', 'Muito ativo'], 'Moderadamente ativo', '#7DF4A3', false),
+      goal,
+      experience: this.chips('experience', ['Não treino', 'Até 6 meses', '6 a 12 meses', '1 a 2 anos', 'Mais de 2 anos'], '1 a 2 anos', '#7DF4A3', false),
+      posture: this.chips('posture', ['Ombros desalinhados', 'Escoliose', 'Hiperlordose', 'Cifose'], ['Hiperlordose'], '#F57F7D', true),
+    };
+  }
+}
+</script>
+</body>
+</html>
