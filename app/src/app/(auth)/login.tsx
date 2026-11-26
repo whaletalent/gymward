@@ -33,7 +33,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <View style={styles.header}>
-        <Image source={require("../../../assets/images/wordmark.png")} style={styles.logo} resizeMode="contain" />
+        <Image source={require("../../../assets/images/wordmark.png")} style={styles.logo} resizeMode="contain" accessibilityRole="image" accessibilityLabel="Gymward" />
         <Text style={styles.subtitle}>Sua jornada fitness começa aqui</Text>
       </View>
 

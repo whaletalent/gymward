@@ -8,7 +8,15 @@ import path from "node:path";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../app");
 const images = path.join(app, "assets/images");
 const wordmark = readFileSync(path.join(images, "wordmark.svg"));
-const iconW = readFileSync(path.join(images, "icon-w.svg"));
+// resvg-js treats mask-type:alpha as a luminance mask, dimming the stripes.
+// Swap the mask for an equivalent clipPath (same path) at render time.
+const iconW = Buffer.from(
+  readFileSync(path.join(images, "icon-w.svg"), "utf8")
+    .replace(/<mask\b[^>]*>/, (m) => `<clipPath id="${m.match(/id="([^"]+)"/)[1]}">`)
+    .replace("</mask>", "</clipPath>")
+    .replace(/<clipPath([^>]*)>([\s\S]*?)<\/clipPath>/, (m) => m.replace(/ fill="[^"]*"/g, ""))
+    .replace(/\bmask="url\(/, 'clip-path="url('),
+);
 
 const GROUND = "#0E0F0E";
 

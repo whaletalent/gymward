@@ -82,7 +82,7 @@ export default function RegisterScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <View style={styles.header}>
-        <Image source={require("../../../assets/images/wordmark.png")} style={styles.logo} resizeMode="contain" />
+        <Image source={require("../../../assets/images/wordmark.png")} style={styles.logo} resizeMode="contain" accessibilityRole="image" accessibilityLabel="Gymward" />
         <Text style={styles.subtitle}>Crie sua conta e comece a treinar</Text>
       </View>
 
