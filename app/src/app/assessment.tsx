@@ -4,13 +4,23 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  TextInput,
-  TouchableOpacity,
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
+import Animated from "react-native-reanimated";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../components/ui/Text";
 import { Stack, router } from "expo-router";
 import { theme } from "../theme";
+import { TextField } from "../components/ui/TextField";
+import { SegmentedControl } from "../components/ui/SegmentedControl";
+import { Chip } from "../components/ui/Chip";
+import { Button } from "../components/ui/Button";
+import { Icon } from "../components/ui/Icon";
+import { PressableScale } from "../components/ui/PressableScale";
+import { riseIn } from "../components/ui/entering";
 import { useAssessment, useSaveAssessment } from "../hooks/useAssessment";
 import {
   ActivityLevel,
@@ -19,13 +29,6 @@ import {
   SaveAssessmentInput,
   TrainingExperience,
 } from "../types";
-
-const headerOptions = {
-  headerShown: true,
-  title: "Avaliação física",
-  headerStyle: { backgroundColor: theme.colors.surface },
-  headerTintColor: theme.colors.text,
-};
 
 const SEX_OPTS: { key: BiologicalSex; label: string }[] = [
   { key: "masculino", label: "Masculino" },
@@ -87,6 +90,7 @@ function maskBrDate(s: string): string {
 }
 
 export default function AssessmentScreen() {
+  const insets = useSafeAreaInsets();
   const { data: existing, isLoading } = useAssessment();
   const save = useSaveAssessment();
 
@@ -161,149 +165,192 @@ export default function AssessmentScreen() {
   if (isLoading) {
     return (
       <View style={[styles.container, styles.center]}>
-        <Stack.Screen options={headerOptions} />
-        <ActivityIndicator color={theme.colors.primary} size="large" />
+        <Stack.Screen options={{ headerShown: false }} />
+        <ActivityIndicator color={theme.colors.green} size="large" />
       </View>
     );
   }
 
+  const footerBottom = Math.max(insets.bottom, 12) + 16;
+  const sexIndex = SEX_OPTS.findIndex((o) => o.key === sex);
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Stack.Screen options={headerOptions} />
-
-      <Text style={styles.lead}>
-        Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico) e calorias por
-        exercício. São privados — só você vê.
-      </Text>
-
-      <Text style={styles.label}>Peso (kg)</Text>
-      <TextInput
-        style={styles.input}
-        value={weight}
-        onChangeText={setWeight}
-        keyboardType="numeric"
-        placeholder="ex.: 80"
-        placeholderTextColor={theme.colors.textMuted}
-      />
-
-      <Text style={styles.label}>Altura (cm)</Text>
-      <TextInput
-        style={styles.input}
-        value={height}
-        onChangeText={setHeight}
-        keyboardType="numeric"
-        placeholder="ex.: 180"
-        placeholderTextColor={theme.colors.textMuted}
-      />
-
-      <Text style={styles.label}>Data de nascimento</Text>
-      <TextInput
-        style={styles.input}
-        value={birth}
-        onChangeText={(t) => setBirth(maskBrDate(t))}
-        keyboardType="numeric"
-        placeholder="DD/MM/AAAA"
-        placeholderTextColor={theme.colors.textMuted}
-        maxLength={10}
-      />
-
-      <Text style={styles.label}>Sexo biológico</Text>
-      <View style={styles.optsRow}>
-        {SEX_OPTS.map((o) => (
-          <Chip key={o.key} label={o.label} active={sex === o.key} onPress={() => setSex(o.key)} />
-        ))}
-      </View>
-
-      <Text style={styles.label}>Nível de atividade</Text>
-      <View style={styles.optsRow}>
-        {ACTIVITY_OPTS.map((o) => (
-          <Chip key={o.key} label={o.label} active={activity === o.key} onPress={() => setActivity(o.key)} />
-        ))}
-      </View>
-
-      <Text style={styles.label}>Objetivo (opcional)</Text>
-      <View style={styles.optsRow}>
-        {GOAL_OPTS.map((o) => (
-          <Chip key={o.key} label={o.label} active={goal === o.key} onPress={() => setGoal(goal === o.key ? null : o.key)} />
-        ))}
-      </View>
-
-      <Text style={styles.label}>Experiência de treino (opcional)</Text>
-      <View style={styles.optsRow}>
-        {EXP_OPTS.map((o) => (
-          <Chip key={o.key} label={o.label} active={exp === o.key} onPress={() => setExp(exp === o.key ? null : o.key)} />
-        ))}
-      </View>
-
-      <Text style={styles.label}>Condições posturais (opcional)</Text>
-      <View style={styles.optsRow}>
-        {POSTURE_OPTS.map((o) => (
-          <Chip key={o.key} label={o.label} active={posture.includes(o.key)} onPress={() => togglePosture(o.key)} />
-        ))}
-      </View>
-
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-
-      <TouchableOpacity
-        style={[styles.saveBtn, save.isPending && styles.saveBtnDisabled]}
-        onPress={handleSave}
-        disabled={save.isPending}
-        activeOpacity={0.8}
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          { paddingTop: insets.top + 12, paddingBottom: FOOTER_FADE + FOOTER_BTN + footerBottom + 8 },
+        ]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.saveBtnText}>{save.isPending ? "Salvando..." : "Salvar"}</Text>
-      </TouchableOpacity>
-    </ScrollView>
+        <Animated.View entering={riseIn(0)} style={styles.topRow}>
+          <PressableScale
+            style={styles.back}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"))}
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
+          >
+            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          </PressableScale>
+          <Text variant="display" accessibilityRole="header" style={styles.title}>Avaliação física</Text>
+        </Animated.View>
+
+        <Animated.View entering={riseIn(1)} style={styles.lead}>
+          <Icon name="lock" size={22} color={theme.colors.onAccent} strokeWidth={2} />
+          <Text style={styles.leadText}>
+            Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico) e calorias por
+            exercício. São privados — só você vê.
+          </Text>
+        </Animated.View>
+
+        <Animated.View entering={riseIn(2)} style={styles.fieldsRow}>
+          <TextField
+            label="Peso (kg)"
+            value={weight}
+            onChangeText={setWeight}
+            keyboardType="numeric"
+            placeholder="ex.: 80"
+            style={styles.numInput}
+            containerStyle={styles.fieldCell}
+          />
+          <TextField
+            label="Altura (cm)"
+            value={height}
+            onChangeText={setHeight}
+            keyboardType="numeric"
+            placeholder="ex.: 180"
+            style={styles.numInput}
+            containerStyle={styles.fieldCell}
+          />
+          <TextField
+            label="Nascimento"
+            value={birth}
+            onChangeText={(t) => setBirth(maskBrDate(t))}
+            keyboardType="numeric"
+            placeholder="DD/MM/AAAA"
+            maxLength={10}
+            style={styles.dateInput}
+            containerStyle={styles.fieldCell}
+          />
+        </Animated.View>
+
+        <Animated.View entering={riseIn(3)} style={styles.group}>
+          <SectionLabel>Sexo biológico</SectionLabel>
+          <SegmentedControl
+            options={SEX_OPTS.map((o) => o.label)}
+            value={sexIndex}
+            onChange={(i) => setSex(SEX_OPTS[i].key)}
+          />
+        </Animated.View>
+
+        <View style={styles.group}>
+          <SectionLabel>Nível de atividade</SectionLabel>
+          <View style={styles.optsRow}>
+            {ACTIVITY_OPTS.map((o) => (
+              <Chip key={o.key} label={o.label} selected={activity === o.key} onPress={() => setActivity(o.key)} />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.group}>
+          <SectionLabel optional>Objetivo</SectionLabel>
+          <View style={styles.optsRow}>
+            {GOAL_OPTS.map((o) => (
+              <Chip key={o.key} label={o.label} selected={goal === o.key} onPress={() => setGoal(goal === o.key ? null : o.key)} />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.group}>
+          <SectionLabel optional>Experiência de treino</SectionLabel>
+          <View style={styles.optsRow}>
+            {EXP_OPTS.map((o) => (
+              <Chip key={o.key} label={o.label} selected={exp === o.key} onPress={() => setExp(exp === o.key ? null : o.key)} />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.group}>
+          <SectionLabel optional>Condições posturais</SectionLabel>
+          <View style={styles.optsRow}>
+            {POSTURE_OPTS.map((o) => (
+              <Chip key={o.key} label={o.label} selected={posture.includes(o.key)} onPress={() => togglePosture(o.key)} />
+            ))}
+          </View>
+        </View>
+      </ScrollView>
+
+      <View style={[styles.footer, { paddingBottom: footerBottom }]} pointerEvents="box-none">
+        <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+          <Defs>
+            <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
+              <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
+              <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
+            </LinearGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
+        </Svg>
+        {error ? <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}
+        <Button title="Salvar" size="lg" onPress={handleSave} loading={save.isPending} />
+      </View>
+    </KeyboardAvoidingView>
   );
 }
 
-function Chip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
+function SectionLabel({ children, optional }: { children: string; optional?: boolean }) {
   return (
-    <TouchableOpacity
-      style={[styles.chip, active && styles.chipActive]}
-      onPress={onPress}
-      activeOpacity={0.8}
-    >
-      <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
-    </TouchableOpacity>
+    <Text style={styles.sectionLabel}>
+      {children}
+      {optional ? <Text style={styles.optional}> (opcional)</Text> : null}
+    </Text>
   );
 }
+
+const FOOTER_FADE = 40;
+const FOOTER_BTN = 58;
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  content: { padding: theme.spacing.lg, paddingBottom: theme.spacing.xxl },
+  container: { flex: 1, backgroundColor: theme.colors.ground },
   center: { alignItems: "center", justifyContent: "center" },
-  lead: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary, marginBottom: theme.spacing.lg, lineHeight: 20 },
-  label: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.semibold, color: theme.colors.text, marginBottom: theme.spacing.sm, marginTop: theme.spacing.md },
-  input: {
+  scroll: { paddingHorizontal: 20, gap: 16 },
+  topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
+  back: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: theme.colors.surface,
-    borderRadius: theme.borderRadius.md,
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    color: theme.colors.text,
-    fontSize: theme.fontSize.md,
-    borderWidth: 1,
-    borderColor: theme.colors.surfaceLight,
-  },
-  optsRow: { flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.sm },
-  chip: {
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    borderRadius: theme.borderRadius.full,
-    backgroundColor: theme.colors.surface,
-    borderWidth: 1,
-    borderColor: theme.colors.surfaceLight,
-  },
-  chipActive: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
-  chipText: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary },
-  chipTextActive: { color: theme.colors.background, fontWeight: theme.fontWeight.bold },
-  error: { color: theme.colors.danger, fontSize: theme.fontSize.sm, marginTop: theme.spacing.md },
-  saveBtn: {
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.borderRadius.md,
-    paddingVertical: theme.spacing.md,
     alignItems: "center",
-    marginTop: theme.spacing.xl,
+    justifyContent: "center",
   },
-  saveBtnDisabled: { opacity: 0.6 },
-  saveBtnText: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold, color: theme.colors.background },
+  title: { fontSize: 24, color: theme.colors.text, fontWeight: "700" },
+  lead: {
+    backgroundColor: theme.colors.sage,
+    borderRadius: 24,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  leadText: { flex: 1, fontSize: 13.5, lineHeight: 18, fontWeight: "500", color: theme.colors.onAccent },
+  fieldsRow: { flexDirection: "row", gap: 10 },
+  fieldCell: { flex: 1, marginBottom: 0 },
+  numInput: { paddingHorizontal: 14, fontFamily: theme.fonts.display700, fontSize: 18 },
+  dateInput: { paddingHorizontal: 10, fontSize: 14 },
+  group: { gap: 8 },
+  sectionLabel: { fontSize: 13, fontWeight: "600", color: theme.colors.chipText },
+  optional: { color: theme.colors.textMuted, fontWeight: "500" },
+  optsRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  footer: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingTop: FOOTER_FADE,
+    paddingHorizontal: 20,
+  },
+  error: { color: theme.colors.coral, fontSize: theme.fontSize.sm, marginBottom: 10, textAlign: "center" },
 });
