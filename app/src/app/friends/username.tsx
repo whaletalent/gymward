@@ -1,16 +1,22 @@
 // app/src/app/friends/username.tsx
 import React, { useEffect, useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, Image, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import Animated from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
 import { Stack, router } from "expo-router";
 import { theme } from "../../theme";
-import { Input } from "../../components/ui/Input";
+import { TextField } from "../../components/ui/TextField";
 import { Button } from "../../components/ui/Button";
+import { Icon } from "../../components/ui/Icon";
+import { PressableScale } from "../../components/ui/PressableScale";
+import { riseIn } from "../../components/ui/entering";
 import { useMyUsername, useSetUsername, isUsernameAvailable } from "../../hooks/useSocial";
 
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 
 export default function UsernameScreen() {
+  const insets = useSafeAreaInsets();
   const { data: current } = useMyUsername();
   const setUsernameMut = useSetUsername();
   const [value, setValue] = useState("");
@@ -56,45 +62,117 @@ export default function UsernameScreen() {
     }
   };
 
-  const hint = !value
-    ? "3-20 caracteres: letras minúsculas, números e _"
+  const status: { tone: "ok" | "error" | "muted"; text: string } | undefined = !value
+    ? { tone: "muted", text: "3-20 caracteres: letras minúsculas, números e _" }
     : !formatOk
-    ? "Inválido: use 3-20 chars (a-z, 0-9, _)"
+    ? { tone: "error", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
     : checking
-    ? "Verificando disponibilidade..."
+    ? { tone: "muted", text: "Verificando disponibilidade..." }
     : available === false
-    ? "Já está em uso"
+    ? { tone: "error", text: "Já está em uso" }
     : available === true
-    ? "Disponível ✓"
-    : "";
+    ? { tone: "ok", text: "Disponível ✓" }
+    : undefined;
 
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={{ title: "Seu username" }} />
-      <Text style={styles.lead}>Escolha um @username único pra outros te encontrarem.</Text>
-      <Input
-        label="Username"
-        placeholder="ex: joao_silva"
-        value={value}
-        onChangeText={setValue}
-        autoCapitalize="none"
-        autoCorrect={false}
-      />
-      <Text style={styles.hint}>{hint}</Text>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      <Button
-        title="Salvar"
-        onPress={handleSave}
-        loading={setUsernameMut.isPending}
-        disabled={!formatOk || available === false || checking}
-      />
-    </View>
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <ScrollView
+        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 }]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <Animated.View entering={riseIn(0)} style={styles.topRow}>
+          <PressableScale
+            style={styles.back}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
+          >
+            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          </PressableScale>
+          <Text variant="display" accessibilityRole="header" style={styles.title}>Seu username</Text>
+        </Animated.View>
+
+        <Animated.View entering={riseIn(1)} style={styles.hero}>
+          <View style={styles.heroTop}>
+            <View style={styles.at}>
+              <Text variant="display" style={styles.atText}>@</Text>
+            </View>
+            <Text variant="display" style={styles.lead}>Escolha um @username único pra outros te encontrarem.</Text>
+          </View>
+          <Image
+            source={require("../../../assets/images/username.webp")}
+            style={styles.heroImage}
+            resizeMode="contain"
+            accessibilityRole="image"
+            accessibilityLabel="Dois amigos batendo as mãos"
+          />
+        </Animated.View>
+
+        <Animated.View entering={riseIn(2)}>
+          <TextField
+            label="Username"
+            placeholder="ex: joao_silva"
+            prefix="@"
+            value={value}
+            onChangeText={setValue}
+            autoCapitalize="none"
+            autoCorrect={false}
+            status={status}
+            containerStyle={styles.field}
+          />
+          {error ? <Text style={styles.error}>{error}</Text> : null}
+        </Animated.View>
+
+        <Animated.View entering={riseIn(3)} style={styles.actions}>
+          <Button
+            title="Salvar"
+            onPress={handleSave}
+            size="lg"
+            loading={setUsernameMut.isPending}
+            disabled={!formatOk || available === false || checking}
+          />
+        </Animated.View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, padding: theme.spacing.lg },
-  lead: { color: theme.colors.textSecondary, fontSize: theme.fontSize.md, marginBottom: theme.spacing.lg },
-  hint: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, marginBottom: theme.spacing.md },
-  error: { color: theme.colors.danger, fontSize: theme.fontSize.sm, marginBottom: theme.spacing.md },
+  container: { flex: 1, backgroundColor: theme.colors.background },
+  scroll: { flexGrow: 1, paddingHorizontal: 24, gap: 24 },
+  topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
+  back: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: theme.colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
+  hero: {
+    height: 248,
+    borderRadius: 30,
+    backgroundColor: theme.colors.blue,
+    padding: 22,
+    paddingBottom: 0,
+    overflow: "hidden",
+  },
+  heroTop: { flexDirection: "row", alignItems: "flex-start", gap: 14 },
+  at: {
+    width: 52,
+    height: 52,
+    borderRadius: 18,
+    backgroundColor: theme.colors.onAccent,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  atText: { fontSize: 28, color: theme.colors.green, fontWeight: "800" },
+  lead: { flex: 1, fontSize: 19, lineHeight: 23, color: theme.colors.onAccent, fontWeight: "600" },
+  heroImage: { position: "absolute", left: 0, right: 0, bottom: -30, height: 215, width: "100%" },
+  field: { marginBottom: 0 },
+  error: { color: theme.colors.coral, fontSize: theme.fontSize.sm, marginTop: 8, marginLeft: 20 },
+  actions: { marginTop: "auto" },
 });
