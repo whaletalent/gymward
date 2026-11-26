@@ -34,7 +34,7 @@ export function Checkbox({ checked, onChange, disabled }: CheckboxProps) {
       style={[
         styles.box,
         {
-          backgroundColor: checked ? c.green : "rgba(125,244,163,0)",
+          backgroundColor: checked ? c.green : c.greenClear,
           borderColor,
         },
         COLOR_TRANSITION,

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { StyleProp, StyleSheet, TextInput, TextInputProps, View, ViewStyle } from "react-native";
 import Animated, { useReducedMotion } from "react-native-reanimated";
 import { Text } from "./Text";
-import { Icon } from "./Icon";
+import { Icon, IconName } from "./Icon";
 import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
 import { COLOR_TRANSITION, OPACITY_TRANSITION } from "../../theme/motion";
@@ -12,11 +12,12 @@ interface TextFieldProps extends TextInputProps {
   error?: string;
   containerStyle?: StyleProp<ViewStyle>;
   prefix?: string;
+  leftIcon?: IconName;
   shape?: "pill" | "rounded";
   status?: { tone: "ok" | "error" | "muted"; text: string };
 }
 
-export function TextField({ label, error, containerStyle, prefix, shape = "pill", status, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
+export function TextField({ label, error, containerStyle, prefix, leftIcon, shape = "pill", status, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
   const [hidden, setHidden] = useState(true);
   const [focused, setFocused] = useState(false);
   const reduced = useReducedMotion();
@@ -33,11 +34,16 @@ export function TextField({ label, error, containerStyle, prefix, shape = "pill"
           style={[styles.ring, rounded ? styles.ringRounded : null, { opacity: focused && !error ? 1 : 0 }, reduced ? null : OPACITY_TRANSITION]}
         />
         <Animated.View style={[styles.field, rounded ? styles.fieldRounded : null, { borderColor }, reduced ? null : COLOR_TRANSITION]}>
+          {leftIcon ? (
+            <View style={styles.leftIcon}>
+              <Icon name={leftIcon} size={18} color={theme.colors.textSecondary} strokeWidth={2} />
+            </View>
+          ) : null}
           {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
           <TextInput
             placeholderTextColor={theme.colors.textMuted}
             {...props}
-            style={[styles.input, prefix ? styles.inputWithPrefix : null, isPassword && styles.inputWithIcon, props.style]}
+            style={[styles.input, prefix ? styles.inputWithPrefix : null, leftIcon ? styles.inputLeftIcon : null, isPassword && styles.inputWithIcon, props.style]}
             secureTextEntry={isPassword ? hidden : false}
             onFocus={(e) => {
               setFocused(true);
@@ -102,6 +108,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
   },
+  leftIcon: { marginLeft: 18 },
   prefix: {
     marginLeft: 20,
     color: theme.colors.textMuted,
@@ -118,6 +125,7 @@ const styles = StyleSheet.create({
   fieldRounded: { borderRadius: 16, borderWidth: 1 },
   ringRounded: { borderRadius: 20 },
   inputWithPrefix: { paddingLeft: 2 },
+  inputLeftIcon: { paddingLeft: 10 },
   inputWithIcon: { paddingRight: 52 },
   eyeButton: { position: "absolute", right: 18, height: "100%", justifyContent: "center" },
   error: {

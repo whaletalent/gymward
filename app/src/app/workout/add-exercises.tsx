@@ -37,6 +37,7 @@ export default function AddExercisesScreen() {
   const addExercises = useWorkoutDraft((s) => s.addExercises);
 
   const alreadyIn = new Set(draftItems.map((i) => i.key));
+  const inWorkoutMuscles = new Set(draftItems.map((i) => i.exercise.muscleGroup));
   const pickedCount = Object.keys(picked).length;
 
   const toggle = (ex: Exercise) =>
@@ -76,20 +77,15 @@ export default function AddExercisesScreen() {
           <Text variant="display" accessibilityRole="header" style={styles.title}>Adicionar exercícios</Text>
         </View>
 
-        <View>
-          <TextField
+        <TextField
             placeholder="Buscar exercício..."
             value={search}
             onChangeText={(t) => { setSearch(t); setSelectedMuscle(null); }}
             accessibilityLabel="Buscar exercício"
             returnKeyType="search"
-            style={styles.searchInput}
             containerStyle={styles.searchField}
+            leftIcon="search"
           />
-          <View pointerEvents="none" style={styles.searchIcon}>
-            <Icon name="search" size={18} color={theme.colors.textSecondary} strokeWidth={2} />
-          </View>
-        </View>
       </View>
 
       <FlatList
@@ -104,7 +100,7 @@ export default function AddExercisesScreen() {
               <Text variant="display" style={styles.sectionLabel}>Toque em um músculo</Text>
               <View style={styles.chips}>
                 {MUSCLES.map((m) => (
-                  <Chip key={m} label={m} selected={selectedMuscle === m} onPress={() => handleSelectMuscle(m)} />
+                  <Chip key={m} label={m} tone={inWorkoutMuscles.has(m) ? "blue" : "neutral"} selected={selectedMuscle === m} onPress={() => handleSelectMuscle(m)} />
                 ))}
               </View>
             </View>
@@ -118,7 +114,7 @@ export default function AddExercisesScreen() {
             <Animated.View
               style={[
                 styles.row,
-                { borderColor: isPicked ? theme.colors.green : "rgba(125,244,163,0)" },
+                { borderColor: isPicked ? theme.colors.green : theme.colors.greenClear },
                 isInWorkout ? styles.rowLocked : null,
                 COLOR_TRANSITION,
               ]}
@@ -201,8 +197,6 @@ const styles = StyleSheet.create({
   },
   title: { flex: 1, fontSize: 22, color: theme.colors.text, fontWeight: "700" },
   searchField: { marginBottom: 0 },
-  searchInput: { paddingLeft: 46 },
-  searchIcon: { position: "absolute", left: 18, top: 0, height: 52, justifyContent: "center" },
   listFlex: { flex: 1 },
   list: { paddingHorizontal: 20, paddingBottom: 24 },
   musclesBlock: { gap: 10, marginBottom: 14 },

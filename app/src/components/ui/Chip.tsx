@@ -20,7 +20,7 @@ export function Chip({ label, selected, tone = "neutral", accent, size = "sm", o
   const md = size === "md";
   const blue = tone === "blue";
   const fill = accent ?? c.text;
-  const bg = selected ? fill : "rgba(244,246,244,0)";
+  const bg = selected ? fill : c.textClear;
   const border = selected ? fill : blue ? c.blue : c.borderStrong;
   const color = selected ? c.onAccent : blue ? c.blueLabel : c.chipText;
 
