@@ -15,6 +15,7 @@ import { theme } from "../../theme";
 import { useWorkoutDraft, EditorItem } from "../../stores/workoutDraftStore";
 import { useSaveWorkout } from "../../hooks/useWorkouts";
 import { fetchWorkout } from "../../services/workoutService";
+import { formatWeight, parseWeightInput } from "../../utils/weightInput";
 
 const BODY_IN = FadeIn.duration(200).reduceMotion(ReduceMotion.System);
 const BODY_OUT = FadeOut.duration(120).reduceMotion(ReduceMotion.System);
@@ -248,18 +249,7 @@ function EditorRow({
               <Stepper label="Reps" value={item.targetReps} max={50} onChange={(v) => onChange({ targetReps: v })} />
               <View style={tileStyles.tile}>
                 <Text style={tileStyles.label}>Peso (kg)</Text>
-                <TextInput
-                  style={styles.weightInput}
-                  keyboardType="numeric"
-                  placeholder="—"
-                  placeholderTextColor={theme.colors.textMuted}
-                  accessibilityLabel="Peso em quilos"
-                  value={item.targetWeight != null ? String(item.targetWeight) : ""}
-                  onChangeText={(t) => {
-                    const n = t ? Number(t.replace(",", ".")) : null;
-                    onChange({ targetWeight: n != null && Number.isFinite(n) ? n : null });
-                  }}
-                />
+                <WeightField value={item.targetWeight ?? null} onChange={(w) => onChange({ targetWeight: w })} />
               </View>
             </>
           )}
@@ -267,6 +257,44 @@ function EditorRow({
         </Animated.View>
       ) : null}
     </Animated.View>
+  );
+}
+
+// Peso do alvo com decimal ("62,5"/"62.5"): texto cru enquanto digita; texto válido (ou vazio) já
+// vai para o rascunho, inválido não mexe nele; blur/submit normaliza o texto.
+function WeightField({ value, onChange }: { value: number | null; onChange: (w: number | null) => void }) {
+  const [text, setText] = useState(() => formatWeight(value));
+  useEffect(() => {
+    setText((t) => (parseWeightInput(t) === value ? t : formatWeight(value)));
+  }, [value]);
+
+  const onText = (t: string) => {
+    setText(t);
+    if (!t.trim()) onChange(null);
+    else {
+      const n = parseWeightInput(t);
+      if (n != null) onChange(n);
+    }
+  };
+  const commit = () => {
+    const n = text.trim() ? parseWeightInput(text) : null;
+    const next = text.trim() && n == null ? value : n;
+    if (next !== value) onChange(next);
+    setText(formatWeight(next));
+  };
+
+  return (
+    <TextInput
+      style={styles.weightInput}
+      keyboardType="decimal-pad"
+      placeholder="—"
+      placeholderTextColor={theme.colors.textMuted}
+      accessibilityLabel="Peso em quilos"
+      value={text}
+      onChangeText={onText}
+      onBlur={commit}
+      onSubmitEditing={commit}
+    />
   );
 }
 

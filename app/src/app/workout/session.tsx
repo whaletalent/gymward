@@ -23,6 +23,7 @@ import { queryKeys } from "../../hooks/queryKeys";
 import { syncStreakReminder } from "../../services/notifications";
 import { useAssessment } from "../../hooks/useAssessment";
 import { sessionKcal } from "../../utils/metrics";
+import { formatWeight } from "../../utils/weightInput";
 
 // Navega primeiro; o store é zerado no unmount da tela (cleanup do efeito de montagem),
 // para a tela não piscar vazia/"Carregando" durante a animação de saída.
@@ -53,11 +54,12 @@ export default function SessionScreen() {
   const queryClient = useQueryClient();
   const [finished, setFinished] = useState<FinishedSnapshot | null>(null);
   const [finishing, setFinishing] = useState(false);
-  const [prMessage, setPrMessage] = useState<string | null>(null);
+  // Toast de topo: recorde ou falha ao salvar/desfazer uma série.
+  const [toast, setToast] = useState<{ title: string; message: string } | null>(null);
   const { data: assessment } = useAssessment();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  // Séries com gravação em andamento — evita duplo ✓ (recordSet/descanso em dobro).
+  // Séries com gravação em andamento — evita duplo ✓ (recordSet/descanso em dobro) e ✓/desfazer cruzados.
   const pending = useRef(new Set<string>());
   useEffect(() => {
     if (!workoutId) return;
@@ -128,6 +130,10 @@ export default function SessionScreen() {
     Keyboard.dismiss();
     try {
       await store.completeSet(exerciseId, setNumber);
+    } catch {
+      // A série voltou a pendente no store; sem descanso e sem PR.
+      setToast({ title: "Não foi possível salvar a série", message: "Verifique sua conexão e tente de novo." });
+      return;
     } finally {
       pending.current.delete(key);
     }
@@ -146,8 +152,22 @@ export default function SessionScreen() {
       const vol = done.actualWeight * done.actualReps;
       if (store.registerPotentialPR(exerciseId, vol)) {
         const name = we?.exercise.name ?? "Exercício";
-        setPrMessage(`${name} — ${done.actualWeight} kg × ${done.actualReps}`);
+        setToast({ title: "Novo recorde!", message: `${name} — ${formatWeight(done.actualWeight)} kg × ${done.actualReps}` });
       }
+    }
+  };
+
+  // Desfazer: apaga a linha gravada e reabre a série. Não mexe no descanso.
+  const handleUndoSet = async (exerciseId: string, setNumber: number) => {
+    const key = `${exerciseId}-${setNumber}`;
+    if (pending.current.has(key)) return;
+    pending.current.add(key);
+    try {
+      await store.uncompleteSet(exerciseId, setNumber);
+    } catch {
+      setToast({ title: "Não foi possível desfazer a série", message: "Verifique sua conexão e tente de novo." });
+    } finally {
+      pending.current.delete(key);
     }
   };
 
@@ -241,7 +261,7 @@ export default function SessionScreen() {
     if (nextSet) {
       const w = nextSet.actualWeight ?? nextSet.targetWeight;
       const r = nextSet.actualReps ?? nextSet.targetReps;
-      nextLabel = w > 0 ? `S${nextSet.setNumber} · ${w} kg × ${r}` : `S${nextSet.setNumber} · ${r} reps`;
+      nextLabel = w > 0 ? `S${nextSet.setNumber} · ${formatWeight(w)} kg × ${r}` : `S${nextSet.setNumber} · ${r} reps`;
       nextImage = { imageUrl: currentExercise.exercise.imageUrl, muscleGroup: currentExercise.exercise.muscleGroup };
     } else {
       const n = store.exercises.length;
@@ -335,6 +355,7 @@ export default function SessionScreen() {
                   store.updateSet(currentExercise.exerciseId, 1, { actualDurationMin: m })
                 }
                 onComplete={() => handleCompleteSet(currentExercise.exerciseId, 1)}
+                onUndo={() => handleUndoSet(currentExercise.exerciseId, 1)}
               />
             )
           ) : (
@@ -360,6 +381,7 @@ export default function SessionScreen() {
                   onChangeWeight={(w) => store.updateSet(s.exerciseId, s.setNumber, { actualWeight: w })}
                   onChangeReps={(r) => store.updateSet(s.exerciseId, s.setNumber, { actualReps: r })}
                   onComplete={() => handleCompleteSet(s.exerciseId, s.setNumber)}
+                  onUndo={() => handleUndoSet(s.exerciseId, s.setNumber)}
                 />
               ))}
             </>
@@ -408,12 +430,12 @@ export default function SessionScreen() {
         />
       ) : null}
 
-      {/* Último na árvore: o toast de PR fica acima da sessão e do descanso. */}
+      {/* Último na árvore: o toast fica acima da sessão e do descanso. */}
       <Toast
-        title="Novo recorde!"
-        message={prMessage}
-        visible={!!prMessage}
-        onHide={() => setPrMessage(null)}
+        title={toast?.title}
+        message={toast?.message ?? null}
+        visible={!!toast}
+        onHide={() => setToast(null)}
       />
     </View>
   );

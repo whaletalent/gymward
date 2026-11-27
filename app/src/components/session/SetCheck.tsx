@@ -1,14 +1,15 @@
 // app/src/components/session/SetCheck.tsx
 // Botão ✓ de uma série na tabela da sessão (folha clara). Ao concluir: fundo/borda cruzam via
-// COLOR_TRANSITION e o ✓ "pula" como o Checkbox (opacidade + escala 0.6→1).
+// COLOR_TRANSITION e o ✓ "pula" como o Checkbox (opacidade + escala 0.6→1). Tocar o ✓ de uma série
+// concluída a desfaz: o ✓ só some (opacidade), sem o pulo.
 import React, { useEffect, useRef } from "react";
 import { StyleSheet } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { Icon } from "../ui/Icon";
 import { PressableScale } from "../ui/PressableScale";
 import { theme } from "../../theme";
 import { COLOR_TRANSITION, DUR, EASE_OUT } from "../../theme/motion";
-import { success } from "../../utils/haptics";
+import { select, success } from "../../utils/haptics";
 
 interface SetCheckProps {
   completed: boolean;
@@ -22,14 +23,19 @@ export function SetCheck({ completed, current, onPress, accessibilityLabel }: Se
   const c = theme.colors;
   const reduced = useReducedMotion();
   const p = useSharedValue(completed ? 1 : 0);
-  const s = useSharedValue(completed ? 1 : 0.6);
+  const s = useSharedValue(1);
   const prev = useRef(completed);
 
   useEffect(() => {
+    if (completed === prev.current) return;
     p.set(withTiming(completed ? 1 : 0, { duration: 150, easing: EASE_OUT }));
-    s.set(withTiming(completed ? 1 : 0.6, { duration: DUR.thumb, easing: EASE_OUT }));
-    // Haptic no mesmo frame em que a linha vira verde — só na transição, não ao montar já concluída.
-    if (completed && !prev.current) success();
+    // Pulo só em pendente → concluída; ao desfazer a escala fica em 1 e o ✓ só esmaece.
+    if (completed) {
+      s.set(withSequence(withTiming(0.6, { duration: 0 }), withTiming(1, { duration: DUR.thumb, easing: EASE_OUT })));
+    }
+    // Haptic no mesmo frame em que a linha muda — só na transição, não ao montar.
+    if (completed) success();
+    else select();
     prev.current = completed;
   }, [completed, p, s]);
 
@@ -40,10 +46,9 @@ export function SetCheck({ completed, current, onPress, accessibilityLabel }: Se
   return (
     <PressableScale
       onPress={onPress}
-      disabled={completed}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled: completed, checked: completed }}
+      accessibilityState={{ checked: completed }}
     >
       <Animated.View
         style={[

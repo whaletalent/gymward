@@ -1,5 +1,6 @@
 // app/src/components/CardioRow.tsx
 // Linha única de cardio (duração em minutos + ✓) na folha clara da sessão — mesma linguagem da SetRow.
+// Tocar o ✓ de novo desfaz.
 import React from "react";
 import { View, TextInput, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
@@ -14,10 +15,11 @@ interface CardioRowProps {
   completed: boolean;
   onChangeDuration: (minutes: number | null) => void;
   onComplete: () => void;
+  onUndo: () => void;
 }
 
 export function CardioRow({
-  targetDurationMin, actualDurationMin, completed, onChangeDuration, onComplete,
+  targetDurationMin, actualDurationMin, completed, onChangeDuration, onComplete, onUndo,
 }: CardioRowProps) {
   // Cardio tem um único "set": enquanto pendente ele é sempre a linha atual.
   const colors = setRowColors(completed, true);
@@ -54,8 +56,8 @@ export function CardioRow({
         <SetCheck
           completed={completed}
           current
-          onPress={onComplete}
-          accessibilityLabel="Concluir cardio"
+          onPress={completed ? onUndo : onComplete}
+          accessibilityLabel={completed ? "Desfazer série" : "Concluir cardio"}
         />
       </View>
     </Animated.View>

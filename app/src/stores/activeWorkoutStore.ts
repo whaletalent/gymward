@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { WorkoutExercise, FinishSessionResult } from "../types";
-import { startSession, recordSet, finishSession, fetchExerciseBests } from "../services/workoutService";
+import { startSession, recordSet, deleteSet, finishSession, fetchExerciseBests } from "../services/workoutService";
 
 interface ActiveSet {
   exerciseId: string;
@@ -14,6 +14,10 @@ interface ActiveSet {
   actualDurationMin: number | null;
   completed: boolean;
   rpe: number | null;
+  /** id da linha em session_sets gravada pelo ✓ (null enquanto pendente). */
+  rowId: string | null;
+  /** O que o usuário digitou antes do ✓ (null = vazio) — restaurado ao desfazer. */
+  typed: { reps: number | null; weight: number | null; durationMin: number | null } | null;
 }
 
 interface ActiveWorkoutState {
@@ -42,6 +46,7 @@ interface ActiveWorkoutState {
   initializeSets: (exercises: WorkoutExercise[]) => void;
   updateSet: (exerciseId: string, setNumber: number, data: Partial<ActiveSet>) => void;
   completeSet: (exerciseId: string, setNumber: number) => Promise<void>;
+  uncompleteSet: (exerciseId: string, setNumber: number) => Promise<void>;
   setCurrentExercise: (index: number) => void;
   startRest: (seconds: number) => void;
   stopRest: () => void;
@@ -103,6 +108,8 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
           actualDurationMin: null,
           completed: false,
           rpe: null,
+          rowId: null,
+          typed: null,
         });
         continue;
       }
@@ -119,6 +126,8 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
           actualDurationMin: null,
           completed: false,
           rpe: null,
+          rowId: null,
+          typed: null,
         });
       }
     }
@@ -151,25 +160,72 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
       ? setData.actualDurationMin ?? setData.targetDurationMin
       : null;
 
-    await recordSet(state.sessionId, {
-      exerciseId,
-      setNumber,
-      type: setData.type,
-      targetReps: isCardio ? null : setData.targetReps,
-      targetWeight: isCardio ? null : setData.targetWeight,
-      actualReps,
-      actualWeight,
-      actualDurationMin,
-      completed: true,
-      rpe: setData.rpe,
-    });
+    let rowId: string;
+    try {
+      const row = await recordSet(state.sessionId, {
+        exerciseId,
+        setNumber,
+        type: setData.type,
+        targetReps: isCardio ? null : setData.targetReps,
+        targetWeight: isCardio ? null : setData.targetWeight,
+        actualReps,
+        actualWeight,
+        actualDurationMin,
+        completed: true,
+        rpe: setData.rpe,
+      });
+      rowId = row.id;
+    } catch (e) {
+      // Falhou ao gravar: a série segue pendente (com o que foi digitado) — a tela avisa.
+      get().updateSet(exerciseId, setNumber, { completed: false, rowId: null });
+      throw e;
+    }
 
     get().updateSet(exerciseId, setNumber, {
       completed: true,
+      rowId,
+      typed: {
+        reps: setData.actualReps,
+        weight: setData.actualWeight,
+        durationMin: setData.actualDurationMin,
+      },
       actualReps,
       actualWeight,
       actualDurationMin,
     });
+  },
+
+  uncompleteSet: async (exerciseId, setNumber) => {
+    const setData = get().sets.find(
+      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
+    );
+    if (!setData || !setData.completed || !setData.rowId) return;
+
+    await deleteSet(setData.rowId);
+
+    // Volta a pendente com o que o usuário tinha digitado (vazio = placeholder do alvo de novo).
+    get().updateSet(exerciseId, setNumber, {
+      completed: false,
+      rowId: null,
+      typed: null,
+      actualReps: setData.typed?.reps ?? null,
+      actualWeight: setData.typed?.weight ?? null,
+      actualDurationMin: setData.typed?.durationMin ?? null,
+    });
+
+    // Recorde da sessão recalculado só com as séries concluídas que sobraram. A base histórica
+    // (exerciseBests, de get_exercise_bests no início da sessão) não inclui esta sessão.
+    const state = get();
+    let best = 0;
+    for (const s of state.sets) {
+      if (s.exerciseId === exerciseId && s.completed && s.actualWeight && s.actualReps) {
+        best = Math.max(best, s.actualWeight * s.actualReps);
+      }
+    }
+    const sessionBests = new Map(state.sessionBests);
+    if (best > 0) sessionBests.set(exerciseId, best);
+    else sessionBests.delete(exerciseId);
+    set({ sessionBests });
   },
 
   registerPotentialPR: (exerciseId, volume) => {

@@ -1,14 +1,16 @@
 // app/src/components/SetRow.tsx
 // Linha da tabela "Série | Peso | Reps" na folha clara da sessão (Session.dc.html).
 // Série pendente: campos editáveis com o alvo como placeholder fantasma ("✓ vazio aceita o alvo").
-// Série concluída: valores estáticos sobre o verde.
-import React from "react";
+// Série concluída: valores estáticos sobre o verde; tocar o ✓ de novo desfaz a série.
+// Peso aceita decimal ("62,5"/"62.5"): o texto cru fica no campo enquanto digita.
+import React, { useEffect, useState } from "react";
 import { View, TextInput, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
 import { Text } from "./ui/Text";
 import { SetCheck, setRowColors } from "./session/SetCheck";
 import { theme } from "../theme";
 import { COLOR_TRANSITION } from "../theme/motion";
+import { formatWeight, parseWeightInput } from "../utils/weightInput";
 
 interface SetRowProps {
   setNumber: number;
@@ -22,12 +24,36 @@ interface SetRowProps {
   onChangeReps: (reps: number | null) => void;
   onChangeWeight: (weight: number | null) => void;
   onComplete: () => void;
+  onUndo: () => void;
 }
 
 export function SetRow({
   setNumber, targetReps, targetWeight, actualReps, actualWeight, completed, current,
-  onChangeReps, onChangeWeight, onComplete,
+  onChangeReps, onChangeWeight, onComplete, onUndo,
 }: SetRowProps) {
+  const [weightText, setWeightText] = useState(() => formatWeight(actualWeight));
+  // Valor mudou por fora (ex.: desfazer restaura o digitado) — reflete no campo se o texto não bate.
+  useEffect(() => {
+    setWeightText((t) => (parseWeightInput(t) === actualWeight ? t : formatWeight(actualWeight)));
+  }, [actualWeight]);
+
+  const onWeightText = (t: string) => {
+    setWeightText(t);
+    // Texto válido (ou vazio) já vai para o store; inválido não mexe no valor gravado.
+    if (!t.trim()) onChangeWeight(null);
+    else {
+      const n = parseWeightInput(t);
+      if (n != null) onChangeWeight(n);
+    }
+  };
+  // Blur/submit: confirma o número e normaliza o texto ("62." → "62"; inválido volta ao valor atual).
+  const commitWeight = () => {
+    const n = weightText.trim() ? parseWeightInput(weightText) : null;
+    const next = weightText.trim() && n == null ? actualWeight : n;
+    if (next !== actualWeight) onChangeWeight(next);
+    setWeightText(formatWeight(next));
+  };
+
   const colors = setRowColors(completed, current);
   const fieldStyle = [
     styles.input,
@@ -49,7 +75,7 @@ export function SetRow({
       {completed ? (
         <>
           <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
-            {actualWeight ? `${actualWeight} kg` : "—"}
+            {actualWeight ? `${formatWeight(actualWeight)} kg` : "—"}
           </Text>
           <Text style={[styles.times, { color: colors.text }]}>×</Text>
           <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
@@ -60,11 +86,13 @@ export function SetRow({
         <>
           <TextInput
             style={fieldStyle}
-            value={actualWeight?.toString() || ""}
-            onChangeText={(t) => onChangeWeight(t ? Number(t) || 0 : null)}
-            placeholder={targetWeight > 0 ? (current ? targetWeight.toString() : `${targetWeight} kg`) : "kg"}
+            value={weightText}
+            onChangeText={onWeightText}
+            onBlur={commitWeight}
+            onSubmitEditing={commitWeight}
+            placeholder={targetWeight > 0 ? (current ? formatWeight(targetWeight) : `${formatWeight(targetWeight)} kg`) : "kg"}
             placeholderTextColor={ghost}
-            keyboardType="numeric"
+            keyboardType="decimal-pad"
             accessibilityLabel={`Peso da série ${setNumber}`}
           />
           <Text style={[styles.times, { color: colors.text }]}>×</Text>
@@ -84,8 +112,12 @@ export function SetRow({
         <SetCheck
           completed={completed}
           current={current}
-          onPress={onComplete}
-          accessibilityLabel={`Concluir série ${setNumber}`}
+          onPress={() => {
+            if (completed) return onUndo();
+            commitWeight();
+            onComplete();
+          }}
+          accessibilityLabel={completed ? `Desfazer série ${setNumber}` : `Concluir série ${setNumber}`}
         />
       </View>
     </Animated.View>

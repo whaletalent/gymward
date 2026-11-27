@@ -211,6 +211,13 @@ export async function recordSet(
   };
 }
 
+// Desfazer série: apaga a linha gravada pelo ✓ (RLS session_sets_all_via_parent: só o dono da sessão).
+// Zero linhas afetadas (já apagada num retry) conta como sucesso: o estado desejado é "sem linha".
+export async function deleteSet(setId: string): Promise<void> {
+  const { error } = await supabase.from("session_sets").delete().eq("id", setId);
+  if (error) throw error;
+}
+
 export async function fetchExerciseBests(): Promise<Map<string, number>> {
   const { data, error } = await supabase.rpc("get_exercise_bests");
   if (error) throw error;
