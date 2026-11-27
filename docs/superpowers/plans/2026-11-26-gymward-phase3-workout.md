@@ -167,3 +167,28 @@ The Phase 2 constraints all still apply (`docs/superpowers/plans/2026-11-26-gymw
   - `success()` fires once on mount.
   - XP total count-up, only if drawn: a UI-thread animated value. Use Reanimated `useDerivedValue` with a text-rendering approach that doesn't `setState` per frame, or skip the count-up and show the final number. Under reduced motion it shows the final number.
 - [ ] **Step 3:** Run tsc and the export. Commit: `feat(session): Gymward workout summary`.
+
+---
+
+## Outcome (2026-11-26)
+
+Executed via subagent-driven development, commits `1105161`→`a2011dc` on master. tsc + Android export pass; **device QA owed by the user**.
+
+Decided during execution:
+- Editor expand/collapse has no height animation, only the body fade. A layout transition inside DraggableFlatList cells would leave gaps or overlap neighbours.
+- "Desfazer série" from the artboard is not implemented, because the store has no un-complete action.
+- AddExercises chips have a blue outline for muscle groups that are already in the workout draft.
+- The XP total on Summary is a static number with a pop. The Fabric `text` count-up could not be verified without a device.
+- The session store resets on unmount, guarded by sessionId, and on mount. Exiting asks for confirmation.
+- Editor → Adicionar now returns to the same editor (`from=editor`), so two editors no longer stack.
+
+**Carry into Phase 4** (deferred minors):
+- Race: leaving a session while `startSession` is in flight and quickly starting another can wipe the newer one. Use a cancellation check before the store `set`.
+- iOS swipe-back and Android hardware back leave a session without the confirm.
+- Reordering is not optimistic, so the list snaps back until the refetch arrives.
+- A failed `recordSet` gives the user no feedback (pre-existing).
+- "A seguir" reads from the displayed exercise, not the completed one.
+- Achievements on Summary pop together. The toast hold restarts on relayout.
+- Exercise detail: back button background is `elevated` vs `ground` in the artboard; the not-found state spins forever.
+- Decimal weights (62.5) can't be typed in SetRow, CardioRow and the editor (pre-existing).
+- `theme/index.ts` has a misplaced xpTrack comment.
