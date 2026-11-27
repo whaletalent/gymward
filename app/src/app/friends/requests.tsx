@@ -14,6 +14,7 @@ import { Avatar } from "../../components/Avatar";
 import { PersonRow, pillButtonStyle, pillLabelStyle } from "../../components/social/PersonRow";
 import { useFriendRequests, useAcceptRequest, useRemoveFriendship } from "../../hooks/useSocial";
 import { PublicProfile } from "../../types";
+import { alertMutationError } from "../../utils/mutationError";
 
 const openUser = (id: string) => router.push({ pathname: "/user/[id]", params: { id } });
 const handleOf = (user: PublicProfile) => (user.username ? `@${user.username}` : "sem username");
@@ -98,6 +99,8 @@ export default function RequestsScreen() {
   const accept = useAcceptRequest();
   const remove = useRemoveFriendship();
   const busy = accept.isPending || remove.isPending;
+  const onAccept = (id: string) => accept.mutate(id, { onError: alertMutationError });
+  const onRemove = (id: string) => remove.mutate(id, { onError: alertMutationError });
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
@@ -129,8 +132,8 @@ export default function RequestsScreen() {
                     accepting={accept.isPending && accept.variables === friendshipId}
                     declining={remove.isPending && remove.variables === friendshipId}
                     busy={busy}
-                    onAccept={() => accept.mutate(friendshipId)}
-                    onDecline={() => remove.mutate(friendshipId)}
+                    onAccept={() => onAccept(friendshipId)}
+                    onDecline={() => onRemove(friendshipId)}
                   />
                 ))}
               </View>
@@ -154,7 +157,7 @@ export default function RequestsScreen() {
                       <Button
                         title="Cancelar"
                         variant="ghost"
-                        onPress={() => remove.mutate(friendshipId)}
+                        onPress={() => onRemove(friendshipId)}
                         loading={remove.isPending && remove.variables === friendshipId}
                         disabled={busy}
                         style={[pillButtonStyle, { borderColor: theme.colors.coral }]}

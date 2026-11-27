@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "./queryKeys";
 import {
   fetchMyUsername, isUsernameAvailable, setUsername,
-  listFriends, listFriendRequests, searchUsers, fetchPublicProfile,
+  listFriends, listFriendRequests, searchUsers, fetchPublicProfile, fetchUserRank,
   fetchLeaderboard, sendFriendRequest, acceptRequest, removeFriendship, unfriend,
 } from "../services/socialService";
 
@@ -47,6 +47,14 @@ export function usePublicProfile(userId: string) {
   return useQuery({
     queryKey: [...queryKeys.publicProfile, userId],
     queryFn: () => fetchPublicProfile(userId),
+    enabled: !!userId,
+  });
+}
+
+export function useUserRank(userId: string) {
+  return useQuery({
+    queryKey: [...queryKeys.userRank, userId],
+    queryFn: () => fetchUserRank(userId),
     enabled: !!userId,
   });
 }

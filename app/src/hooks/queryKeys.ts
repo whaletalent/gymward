@@ -16,4 +16,5 @@ export const queryKeys = {
   friendRequests: ["friendRequests"] as const,
   userSearch: ["userSearch"] as const,
   publicProfile: ["publicProfile"] as const,
+  userRank: ["userRank"] as const,
 };

@@ -286,6 +286,14 @@ export async function fetchPublicProfile(userId: string): Promise<PublicProfile>
   return mapPublicProfile(data as PublicProfileRow);
 }
 
+// ===== Rank global de um usuário (null quando sem user_stats) =====
+
+export async function fetchUserRank(userId: string): Promise<number | null> {
+  const { data, error } = await supabase.rpc("get_user_rank", { p_user: userId });
+  if (error) throw error;
+  return (data as number | null) ?? null;
+}
+
 // ===== Leaderboard =====
 
 export async function fetchLeaderboard(

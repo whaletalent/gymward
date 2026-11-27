@@ -14,6 +14,7 @@ import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { PressableScale } from "../../components/ui/PressableScale";
 import { Button } from "../../components/ui/Button";
 import { Icon } from "../../components/ui/Icon";
+import { ErrorState } from "../../components/ui/ErrorState";
 import { LeaderboardEntry } from "../../types";
 
 type Scope = "global" | "friends";
@@ -25,7 +26,7 @@ export default function SocialScreen() {
   const tabSpace = useTabBarSpace();
   const { data: username, isLoading: loadingUsername } = useMyUsername();
   const [scope, setScope] = useState<Scope>("global");
-  const { data: board, isLoading } = useLeaderboard(scope);
+  const { data: board, isLoading, isError, refetch } = useLeaderboard(scope);
   const { data: requests } = useFriendRequests();
 
   const pendingCount = requests?.incoming.length ?? 0;
@@ -101,6 +102,13 @@ export default function SocialScreen() {
 
       {isLoading ? (
         <ActivityIndicator color={theme.colors.green} size="large" style={{ marginTop: theme.spacing.xl }} />
+      ) : isError && !board ? (
+        <ErrorState
+          title="Não foi possível carregar o ranking"
+          message="Confira sua conexão e tente de novo."
+          onRetry={() => refetch()}
+          style={{ marginTop: theme.spacing.xl }}
+        />
       ) : (
         <FlatList<LeaderboardEntry>
           data={rest}

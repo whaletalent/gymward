@@ -6,10 +6,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { theme } from "../../theme";
-import { usePublicProfile, useFriends, useSendFriendRequest } from "../../hooks/useSocial";
+import {
+  usePublicProfile, useFriends, useFriendRequests, useSendFriendRequest, useAcceptRequest, useUserRank,
+} from "../../hooks/useSocial";
 import { StatBlocks } from "../../components/StatBlocks";
 import { Button } from "../../components/ui/Button";
 import { BackButton } from "../../components/ui/BackButton";
+import { ErrorState } from "../../components/ui/ErrorState";
+import { StatusPill } from "../../components/social/PersonRow";
 import { riseIn } from "../../components/ui/entering";
 import { useAuthStore } from "../../stores/authStore";
 import { levelProgress } from "../../utils/xp";
@@ -17,22 +21,44 @@ import { ProfileHeader } from "../../components/profile/ProfileHeader";
 import { LevelCard } from "../../components/profile/LevelCard";
 import { StreakCard } from "../../components/profile/StreakCard";
 import { ProfileAchievements } from "../../components/profile/AchievementsRow";
+import { relationshipOf, incomingRequestId } from "../../utils/relationship";
+import { alertMutationError } from "../../utils/mutationError";
 
 // Perfil público (somente leitura). A avaliação física é privada e não aparece aqui.
 export default function UserProfileScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = String(id);
-  const { data: profile, isLoading } = usePublicProfile(userId);
+  const { data: profile, isLoading, isError, refetch } = usePublicProfile(userId);
+  const { data: rank } = useUserRank(userId);
   const { data: friends } = useFriends();
+  const { data: requests } = useFriendRequests();
   const sendReq = useSendFriendRequest();
+  const accept = useAcceptRequest();
   const myId = useAuthStore((s) => s.user?.id);
-  const isSelf = myId === userId;
 
-  const isFriend = friends?.some((f) => f.id === userId) ?? false;
+  // Estado da relação vem das queries (amigos + pedidos); invalidadas pelas mutações.
+  const relationship = relationshipOf(userId, friends, requests, myId);
+  const relationLoaded = relationship === "self" || (!!friends && !!requests);
   const handle = profile?.username ? `@${profile.username}` : null;
+  const subtitle = [handle, rank != null ? `#${rank} no ranking` : null].filter(Boolean).join(" · ") || null;
 
   const back = <BackButton fallback="/(tabs)/social" />;
+
+  if (isError && !profile) {
+    return (
+      <View style={[styles.container, styles.loadingWrap, { paddingTop: insets.top + 12 }]}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <View style={styles.topRow}>{back}</View>
+        <ErrorState
+          title="Não foi possível carregar o perfil"
+          message="Confira sua conexão e tente de novo."
+          onRetry={() => refetch()}
+          style={styles.loading}
+        />
+      </View>
+    );
+  }
 
   if (isLoading || !profile) {
     return (
@@ -42,6 +68,46 @@ export default function UserProfileScreen() {
         <ActivityIndicator color={theme.colors.green} size="large" style={styles.loading} />
       </View>
     );
+  }
+
+  const handleAdd = () => sendReq.mutate(userId, { onError: alertMutationError });
+  const handleAccept = () => {
+    const id = incomingRequestId(userId, requests);
+    if (id) accept.mutate(id, { onError: alertMutationError });
+  };
+  const busy = sendReq.isPending || accept.isPending;
+
+  let action: React.ReactNode = null;
+  if (relationLoaded) {
+    if (relationship === "none") {
+      action = (
+        <Button
+          title="Adicionar amigo"
+          variant="dark"
+          icon="user-plus"
+          onPress={handleAdd}
+          loading={sendReq.isPending}
+          disabled={busy}
+          labelStyle={styles.actionLabel}
+        />
+      );
+    } else if (relationship === "incoming") {
+      action = (
+        <Button
+          title="Aceitar"
+          variant="dark"
+          icon="check"
+          onPress={handleAccept}
+          loading={accept.isPending}
+          disabled={busy}
+          labelStyle={styles.actionLabel}
+        />
+      );
+    } else if (relationship === "outgoing") {
+      action = <Button title="Pendente" variant="dark" onPress={() => {}} disabled labelStyle={styles.actionLabel} />;
+    } else if (relationship === "friends") {
+      action = <StatusPill label="Amigos" tone="friends" />;
+    }
   }
 
   const xp = levelProgress(profile.totalXp, profile.levelInfo);
@@ -65,20 +131,8 @@ export default function UserProfileScreen() {
             tone="blue"
             avatarUrl={profile.avatarUrl}
             name={profile.name}
-            subtitle={handle}
-            action={
-              !isFriend && !isSelf ? (
-                <Button
-                  title={sendReq.isSuccess ? "Pedido enviado" : "Adicionar amigo"}
-                  variant="dark"
-                  icon={sendReq.isSuccess ? "check" : "user-plus"}
-                  onPress={() => sendReq.mutate(userId)}
-                  loading={sendReq.isPending}
-                  disabled={sendReq.isSuccess}
-                  labelStyle={styles.actionLabel}
-                />
-              ) : null
-            }
+            subtitle={subtitle}
+            action={action}
           />
         </Animated.View>
 

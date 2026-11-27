@@ -13,19 +13,33 @@ import { PressableScale } from "../../components/ui/PressableScale";
 import { BackButton } from "../../components/ui/BackButton";
 import { riseIn } from "../../components/ui/entering";
 import { PersonRow, StatusPill, pillButtonStyle, pillLabelStyle } from "../../components/social/PersonRow";
-import { useUserSearch, useSendFriendRequest, useMyUsername } from "../../hooks/useSocial";
+import { useUserSearch, useSendFriendRequest, useMyUsername, useFriends, useFriendRequests } from "../../hooks/useSocial";
 import { SearchResult } from "../../types";
+import { relationshipOf, Relationship } from "../../utils/relationship";
+import { alertMutationError } from "../../utils/mutationError";
 
 export default function SearchScreen() {
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState("");
   const { data: results, isLoading } = useUserSearch(query);
   const { data: myUsername } = useMyUsername();
+  const { data: friends } = useFriends();
+  const { data: requests } = useFriendRequests();
   const sendReq = useSendFriendRequest();
 
+  // Estado vindo das queries de amigos/pedidos (mesma fonte do Perfil); enquanto carregam, o da busca.
+  const statusOf = (item: SearchResult): Relationship =>
+    friends && requests ? relationshipOf(item.id, friends, requests) : item.status;
+
   const handleAction = async (item: SearchResult) => {
-    if (item.status === "none" || item.status === "incoming") {
-      await sendReq.mutateAsync(item.id);
+    const status = statusOf(item);
+    if (status === "none" || status === "incoming") {
+      try {
+        // "Aceitar" também passa por sendFriendRequest, que aceita o pedido recebido existente.
+        await sendReq.mutateAsync(item.id);
+      } catch (e) {
+        alertMutationError(e);
+      }
     }
   };
 
@@ -37,9 +51,11 @@ export default function SearchScreen() {
   };
 
   const renderAction = (item: SearchResult) => {
-    if (item.status === "friends") return <StatusPill label="Amigos" tone="friends" />;
-    if (item.status === "outgoing") return <StatusPill label="Pendente" tone="pending" />;
-    const incoming = item.status === "incoming";
+    const status = statusOf(item);
+    if (status === "self") return null;
+    if (status === "friends") return <StatusPill label="Amigos" tone="friends" />;
+    if (status === "outgoing") return <StatusPill label="Pendente" tone="pending" />;
+    const incoming = status === "incoming";
     return (
       <Button
         title={incoming ? "Aceitar" : "Adicionar"}
