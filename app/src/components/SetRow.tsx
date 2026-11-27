@@ -3,14 +3,15 @@
 // Série pendente: campos editáveis com o alvo como placeholder fantasma ("✓ vazio aceita o alvo").
 // Série concluída: valores estáticos sobre o verde; tocar o ✓ de novo desfaz a série.
 // Peso aceita decimal ("62,5"/"62.5"): o texto cru fica no campo enquanto digita.
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { View, TextInput, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
 import { Text } from "./ui/Text";
 import { SetCheck, setRowColors } from "./session/SetCheck";
 import { theme } from "../theme";
 import { COLOR_TRANSITION } from "../theme/motion";
-import { formatWeight, parseWeightInput } from "../utils/weightInput";
+import { formatWeight } from "../utils/weightInput";
+import { useWeightText } from "../hooks/useWeightText";
 
 interface SetRowProps {
   setNumber: number;
@@ -31,28 +32,7 @@ export function SetRow({
   setNumber, targetReps, targetWeight, actualReps, actualWeight, completed, current,
   onChangeReps, onChangeWeight, onComplete, onUndo,
 }: SetRowProps) {
-  const [weightText, setWeightText] = useState(() => formatWeight(actualWeight));
-  // Valor mudou por fora (ex.: desfazer restaura o digitado) — reflete no campo se o texto não bate.
-  useEffect(() => {
-    setWeightText((t) => (parseWeightInput(t) === actualWeight ? t : formatWeight(actualWeight)));
-  }, [actualWeight]);
-
-  const onWeightText = (t: string) => {
-    setWeightText(t);
-    // Texto válido (ou vazio) já vai para o store; inválido não mexe no valor gravado.
-    if (!t.trim()) onChangeWeight(null);
-    else {
-      const n = parseWeightInput(t);
-      if (n != null) onChangeWeight(n);
-    }
-  };
-  // Blur/submit: confirma o número e normaliza o texto ("62." → "62"; inválido volta ao valor atual).
-  const commitWeight = () => {
-    const n = weightText.trim() ? parseWeightInput(weightText) : null;
-    const next = weightText.trim() && n == null ? actualWeight : n;
-    if (next !== actualWeight) onChangeWeight(next);
-    setWeightText(formatWeight(next));
-  };
+  const weight = useWeightText(actualWeight, onChangeWeight);
 
   const colors = setRowColors(completed, current);
   const fieldStyle = [
@@ -86,10 +66,10 @@ export function SetRow({
         <>
           <TextInput
             style={fieldStyle}
-            value={weightText}
-            onChangeText={onWeightText}
-            onBlur={commitWeight}
-            onSubmitEditing={commitWeight}
+            value={weight.text}
+            onChangeText={weight.onChangeText}
+            onBlur={weight.commit}
+            onSubmitEditing={weight.commit}
             placeholder={targetWeight > 0 ? (current ? formatWeight(targetWeight) : `${formatWeight(targetWeight)} kg`) : "kg"}
             placeholderTextColor={ghost}
             keyboardType="decimal-pad"
@@ -114,7 +94,7 @@ export function SetRow({
           current={current}
           onPress={() => {
             if (completed) return onUndo();
-            commitWeight();
+            weight.commit();
             onComplete();
           }}
           accessibilityLabel={completed ? `Desfazer série ${setNumber}` : `Concluir série ${setNumber}`}

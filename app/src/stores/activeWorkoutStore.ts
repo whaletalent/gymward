@@ -160,9 +160,10 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
       ? setData.actualDurationMin ?? setData.targetDurationMin
       : null;
 
+    const sessionId = state.sessionId;
     let rowId: string;
     try {
-      const row = await recordSet(state.sessionId, {
+      const row = await recordSet(sessionId, {
         exerciseId,
         setNumber,
         type: setData.type,
@@ -177,10 +178,14 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
       rowId = row.id;
     } catch (e) {
       // Falhou ao gravar: a série segue pendente (com o que foi digitado) — a tela avisa.
-      get().updateSet(exerciseId, setNumber, { completed: false, rowId: null });
+      // Escrita tardia: só toca o store se ainda é a mesma sessão.
+      if (get().sessionId === sessionId) {
+        get().updateSet(exerciseId, setNumber, { completed: false, rowId: null });
+      }
       throw e;
     }
 
+    if (get().sessionId !== sessionId) return;
     get().updateSet(exerciseId, setNumber, {
       completed: true,
       rowId,
@@ -196,12 +201,15 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   },
 
   uncompleteSet: async (exerciseId, setNumber) => {
+    const { sessionId } = get();
     const setData = get().sets.find(
       (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
     );
-    if (!setData || !setData.completed || !setData.rowId) return;
+    if (!sessionId || !setData || !setData.completed || !setData.rowId) return;
 
     await deleteSet(setData.rowId);
+    // Escrita tardia: a tela saiu/outra sessão começou durante o await — não mexe no store.
+    if (get().sessionId !== sessionId) return;
 
     // Volta a pendente com o que o usuário tinha digitado (vazio = placeholder do alvo de novo).
     get().updateSet(exerciseId, setNumber, {

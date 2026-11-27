@@ -57,7 +57,7 @@ export function CardioRow({
           completed={completed}
           current
           onPress={completed ? onUndo : onComplete}
-          accessibilityLabel={completed ? "Desfazer série" : "Concluir cardio"}
+          accessibilityLabel={completed ? "Desfazer cardio" : "Concluir cardio"}
         />
       </View>
     </Animated.View>

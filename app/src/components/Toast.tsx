@@ -17,13 +17,16 @@ interface ToastProps {
   onHide: () => void;
   /** Linha em destaque acima da mensagem (ex.: "Novo recorde!"). */
   title?: string;
+  /** success = cartão amarelo com troféu (padrão); error = cartão coral com ×. */
+  tone?: "success" | "error";
 }
 
 const ENTER_MS = 400;
 const EXIT_MS = 250;
 const HOLD_MS = 2500;
 
-export function Toast({ message, visible, onHide, title }: ToastProps) {
+export function Toast({ message, visible, onHide, title, tone = "success" }: ToastProps) {
+  const isError = tone === "error";
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
   const top = insets.top + 12;
@@ -81,10 +84,14 @@ export function Toast({ message, visible, onHide, title }: ToastProps) {
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
       onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
-      style={[styles.toast, { top }, animatedStyle]}
+      style={[styles.toast, isError && styles.toastError, { top }, animatedStyle]}
     >
       <View style={styles.badge}>
-        <Icon name="trophy" size={22} color={theme.colors.yellow} />
+        {isError ? (
+          <Icon name="close" size={20} strokeWidth={2.6} color={theme.colors.danger} />
+        ) : (
+          <Icon name="trophy" size={22} color={theme.colors.yellow} />
+        )}
       </View>
       <View style={styles.texts}>
         {title ? (
@@ -115,6 +122,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 12 },
     elevation: 12,
   },
+  toastError: { backgroundColor: theme.colors.danger },
   badge: {
     width: 44,
     height: 44,

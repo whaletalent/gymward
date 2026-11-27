@@ -55,7 +55,7 @@ export default function SessionScreen() {
   const [finished, setFinished] = useState<FinishedSnapshot | null>(null);
   const [finishing, setFinishing] = useState(false);
   // Toast de topo: recorde ou falha ao salvar/desfazer uma série.
-  const [toast, setToast] = useState<{ title: string; message: string } | null>(null);
+  const [toast, setToast] = useState<{ title: string; message: string; tone: "success" | "error" } | null>(null);
   const { data: assessment } = useAssessment();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -132,7 +132,7 @@ export default function SessionScreen() {
       await store.completeSet(exerciseId, setNumber);
     } catch {
       // A série voltou a pendente no store; sem descanso e sem PR.
-      setToast({ title: "Não foi possível salvar a série", message: "Verifique sua conexão e tente de novo." });
+      setToast({ title: "Não foi possível salvar a série", message: "Verifique sua conexão e tente de novo.", tone: "error" });
       return;
     } finally {
       pending.current.delete(key);
@@ -152,7 +152,7 @@ export default function SessionScreen() {
       const vol = done.actualWeight * done.actualReps;
       if (store.registerPotentialPR(exerciseId, vol)) {
         const name = we?.exercise.name ?? "Exercício";
-        setToast({ title: "Novo recorde!", message: `${name} — ${formatWeight(done.actualWeight)} kg × ${done.actualReps}` });
+        setToast({ title: "Novo recorde!", message: `${name} — ${formatWeight(done.actualWeight)} kg × ${done.actualReps}`, tone: "success" });
       }
     }
   };
@@ -165,7 +165,7 @@ export default function SessionScreen() {
     try {
       await store.uncompleteSet(exerciseId, setNumber);
     } catch {
-      setToast({ title: "Não foi possível desfazer a série", message: "Verifique sua conexão e tente de novo." });
+      setToast({ title: "Não foi possível desfazer a série", message: "Verifique sua conexão e tente de novo.", tone: "error" });
     } finally {
       pending.current.delete(key);
     }
@@ -433,6 +433,7 @@ export default function SessionScreen() {
       {/* Último na árvore: o toast fica acima da sessão e do descanso. */}
       <Toast
         title={toast?.title}
+        tone={toast?.tone}
         message={toast?.message ?? null}
         visible={!!toast}
         onHide={() => setToast(null)}

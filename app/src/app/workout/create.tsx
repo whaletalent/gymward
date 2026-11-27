@@ -15,7 +15,7 @@ import { theme } from "../../theme";
 import { useWorkoutDraft, EditorItem } from "../../stores/workoutDraftStore";
 import { useSaveWorkout } from "../../hooks/useWorkouts";
 import { fetchWorkout } from "../../services/workoutService";
-import { formatWeight, parseWeightInput } from "../../utils/weightInput";
+import { useWeightText } from "../../hooks/useWeightText";
 
 const BODY_IN = FadeIn.duration(200).reduceMotion(ReduceMotion.System);
 const BODY_OUT = FadeOut.duration(120).reduceMotion(ReduceMotion.System);
@@ -260,28 +260,9 @@ function EditorRow({
   );
 }
 
-// Peso do alvo com decimal ("62,5"/"62.5"): texto cru enquanto digita; texto válido (ou vazio) já
-// vai para o rascunho, inválido não mexe nele; blur/submit normaliza o texto.
+// Peso do alvo com decimal ("62,5"/"62.5") — lógica de texto em useWeightText.
 function WeightField({ value, onChange }: { value: number | null; onChange: (w: number | null) => void }) {
-  const [text, setText] = useState(() => formatWeight(value));
-  useEffect(() => {
-    setText((t) => (parseWeightInput(t) === value ? t : formatWeight(value)));
-  }, [value]);
-
-  const onText = (t: string) => {
-    setText(t);
-    if (!t.trim()) onChange(null);
-    else {
-      const n = parseWeightInput(t);
-      if (n != null) onChange(n);
-    }
-  };
-  const commit = () => {
-    const n = text.trim() ? parseWeightInput(text) : null;
-    const next = text.trim() && n == null ? value : n;
-    if (next !== value) onChange(next);
-    setText(formatWeight(next));
-  };
+  const { text, onChangeText, commit } = useWeightText(value, onChange);
 
   return (
     <TextInput
@@ -291,7 +272,7 @@ function WeightField({ value, onChange }: { value: number | null; onChange: (w: 
       placeholderTextColor={theme.colors.textMuted}
       accessibilityLabel="Peso em quilos"
       value={text}
-      onChangeText={onText}
+      onChangeText={onChangeText}
       onBlur={commit}
       onSubmitEditing={commit}
     />
