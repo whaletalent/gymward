@@ -127,3 +127,26 @@ The Phase 3 constraints still apply (`docs/superpowers/plans/2026-11-26-gymward-
 - [ ] **Step 3:** Restyle `AchievementGrid` (the full grid) to the tile style, keeping the tap-for-detail modal. Use it on the "Ver todas" route or modal.
 - [ ] **Step 4:** Delete any component left with no callers, after grepping (for example the old `AssessmentReminderCard` variant, if it was replaced).
 - [ ] **Step 5:** Run tsc and the export. Commit: `feat(profile): Gymward profile + friend profile`.
+
+---
+
+## Outcome (2026-11-26): redesign complete
+
+Executed via subagent-driven development, commits `abe67ec`→`9d0f8dd` on master. tsc + Android export pass; **device QA owed by the user**, especially the iOS swipe-back confirmation in a session (`usePreventRemove`) and Android hardware back.
+
+Decided during execution:
+- Session exit uses `usePreventRemove`. The session is the first route of a nested stack, so `gestureEnabled:false` would have no effect.
+- Received requests are sorted newest-first, and the first card is highlighted as the most recent.
+- `@react-navigation/native` 7.2.2 and `@react-navigation/bottom-tabs` 7.15.11 are now direct dependencies, pinned to the copies expo-router already uses.
+- `@expo/vector-icons` is removed. Every icon now comes from `ui/Icon`.
+- The friend profile subtitle omits "#n no ranking" because public profiles have no rank field.
+
+**Follow-ups** (not blocking):
+- UserProfile only shows Adicionar / "Pedido enviado". It has no Pendente or Aceitar state.
+- Friend-request failures give no feedback.
+- When Social or UserProfile fail to fetch, they show "Nenhum usuário ainda." or spin forever.
+- Profile pops in while stats load, and the achievements count shows "0/n" during loading.
+- With the default retries (3), social mutations stay pending for about 7 s when refetches fail.
+- The podium doesn't mark the current user.
+- Some `theme.colors.background` leftovers remain in layouts and in username.tsx. Their headers are hidden, so nothing shows.
+- Carry-overs from Phases 1–3 are listed at the end of each phase plan, for example decimal weights and non-optimistic reordering.
