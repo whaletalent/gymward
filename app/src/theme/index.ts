@@ -39,6 +39,12 @@ export const theme = {
     sheetGhost: "#8A938D",
     sheetLine: "#BFC6C0",
 
+    // Achievement tiers (Summary tiles, AchievementGrid borders)
+    tierBronze: "#cd7f32",
+    tierSilver: "#c0c0c0",
+    tierGold: "#ffd700",
+    tierPlatinum: "#e5e4e2",
+
     // Legacy keys (remapped to the Gymward palette)
     background: "#0E0F0E",
     surfaceLight: "#242725",

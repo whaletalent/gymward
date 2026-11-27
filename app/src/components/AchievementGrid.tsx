@@ -6,10 +6,10 @@ import { Achievement } from "../types";
 import { useAchievementsCatalog, useUnlockedAchievementIds } from "../hooks/useAchievements";
 
 const TIER_BORDER = {
-  bronze: "#cd7f32",
-  silver: "#c0c0c0",
-  gold: "#ffd700",
-  platinum: "#e5e4e2",
+  bronze: theme.colors.tierBronze,
+  silver: theme.colors.tierSilver,
+  gold: theme.colors.tierGold,
+  platinum: theme.colors.tierPlatinum,
 };
 
 export function AchievementGrid({ userId }: { userId?: string }) {

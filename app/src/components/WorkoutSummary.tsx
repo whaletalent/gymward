@@ -1,11 +1,24 @@
 // app/src/components/WorkoutSummary.tsx
-import React, { useEffect, useRef, useState } from "react";
-import { View, StyleSheet, ScrollView, Animated } from "react-native";
+import React, { useEffect } from "react";
+import { View, StyleSheet, ScrollView, TextInput } from "react-native";
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "./ui/Text";
 import { theme } from "../theme";
+import { DUR, EASE_OUT } from "../theme/motion";
 import { Button } from "./ui/Button";
+import { AccentCard } from "./ui/AccentCard";
+import { Icon } from "./ui/Icon";
+import { popIn, riseIn } from "./ui/entering";
+import { success } from "../utils/haptics";
 import { FinishSessionResult, UnlockedAchievement } from "../types";
-import { TIER_BORDER } from "../utils/tiers";
 
 interface WorkoutSummaryProps {
   workoutName: string;
@@ -14,222 +27,192 @@ interface WorkoutSummaryProps {
   onDone: () => void;
 }
 
-// Contagem animada de 0 até target
-function useCountUp(target: number, duration = 800): number {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (target <= 0) {
-      setValue(0);
-      return;
-    }
-    const steps = 30;
-    const inc = target / steps;
-    let current = 0;
-    const id = setInterval(() => {
-      current += inc;
-      if (current >= target) {
-        setValue(target);
-        clearInterval(id);
-      } else {
-        setValue(Math.round(current));
-      }
-    }, duration / steps);
-    return () => clearInterval(id);
-  }, [target, duration]);
-  return value;
-}
+const TIER_COLOR: Record<UnlockedAchievement["tier"], string> = {
+  bronze: theme.colors.tierBronze,
+  silver: theme.colors.tierSilver,
+  gold: theme.colors.tierGold,
+  platinum: theme.colors.tierPlatinum,
+};
 
-function LevelUpCard({ before, after }: { before: number; after: number }) {
-  const scale = useRef(new Animated.Value(0.8)).current;
-  const opacity = useRef(new Animated.Value(0)).current;
+const AnimatedInput = Animated.createAnimatedComponent(TextInput);
+
+// Contagem de XP na UI thread: sem setState por frame; o texto é escrito via animatedProps.
+function XpTotal({ value }: { value: number }) {
+  const reduce = useReducedMotion();
+  const progress = useSharedValue(reduce ? 1 : 0);
   useEffect(() => {
-    const anim = Animated.parallel([
-      Animated.spring(scale, { toValue: 1, friction: 5, useNativeDriver: true }),
-      Animated.timing(opacity, { toValue: 1, duration: 300, useNativeDriver: true }),
-    ]);
-    anim.start();
-    return () => anim.stop();
-  }, [scale, opacity]);
+    if (reduce) return;
+    progress.value = withDelay(360, withTiming(1, { duration: DUR.fill, easing: EASE_OUT }));
+  }, [reduce, progress]);
+  const animatedProps = useAnimatedProps(() => {
+    const n = Math.round(value * progress.value);
+    return { text: `+${n} XP`, defaultValue: `+${n} XP` } as any;
+  });
   return (
-    <Animated.View style={[styles.levelUpCard, { opacity, transform: [{ scale }] }]}>
-      <Text style={styles.levelUpEmoji}>🎉</Text>
-      <Text style={styles.levelUpText}>Level {before} → Level {after}</Text>
-    </Animated.View>
+    <AnimatedInput
+      editable={false}
+      pointerEvents="none"
+      underlineColorAndroid="transparent"
+      defaultValue={`+${value} XP`}
+      animatedProps={animatedProps}
+      style={styles.xpTotal}
+      accessibilityLabel={`+${value} XP`}
+    />
   );
 }
 
-function AchievementCard({ ach }: { ach: UnlockedAchievement }) {
-  const translateY = useRef(new Animated.Value(12)).current;
-  const opacity = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const anim = Animated.parallel([
-      Animated.timing(translateY, { toValue: 0, duration: 300, useNativeDriver: true }),
-      Animated.timing(opacity, { toValue: 1, duration: 300, useNativeDriver: true }),
-    ]);
-    anim.start();
-    return () => anim.stop();
-  }, [translateY, opacity]);
+function XpLine({ label, value }: { label: string; value: number }) {
   return (
-    <Animated.View
-      style={[styles.achievementCard, { borderColor: TIER_BORDER[ach.tier], opacity, transform: [{ translateY }] }]}
-    >
-      <Text style={styles.achievementIcon}>{ach.icon}</Text>
-      <View style={styles.achievementInfo}>
-        <Text style={styles.achievementName}>{ach.name}</Text>
-        <Text style={styles.achievementTier}>{ach.tier.toUpperCase()} — +{ach.xpReward} XP</Text>
-      </View>
-    </Animated.View>
+    <View style={styles.xpRow}>
+      <Text style={styles.xpLine}>{label}</Text>
+      <Text tabular style={styles.xpLine}>+{value}</Text>
+    </View>
   );
 }
 
 export function WorkoutSummary({ workoutName, result, kcalEstimate, onDone }: WorkoutSummaryProps) {
+  const insets = useSafeAreaInsets();
   const mins = Math.floor(result.durationSec / 60);
   const totalSets = result.xpBreakdown.sets / 10;
-  const animatedXp = useCountUp(result.xpTotalGained);
-  const [revealedAchievements, setRevealedAchievements] = useState(0);
+  const stats = [
+    { value: String(mins), label: "minutos" },
+    { value: String(totalSets), label: "séries" },
+    { value: Math.round(result.sessionVolumeKg).toLocaleString("pt-BR"), label: "kg volume" },
+  ];
 
   useEffect(() => {
-    if (result.achievementsUnlocked.length === 0) return;
-    const interval = setInterval(() => {
-      setRevealedAchievements((n) => {
-        if (n >= result.achievementsUnlocked.length) {
-          clearInterval(interval);
-          return n;
-        }
-        return n + 1;
-      });
-    }, 400);
-    return () => clearInterval(interval);
-  }, [result.achievementsUnlocked.length]);
+    success();
+  }, []);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.emoji}>🏆</Text>
-      <Text style={styles.title}>Treino Concluído!</Text>
-      <Text style={styles.workoutName}>{workoutName}</Text>
+    <View style={styles.container}>
+      <ScrollView
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + 24 }]}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.hero}>
+          <Animated.View entering={riseIn(0)} style={styles.heroText}>
+            <Text variant="display" style={styles.title}>{"Treino\nconcluído!"}</Text>
+            <Text style={styles.workoutName} numberOfLines={2}>{workoutName}</Text>
+          </Animated.View>
+          <Animated.Image
+            entering={popIn(1)}
+            source={require("../../assets/images/summary.webp")}
+            style={styles.heroImage}
+            resizeMode="contain"
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+          />
+        </View>
 
-      <View style={styles.stats}>
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{mins}</Text>
-          <Text style={styles.statLabel}>minutos</Text>
-        </View>
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{totalSets}</Text>
-          <Text style={styles.statLabel}>séries</Text>
-        </View>
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{Math.round(result.sessionVolumeKg)}</Text>
-          <Text style={styles.statLabel}>kg volume</Text>
-        </View>
-      </View>
+        <Animated.View entering={riseIn(2)} style={styles.stats}>
+          {stats.map((s) => (
+            <View key={s.label} style={styles.stat}>
+              <Text variant="display" tabular style={styles.statValue}>{s.value}</Text>
+              <Text style={styles.statLabel}>{s.label}</Text>
+            </View>
+          ))}
+        </Animated.View>
 
-      {kcalEstimate != null && (
-        <Text style={styles.kcalLine}>🔥 ≈ {Math.round(kcalEstimate)} kcal · estimativa</Text>
-      )}
-
-      <View style={styles.xpCard}>
-        <Text style={styles.xpTotal}>+{animatedXp} XP</Text>
-        <View style={styles.xpDivider} />
-        <View style={styles.xpRow}>
-          <Text style={styles.xpLabel}>Séries ({totalSets}×10)</Text>
-          <Text style={styles.xpValue}>+{result.xpBreakdown.sets}</Text>
-        </View>
-        <View style={styles.xpRow}>
-          <Text style={styles.xpLabel}>Treino finalizado</Text>
-          <Text style={styles.xpValue}>+{result.xpBreakdown.workout}</Text>
-        </View>
-        {result.xpBreakdown.streak > 0 && (
-          <View style={styles.xpRow}>
-            <Text style={styles.xpLabel}>Bônus de semana (3º)</Text>
-            <Text style={styles.xpValue}>+{result.xpBreakdown.streak}</Text>
-          </View>
+        {kcalEstimate != null && (
+          <Animated.View entering={riseIn(3)} style={styles.kcal}>
+            <Icon name="flame" size={16} color={theme.colors.coral} />
+            <Text tabular style={styles.kcalText}>≈ {Math.round(kcalEstimate)} kcal · estimativa</Text>
+          </Animated.View>
         )}
-        {result.xpBreakdown.achievements > 0 && (
-          <View style={styles.xpRow}>
-            <Text style={styles.xpLabel}>Conquistas desbloqueadas</Text>
-            <Text style={styles.xpValue}>+{result.xpBreakdown.achievements}</Text>
-          </View>
+
+        <Animated.View entering={riseIn(4)}>
+          <AccentCard color={theme.colors.green} radius={theme.radius.card} style={styles.xpCard}>
+            <XpTotal value={result.xpTotalGained} />
+            <View style={styles.xpDivider} />
+            <XpLine label={`Séries (${totalSets}×10)`} value={result.xpBreakdown.sets} />
+            <XpLine label="Treino finalizado" value={result.xpBreakdown.workout} />
+            {result.xpBreakdown.streak > 0 && (
+              <XpLine label="Bônus de semana (3º)" value={result.xpBreakdown.streak} />
+            )}
+            {result.xpBreakdown.achievements > 0 && (
+              <XpLine label="Conquistas desbloqueadas" value={result.xpBreakdown.achievements} />
+            )}
+          </AccentCard>
+        </Animated.View>
+
+        {result.levelUp && (
+          <Animated.View entering={popIn(5)}>
+            <AccentCard color={theme.colors.yellow} radius={theme.radius.cardSm} style={styles.tile}>
+              <Text style={styles.levelLabel}>Subiu de nível</Text>
+              <Text variant="display" tabular style={styles.levelText}>
+                Level {result.levelBefore} → {result.levelAfter}
+              </Text>
+            </AccentCard>
+          </Animated.View>
         )}
+
+        {result.achievementsUnlocked.map((ach) => (
+          <Animated.View key={ach.id} entering={popIn(6)}>
+            <AccentCard color={TIER_COLOR[ach.tier]} radius={theme.radius.cardSm} style={[styles.tile, styles.achRow]}>
+              <Text style={styles.achIcon}>{ach.icon}</Text>
+              <View style={styles.achInfo}>
+                <Text style={styles.achTier}>{ach.tier.toUpperCase()} — +{ach.xpReward} XP</Text>
+                <Text variant="display" style={styles.achName}>{ach.name}</Text>
+              </View>
+            </AccentCard>
+          </Animated.View>
+        ))}
+      </ScrollView>
+
+      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) + 12 }]}>
+        <Button title="Fechar" onPress={onDone} size="lg" style={styles.close} />
       </View>
-
-      {result.levelUp && <LevelUpCard before={result.levelBefore} after={result.levelAfter} />}
-
-      {result.achievementsUnlocked.slice(0, revealedAchievements).map((ach) => (
-        <AchievementCard key={ach.id} ach={ach} />
-      ))}
-
-      <View style={styles.buttonContainer}>
-        <Button
-          title="Fechar"
-          onPress={onDone}
-          disabled={revealedAchievements < result.achievementsUnlocked.length}
-        />
-      </View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  content: { padding: theme.spacing.xl, alignItems: "center" },
-  emoji: { fontSize: 64, marginBottom: theme.spacing.md },
-  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.xs, fontFamily: theme.fonts.title },
-  workoutName: { fontSize: theme.fontSize.lg, color: theme.colors.textSecondary, marginBottom: theme.spacing.xl, textAlign: "center" },
-  stats: { flexDirection: "row", gap: theme.spacing.xl, marginBottom: theme.spacing.xl },
-  stat: { alignItems: "center" },
-  statValue: { fontSize: theme.fontSize.xxxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.primary },
-  statLabel: { fontSize: theme.fontSize.sm, color: theme.colors.textMuted, marginTop: theme.spacing.xs },
-  kcalLine: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary, marginBottom: theme.spacing.lg },
+  container: { flex: 1, backgroundColor: theme.colors.ground },
+  content: { paddingHorizontal: 20, paddingBottom: 16, gap: 12 },
+  hero: { flexDirection: "row", alignItems: "stretch", height: 150, marginBottom: 0 },
+  heroText: { flex: 1, justifyContent: "center", gap: 6 },
+  title: { fontSize: theme.fontSize.xxl, lineHeight: 30, fontWeight: "800", color: theme.colors.text },
+  workoutName: { fontSize: 14, color: theme.colors.textSecondary },
+  heroImage: { width: 150, height: "100%" },
 
-  xpCard: {
+  stats: { flexDirection: "row", gap: 8 },
+  stat: { flex: 1, backgroundColor: theme.colors.surface, borderRadius: 20, padding: 12 },
+  statValue: { fontSize: 24, fontWeight: "700", color: theme.colors.text },
+  statLabel: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary },
+
+  kcal: {
+    height: 40,
+    borderRadius: theme.radius.pill,
     backgroundColor: theme.colors.surface,
-    borderRadius: theme.borderRadius.lg,
-    padding: theme.spacing.lg,
-    width: "100%",
-    marginBottom: theme.spacing.lg,
-    borderWidth: 1,
-    borderColor: theme.colors.primary,
-  },
-  xpTotal: {
-    fontSize: theme.fontSize.xxl,
-    fontWeight: theme.fontWeight.extrabold,
-    color: theme.colors.primary,
-    textAlign: "center",
-    marginBottom: theme.spacing.sm,
-  },
-  xpDivider: { height: 1, backgroundColor: theme.colors.surfaceLight, marginVertical: theme.spacing.sm },
-  xpRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 4 },
-  xpLabel: { fontSize: theme.fontSize.md, color: theme.colors.textSecondary },
-  xpValue: { fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
-
-  levelUpCard: {
-    backgroundColor: theme.colors.card,
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: theme.spacing.lg,
-    paddingHorizontal: theme.spacing.xl,
-    width: "100%",
-    marginBottom: theme.spacing.lg,
-    borderWidth: 2,
-    borderColor: theme.colors.primary,
-    alignItems: "center",
-  },
-  levelUpEmoji: { fontSize: 40, marginBottom: theme.spacing.sm },
-  levelUpText: { fontSize: theme.fontSize.xl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.primary },
-
-  achievementCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: theme.colors.surface,
-    borderRadius: theme.borderRadius.md,
-    padding: theme.spacing.md,
-    width: "100%",
-    marginBottom: theme.spacing.sm,
-    borderWidth: 2,
+    justifyContent: "center",
+    gap: 8,
   },
-  achievementIcon: { fontSize: 32, marginRight: theme.spacing.md },
-  achievementInfo: { flex: 1 },
-  achievementName: { fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
-  achievementTier: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary, marginTop: 2 },
+  kcalText: { fontSize: 14, fontWeight: "600", color: theme.colors.coral },
 
-  buttonContainer: { marginTop: theme.spacing.lg, width: "100%" },
+  xpCard: { paddingVertical: 16, paddingHorizontal: 18, gap: 8 },
+  xpTotal: {
+    fontFamily: theme.fonts.display800,
+    fontSize: 34,
+    lineHeight: 40,
+    padding: 0,
+    color: theme.colors.onAccent,
+  },
+  xpDivider: { height: 1, backgroundColor: theme.colors.xpTrack },
+  xpRow: { flexDirection: "row", justifyContent: "space-between" },
+  xpLine: { fontSize: 14, fontWeight: "600", color: theme.colors.onAccent },
+
+  tile: { padding: 14, gap: 4 },
+  levelLabel: { fontSize: theme.fontSize.sm, fontWeight: "700", color: theme.colors.inkYellow },
+  levelText: { fontSize: theme.fontSize.xl, fontWeight: "700", color: theme.colors.onAccent },
+  achRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  achIcon: { fontSize: 32 },
+  achInfo: { flex: 1, gap: 4 },
+  achTier: { fontSize: 12, fontWeight: "800", letterSpacing: 0.7, color: theme.colors.onAccent },
+  achName: { fontSize: theme.fontSize.lg, fontWeight: "700", color: theme.colors.onAccent },
+
+  footer: { paddingHorizontal: 20, paddingTop: 12 },
+  close: { backgroundColor: theme.colors.text },
 });
