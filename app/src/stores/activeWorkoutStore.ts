@@ -38,7 +38,7 @@ interface ActiveWorkoutState {
     workoutName: string,
     exercises: WorkoutExercise[],
     isCancelled?: () => boolean,
-  ) => Promise<void>;
+  ) => Promise<string>; // id da sessão criada no banco (escrita no store ou não)
   initializeSets: (exercises: WorkoutExercise[]) => void;
   updateSet: (exerciseId: string, setNumber: number, data: Partial<ActiveSet>) => void;
   completeSet: (exerciseId: string, setNumber: number) => Promise<void>;
@@ -74,7 +74,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     } catch {
       // bests são só pro toast de PR; se falhar, segue sem PR toast
     }
-    if (isCancelled?.()) return;
+    if (isCancelled?.()) return session.id;
     // Sessão nova começa limpa: nada de índice/descanso/séries herdados da anterior.
     set({
       sessionId: session.id, workoutName, exercises, startedAt: new Date(),
@@ -82,6 +82,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
       currentExerciseIndex: 0, isResting: false, restSeconds: 0, restStartedAt: null, sets: [],
     });
     get().initializeSets(exercises);
+    return session.id;
   },
 
   initializeSets: (exercises) => {

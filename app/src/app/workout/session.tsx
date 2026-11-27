@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { View, StyleSheet, ScrollView, Alert, Keyboard, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, useLocalSearchParams, useNavigation, router } from "expo-router";
+import { usePreventRemove, type NavigationAction } from "@react-navigation/native";
 import { useQueryClient } from "@tanstack/react-query";
 import { Text } from "../../components/ui/Text";
 import { Icon } from "../../components/ui/Icon";
@@ -58,31 +59,6 @@ export default function SessionScreen() {
   const { width, height } = useWindowDimensions();
   // Séries com gravação em andamento — evita duplo ✓ (recordSet/descanso em dobro).
   const pending = useRef(new Set<string>());
-  const navigation = useNavigation();
-  // Saída já confirmada pelo X (ou pelo próprio alerta do gesto) — o beforeRemove não pergunta de novo.
-  const exitConfirmed = useRef(false);
-  // Pergunta antes de sair só com sessão ativa e sem resumo na tela.
-  const guardExit = useRef(false);
-  guardExit.current = store.sessionId !== null && finished === null;
-
-  // Voltar do Android / gesto: mesma confirmação do X.
-  useEffect(() => {
-    return navigation.addListener("beforeRemove", (e) => {
-      if (!guardExit.current || exitConfirmed.current) return;
-      e.preventDefault();
-      confirmExit(() => {
-        exitConfirmed.current = true;
-        navigation.dispatch(e.data.action);
-      });
-    });
-  }, [navigation]);
-
-  const handleConfirmExit = () =>
-    confirmExit(() => {
-      exitConfirmed.current = true;
-      exitSession();
-    });
-
   useEffect(() => {
     if (!workoutId) return;
     // Zera qualquer resto de uma sessão anterior antes de carregar esta.
@@ -94,9 +70,17 @@ export default function SessionScreen() {
         if (cancelled) return;
         // Se a tela saiu durante o await, startSession não escreve no store (não sobrescreve
         // uma sessão mais nova aberta nesse meio-tempo).
-        await useActiveWorkoutStore.getState().startSession(w.id, w.name, w.exercises, () => cancelled);
-        if (cancelled) return;
-        ownedSessionId = useActiveWorkoutStore.getState().sessionId;
+        const createdId = await useActiveWorkoutStore
+          .getState()
+          .startSession(w.id, w.name, w.exercises, () => cancelled);
+        if (cancelled) {
+          // Seguro: se a sessão desta chamada chegou ao store mesmo assim, não a deixa pendurada.
+          if (useActiveWorkoutStore.getState().sessionId === createdId) {
+            useActiveWorkoutStore.getState().reset();
+          }
+          return;
+        }
+        ownedSessionId = createdId;
       })
       .catch(() => {
         if (cancelled) return;
@@ -117,6 +101,25 @@ export default function SessionScreen() {
   );
   const isCardio = currentExercise?.exercise.category === "Cardio";
   const isLastExercise = store.currentExerciseIndex >= store.exercises.length - 1;
+
+  const navigation = useNavigation();
+  // Saída confirmada: "x" = botão X; senão, a ação de navegação do gesto/voltar a refazer.
+  // É estado (não ref): o usePreventRemove só deixa sair depois de renderizar com guard desligado.
+  const [exitAction, setExitAction] = useState<NavigationAction | "x" | null>(null);
+  // Pergunta antes de sair só com sessão carregada, sem resumo na tela e sem saída já confirmada.
+  const guardActive = !!store.sessionId && !!currentExercise && !finished && exitAction === null;
+
+  // Voltar do Android / swipe do iOS: mesma confirmação do X. O provider propaga o
+  // preventNativeDismiss à rota pai (`workout`), então o swipe nativo é cancelado e cai aqui.
+  usePreventRemove(guardActive, ({ data }) => confirmExit(() => setExitAction(data.action)));
+
+  useEffect(() => {
+    if (exitAction === null) return;
+    if (exitAction === "x") exitSession();
+    else navigation.dispatch(exitAction);
+  }, [exitAction, navigation]);
+
+  const handleConfirmExit = () => confirmExit(() => setExitAction("x"));
 
   const handleCompleteSet = async (exerciseId: string, setNumber: number) => {
     const key = `${exerciseId}-${setNumber}`;
@@ -261,9 +264,7 @@ export default function SessionScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Swipe-back nativo do iOS não respeita o preventDefault do beforeRemove — desligado
-          durante a sessão; sai pelo X (Android: botão voltar passa pelo beforeRemove). */}
-      <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
+      <Stack.Screen options={{ headerShown: false }} />
 
       <View style={[styles.hero, { height: heroH }]}>
         <View style={{ position: "absolute", top: -16, left: (width - imgSize) / 2 }}>
