@@ -26,7 +26,7 @@ function XpTotal({ value }: { value: number }) {
   const shown = useCountUp(value);
   return (
     <Animated.View entering={popIn(5)}>
-      <Text variant="display" tabular style={styles.xpTotal}>+{shown} XP</Text>
+      <Text variant="display" tabular accessibilityLabel={`+${value} XP`} style={styles.xpTotal}>+{shown} XP</Text>
     </Animated.View>
   );
 }

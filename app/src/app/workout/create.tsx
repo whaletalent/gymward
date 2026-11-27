@@ -43,15 +43,15 @@ function ExpandableBody({ expanded, children }: { expanded: boolean; children: R
     if (expanded) {
       setMounted(true);
       if (measured.current != null) {
-        h.value = reduced ? measured.current : withTiming(measured.current, { duration: BODY_MS, easing: EASE_OUT });
+        h.set(reduced ? measured.current : withTiming(measured.current, { duration: BODY_MS, easing: EASE_OUT }));
       }
     } else if (reduced) {
-      h.value = 0;
+      h.set(0);
       setMounted(false);
     } else {
-      h.value = withTiming(0, { duration: BODY_MS, easing: EASE_OUT }, (finished) => {
+      h.set(withTiming(0, { duration: BODY_MS, easing: EASE_OUT }, (finished) => {
         if (finished) scheduleOnRN(unmountIfCollapsed);
-      });
+      }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [expanded]);
@@ -64,10 +64,10 @@ function ExpandableBody({ expanded, children }: { expanded: boolean; children: R
     if (first) setMeasuredOnce(true);
     if (!expandedRef.current) return;
     // 1ª medida de um card que nasceu aberto: sem animação.
-    h.value = (first && bornOpen.current) || reduced ? next : withTiming(next, { duration: BODY_MS, easing: EASE_OUT });
+    h.set((first && bornOpen.current) || reduced ? next : withTiming(next, { duration: BODY_MS, easing: EASE_OUT }));
   };
 
-  const style = useAnimatedStyle(() => (h.value < 0 ? {} : { height: h.value }));
+  const style = useAnimatedStyle(() => (h.get() < 0 ? {} : { height: h.get() }));
   if (!mounted) return null;
   const autoHeight = !measuredOnce;
   return (

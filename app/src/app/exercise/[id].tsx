@@ -38,7 +38,7 @@ export default function ExerciseDetailScreen() {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
 
-  if (isLoading || isError || !exercise) {
+  if (isLoading || !exercise) {
     return (
       <View style={[styles.container, styles.center]}>
         <Stack.Screen options={{ headerShown: false }} />

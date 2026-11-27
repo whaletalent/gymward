@@ -29,10 +29,10 @@ export default function UserProfileScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = String(id);
-  const { data: profile, isLoading, isError, refetch } = usePublicProfile(userId);
+  const { data: profile, isLoading, isFetching, isError, refetch } = usePublicProfile(userId);
   const { data: rank } = useUserRank(userId);
-  const { data: friends } = useFriends();
-  const { data: requests } = useFriendRequests();
+  const { data: friends, isError: friendsError } = useFriends();
+  const { data: requests, isError: requestsError } = useFriendRequests();
   const sendReq = useSendFriendRequest();
   const accept = useAcceptRequest();
   const myId = useAuthStore((s) => s.user?.id);
@@ -40,6 +40,8 @@ export default function UserProfileScreen() {
   // Estado da relação vem das queries (amigos + pedidos); invalidadas pelas mutações.
   const relationship = relationshipOf(userId, friends, requests, myId);
   const relationLoaded = relationship === "self" || (!!friends && !!requests);
+  // Se as queries de relação falharam, cai no "Adicionar amigo" (o envio é idempotente) em vez de esconder a ação.
+  const relationFailed = !relationLoaded && (friendsError || requestsError);
   const handle = profile?.username ? `@${profile.username}` : null;
   const subtitle = [handle, rank != null ? `#${rank} no ranking` : null].filter(Boolean).join(" · ") || null;
 
@@ -54,6 +56,7 @@ export default function UserProfileScreen() {
           title="Não foi possível carregar o perfil"
           message="Confira sua conexão e tente de novo."
           onRetry={() => refetch()}
+          retrying={isFetching}
           style={styles.loading}
         />
       </View>
@@ -78,7 +81,7 @@ export default function UserProfileScreen() {
   const busy = sendReq.isPending || accept.isPending;
 
   let action: React.ReactNode = null;
-  if (relationLoaded) {
+  if (relationLoaded || relationFailed) {
     if (relationship === "none") {
       action = (
         <Button
@@ -104,7 +107,7 @@ export default function UserProfileScreen() {
         />
       );
     } else if (relationship === "outgoing") {
-      action = <Button title="Pendente" variant="dark" onPress={() => {}} disabled labelStyle={styles.actionLabel} />;
+      action = <StatusPill label="Pendente" tone="pending" />;
     } else if (relationship === "friends") {
       action = <StatusPill label="Amigos" tone="friends" />;
     }

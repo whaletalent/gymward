@@ -61,6 +61,16 @@ export default function SessionScreen() {
   const { width, height } = useWindowDimensions();
   // Séries com gravação em andamento — evita duplo ✓ (recordSet/descanso em dobro) e ✓/desfazer cruzados.
   const pending = useRef(new Set<string>());
+  // Contagem em state só pra re-renderizar o botão Finalizar enquanto há gravação de série pendente.
+  const [pendingCount, setPendingCount] = useState(0);
+  const markPending = (key: string) => {
+    pending.current.add(key);
+    setPendingCount(pending.current.size);
+  };
+  const clearPending = (key: string) => {
+    pending.current.delete(key);
+    setPendingCount(pending.current.size);
+  };
   useEffect(() => {
     if (!workoutId) return;
     // Zera qualquer resto de uma sessão anterior antes de carregar esta.
@@ -126,7 +136,7 @@ export default function SessionScreen() {
   const handleCompleteSet = async (exerciseId: string, setNumber: number) => {
     const key = `${exerciseId}-${setNumber}`;
     if (pending.current.has(key)) return;
-    pending.current.add(key);
+    markPending(key);
     Keyboard.dismiss();
     try {
       await store.completeSet(exerciseId, setNumber);
@@ -135,7 +145,7 @@ export default function SessionScreen() {
       setToast({ title: "Não foi possível salvar a série", message: "Verifique sua conexão e tente de novo.", tone: "error" });
       return;
     } finally {
-      pending.current.delete(key);
+      clearPending(key);
     }
 
     // Lê o estado DEPOIS do completeSet: os fallbacks "✓ aceita o alvo" já foram aplicados.
@@ -161,17 +171,18 @@ export default function SessionScreen() {
   const handleUndoSet = async (exerciseId: string, setNumber: number) => {
     const key = `${exerciseId}-${setNumber}`;
     if (pending.current.has(key)) return;
-    pending.current.add(key);
+    markPending(key);
     try {
       await store.uncompleteSet(exerciseId, setNumber);
     } catch {
       setToast({ title: "Não foi possível desfazer a série", message: "Verifique sua conexão e tente de novo.", tone: "error" });
     } finally {
-      pending.current.delete(key);
+      clearPending(key);
     }
   };
 
   const handleFinish = async () => {
+    if (pending.current.size > 0) return;
     setFinishing(true);
     try {
       const result = await store.finishSession();
@@ -404,6 +415,7 @@ export default function SessionScreen() {
                 variant="primary"
                 onPress={handleFinish}
                 loading={finishing}
+                disabled={pendingCount > 0}
                 style={styles.navBtn}
               />
             ) : (

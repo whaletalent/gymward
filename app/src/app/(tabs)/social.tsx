@@ -26,7 +26,7 @@ export default function SocialScreen() {
   const tabSpace = useTabBarSpace();
   const { data: username, isLoading: loadingUsername } = useMyUsername();
   const [scope, setScope] = useState<Scope>("global");
-  const { data: board, isLoading, isError, refetch } = useLeaderboard(scope);
+  const { data: board, isLoading, isFetching, isError, refetch } = useLeaderboard(scope);
   const { data: requests } = useFriendRequests();
 
   const pendingCount = requests?.incoming.length ?? 0;
@@ -107,6 +107,7 @@ export default function SocialScreen() {
           title="Não foi possível carregar o ranking"
           message="Confira sua conexão e tente de novo."
           onRetry={() => refetch()}
+          retrying={isFetching}
           style={{ marginTop: theme.spacing.xl }}
         />
       ) : (

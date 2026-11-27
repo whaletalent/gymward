@@ -12,7 +12,6 @@ import { BackButton } from "../components/ui/BackButton";
 import { riseIn } from "../components/ui/entering";
 import { findByUsername } from "../services/socialService";
 import { useSendFriendRequest } from "../hooks/useSocial";
-import { alertMutationError } from "../utils/mutationError";
 
 export default function AddFriendScreen() {
   const insets = useSafeAreaInsets();
@@ -37,12 +36,7 @@ export default function AddFriendScreen() {
           setMessage(`Usuário @${username} não encontrado.`);
           return;
         }
-        try {
-          await sendRequest(profile.id);
-        } catch (e) {
-          alertMutationError(e);
-          throw e;
-        }
+        await sendRequest(profile.id);
         setState("done");
         setMessage(`Pedido de amizade enviado para @${username}!`);
       } catch (e: any) {

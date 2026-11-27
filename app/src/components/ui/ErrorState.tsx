@@ -1,6 +1,6 @@
 // Estado de erro/vazio de tela: ícone + título + mensagem opcional + "Tentar de novo" (ghost) quando há retry.
 import React from "react";
-import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import { ActivityIndicator, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import { theme } from "../../theme";
 import { Text } from "./Text";
 import { Icon, IconName } from "./Icon";
@@ -10,11 +10,13 @@ interface ErrorStateProps {
   title: string;
   message?: string;
   onRetry?: () => void;
+  /** Refetch em andamento: troca o botão por um spinner. */
+  retrying?: boolean;
   icon?: IconName;
   style?: StyleProp<ViewStyle>;
 }
 
-export function ErrorState({ title, message, onRetry, icon = "close", style }: ErrorStateProps) {
+export function ErrorState({ title, message, onRetry, retrying, icon = "close", style }: ErrorStateProps) {
   return (
     <View style={[styles.wrap, style]} accessibilityRole="alert">
       <View style={styles.iconWrap}>
@@ -22,7 +24,9 @@ export function ErrorState({ title, message, onRetry, icon = "close", style }: E
       </View>
       <Text variant="display" style={styles.title}>{title}</Text>
       {message ? <Text style={styles.message}>{message}</Text> : null}
-      {onRetry ? <Button title="Tentar de novo" variant="ghost" onPress={onRetry} style={styles.retry} /> : null}
+      {onRetry && retrying ? (
+        <ActivityIndicator color={theme.colors.green} style={styles.retry} />
+      ) : onRetry ? <Button title="Tentar de novo" variant="ghost" onPress={onRetry} style={styles.retry} /> : null}
     </View>
   );
 }
