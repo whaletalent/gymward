@@ -29,6 +29,9 @@ export const theme = {
     textClear: "rgba(244,246,244,0)",
     xpTrack: "rgba(14,15,14,0.14)",
     onAccentClear: "rgba(14,15,14,0)",
+    // Scrims: modal backdrop (achievement detail) and busy overlay on the avatar (upload)
+    scrim: "rgba(0,0,0,0.7)",
+    scrimSoft: "rgba(0,0,0,0.45)",
 
     // Light sheet (Session set table): ink-on-paper surface over the exercise image
     sheet: "#F4F6F4",
