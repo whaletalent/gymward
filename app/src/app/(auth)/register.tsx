@@ -89,7 +89,7 @@ export default function RegisterScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
-        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 12 }]}
+        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 12, paddingBottom: theme.spacing.xl + insets.bottom }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  logo: { width: 42, aspectRatio: 512 / 300 },
+  logo: { width: 42, height: 25, alignSelf: "flex-start" },
   hero: { height: 150, padding: 22, justifyContent: "center" },
   heroImage: { right: -24, top: 0, width: 180, height: 190, bottom: undefined },
   heroText: { maxWidth: 170, gap: 6 },

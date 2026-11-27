@@ -38,6 +38,7 @@ export default function WorkoutsScreen() {
           data={workouts || []}
           keyExtractor={(w) => w.id}
           onDragEnd={({ data }) => reorder.mutate(data.map((w) => w.id))}
+          containerStyle={styles.listContainer}
           contentContainerStyle={[styles.list, { paddingBottom: tabSpace }]}
           ListEmptyComponent={<Text style={styles.empty}>Nenhum treino ainda. Toque em "Novo treino".</Text>}
           renderItem={({ item, drag, isActive }: RenderItemParams<Workout>) => (
@@ -65,6 +66,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, fontWeight: "700", color: theme.colors.text },
   newBtn: { height: 44, paddingHorizontal: 18, gap: 6 },
   helper: { fontSize: 14, color: theme.colors.textSecondary, paddingHorizontal: 20, marginTop: 10, marginBottom: 16 },
+  listContainer: { flex: 1 },
   list: { paddingHorizontal: 20 },
   empty: { color: theme.colors.textMuted, textAlign: "center", marginTop: theme.spacing.xl, fontSize: theme.fontSize.md },
 });

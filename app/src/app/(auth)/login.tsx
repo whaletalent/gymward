@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { View, Image, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated from "react-native-reanimated";
 import { Text } from "../../components/ui/Text";
 import { Link, router } from "expo-router";
@@ -30,13 +31,15 @@ export default function LoginScreen() {
     }
   };
 
+  const insets = useSafeAreaInsets();
+
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={[styles.container, { paddingTop: insets.top }]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={[styles.scroll, { paddingBottom: theme.spacing.xl + insets.bottom }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
@@ -96,7 +99,7 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, paddingBottom: theme.spacing.xl },
   content: { paddingHorizontal: 24, paddingTop: 28, gap: 22 },
   titleBlock: { gap: 10 },
-  logo: { width: 220, aspectRatio: 1200 / 188 },
+  logo: { width: 220, height: 34, alignSelf: "flex-start" },
   subtitle: { fontSize: 17, color: theme.colors.textSecondary },
   field: { marginBottom: 14 },
   error: { color: theme.colors.danger, fontSize: theme.fontSize.sm, textAlign: "center" },

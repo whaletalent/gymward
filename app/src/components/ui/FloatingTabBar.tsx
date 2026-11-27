@@ -6,13 +6,11 @@ import { Icon, IconName } from "./Icon";
 import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
 
-// Bottom padding tab screens add to their scroll content (plus insets.bottom).
-export const TAB_BAR_SPACE = 56 + 12 + 22;
 
-// Bottom padding for tab screen content. Tab roots use SafeAreaView edges={["top"]}, so insets.bottom is added here.
+// The bar is laid out in flow (not floating), so the navigator already ends each tab scene above it,
+// bottom safe-area inset included. Screens only need a little breathing room after their last item.
 export function useTabBarSpace() {
-  const insets = useSafeAreaInsets();
-  return TAB_BAR_SPACE + insets.bottom;
+  return theme.spacing.md;
 }
 
 const TABS: { name: string; icon: IconName; label: string }[] = [
@@ -41,7 +39,7 @@ export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
   if (kbShown) return null;
 
   return (
-    <View pointerEvents="box-none" style={[styles.wrap, { bottom: 22 + insets.bottom }]}>
+    <View style={[styles.wrap, { paddingBottom: 12 + insets.bottom }]}>
       <View style={styles.bar} accessibilityRole="tablist">
         {TABS.map((tab) => {
           const route = state.routes.find((r) => r.name === tab.name);
@@ -71,7 +69,7 @@ export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { position: "absolute", left: 0, right: 0, alignItems: "center" },
+  wrap: { alignItems: "center", paddingTop: 10, backgroundColor: theme.colors.ground },
   bar: {
     flexDirection: "row",
     gap: 8,
