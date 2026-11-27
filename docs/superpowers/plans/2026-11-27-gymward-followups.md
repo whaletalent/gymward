@@ -125,3 +125,17 @@
   - Reduced motion: show the final value immediately.
   - Keep `popIn` on the block, and use `Text tabular`.
 - [ ] **Step 2:** Run tsc and the export. Commit: `feat(summary): XP count-up`.
+
+---
+
+## Outcome (2026-11-27)
+
+Executed via subagent-driven development, commits `e7b76ac`→`597c390` on master, plus migration `20261127120000_get_user_rank.sql` applied locally. tsc + Android export pass; **device QA owed**.
+
+**Open (not done):**
+- `session_sets` has no unique key on `(session_id, exercise_id, set_number)`. A save that times out after the server already wrote it, followed by a re-tap, can duplicate the row and inflate XP at finish. The fix needs a migration (unique index) plus an upsert in `recordSet`.
+- To check on a device:
+  - the reorder may flash the old order for a frame on drop;
+  - dragging a card while it is still expanding uses stale measurements;
+  - the smoothness of the editor height animation.
+- `add-friend.tsx` still shows the raw `e.message` inline; it should use `mutationErrorMessage`.
