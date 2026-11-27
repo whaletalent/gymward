@@ -44,7 +44,7 @@ export default function LoginScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Animated.View entering={riseIn(0)}>
-          <AuthHero image={require("../../../assets/images/login.jpg")} />
+          <AuthHero image={require("../../../assets/images/login.png")} />
         </Animated.View>
 
         <View style={styles.content}>
