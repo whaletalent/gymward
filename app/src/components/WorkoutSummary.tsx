@@ -9,6 +9,7 @@ import { Button } from "./ui/Button";
 import { AccentCard } from "./ui/AccentCard";
 import { Icon } from "./ui/Icon";
 import { popIn, riseIn } from "./ui/entering";
+import { useCountUp } from "../hooks/useCountUp";
 import { success } from "../utils/haptics";
 import { FinishSessionResult } from "../types";
 import { TIER_COLOR } from "./AchievementGrid";
@@ -20,12 +21,12 @@ interface WorkoutSummaryProps {
   onDone: () => void;
 }
 
-// Total de XP estático com popIn: a contagem via TextInput/animatedProps podia
-// travar em "+0 XP" se o Fabric ignorar updates de `text` — correção acima do floreio.
+// Contagem em ~30ms via useCountUp (setState, não animatedProps: Fabric pode ignorar updates de `text`).
 function XpTotal({ value }: { value: number }) {
+  const shown = useCountUp(value);
   return (
     <Animated.View entering={popIn(5)}>
-      <Text variant="display" tabular style={styles.xpTotal}>+{value} XP</Text>
+      <Text variant="display" tabular style={styles.xpTotal}>+{shown} XP</Text>
     </Animated.View>
   );
 }
