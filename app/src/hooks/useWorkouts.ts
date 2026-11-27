@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { fetchWorkouts, deleteWorkout, saveWorkout, reorderWorkouts, fetchLastFinishedWorkoutId } from "../services/workoutService";
 import { getNextWorkout } from "../utils/nextWorkout";
+import type { Workout } from "../types";
 import { queryKeys } from "./queryKeys";
 
 export function useWorkouts() {
@@ -30,7 +31,22 @@ export function useReorderWorkouts() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: reorderWorkouts,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.workouts }),
+    // Otimista: a lista já aparece na nova ordem; erro restaura o snapshot, e ao fim revalida.
+    onMutate: async (ids: string[]) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.workouts });
+      const previous = queryClient.getQueryData<Workout[]>(queryKeys.workouts);
+      if (previous) {
+        const byId = new Map(previous.map((w) => [w.id, w]));
+        const ordered = ids.map((id) => byId.get(id)).filter((w): w is Workout => !!w);
+        const rest = previous.filter((w) => !ids.includes(w.id));
+        queryClient.setQueryData<Workout[]>(queryKeys.workouts, [...ordered, ...rest]);
+      }
+      return { previous };
+    },
+    onError: (_err, _ids, ctx) => {
+      if (ctx?.previous) queryClient.setQueryData(queryKeys.workouts, ctx.previous);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.workouts }),
   });
 }
 

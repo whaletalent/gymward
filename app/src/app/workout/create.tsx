@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
-import { View, StyleSheet, TextInput, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from "react-native";
-import Animated, { FadeIn, FadeOut, LayoutAnimationConfig, ReduceMotion } from "react-native-reanimated";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { LayoutChangeEvent, View, StyleSheet, TextInput, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from "react-native";
+import Animated, { LayoutAnimationConfig, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, router, useLocalSearchParams } from "expo-router";
@@ -12,13 +13,64 @@ import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
 import { Stepper, tileStyles } from "../../components/workout/Stepper";
 import { theme } from "../../theme";
+import { EASE_OUT } from "../../theme/motion";
 import { useWorkoutDraft, EditorItem } from "../../stores/workoutDraftStore";
 import { useSaveWorkout } from "../../hooks/useWorkouts";
 import { fetchWorkout } from "../../services/workoutService";
 import { useWeightText } from "../../hooks/useWeightText";
 
-const BODY_IN = FadeIn.duration(200).reduceMotion(ReduceMotion.System);
-const BODY_OUT = FadeOut.duration(120).reduceMotion(ReduceMotion.System);
+const BODY_MS = 240;
+
+// Corpo expansível: anima a ALTURA real do container (a célula cresce e os vizinhos acompanham).
+// O conteúdo é medido por onLayout num filho absoluto, então a altura animada não o afeta
+// (sem laço medida↔animação). A 1ª medida (card aberto na montagem) entra sem animação.
+function ExpandableBody({ expanded, children }: { expanded: boolean; children: React.ReactNode }) {
+  const reduced = useReducedMotion();
+  const h = useSharedValue(0);
+  const measured = useRef<number | null>(null);
+  const expandedRef = useRef(expanded);
+  expandedRef.current = expanded;
+  const bornOpen = useRef(expanded);
+  const [mounted, setMounted] = useState(expanded);
+
+  const unmountIfCollapsed = useCallback(() => {
+    if (!expandedRef.current) setMounted(false);
+  }, []);
+
+  useEffect(() => {
+    if (expanded) {
+      setMounted(true);
+      if (measured.current != null) {
+        h.value = reduced ? measured.current : withTiming(measured.current, { duration: BODY_MS, easing: EASE_OUT });
+      }
+    } else if (reduced) {
+      h.value = 0;
+      setMounted(false);
+    } else {
+      h.value = withTiming(0, { duration: BODY_MS, easing: EASE_OUT }, (finished) => {
+        if (finished) scheduleOnRN(unmountIfCollapsed);
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expanded]);
+
+  const onLayout = (e: LayoutChangeEvent) => {
+    const next = e.nativeEvent.layout.height;
+    const first = measured.current == null;
+    measured.current = next;
+    if (!expandedRef.current) return;
+    // 1ª medida de um card que nasceu aberto: sem animação.
+    h.value = (first && bornOpen.current) || reduced ? next : withTiming(next, { duration: BODY_MS, easing: EASE_OUT });
+  };
+
+  const style = useAnimatedStyle(() => ({ height: h.value }));
+  if (!mounted) return null;
+  return (
+    <Animated.View style={[styles.bodyClip, style]}>
+      <View style={styles.bodyInner} onLayout={onLayout}>{children}</View>
+    </Animated.View>
+  );
+}
 
 export default function WorkoutEditorScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -239,8 +291,8 @@ function EditorRow({
         ) : null}
       </View>
 
-      {expanded ? (
-        <Animated.View entering={BODY_IN} exiting={BODY_OUT} style={styles.grid}>
+      <ExpandableBody expanded={expanded}>
+        <View style={styles.grid}>
           {isCardio ? (
             <Stepper label="Minutos" value={item.durationMinutes ?? 10} max={120} onChange={(v) => onChange({ durationMinutes: v })} />
           ) : (
@@ -254,8 +306,8 @@ function EditorRow({
             </>
           )}
           <Stepper label="Descanso (s)" value={item.restSeconds} step={15} min={0} max={300} onChange={(v) => onChange({ restSeconds: v })} />
-        </Animated.View>
-      ) : null}
+        </View>
+        </ExpandableBody>
     </Animated.View>
   );
 }
@@ -299,7 +351,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 18, fontWeight: "700", color: theme.colors.text },
   sectionCount: { fontSize: 18, fontWeight: "700", color: theme.colors.green },
   addLink: { fontSize: 14, fontWeight: "700", color: theme.colors.green },
-  card: { backgroundColor: theme.colors.surface, padding: 14, marginBottom: 14, gap: 12, borderWidth: 1, borderColor: theme.colors.greenClear, overflow: "hidden" },
+  card: { backgroundColor: theme.colors.surface, padding: 14, marginBottom: 14, borderWidth: 1, borderColor: theme.colors.greenClear, overflow: "hidden" },
   cardOpen: { borderRadius: 26 },
   cardClosed: { borderRadius: 22 },
   cardActive: { borderColor: theme.colors.green },
@@ -311,6 +363,8 @@ const styles = StyleSheet.create({
   badge: { height: 24, paddingHorizontal: 10, borderRadius: 12, backgroundColor: theme.colors.sage, alignItems: "center", justifyContent: "center" },
   badgeText: { fontSize: 12, fontWeight: "700", color: theme.colors.onAccent },
   remove: { width: 36, height: 36, borderRadius: 18, backgroundColor: theme.colors.elevated, alignItems: "center", justifyContent: "center" },
+  bodyClip: { overflow: "hidden" },
+  bodyInner: { position: "absolute", top: 0, left: 0, right: 0, paddingTop: 12 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   weightInput: {
     height: 44, padding: 0, fontFamily: theme.fonts.display700, fontSize: 20, color: theme.colors.text,

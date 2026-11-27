@@ -4,8 +4,9 @@ import { View, StyleSheet, ScrollView, ActivityIndicator, useWindowDimensions } 
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
-import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
+import { BackButton } from "../../components/ui/BackButton";
+import { ErrorState } from "../../components/ui/ErrorState";
 import { AccentCard } from "../../components/ui/AccentCard";
 import { riseIn } from "../../components/ui/entering";
 import { Stack, useLocalSearchParams, router } from "expo-router";
@@ -21,24 +22,6 @@ const difficultyColor: Record<string, string> = {
   Avançado: theme.colors.coral,
 };
 
-function goBack() {
-  if (router.canGoBack()) router.back();
-  else router.replace("/(tabs)/workouts");
-}
-
-function BackButton({ top }: { top: number }) {
-  return (
-    <PressableScale
-      style={[styles.back, { top }]}
-      onPress={goBack}
-      accessibilityRole="button"
-      accessibilityLabel="Voltar"
-    >
-      <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-    </PressableScale>
-  );
-}
-
 // Tag somente leitura (não pressionável), visual igual ao Chip da prancha.
 function Tag({ label, primary }: { label: string; primary?: boolean }) {
   return (
@@ -50,17 +33,23 @@ function Tag({ label, primary }: { label: string; primary?: boolean }) {
 
 export default function ExerciseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { data: exercise, isLoading } = useExercise(String(id));
+  const { data: exercise, isLoading, isError, refetch } = useExercise(String(id));
   const { data: assessment } = useAssessment();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
 
-  if (isLoading || !exercise) {
+  if (isLoading || isError || !exercise) {
     return (
       <View style={[styles.container, styles.center]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <BackButton top={insets.top + 8} />
-        <ActivityIndicator color={theme.colors.green} size="large" />
+        <BackButton fallback="/(tabs)/workouts" style={[styles.back, { top: insets.top + 8 }]} />
+        {isLoading ? (
+          <ActivityIndicator color={theme.colors.green} size="large" />
+        ) : isError ? (
+          <ErrorState title="Não foi possível carregar o exercício" onRetry={() => refetch()} />
+        ) : (
+          <ErrorState title="Exercício não encontrado" />
+        )}
       </View>
     );
   }
@@ -94,7 +83,7 @@ export default function ExerciseDetailScreen() {
           imageUrl={exercise.imageUrl}
           size={width}
         />
-        <BackButton top={insets.top + 8} />
+        <BackButton fallback="/(tabs)/workouts" style={[styles.back, { top: insets.top + 8 }]} />
       </View>
 
       <View style={styles.body}>
@@ -197,12 +186,7 @@ const styles = StyleSheet.create({
   back: {
     position: "absolute",
     left: 20,
-    width: 44,
-    height: 44,
-    borderRadius: 22,
     backgroundColor: theme.colors.elevated,
-    alignItems: "center",
-    justifyContent: "center",
   },
   body: { paddingHorizontal: 20, paddingTop: 20, gap: 14 },
   titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
