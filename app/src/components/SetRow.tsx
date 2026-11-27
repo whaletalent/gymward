@@ -1,7 +1,14 @@
+// app/src/components/SetRow.tsx
+// Linha da tabela "Série | Peso | Reps" na folha clara da sessão (Session.dc.html).
+// Série pendente: campos editáveis com o alvo como placeholder fantasma ("✓ vazio aceita o alvo").
+// Série concluída: valores estáticos sobre o verde.
 import React from "react";
-import { View, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import { View, TextInput, StyleSheet } from "react-native";
+import Animated from "react-native-reanimated";
 import { Text } from "./ui/Text";
+import { SetCheck, setRowColors } from "./session/SetCheck";
 import { theme } from "../theme";
+import { COLOR_TRANSITION } from "../theme/motion";
 
 interface SetRowProps {
   setNumber: number;
@@ -10,79 +17,109 @@ interface SetRowProps {
   actualReps: number | null;
   actualWeight: number | null;
   completed: boolean;
+  /** Primeira série pendente do exercício: linha branca com campos destacados. */
+  current: boolean;
   onChangeReps: (reps: number | null) => void;
   onChangeWeight: (weight: number | null) => void;
   onComplete: () => void;
 }
 
 export function SetRow({
-  setNumber, targetReps, targetWeight, actualReps, actualWeight, completed,
+  setNumber, targetReps, targetWeight, actualReps, actualWeight, completed, current,
   onChangeReps, onChangeWeight, onComplete,
 }: SetRowProps) {
+  const colors = setRowColors(completed, current);
+  const fieldStyle = [
+    styles.input,
+    current ? styles.inputCurrent : null,
+    { color: colors.text },
+  ];
+  const ghost = current ? theme.colors.sheetGhost : theme.colors.sheetMuted;
+
   return (
-    <View style={[styles.row, completed && styles.rowCompleted]}>
-      <View style={styles.setNum}>
-        <Text style={[styles.setNumText, completed && styles.completedText]}>S{setNumber}</Text>
+    <Animated.View
+      style={[
+        styles.row,
+        { backgroundColor: colors.backgroundColor, borderColor: colors.borderColor },
+        COLOR_TRANSITION,
+      ]}
+    >
+      <Text variant="display" style={[styles.label, { color: colors.text }]}>S{setNumber}</Text>
+
+      {completed ? (
+        <>
+          <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
+            {actualWeight ? `${actualWeight} kg` : "—"}
+          </Text>
+          <Text style={[styles.times, { color: colors.text }]}>×</Text>
+          <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
+            {actualReps ?? targetReps}
+          </Text>
+        </>
+      ) : (
+        <>
+          <TextInput
+            style={fieldStyle}
+            value={actualWeight?.toString() || ""}
+            onChangeText={(t) => onChangeWeight(t ? Number(t) || 0 : null)}
+            placeholder={targetWeight > 0 ? (current ? targetWeight.toString() : `${targetWeight} kg`) : "kg"}
+            placeholderTextColor={ghost}
+            keyboardType="numeric"
+            accessibilityLabel={`Peso da série ${setNumber}`}
+          />
+          <Text style={[styles.times, { color: colors.text }]}>×</Text>
+          <TextInput
+            style={fieldStyle}
+            value={actualReps?.toString() || ""}
+            onChangeText={(t) => onChangeReps(t ? Number(t) || 0 : null)}
+            placeholder={targetReps.toString()}
+            placeholderTextColor={ghost}
+            keyboardType="numeric"
+            accessibilityLabel={`Repetições da série ${setNumber}`}
+          />
+        </>
+      )}
+
+      <View style={styles.checkCol}>
+        <SetCheck
+          completed={completed}
+          current={current}
+          onPress={onComplete}
+          accessibilityLabel={`Concluir série ${setNumber}`}
+        />
       </View>
-
-      <TextInput
-        style={[styles.input, completed && styles.inputCompleted]}
-        value={actualWeight?.toString() || ""}
-        onChangeText={(t) => onChangeWeight(t ? Number(t) || 0 : null)}
-        placeholder={targetWeight > 0 ? targetWeight.toString() : "kg"}
-        placeholderTextColor={theme.colors.textMuted}
-        keyboardType="numeric"
-        editable={!completed}
-      />
-
-      <Text style={styles.separator}>×</Text>
-
-      <TextInput
-        style={[styles.input, completed && styles.inputCompleted]}
-        value={actualReps?.toString() || ""}
-        onChangeText={(t) => onChangeReps(t ? Number(t) || 0 : null)}
-        placeholder={targetReps.toString()}
-        placeholderTextColor={theme.colors.textMuted}
-        keyboardType="numeric"
-        editable={!completed}
-      />
-
-      <TouchableOpacity
-        style={[styles.checkBtn, completed && styles.checkBtnCompleted]}
-        onPress={onComplete}
-        disabled={completed}
-      >
-        <Text style={[styles.checkText, completed && styles.checkTextCompleted]}>{completed ? "✓" : "○"}</Text>
-      </TouchableOpacity>
-    </View>
+    </Animated.View>
   );
 }
 
+// Grade da prancha: 40px | 1fr | 16px | 1fr | 48px, gap 8 — o cabeçalho da sessão usa as mesmas larguras.
+export const SET_GRID = { label: 40, times: 16, check: 48, gap: 8 } as const;
+
 const styles = StyleSheet.create({
   row: {
-    flexDirection: "row", alignItems: "center", gap: theme.spacing.sm,
-    paddingVertical: theme.spacing.sm, paddingHorizontal: theme.spacing.sm,
-    backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.sm,
-    marginBottom: theme.spacing.xs,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: SET_GRID.gap,
+    borderRadius: 20,
+    borderWidth: 2,
+    paddingVertical: 4,
+    paddingLeft: 10,
+    paddingRight: 2,
   },
-  rowCompleted: { backgroundColor: theme.colors.card, opacity: 0.7 },
-  setNum: { width: 32 },
-  setNumText: { color: theme.colors.primary, fontSize: theme.fontSize.sm, fontWeight: theme.fontWeight.bold },
-  completedText: { color: theme.colors.secondary },
+  label: { width: SET_GRID.label, fontSize: 16, fontWeight: "700" },
+  value: { flex: 1, minWidth: 0, fontSize: 18, fontWeight: "700" },
+  times: { width: SET_GRID.times, textAlign: "center", fontSize: 16 },
   input: {
-    backgroundColor: theme.colors.surfaceLight, color: theme.colors.text,
-    fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold,
-    textAlign: "center", width: 64, paddingVertical: 8,
-    borderRadius: theme.borderRadius.sm,
+    flex: 1,
+    minWidth: 0,
+    height: 40,
+    paddingVertical: 0,
+    paddingHorizontal: 0,
+    borderRadius: 12,
+    fontFamily: theme.fonts.display700,
+    fontSize: 18,
+    fontVariant: ["tabular-nums"],
   },
-  inputCompleted: { color: theme.colors.textMuted },
-  separator: { color: theme.colors.textMuted, fontSize: theme.fontSize.lg },
-  checkBtn: {
-    width: 36, height: 36, borderRadius: 18, borderWidth: 2,
-    borderColor: theme.colors.primary, alignItems: "center", justifyContent: "center",
-    marginLeft: "auto",
-  },
-  checkBtnCompleted: { backgroundColor: theme.colors.secondary, borderColor: theme.colors.secondary },
-  checkTextCompleted: { color: theme.colors.onAccent },
-  checkText: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
+  inputCurrent: { backgroundColor: theme.colors.sheetField, paddingHorizontal: 10 },
+  checkCol: { width: SET_GRID.check, alignItems: "center" },
 });

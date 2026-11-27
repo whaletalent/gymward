@@ -1,49 +1,97 @@
 // app/src/components/Toast.tsx
-import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet } from "react-native";
-import { Text } from "./ui/Text";
+// Toast de topo (PR) como em Rest.dc.html: cartão amarelo com troféu. Entra descendo de fora da tela
+// (translateY −(altura + topo) → 0, 400 ms EASE_OUT); com movimento reduzido, só opacidade.
+// Renderize-o por último na árvore da tela para ficar acima do descanso em tela cheia.
+import React, { useEffect, useRef, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Text } from "./ui/Text";
+import { Icon } from "./ui/Icon";
 import { theme } from "../theme";
+import { DUR, EASE_OUT } from "../theme/motion";
 
 interface ToastProps {
   message: string | null;
   visible: boolean;
   onHide: () => void;
+  /** Linha em destaque acima da mensagem (ex.: "Novo recorde!"). */
+  title?: string;
 }
 
-export function Toast({ message, visible, onHide }: ToastProps) {
+const ENTER_MS = 400;
+const EXIT_MS = 250;
+const HOLD_MS = 2500;
+
+export function Toast({ message, visible, onHide, title }: ToastProps) {
   const insets = useSafeAreaInsets();
-  const translateY = useRef(new Animated.Value(-120)).current;
-  const opacity = useRef(new Animated.Value(0)).current;
+  const reduced = useReducedMotion();
+  const top = insets.top + 12;
+  const [height, setHeight] = useState<number | null>(null);
+  const ty = useSharedValue(0);
+  const op = useSharedValue(0);
+  const shown = useRef(false);
+  const onHideRef = useRef(onHide);
+  onHideRef.current = onHide;
 
   useEffect(() => {
-    if (!visible) return;
-    Animated.parallel([
-      Animated.spring(translateY, { toValue: 0, friction: 7, useNativeDriver: true }),
-      Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
-    ]).start();
+    if (!visible || !message || height == null) return;
+    const offscreen = -(height + top);
+    if (!shown.current) {
+      ty.set(reduced ? 0 : offscreen);
+      op.set(0);
+      shown.current = true;
+    }
+    ty.set(withTiming(0, { duration: ENTER_MS, easing: EASE_OUT }));
+    op.set(withTiming(1, { duration: reduced ? DUR.state : ENTER_MS, easing: EASE_OUT }));
 
-    const t = setTimeout(() => {
-      Animated.parallel([
-        Animated.timing(translateY, { toValue: -120, duration: 250, useNativeDriver: true }),
-        Animated.timing(opacity, { toValue: 0, duration: 250, useNativeDriver: true }),
-      ]).start(({ finished }) => {
-        if (finished) onHide();
-      });
-    }, 2500);
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    const exitTimer = setTimeout(() => {
+      if (!reduced) ty.set(withTiming(offscreen, { duration: EXIT_MS, easing: EASE_OUT }));
+      op.set(withTiming(0, { duration: EXIT_MS, easing: EASE_OUT }));
+      hideTimer = setTimeout(() => {
+        shown.current = false;
+        onHideRef.current();
+      }, EXIT_MS);
+    }, HOLD_MS);
 
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, message]);
+    return () => {
+      clearTimeout(exitTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, [visible, message, height, top, reduced, ty, op]);
+
+  useEffect(() => {
+    if (!visible) {
+      shown.current = false;
+      setHeight(null);
+    }
+  }, [visible]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: op.get(),
+    transform: [{ translateY: ty.get() }],
+  }));
 
   if (!visible || !message) return null;
 
   return (
     <Animated.View
       pointerEvents="none"
-      style={[styles.toast, { top: insets.top + 8, transform: [{ translateY }], opacity }]}
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+      style={[styles.toast, { top }, animatedStyle]}
     >
-      <Text style={styles.text}>{message}</Text>
+      <View style={styles.badge}>
+        <Icon name="trophy" size={22} color={theme.colors.yellow} />
+      </View>
+      <View style={styles.texts}>
+        {title ? (
+          <Text variant="display" style={styles.title}>{title}</Text>
+        ) : null}
+        <Text style={styles.message}>{message}</Text>
+      </View>
     </Animated.View>
   );
 }
@@ -51,23 +99,31 @@ export function Toast({ message, visible, onHide }: ToastProps) {
 const styles = StyleSheet.create({
   toast: {
     position: "absolute",
-    left: theme.spacing.lg,
-    right: theme.spacing.lg,
+    left: 20,
+    right: 20,
     zIndex: 1000,
-    backgroundColor: theme.colors.secondary,
-    borderRadius: theme.borderRadius.md,
-    paddingVertical: theme.spacing.md,
-    paddingHorizontal: theme.spacing.lg,
-    shadowColor: "#000",
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: theme.colors.yellow,
+    borderRadius: theme.radius.cardSm,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    shadowColor: theme.colors.onAccent,
+    shadowOpacity: 0.45,
+    shadowRadius: 15,
+    shadowOffset: { width: 0, height: 12 },
+    elevation: 12,
   },
-  text: {
-    color: theme.colors.background,
-    fontWeight: theme.fontWeight.bold,
-    fontSize: theme.fontSize.md,
-    textAlign: "center",
+  badge: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: theme.colors.onAccent,
+    alignItems: "center",
+    justifyContent: "center",
   },
+  texts: { flex: 1, minWidth: 0 },
+  title: { fontSize: 16, fontWeight: "700", color: theme.colors.onAccent },
+  message: { fontSize: 14, fontWeight: "600", color: theme.colors.onAccent },
 });

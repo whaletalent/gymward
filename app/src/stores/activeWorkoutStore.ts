@@ -25,6 +25,8 @@ interface ActiveWorkoutState {
   startedAt: Date | null;
   isResting: boolean;
   restSeconds: number;
+  // Date.now() de quando o descanso começou — a contagem deriva daqui (não drifta em background).
+  restStartedAt: number | null;
   exerciseBests: Map<string, number>;
   sessionBests: Map<string, number>;
   bestsLoaded: boolean;
@@ -50,6 +52,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   startedAt: null,
   isResting: false,
   restSeconds: 0,
+  restStartedAt: null,
   exerciseBests: new Map(),
   sessionBests: new Map(),
   bestsLoaded: false,
@@ -176,8 +179,8 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
 
   setCurrentExercise: (index) => set({ currentExerciseIndex: index }),
 
-  startRest: (seconds) => set({ isResting: true, restSeconds: seconds }),
-  stopRest: () => set({ isResting: false, restSeconds: 0 }),
+  startRest: (seconds) => set({ isResting: true, restSeconds: seconds, restStartedAt: Date.now() }),
+  stopRest: () => set({ isResting: false, restSeconds: 0, restStartedAt: null }),
 
   finishSession: async () => {
     const state = get();
@@ -190,7 +193,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   reset: () =>
     set({
       sessionId: null, workoutName: "", exercises: [], sets: [],
-      currentExerciseIndex: 0, startedAt: null, isResting: false, restSeconds: 0,
+      currentExerciseIndex: 0, startedAt: null, isResting: false, restSeconds: 0, restStartedAt: null,
       exerciseBests: new Map(), sessionBests: new Map(), bestsLoaded: false,
     }),
 }));

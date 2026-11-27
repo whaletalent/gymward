@@ -28,6 +28,16 @@ export const theme = {
     greenClear: "rgba(125,244,163,0)",
     textClear: "rgba(244,246,244,0)",
     xpTrack: "rgba(14,15,14,0.14)",
+    onAccentClear: "rgba(14,15,14,0)",
+
+    // Light sheet (Session set table): ink-on-paper surface over the exercise image
+    sheet: "#F4F6F4",
+    sheetRaised: "#FFFFFF",
+    sheetField: "#EDEFEC",
+    sheetInkSoft: "#4A524C",
+    sheetMuted: "#6B746E",
+    sheetGhost: "#8A938D",
+    sheetLine: "#BFC6C0",
 
     // Legacy keys (remapped to the Gymward palette)
     background: "#0E0F0E",

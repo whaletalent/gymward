@@ -1,7 +1,12 @@
+// app/src/components/CardioRow.tsx
+// Linha única de cardio (duração em minutos + ✓) na folha clara da sessão — mesma linguagem da SetRow.
 import React from "react";
-import { View, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import { View, TextInput, StyleSheet } from "react-native";
+import Animated from "react-native-reanimated";
 import { Text } from "./ui/Text";
+import { SetCheck, setRowColors } from "./session/SetCheck";
 import { theme } from "../theme";
+import { COLOR_TRANSITION } from "../theme/motion";
 
 interface CardioRowProps {
   targetDurationMin: number;
@@ -14,56 +19,74 @@ interface CardioRowProps {
 export function CardioRow({
   targetDurationMin, actualDurationMin, completed, onChangeDuration, onComplete,
 }: CardioRowProps) {
+  // Cardio tem um único "set": enquanto pendente ele é sempre a linha atual.
+  const colors = setRowColors(completed, true);
+
   return (
-    <View style={[styles.row, completed && styles.rowCompleted]}>
-      <Text style={styles.label}>Duração</Text>
+    <Animated.View
+      style={[
+        styles.row,
+        { backgroundColor: colors.backgroundColor, borderColor: colors.borderColor },
+        COLOR_TRANSITION,
+      ]}
+    >
+      <Text variant="display" style={[styles.label, { color: colors.text }]}>Duração</Text>
 
-      <TextInput
-        style={[styles.input, completed && styles.inputCompleted]}
-        value={actualDurationMin?.toString() || ""}
-        onChangeText={(t) => onChangeDuration(t ? Number(t) || 0 : null)}
-        placeholder={targetDurationMin.toString()}
-        placeholderTextColor={theme.colors.textMuted}
-        keyboardType="numeric"
-        editable={!completed}
-      />
+      {completed ? (
+        <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
+          {actualDurationMin ?? targetDurationMin}
+        </Text>
+      ) : (
+        <TextInput
+          style={[styles.input, { color: colors.text }]}
+          value={actualDurationMin?.toString() || ""}
+          onChangeText={(t) => onChangeDuration(t ? Number(t) || 0 : null)}
+          placeholder={targetDurationMin.toString()}
+          placeholderTextColor={theme.colors.sheetGhost}
+          keyboardType="numeric"
+          accessibilityLabel="Duração em minutos"
+        />
+      )}
 
-      <Text style={styles.unit}>min</Text>
+      <Text style={[styles.unit, { color: colors.text }]}>min</Text>
 
-      <TouchableOpacity
-        style={[styles.checkBtn, completed && styles.checkBtnCompleted]}
-        onPress={onComplete}
-        disabled={completed}
-      >
-        <Text style={[styles.checkText, completed && styles.checkTextCompleted]}>{completed ? "✓" : "○"}</Text>
-      </TouchableOpacity>
-    </View>
+      <View style={styles.checkCol}>
+        <SetCheck
+          completed={completed}
+          current
+          onPress={onComplete}
+          accessibilityLabel="Concluir cardio"
+        />
+      </View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: "row", alignItems: "center", gap: theme.spacing.sm,
-    paddingVertical: theme.spacing.md, paddingHorizontal: theme.spacing.sm,
-    backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.sm,
-    marginBottom: theme.spacing.xs,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    borderRadius: 20,
+    borderWidth: 2,
+    paddingVertical: 4,
+    paddingLeft: 12,
+    paddingRight: 2,
   },
-  rowCompleted: { backgroundColor: theme.colors.card, opacity: 0.7 },
-  label: { color: theme.colors.textSecondary, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.semibold },
+  label: { fontSize: 16, fontWeight: "700", marginRight: 4 },
+  value: { flex: 1, minWidth: 0, fontSize: 18, fontWeight: "700" },
   input: {
-    backgroundColor: theme.colors.surfaceLight, color: theme.colors.text,
-    fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold,
-    textAlign: "center", width: 72, paddingVertical: 8,
-    borderRadius: theme.borderRadius.sm,
+    flex: 1,
+    minWidth: 0,
+    height: 40,
+    paddingVertical: 0,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    backgroundColor: theme.colors.sheetField,
+    fontFamily: theme.fonts.display700,
+    fontSize: 18,
+    fontVariant: ["tabular-nums"],
   },
-  inputCompleted: { color: theme.colors.textMuted },
-  unit: { color: theme.colors.textMuted, fontSize: theme.fontSize.md },
-  checkBtn: {
-    width: 36, height: 36, borderRadius: 18, borderWidth: 2,
-    borderColor: theme.colors.primary, alignItems: "center", justifyContent: "center",
-    marginLeft: "auto",
-  },
-  checkBtnCompleted: { backgroundColor: theme.colors.secondary, borderColor: theme.colors.secondary },
-  checkTextCompleted: { color: theme.colors.onAccent },
-  checkText: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
+  unit: { fontSize: 15, fontWeight: "600" },
+  checkCol: { width: 48, alignItems: "center" },
 });
