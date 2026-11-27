@@ -3,7 +3,7 @@ import { View, StyleSheet, FlatList, KeyboardAvoidingView, Platform } from "reac
 import Animated from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Stack, router } from "expo-router";
+import { Stack, router, useLocalSearchParams } from "expo-router";
 import { Text } from "../../components/ui/Text";
 import { TextField } from "../../components/ui/TextField";
 import { Chip } from "../../components/ui/Chip";
@@ -25,6 +25,8 @@ const MUSCLES: MuscleGroup[] = [
 
 export default function AddExercisesScreen() {
   const insets = useSafeAreaInsets();
+  // Aberto pelo editor: volta para ele (que lê o rascunho) em vez de empilhar outro editor.
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const [selectedMuscle, setSelectedMuscle] = useState<MuscleGroup | null>(null);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<Record<string, Exercise>>({});
@@ -50,7 +52,8 @@ export default function AddExercisesScreen() {
 
   const onConfirm = () => {
     addExercises(Object.values(picked));
-    router.replace("/workout/create");
+    if (from === "editor" && router.canGoBack()) router.back();
+    else router.replace("/workout/create");
   };
 
   const handleSelectMuscle = (muscle: MuscleGroup) => {

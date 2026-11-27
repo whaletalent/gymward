@@ -23,16 +23,34 @@ import { syncStreakReminder } from "../../services/notifications";
 import { useAssessment } from "../../hooks/useAssessment";
 import { sessionKcal } from "../../utils/metrics";
 
+// Navega primeiro; o store é zerado no unmount da tela (cleanup do efeito de montagem),
+// para a tela não piscar vazia/"Carregando" durante a animação de saída.
 function exitSession() {
   if (router.canGoBack()) router.back();
   else router.replace("/(tabs)/home");
+}
+
+function confirmExit() {
+  Alert.alert("Sair do treino?", "Seu progresso nas séries já foi salvo.", [
+    { text: "Continuar treino", style: "cancel" },
+    { text: "Sair", style: "destructive", onPress: exitSession },
+  ]);
+}
+
+type KcalSet = { category: string; equipment: string; actualReps: number | null; actualDurationMin: number | null };
+
+// Retrato do resumo tirado ao finalizar — o resumo não depende do store (que é zerado na saída).
+interface FinishedSnapshot {
+  result: FinishSessionResult;
+  workoutName: string;
+  kcalSets: KcalSet[];
 }
 
 export default function SessionScreen() {
   const { workoutId } = useLocalSearchParams<{ workoutId: string }>();
   const store = useActiveWorkoutStore();
   const queryClient = useQueryClient();
-  const [finished, setFinished] = useState<FinishSessionResult | null>(null);
+  const [finished, setFinished] = useState<FinishedSnapshot | null>(null);
   const [finishing, setFinishing] = useState(false);
   const [prMessage, setPrMessage] = useState<string | null>(null);
   const { data: assessment } = useAssessment();
@@ -43,10 +61,31 @@ export default function SessionScreen() {
 
   useEffect(() => {
     if (!workoutId) return;
-    fetchWorkout(workoutId).then(async (w) => {
-      await store.startSession(w.id, w.name, w.exercises);
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Zera qualquer resto de uma sessão anterior antes de carregar esta.
+    useActiveWorkoutStore.getState().reset();
+    let cancelled = false;
+    let ownedSessionId: string | null = null;
+    fetchWorkout(workoutId)
+      .then(async (w) => {
+        if (cancelled) return;
+        await useActiveWorkoutStore.getState().startSession(w.id, w.name, w.exercises);
+        ownedSessionId = useActiveWorkoutStore.getState().sessionId;
+        // Saiu enquanto a sessão era criada: não deixa o store com ela pendurada.
+        if (cancelled && useActiveWorkoutStore.getState().sessionId === ownedSessionId) {
+          useActiveWorkoutStore.getState().reset();
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        Alert.alert("Não foi possível carregar o treino", "Verifique sua conexão e tente de novo.");
+        exitSession();
+      });
+    return () => {
+      cancelled = true;
+      // Só zera se o store ainda é desta tela (uma sessão nova pode já ter começado).
+      const s = useActiveWorkoutStore.getState();
+      if (s.sessionId === null || s.sessionId === ownedSessionId) s.reset();
+    };
   }, [workoutId]);
 
   const currentExercise = store.exercises[store.currentExerciseIndex];
@@ -71,7 +110,8 @@ export default function SessionScreen() {
     const after = useActiveWorkoutStore.getState();
     const we = store.exercises.find((e) => e.exerciseId === exerciseId);
     // Sem descanso depois da última série pendente do treino — a próxima ação é Finalizar.
-    if (we && after.sets.some((s) => !s.completed)) store.startRest(we.restSeconds);
+    // Descanso 0 s = sem tela de descanso.
+    if (we && we.restSeconds > 0 && after.sets.some((s) => !s.completed)) store.startRest(we.restSeconds);
 
     const done = after.sets.find(
       (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
@@ -94,7 +134,22 @@ export default function SessionScreen() {
       queryClient.invalidateQueries({ queryKey: queryKeys.weekProgress });
       queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
       queryClient.invalidateQueries({ queryKey: queryKeys.lastSessionWorkout });
-      setFinished(result);
+      const snap = useActiveWorkoutStore.getState();
+      setFinished({
+        result,
+        workoutName: snap.workoutName,
+        kcalSets: snap.sets
+          .filter((s) => s.completed)
+          .map((s) => {
+            const we = snap.exercises.find((e) => e.exerciseId === s.exerciseId);
+            return {
+              category: we?.exercise.category ?? "",
+              equipment: we?.exercise.equipment ?? "",
+              actualReps: s.actualReps,
+              actualDurationMin: s.actualDurationMin,
+            };
+          }),
+      });
       syncStreakReminder();
     } catch (e) {
       Alert.alert(
@@ -110,35 +165,19 @@ export default function SessionScreen() {
     }
   };
 
+  // Navega primeiro; o reset vem no unmount (o resumo usa o retrato, não o store).
   const handleDone = () => {
-    store.reset();
     router.replace("/(tabs)/home");
   };
 
   if (finished) {
     const weight = assessment?.weightKg ?? null;
     const kcalEstimate =
-      weight != null
-        ? sessionKcal(
-            store.sets
-              .filter((s) => s.completed)
-              .map((s) => {
-                const we = store.exercises.find((e) => e.exerciseId === s.exerciseId);
-                return {
-                  category: we?.exercise.category ?? "",
-                  equipment: we?.exercise.equipment ?? "",
-                  actualReps: s.actualReps,
-                  actualDurationMin: s.actualDurationMin,
-                };
-              }),
-            finished.durationSec,
-            weight,
-          )
-        : null;
+      weight != null ? sessionKcal(finished.kcalSets, finished.result.durationSec, weight) : null;
     return (
       <WorkoutSummary
-        workoutName={store.workoutName}
-        result={finished}
+        workoutName={finished.workoutName}
+        result={finished.result}
         kcalEstimate={kcalEstimate}
         onDone={handleDone}
       />
@@ -149,6 +188,16 @@ export default function SessionScreen() {
     return (
       <View style={[styles.container, styles.loadingWrap, { paddingTop: insets.top }]}>
         <Stack.Screen options={{ headerShown: false }} />
+        <View style={[styles.topBar, { top: insets.top + 8 }]}>
+          <PressableScale
+            onPress={exitSession}
+            accessibilityRole="button"
+            accessibilityLabel="Sair do treino"
+            style={styles.closeBtn}
+          >
+            <Icon name="close" size={18} strokeWidth={2.4} color={theme.colors.text} />
+          </PressableScale>
+        </View>
         <Text style={styles.loading}>Carregando treino...</Text>
       </View>
     );
@@ -203,7 +252,7 @@ export default function SessionScreen() {
 
       <View style={[styles.topBar, { top: insets.top + 8 }]}>
         <PressableScale
-          onPress={exitSession}
+          onPress={confirmExit}
           accessibilityRole="button"
           accessibilityLabel="Sair do treino"
           style={styles.closeBtn}

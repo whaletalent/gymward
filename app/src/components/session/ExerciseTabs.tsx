@@ -42,6 +42,7 @@ export function ExerciseTabs({ items, activeIndex, onSelect }: ExerciseTabsProps
             onLayout={(e) => {
               xs.current[i] = e.nativeEvent.layout.x;
             }}
+            hitSlop={{ top: 5, bottom: 5 }}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             style={[styles.pill, active ? styles.pillActive : null]}

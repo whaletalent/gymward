@@ -67,9 +67,11 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     } catch {
       // bests são só pro toast de PR; se falhar, segue sem PR toast
     }
+    // Sessão nova começa limpa: nada de índice/descanso/séries herdados da anterior.
     set({
       sessionId: session.id, workoutName, exercises, startedAt: new Date(),
       exerciseBests, sessionBests: new Map(), bestsLoaded,
+      currentExerciseIndex: 0, isResting: false, restSeconds: 0, restStartedAt: null, sets: [],
     });
     get().initializeSets(exercises);
   },

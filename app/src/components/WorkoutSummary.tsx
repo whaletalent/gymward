@@ -1,18 +1,10 @@
 // app/src/components/WorkoutSummary.tsx
 import React, { useEffect } from "react";
-import { View, StyleSheet, ScrollView, TextInput } from "react-native";
-import Animated, {
-  Easing,
-  useAnimatedProps,
-  useReducedMotion,
-  useSharedValue,
-  withDelay,
-  withTiming,
-} from "react-native-reanimated";
+import { View, StyleSheet, ScrollView } from "react-native";
+import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "./ui/Text";
 import { theme } from "../theme";
-import { DUR, EASE_OUT } from "../theme/motion";
 import { Button } from "./ui/Button";
 import { AccentCard } from "./ui/AccentCard";
 import { Icon } from "./ui/Icon";
@@ -34,30 +26,13 @@ const TIER_COLOR: Record<UnlockedAchievement["tier"], string> = {
   platinum: theme.colors.tierPlatinum,
 };
 
-const AnimatedInput = Animated.createAnimatedComponent(TextInput);
-
-// Contagem de XP na UI thread: sem setState por frame; o texto é escrito via animatedProps.
+// Total de XP estático com popIn: a contagem via TextInput/animatedProps podia
+// travar em "+0 XP" se o Fabric ignorar updates de `text` — correção acima do floreio.
 function XpTotal({ value }: { value: number }) {
-  const reduce = useReducedMotion();
-  const progress = useSharedValue(reduce ? 1 : 0);
-  useEffect(() => {
-    if (reduce) return;
-    progress.value = withDelay(360, withTiming(1, { duration: DUR.fill, easing: EASE_OUT }));
-  }, [reduce, progress]);
-  const animatedProps = useAnimatedProps(() => {
-    const n = Math.round(value * progress.value);
-    return { text: `+${n} XP`, defaultValue: `+${n} XP` } as any;
-  });
   return (
-    <AnimatedInput
-      editable={false}
-      pointerEvents="none"
-      underlineColorAndroid="transparent"
-      defaultValue={`+${value} XP`}
-      animatedProps={animatedProps}
-      style={styles.xpTotal}
-      accessibilityLabel={`+${value} XP`}
-    />
+    <Animated.View entering={popIn(5)}>
+      <Text variant="display" tabular style={styles.xpTotal}>+{value} XP</Text>
+    </Animated.View>
   );
 }
 
@@ -193,13 +168,7 @@ const styles = StyleSheet.create({
   kcalText: { fontSize: 14, fontWeight: "600", color: theme.colors.coral },
 
   xpCard: { paddingVertical: 16, paddingHorizontal: 18, gap: 8 },
-  xpTotal: {
-    fontFamily: theme.fonts.display800,
-    fontSize: 34,
-    lineHeight: 40,
-    padding: 0,
-    color: theme.colors.onAccent,
-  },
+  xpTotal: { fontSize: 34, lineHeight: 40, fontWeight: "800", color: theme.colors.onAccent },
   xpDivider: { height: 1, backgroundColor: theme.colors.xpTrack },
   xpRow: { flexDirection: "row", justifyContent: "space-between" },
   xpLine: { fontSize: 14, fontWeight: "600", color: theme.colors.onAccent },

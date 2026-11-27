@@ -42,7 +42,7 @@ export default function WorkoutEditorScreen() {
     }
   }, [id, draft]);
 
-  const onAddExercises = () => router.push("/workout/add-exercises");
+  const onAddExercises = () => router.push({ pathname: "/workout/add-exercises", params: { from: "editor" } });
 
   const onSave = async () => {
     if (!draft.name.trim()) {
@@ -202,6 +202,7 @@ function EditorRow({
         <PressableScale
           onLongPress={drag}
           delayLongPress={150}
+          hitSlop={{ top: 4, bottom: 4, left: 8, right: 8 }}
           style={styles.dragHandle}
           accessibilityRole="button"
           accessibilityLabel={`Arrastar ${item.exercise.name}`}
@@ -227,6 +228,7 @@ function EditorRow({
         {expanded ? (
           <PressableScale
             onPress={onRemove}
+            hitSlop={4}
             style={styles.remove}
             accessibilityRole="button"
             accessibilityLabel={`Remover ${item.exercise.name}`}
@@ -288,7 +290,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 18, fontWeight: "700", color: theme.colors.text },
   sectionCount: { fontSize: 18, fontWeight: "700", color: theme.colors.green },
   addLink: { fontSize: 14, fontWeight: "700", color: theme.colors.green },
-  card: { backgroundColor: theme.colors.surface, padding: 14, marginBottom: 14, gap: 12, borderWidth: 1, borderColor: theme.colors.greenClear },
+  card: { backgroundColor: theme.colors.surface, padding: 14, marginBottom: 14, gap: 12, borderWidth: 1, borderColor: theme.colors.greenClear, overflow: "hidden" },
   cardOpen: { borderRadius: 26 },
   cardClosed: { borderRadius: 22 },
   cardActive: { borderColor: theme.colors.green },
