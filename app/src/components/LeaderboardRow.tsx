@@ -1,7 +1,8 @@
 // app/src/components/LeaderboardRow.tsx
 import React from "react";
-import { View, StyleSheet, TouchableOpacity } from "react-native";
+import { View, StyleSheet } from "react-native";
 import { Text } from "./ui/Text";
+import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
 import { LeaderboardEntry } from "../types";
 import { Avatar } from "./Avatar";
@@ -14,24 +15,23 @@ export function LeaderboardRow({
   onPress: () => void;
 }) {
   return (
-    <TouchableOpacity
+    <PressableScale
+      variant="card"
       style={[styles.row, entry.isMe && styles.rowMe]}
       onPress={onPress}
-      activeOpacity={0.7}
+      accessibilityRole="button"
     >
-      <Text style={styles.rank}>{entry.rank}</Text>
-      <View style={styles.avatarWrap}>
-        <Avatar uri={entry.avatarUrl} name={entry.name} size={40} />
-      </View>
+      <Text variant="display" tabular style={styles.rank}>{entry.rank}</Text>
+      <Avatar uri={entry.avatarUrl} name={entry.name} size={40} />
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={1}>{entry.name}</Text>
-        {entry.username ? <Text style={styles.username}>@{entry.username}</Text> : null}
+        {entry.username ? <Text style={styles.username} numberOfLines={1}>@{entry.username}</Text> : null}
       </View>
       <View style={styles.right}>
-        <Text style={styles.level}>Lv {entry.level}</Text>
-        <Text style={styles.xp}>{entry.totalXp} XP</Text>
+        <Text variant="display" tabular style={styles.level}>Lv {entry.level}</Text>
+        <Text tabular style={styles.xp}>{entry.totalXp} XP</Text>
       </View>
-    </TouchableOpacity>
+    </PressableScale>
   );
 }
 
@@ -39,20 +39,21 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     alignItems: "center",
+    gap: 12,
     backgroundColor: theme.colors.surface,
-    borderRadius: theme.borderRadius.md,
-    padding: theme.spacing.md,
-    marginBottom: theme.spacing.sm,
-    borderWidth: 1,
-    borderColor: theme.colors.surfaceLight,
+    borderRadius: theme.radius.tile,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    marginBottom: 6,
+    borderWidth: 2,
+    borderColor: theme.colors.surface,
   },
-  rowMe: { borderColor: theme.colors.primary, borderWidth: 2 },
-  rank: { width: 32, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.extrabold, color: theme.colors.textSecondary },
-  avatarWrap: { marginRight: theme.spacing.md },
+  rowMe: { borderColor: theme.colors.green },
+  rank: { width: 24, fontSize: 16, fontWeight: "700", color: theme.colors.textSecondary },
   info: { flex: 1 },
-  name: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
-  username: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm },
+  name: { color: theme.colors.text, fontSize: 15, fontWeight: "700" },
+  username: { color: theme.colors.textSecondary, fontSize: 13 },
   right: { alignItems: "flex-end" },
-  level: { color: theme.colors.primary, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.sm },
-  xp: { color: theme.colors.textSecondary, fontSize: theme.fontSize.sm },
+  level: { color: theme.colors.text, fontSize: 15, fontWeight: "700" },
+  xp: { color: theme.colors.textSecondary, fontSize: 12 },
 });

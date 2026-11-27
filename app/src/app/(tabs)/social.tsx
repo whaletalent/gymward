@@ -1,16 +1,25 @@
 // app/src/app/(tabs)/social.tsx
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, StyleSheet, FlatList, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
-import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { theme } from "../../theme";
 import { useMyUsername, useLeaderboard, useFriendRequests } from "../../hooks/useSocial";
 import { LeaderboardRow } from "../../components/LeaderboardRow";
+import { Podium } from "../../components/social/Podium";
+import { MyRankBar, MY_RANK_BAR_HEIGHT } from "../../components/social/MyRankBar";
+import { SegmentedControl } from "../../components/ui/SegmentedControl";
+import { PressableScale } from "../../components/ui/PressableScale";
+import { Button } from "../../components/ui/Button";
+import { Icon } from "../../components/ui/Icon";
+import { LeaderboardEntry } from "../../types";
 
 type Scope = "global" | "friends";
+const SCOPES: Scope[] = ["global", "friends"];
+
+const openProfile = (id: string) => router.push({ pathname: "/user/[id]", params: { id } });
 
 export default function SocialScreen() {
   const tabSpace = useTabBarSpace();
@@ -24,7 +33,7 @@ export default function SocialScreen() {
   if (loadingUsername) {
     return (
       <SafeAreaView edges={["top"]} style={[styles.container, styles.center]}>
-        <ActivityIndicator color={theme.colors.primary} size="large" />
+        <ActivityIndicator color={theme.colors.green} size="large" />
       </SafeAreaView>
     );
   }
@@ -33,108 +42,103 @@ export default function SocialScreen() {
     return (
       <SafeAreaView edges={["top"]} style={[styles.container, styles.center]}>
         <Text style={styles.gateEmoji}>👋</Text>
-        <Text style={styles.gateTitle}>Defina seu @username</Text>
+        <Text variant="display" style={styles.gateTitle}>Defina seu @username</Text>
         <Text style={styles.gateText}>
           Você precisa de um username pra usar o Social e ser encontrado por amigos.
         </Text>
-        <TouchableOpacity style={styles.gateButton} onPress={() => router.push("/friends/username")}>
-          <Text style={styles.gateButtonText}>Escolher username</Text>
-        </TouchableOpacity>
+        <Button title="Escolher username" size="lg" onPress={() => router.push("/friends/username")} />
       </SafeAreaView>
     );
   }
 
+  const entries = board?.entries ?? [];
+  const top3 = entries.slice(0, 3);
+  const rest = entries.slice(3);
+  // Só mostra a barra quando o usuário está ranqueado e fora da lista visível
+  const showMe = !!board?.me && !entries.some((e) => e.isMe);
+  const barBottom = tabSpace + 8;
+  const listBottom = showMe ? barBottom + MY_RANK_BAR_HEIGHT + 12 : tabSpace;
+
+  const emptyText =
+    scope === "friends" ? "Adicione amigos pra ver o ranking deles." : "Nenhum usuário ainda.";
+
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Ranking</Text>
-        <View style={styles.headerActions}>
-          <TouchableOpacity onPress={() => router.push("/friends/search")} style={styles.iconBtn}>
-            <Ionicons name="search" size={22} color={theme.colors.text} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => router.push("/friends/requests")} style={styles.iconBtn}>
-            <Ionicons name="people" size={22} color={theme.colors.text} />
-            {pendingCount > 0 && (
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{pendingCount}</Text>
-              </View>
-            )}
-          </TouchableOpacity>
-        </View>
+        <Text variant="display" style={styles.title}>Ranking</Text>
+        <PressableScale
+          style={styles.iconBtn}
+          onPress={() => router.push("/friends/search")}
+          accessibilityRole="button"
+          accessibilityLabel="Buscar amigos"
+        >
+          <Icon name="search" size={20} color={theme.colors.text} />
+        </PressableScale>
+        <PressableScale
+          style={styles.iconBtn}
+          onPress={() => router.push("/friends/requests")}
+          accessibilityRole="button"
+          accessibilityLabel={pendingCount > 0 ? `Pedidos de amizade, ${pendingCount} pendentes` : "Pedidos de amizade"}
+        >
+          <Icon name="users" size={20} color={theme.colors.text} />
+          {pendingCount > 0 && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{pendingCount}</Text>
+            </View>
+          )}
+        </PressableScale>
       </View>
 
-      <View style={styles.toggle}>
-        {(["global", "friends"] as Scope[]).map((s) => (
-          <TouchableOpacity
-            key={s}
-            style={[styles.toggleBtn, scope === s && styles.toggleBtnActive]}
-            onPress={() => setScope(s)}
-          >
-            <Text style={[styles.toggleText, scope === s && styles.toggleTextActive]}>
-              {s === "global" ? "Global" : "Amigos"}
-            </Text>
-          </TouchableOpacity>
-        ))}
+      <View style={styles.segWrap}>
+        <SegmentedControl
+          options={["Global", "Amigos"]}
+          value={SCOPES.indexOf(scope)}
+          onChange={(i) => setScope(SCOPES[i])}
+        />
       </View>
 
-      <ScrollView contentContainerStyle={[styles.list, { paddingBottom: tabSpace }]}>
-        {isLoading ? (
-          <ActivityIndicator color={theme.colors.primary} size="large" style={{ marginTop: theme.spacing.xl }} />
-        ) : board && board.entries.length > 0 ? (
-          board.entries.map((e) => (
-            <LeaderboardRow key={e.userId} entry={e} onPress={() => router.push({ pathname: "/user/[id]", params: { id: e.userId } })} />
-          ))
-        ) : (
-          <Text style={styles.empty}>
-            {scope === "friends" ? "Adicione amigos pra ver o ranking deles." : "Nenhum usuário ainda."}
-          </Text>
-        )}
-      </ScrollView>
-
-      {board?.me && (
-        <View style={styles.meFooter}>
-          <Text style={styles.meText}>
-            Sua posição: #{board.me.rank} · Lv {board.me.level} · {board.me.totalXp} XP
-          </Text>
-        </View>
+      {isLoading ? (
+        <ActivityIndicator color={theme.colors.green} size="large" style={{ marginTop: theme.spacing.xl }} />
+      ) : (
+        <FlatList<LeaderboardEntry>
+          data={rest}
+          keyExtractor={(e) => e.userId}
+          renderItem={({ item }) => <LeaderboardRow entry={item} onPress={() => openProfile(item.userId)} />}
+          ListHeaderComponent={top3.length > 0 ? <Podium entries={top3} onPress={openProfile} /> : null}
+          ListEmptyComponent={entries.length === 0 ? <Text style={styles.empty}>{emptyText}</Text> : null}
+          contentContainerStyle={[styles.list, { paddingBottom: listBottom }]}
+          showsVerticalScrollIndicator={false}
+        />
       )}
+
+      {showMe && board?.me ? (
+        <MyRankBar rank={board.me.rank} level={board.me.level} xp={board.me.totalXp} bottom={barBottom} />
+      ) : null}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { flex: 1, backgroundColor: theme.colors.ground },
   center: { alignItems: "center", justifyContent: "center", padding: theme.spacing.lg },
   header: {
-    flexDirection: "row", justifyContent: "space-between", alignItems: "center",
-    paddingHorizontal: theme.spacing.lg, paddingTop: theme.spacing.lg, paddingBottom: theme.spacing.sm,
+    flexDirection: "row", alignItems: "center", gap: 10,
+    paddingHorizontal: 20, paddingTop: theme.spacing.md, paddingBottom: 14,
   },
-  title: { fontSize: theme.fontSize.xxl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, fontFamily: theme.fonts.title },
-  headerActions: { flexDirection: "row", gap: theme.spacing.md },
-  iconBtn: { padding: 6 },
+  title: { flex: 1, fontSize: 28, fontWeight: "700", color: theme.colors.text },
+  iconBtn: {
+    width: 46, height: 46, borderRadius: 23, backgroundColor: theme.colors.surface,
+    alignItems: "center", justifyContent: "center",
+  },
   badge: {
-    position: "absolute", top: -2, right: -4, backgroundColor: theme.colors.accent,
-    borderRadius: 9, minWidth: 18, height: 18, alignItems: "center", justifyContent: "center", paddingHorizontal: 4,
+    position: "absolute", top: -2, right: -2, backgroundColor: theme.colors.coral,
+    borderRadius: 10, minWidth: 20, height: 20, alignItems: "center", justifyContent: "center", paddingHorizontal: 4,
   },
-  badgeText: { color: theme.colors.text, fontSize: 11, fontWeight: theme.fontWeight.bold },
-  toggle: {
-    flexDirection: "row", marginHorizontal: theme.spacing.lg, marginBottom: theme.spacing.md,
-    backgroundColor: theme.colors.surface, borderRadius: theme.borderRadius.md, padding: 4,
-  },
-  toggleBtn: { flex: 1, paddingVertical: 8, alignItems: "center", borderRadius: theme.borderRadius.sm },
-  toggleBtnActive: { backgroundColor: theme.colors.primary },
-  toggleText: { color: theme.colors.textSecondary, fontWeight: theme.fontWeight.bold },
-  toggleTextActive: { color: theme.colors.onAccent },
-  list: { paddingHorizontal: theme.spacing.lg, paddingBottom: theme.spacing.xl },
+  badgeText: { color: theme.colors.onAccent, fontSize: 12, fontWeight: "800" },
+  segWrap: { paddingHorizontal: 20, marginBottom: 14 },
+  list: { paddingHorizontal: 20 },
   empty: { color: theme.colors.textMuted, textAlign: "center", marginTop: theme.spacing.xl, fontSize: theme.fontSize.md },
-  meFooter: {
-    backgroundColor: theme.colors.card, padding: theme.spacing.md,
-    borderTopWidth: 1, borderTopColor: theme.colors.surfaceLight,
-  },
-  meText: { color: theme.colors.text, fontWeight: theme.fontWeight.bold, textAlign: "center" },
   gateEmoji: { fontSize: 56, marginBottom: theme.spacing.md },
-  gateTitle: { fontSize: theme.fontSize.xl, fontWeight: theme.fontWeight.extrabold, color: theme.colors.text, marginBottom: theme.spacing.sm },
+  gateTitle: { fontSize: theme.fontSize.xl, fontWeight: "700", color: theme.colors.text, marginBottom: theme.spacing.sm },
   gateText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.md, textAlign: "center", marginBottom: theme.spacing.lg },
-  gateButton: { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.md, paddingVertical: 14, paddingHorizontal: 24 },
-  gateButtonText: { color: theme.colors.onAccent, fontSize: theme.fontSize.lg, fontWeight: theme.fontWeight.bold },
 });
