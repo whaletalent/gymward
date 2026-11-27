@@ -1,90 +1,180 @@
 // app/src/app/friends/requests.tsx
 import React from "react";
-import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, StyleSheet, ScrollView, ActivityIndicator } from "react-native";
+import Animated from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
 import { Stack, router } from "expo-router";
 import { theme } from "../../theme";
+import { Button } from "../../components/ui/Button";
+import { Icon } from "../../components/ui/Icon";
+import { PressableScale } from "../../components/ui/PressableScale";
+import { riseIn } from "../../components/ui/entering";
+import { Avatar } from "../../components/Avatar";
+import { PersonRow, pillButtonStyle, pillLabelStyle } from "../../components/social/PersonRow";
 import { useFriendRequests, useAcceptRequest, useRemoveFriendship } from "../../hooks/useSocial";
 import { PublicProfile } from "../../types";
-import { Avatar } from "../../components/Avatar";
 
-function PersonRow({
+const openUser = (id: string) => router.push({ pathname: "/user/[id]", params: { id } });
+const handleOf = (user: PublicProfile) => (user.username ? `@${user.username}` : "sem username");
+
+function ReceivedCard({
   user,
-  onOpen,
-  children,
+  highlight,
+  accepting,
+  declining,
+  busy,
+  onAccept,
+  onDecline,
 }: {
   user: PublicProfile;
-  onOpen: () => void;
-  children: React.ReactNode;
+  highlight: boolean;
+  accepting: boolean;
+  declining: boolean;
+  busy: boolean;
+  onAccept: () => void;
+  onDecline: () => void;
 }) {
   return (
-    <View style={styles.row}>
-      <View style={styles.avatarWrap}>
-        <Avatar uri={user.avatarUrl} name={user.name} size={40} />
+    <View style={[styles.card, { backgroundColor: highlight ? theme.colors.yellow : theme.colors.surface }]}>
+      <PressableScale
+        variant="card"
+        style={styles.cardInfo}
+        onPress={() => openUser(user.id)}
+        accessibilityRole="button"
+        accessibilityLabel={`${user.name}, ${handleOf(user)}`}
+      >
+        <Avatar uri={user.avatarUrl} name={user.name} size={48} />
+        <View style={styles.texts}>
+          <Text
+            style={[styles.cardName, { color: highlight ? theme.colors.onAccent : theme.colors.text }]}
+            numberOfLines={1}
+          >
+            {user.name}
+          </Text>
+          <Text
+            style={[
+              styles.cardHandle,
+              highlight
+                ? { color: theme.colors.inkYellow, fontWeight: theme.fontWeight.semibold }
+                : { color: theme.colors.textSecondary },
+            ]}
+            numberOfLines={1}
+          >
+            {handleOf(user)}
+          </Text>
+        </View>
+      </PressableScale>
+      <View style={styles.cardActions}>
+        <Button
+          title="Aceitar"
+          variant={highlight ? "dark" : "primary"}
+          onPress={onAccept}
+          loading={accepting}
+          disabled={busy}
+          style={styles.cardBtn}
+          labelStyle={styles.cardBtnLabel}
+        />
+        <Button
+          title="Recusar"
+          variant="ghost"
+          onPress={onDecline}
+          loading={declining}
+          disabled={busy}
+          style={[
+            styles.cardBtn,
+            highlight ? { borderWidth: 2, borderColor: theme.colors.onAccent } : null,
+          ]}
+          labelStyle={[styles.cardBtnLabel, highlight ? { color: theme.colors.onAccent } : null]}
+        />
       </View>
-      <TouchableOpacity style={styles.info} onPress={onOpen}>
-        <Text style={styles.name} numberOfLines={1}>{user.name}</Text>
-        <Text style={styles.username}>{user.username ? `@${user.username}` : "sem username"}</Text>
-      </TouchableOpacity>
-      <View style={styles.actions}>{children}</View>
     </View>
   );
 }
 
 export default function RequestsScreen() {
+  const insets = useSafeAreaInsets();
   const { data, isLoading } = useFriendRequests();
   const accept = useAcceptRequest();
   const remove = useRemoveFriendship();
+  const busy = accept.isPending || remove.isPending;
 
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={{ title: "Pedidos" }} />
+    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+      <Stack.Screen options={{ headerShown: false }} />
+
+      <Animated.View entering={riseIn(0)} style={styles.topRow}>
+        <PressableScale
+          style={styles.back}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+        >
+          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+        </PressableScale>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>Pedidos</Text>
+      </Animated.View>
+
       {isLoading ? (
         <ActivityIndicator color={theme.colors.primary} style={{ marginTop: theme.spacing.lg }} />
       ) : (
-        <ScrollView>
-          <Text style={styles.section}>RECEBIDOS ({data?.incoming.length ?? 0})</Text>
-          {data && data.incoming.length > 0 ? (
-            data.incoming.map(({ friendshipId, user }) => (
-              <PersonRow key={friendshipId} user={user} onOpen={() => router.push({ pathname: "/user/[id]", params: { id: user.id } })}>
-                <TouchableOpacity
-                  style={styles.accept}
-                  onPress={() => accept.mutate(friendshipId)}
-                  disabled={accept.isPending}
-                >
-                  <Text style={styles.acceptText}>Aceitar</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.decline}
-                  onPress={() => remove.mutate(friendshipId)}
-                  disabled={remove.isPending}
-                >
-                  <Text style={styles.declineText}>Recusar</Text>
-                </TouchableOpacity>
-              </PersonRow>
-            ))
-          ) : (
-            <Text style={styles.empty}>Nenhum pedido recebido.</Text>
-          )}
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <Animated.View entering={riseIn(1)}>
+            <Text variant="display" style={styles.section}>
+              RECEBIDOS <Text variant="display" style={styles.count}>({data?.incoming.length ?? 0})</Text>
+            </Text>
+            {data && data.incoming.length > 0 ? (
+              <View style={styles.group}>
+                {data.incoming.map(({ friendshipId, user }, i) => (
+                  <ReceivedCard
+                    key={friendshipId}
+                    user={user}
+                    highlight={i === 0}
+                    accepting={accept.isPending && accept.variables === friendshipId}
+                    declining={remove.isPending && remove.variables === friendshipId}
+                    busy={busy}
+                    onAccept={() => accept.mutate(friendshipId)}
+                    onDecline={() => remove.mutate(friendshipId)}
+                  />
+                ))}
+              </View>
+            ) : (
+              <Text style={styles.empty}>Nenhum pedido recebido.</Text>
+            )}
+          </Animated.View>
 
-          <Text style={[styles.section, { marginTop: theme.spacing.xl }]}>
-            ENVIADOS ({data?.outgoing.length ?? 0})
-          </Text>
-          {data && data.outgoing.length > 0 ? (
-            data.outgoing.map(({ friendshipId, user }) => (
-              <PersonRow key={friendshipId} user={user} onOpen={() => router.push({ pathname: "/user/[id]", params: { id: user.id } })}>
-                <TouchableOpacity
-                  style={styles.decline}
-                  onPress={() => remove.mutate(friendshipId)}
-                  disabled={remove.isPending}
-                >
-                  <Text style={styles.declineText}>Cancelar</Text>
-                </TouchableOpacity>
-              </PersonRow>
-            ))
-          ) : (
-            <Text style={styles.empty}>Nenhum pedido enviado.</Text>
-          )}
+          <Animated.View entering={riseIn(2)} style={styles.sent}>
+            <Text variant="display" style={styles.section}>ENVIADOS ({data?.outgoing.length ?? 0})</Text>
+            {data && data.outgoing.length > 0 ? (
+              <View style={styles.group}>
+                {data.outgoing.map(({ friendshipId, user }) => (
+                  <PersonRow
+                    key={friendshipId}
+                    avatarUrl={user.avatarUrl}
+                    name={user.name}
+                    subtitle={handleOf(user)}
+                    onPress={() => openUser(user.id)}
+                    action={
+                      <Button
+                        title="Cancelar"
+                        variant="ghost"
+                        onPress={() => remove.mutate(friendshipId)}
+                        loading={remove.isPending && remove.variables === friendshipId}
+                        disabled={busy}
+                        style={[pillButtonStyle, { borderColor: theme.colors.coral }]}
+                        labelStyle={[pillLabelStyle, { color: theme.colors.coral }]}
+                      />
+                    }
+                  />
+                ))}
+              </View>
+            ) : (
+              <Text style={styles.empty}>Nenhum pedido enviado.</Text>
+            )}
+          </Animated.View>
         </ScrollView>
       )}
     </View>
@@ -92,20 +182,34 @@ export default function RequestsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, padding: theme.spacing.lg },
-  section: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm, fontWeight: theme.fontWeight.bold, letterSpacing: 1, marginBottom: theme.spacing.sm },
-  empty: { color: theme.colors.textMuted, fontSize: theme.fontSize.md },
-  row: {
-    flexDirection: "row", alignItems: "center", backgroundColor: theme.colors.surface,
-    borderRadius: theme.borderRadius.md, padding: theme.spacing.md, marginBottom: theme.spacing.sm,
+  container: { flex: 1, backgroundColor: theme.colors.background, paddingHorizontal: 20, gap: 16 },
+  topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
+  back: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: theme.colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  avatarWrap: { marginRight: theme.spacing.md },
-  info: { flex: 1 },
-  name: { color: theme.colors.text, fontSize: theme.fontSize.md, fontWeight: theme.fontWeight.bold },
-  username: { color: theme.colors.textMuted, fontSize: theme.fontSize.sm },
-  actions: { flexDirection: "row", gap: theme.spacing.sm },
-  accept: { backgroundColor: theme.colors.secondary, borderRadius: theme.borderRadius.sm, paddingVertical: 8, paddingHorizontal: 12 },
-  acceptText: { color: theme.colors.background, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.sm },
-  decline: { backgroundColor: theme.colors.surfaceLight, borderRadius: theme.borderRadius.sm, paddingVertical: 8, paddingHorizontal: 12 },
-  declineText: { color: theme.colors.text, fontWeight: theme.fontWeight.bold, fontSize: theme.fontSize.sm },
+  title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
+  section: {
+    fontSize: 13,
+    fontWeight: "600",
+    letterSpacing: 1.8,
+    color: theme.colors.textSecondary,
+    marginBottom: 12,
+  },
+  count: { fontSize: 13, fontWeight: "600", letterSpacing: 1.8, color: theme.colors.coral },
+  group: { gap: 10 },
+  sent: { marginTop: 24 },
+  empty: { color: theme.colors.textMuted, fontSize: theme.fontSize.md },
+  card: { borderRadius: theme.radius.card - 4, padding: 14, gap: 12 },
+  cardInfo: { flexDirection: "row", alignItems: "center", gap: 12 },
+  texts: { flex: 1 },
+  cardName: { fontSize: 16, fontWeight: theme.fontWeight.bold },
+  cardHandle: { fontSize: theme.fontSize.sm },
+  cardActions: { flexDirection: "row", gap: 8 },
+  cardBtn: { flex: 1, height: 46, paddingHorizontal: 12 },
+  cardBtnLabel: { fontSize: 14 },
 });
