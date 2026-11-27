@@ -134,7 +134,7 @@ export default function AddExercisesScreen() {
               >
                 <Checkbox checked={isPicked || isInWorkout} disabled={isInWorkout} />
                 <View style={styles.tile}>
-                  <ExerciseImage imageUrl={item.imageUrl} muscleGroup={item.muscleGroup} size={52} />
+                  <ExerciseImage imageUrl={item.imageUrl} size={52} />
                 </View>
                 <View style={styles.info}>
                   <Text style={styles.name} numberOfLines={1}>{item.name}</Text>

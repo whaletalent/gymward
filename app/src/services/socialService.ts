@@ -142,7 +142,10 @@ export async function listFriendRequests(): Promise<FriendRequests> {
   const me = await requireUserId();
   const friendships = (await listFriendships()).filter((f) => f.status === "pending");
 
-  const incomingF = friendships.filter((f) => f.addresseeId === me);
+  // Mais recentes primeiro (a tela destaca o primeiro recebido)
+  const incomingF = friendships
+    .filter((f) => f.addresseeId === me)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
   const outgoingF = friendships.filter((f) => f.requesterId === me);
   const otherIds = [
     ...incomingF.map((f) => f.requesterId),

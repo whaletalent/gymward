@@ -170,7 +170,7 @@ export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSk
         <View style={styles.next}>
           {nextImage ? (
             <View style={styles.thumb}>
-              <ExerciseImage imageUrl={nextImage.imageUrl} muscleGroup={nextImage.muscleGroup} size={56} />
+              <ExerciseImage imageUrl={nextImage.imageUrl} size={56} />
             </View>
           ) : null}
           <View style={styles.nextTexts}>

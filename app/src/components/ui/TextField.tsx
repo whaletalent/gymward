@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     right: -4,
     bottom: -4,
     borderRadius: theme.radius.pill,
-    backgroundColor: "rgba(125,244,163,0.14)",
+    backgroundColor: theme.colors.greenFocus,
   },
   field: {
     height: 52,

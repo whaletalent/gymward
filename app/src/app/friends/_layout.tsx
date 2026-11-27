@@ -5,9 +5,10 @@ import { theme } from "../../theme";
 export default function FriendsLayout() {
   return (
     <Stack screenOptions={{
+      headerShown: false,
       headerStyle: { backgroundColor: theme.colors.background },
       headerTintColor: theme.colors.text,
-      headerTitleStyle: { fontFamily: theme.fonts.title },
+      headerTitleStyle: { fontFamily: theme.fonts.display700 },
     }} />
   );
 }

@@ -28,6 +28,10 @@ export const theme = {
     greenClear: "rgba(125,244,163,0)",
     textClear: "rgba(244,246,244,0)",
     xpTrack: "rgba(14,15,14,0.14)",
+    // TextField focus ring (green @ 14%)
+    greenFocus: "rgba(125,244,163,0.14)",
+    // Drop-shadow colour (FloatingTabBar)
+    shadow: "#000000",
     onAccentClear: "rgba(14,15,14,0)",
     // Scrims: modal backdrop (achievement detail) and busy overlay on the avatar (upload)
     scrim: "rgba(0,0,0,0.7)",

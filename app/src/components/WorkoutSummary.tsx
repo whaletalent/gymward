@@ -10,7 +10,8 @@ import { AccentCard } from "./ui/AccentCard";
 import { Icon } from "./ui/Icon";
 import { popIn, riseIn } from "./ui/entering";
 import { success } from "../utils/haptics";
-import { FinishSessionResult, UnlockedAchievement } from "../types";
+import { FinishSessionResult } from "../types";
+import { TIER_COLOR } from "./AchievementGrid";
 
 interface WorkoutSummaryProps {
   workoutName: string;
@@ -18,13 +19,6 @@ interface WorkoutSummaryProps {
   kcalEstimate: number | null;
   onDone: () => void;
 }
-
-const TIER_COLOR: Record<UnlockedAchievement["tier"], string> = {
-  bronze: theme.colors.tierBronze,
-  silver: theme.colors.tierSilver,
-  gold: theme.colors.tierGold,
-  platinum: theme.colors.tierPlatinum,
-};
 
 // Total de XP estático com popIn: a contagem via TextInput/animatedProps podia
 // travar em "+0 XP" se o Fabric ignorar updates de `text` — correção acima do floreio.

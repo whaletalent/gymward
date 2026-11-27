@@ -101,7 +101,7 @@ export function AchievementGrid({ userId }: { userId?: string }) {
   const [selected, setSelected] = React.useState<Achievement | null>(null);
 
   if (loadingCatalog || !catalog) {
-    return <ActivityIndicator color={theme.colors.primary} />;
+    return <ActivityIndicator color={theme.colors.green} />;
   }
 
   const rows: Achievement[][] = [];

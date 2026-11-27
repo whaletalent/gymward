@@ -7,7 +7,7 @@ export default function WorkoutLayout() {
       headerShown: false,
       headerStyle: { backgroundColor: theme.colors.background },
       headerTintColor: theme.colors.text,
-      headerTitleStyle: { fontFamily: theme.fonts.title },
+      headerTitleStyle: { fontFamily: theme.fonts.display700 },
     }} />
   );
 }

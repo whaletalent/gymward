@@ -270,7 +270,6 @@ export default function SessionScreen() {
         <View style={{ position: "absolute", top: -16, left: (width - imgSize) / 2 }}>
           <AnimatedExerciseImage
             imageUrl={currentExercise.exercise.imageUrl}
-            muscleGroup={currentExercise.exercise.muscleGroup}
             size={imgSize}
           />
         </View>

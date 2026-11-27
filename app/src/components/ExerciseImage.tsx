@@ -1,17 +1,15 @@
 // app/src/components/ExerciseImage.tsx
 import React, { useEffect, useState } from "react";
 import { View, Image, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 import { theme } from "../theme";
-import { muscleGroupColor } from "../utils/muscleGroups";
+import { Icon } from "./ui/Icon";
 
 interface ExerciseImageProps {
   imageUrl?: string | null;
-  muscleGroup: string;
   size?: number;
 }
 
-export function ExerciseImage({ imageUrl, muscleGroup, size = 64 }: ExerciseImageProps) {
+export function ExerciseImage({ imageUrl, size = 64 }: ExerciseImageProps) {
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     setFailed(false);
@@ -31,12 +29,12 @@ export function ExerciseImage({ imageUrl, muscleGroup, size = 64 }: ExerciseImag
   }
 
   return (
-    <View style={[dim, styles.placeholder, { backgroundColor: muscleGroupColor(muscleGroup) }]}>
-      <Ionicons name="barbell" size={size * 0.5} color="#fff" />
+    <View style={[dim, styles.placeholder]}>
+      <Icon name="dumbbell" size={size * 0.5} color={theme.colors.textMuted} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  placeholder: { alignItems: "center", justifyContent: "center" },
+  placeholder: { alignItems: "center", justifyContent: "center", backgroundColor: theme.colors.elevated },
 });

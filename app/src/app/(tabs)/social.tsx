@@ -59,8 +59,10 @@ export default function SocialScreen() {
   const barBottom = tabSpace + 8;
   const listBottom = showMe ? barBottom + MY_RANK_BAR_HEIGHT + 12 : tabSpace;
 
-  const emptyText =
-    scope === "friends" ? "Adicione amigos pra ver o ranking deles." : "Nenhum usuário ainda.";
+  const friendsHint = "Adicione amigos pra ver o ranking deles.";
+  const emptyText = scope === "friends" ? friendsHint : "Nenhum usuário ainda.";
+  // Só você no ranking de amigos: o pódio aparece, mas ainda vale o convite pra adicionar amigos
+  const showFriendsHint = scope === "friends" && entries.length === 1;
 
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
@@ -106,6 +108,7 @@ export default function SocialScreen() {
           renderItem={({ item }) => <LeaderboardRow entry={item} onPress={() => openProfile(item.userId)} />}
           ListHeaderComponent={top3.length > 0 ? <Podium entries={top3} onPress={openProfile} /> : null}
           ListEmptyComponent={entries.length === 0 ? <Text style={styles.empty}>{emptyText}</Text> : null}
+          ListFooterComponent={showFriendsHint ? <Text style={styles.empty}>{friendsHint}</Text> : null}
           contentContainerStyle={[styles.list, { paddingBottom: listBottom }]}
           showsVerticalScrollIndicator={false}
         />

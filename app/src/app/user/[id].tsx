@@ -9,8 +9,7 @@ import { theme } from "../../theme";
 import { usePublicProfile, useFriends, useSendFriendRequest } from "../../hooks/useSocial";
 import { StatBlocks } from "../../components/StatBlocks";
 import { Button } from "../../components/ui/Button";
-import { Icon } from "../../components/ui/Icon";
-import { PressableScale } from "../../components/ui/PressableScale";
+import { BackButton } from "../../components/ui/BackButton";
 import { riseIn } from "../../components/ui/entering";
 import { useAuthStore } from "../../stores/authStore";
 import { levelProgress } from "../../utils/xp";
@@ -33,23 +32,14 @@ export default function UserProfileScreen() {
   const isFriend = friends?.some((f) => f.id === userId) ?? false;
   const handle = profile?.username ? `@${profile.username}` : null;
 
-  const back = (
-    <PressableScale
-      style={styles.back}
-      onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
-      accessibilityRole="button"
-      accessibilityLabel="Voltar"
-    >
-      <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-    </PressableScale>
-  );
+  const back = <BackButton fallback="/(tabs)/social" />;
 
   if (isLoading || !profile) {
     return (
       <View style={[styles.container, styles.loadingWrap, { paddingTop: insets.top + 12 }]}>
         <Stack.Screen options={{ headerShown: false }} />
         <View style={styles.topRow}>{back}</View>
-        <ActivityIndicator color={theme.colors.primary} size="large" style={styles.loading} />
+        <ActivityIndicator color={theme.colors.green} size="large" style={styles.loading} />
       </View>
     );
   }
@@ -119,18 +109,10 @@ export default function UserProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { flex: 1, backgroundColor: theme.colors.ground },
   content: { paddingHorizontal: 20, gap: 14 },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
   loadingWrap: { paddingHorizontal: 20 },
-  back: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: theme.colors.surface,
-    alignItems: "center",
-    justifyContent: "center",
-  },
   title: { flex: 1, fontSize: 22, fontWeight: "700", color: theme.colors.text },
   loading: { marginTop: theme.spacing.xl },
   pair: { flexDirection: "row", gap: 10 },

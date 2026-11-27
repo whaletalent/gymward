@@ -10,6 +10,7 @@ import { TextField } from "../../components/ui/TextField";
 import { Button } from "../../components/ui/Button";
 import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
+import { BackButton } from "../../components/ui/BackButton";
 import { riseIn } from "../../components/ui/entering";
 import { PersonRow, StatusPill, pillButtonStyle, pillLabelStyle } from "../../components/social/PersonRow";
 import { useUserSearch, useSendFriendRequest, useMyUsername } from "../../hooks/useSocial";
@@ -56,14 +57,7 @@ export default function SearchScreen() {
       <Stack.Screen options={{ headerShown: false }} />
 
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
-        <PressableScale
-          style={styles.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
-          accessibilityRole="button"
-          accessibilityLabel="Voltar"
-        >
-          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-        </PressableScale>
+        <BackButton fallback="/(tabs)/social" />
         <Text variant="display" accessibilityRole="header" style={styles.title}>Buscar amigos</Text>
       </Animated.View>
 
@@ -102,7 +96,7 @@ export default function SearchScreen() {
       {query.trim().length === 0 ? (
         <Text style={styles.hint}>Digite pra buscar usuários.</Text>
       ) : isLoading ? (
-        <ActivityIndicator color={theme.colors.primary} style={{ marginTop: theme.spacing.lg }} />
+        <ActivityIndicator color={theme.colors.green} style={{ marginTop: theme.spacing.lg }} />
       ) : (
         <FlatList
           data={results ?? []}
@@ -115,7 +109,7 @@ export default function SearchScreen() {
             <PersonRow
               avatarUrl={item.avatarUrl}
               name={item.name}
-              subtitle={`${item.username ? `@${item.username}` : "sem username"} · Lv ${item.level}`}
+              subtitle={item.username ? `@${item.username} · Lv ${item.level}` : "sem username"}
               onPress={() => router.push({ pathname: "/user/[id]", params: { id: item.id } })}
               action={renderAction(item)}
             />
@@ -127,16 +121,8 @@ export default function SearchScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingHorizontal: 20, gap: 14 },
+  container: { flex: 1, backgroundColor: theme.colors.ground, paddingHorizontal: 20, gap: 14 },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
-  back: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: theme.colors.surface,
-    alignItems: "center",
-    justifyContent: "center",
-  },
   title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
   field: { marginBottom: 0 },
   invite: {

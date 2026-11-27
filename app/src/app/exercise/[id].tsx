@@ -92,7 +92,6 @@ export default function ExerciseDetailScreen() {
       <View style={[styles.hero, { height: width }]}>
         <AnimatedExerciseImage
           imageUrl={exercise.imageUrl}
-          muscleGroup={exercise.muscleGroup}
           size={width}
         />
         <BackButton top={insets.top + 8} />

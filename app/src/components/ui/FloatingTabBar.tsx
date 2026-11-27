@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     padding: 6,
     borderRadius: theme.radius.pill,
     backgroundColor: theme.colors.elevated,
-    shadowColor: "#000",
+    shadowColor: theme.colors.shadow,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.5,
     shadowRadius: 30,

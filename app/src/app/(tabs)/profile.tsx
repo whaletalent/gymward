@@ -108,7 +108,7 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { flex: 1, backgroundColor: theme.colors.ground },
   content: { paddingHorizontal: 20, paddingTop: 12, gap: 12 },
   pair: { flexDirection: "row", gap: 10 },
   half: { flex: 1 },

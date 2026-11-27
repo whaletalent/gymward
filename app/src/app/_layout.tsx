@@ -63,7 +63,7 @@ export default function RootLayout() {
           screenOptions={{
             headerShown: false,
             contentStyle: { backgroundColor: theme.colors.ground },
-            headerTitleStyle: { fontFamily: theme.fonts.title },
+            headerTitleStyle: { fontFamily: theme.fonts.display700 },
           }}
         />
       </QueryClientProvider>

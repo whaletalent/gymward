@@ -53,12 +53,15 @@ export function usePublicProfile(userId: string) {
 
 function useSocialInvalidation() {
   const qc = useQueryClient();
-  return () => {
-    qc.invalidateQueries({ queryKey: queryKeys.friends });
-    qc.invalidateQueries({ queryKey: queryKeys.friendRequests });
-    qc.invalidateQueries({ queryKey: queryKeys.leaderboard });
-    qc.invalidateQueries({ queryKey: queryKeys.userSearch });
-  };
+  // Returns the Promise so a mutation's onSuccess can await it: isPending then spans the refetch,
+  // keeping buttons disabled until the lists reflect the change.
+  return () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: queryKeys.friends }),
+      qc.invalidateQueries({ queryKey: queryKeys.friendRequests }),
+      qc.invalidateQueries({ queryKey: queryKeys.leaderboard }),
+      qc.invalidateQueries({ queryKey: queryKeys.userSearch }),
+    ]);
 }
 
 export function useSetUsername() {

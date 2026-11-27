@@ -4,10 +4,9 @@ import React from "react";
 import { View, StyleSheet, ScrollView } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Stack, router, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { Text } from "../components/ui/Text";
-import { Icon } from "../components/ui/Icon";
-import { PressableScale } from "../components/ui/PressableScale";
+import { BackButton } from "../components/ui/BackButton";
 import { riseIn } from "../components/ui/entering";
 import { AchievementGrid } from "../components/AchievementGrid";
 import { useAchievementsCatalog, useUnlockedAchievementIds } from "../hooks/useAchievements";
@@ -24,14 +23,7 @@ export default function AchievementsScreen() {
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
-        <PressableScale
-          style={styles.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"))}
-          accessibilityRole="button"
-          accessibilityLabel="Voltar"
-        >
-          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-        </PressableScale>
+        <BackButton fallback="/(tabs)/profile" />
         <Text variant="display" accessibilityRole="header" style={styles.title}>Conquistas</Text>
         {catalog ? (
           <Text variant="display" tabular style={styles.count}>
@@ -52,16 +44,8 @@ export default function AchievementsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingHorizontal: 20, gap: 16 },
+  container: { flex: 1, backgroundColor: theme.colors.ground, paddingHorizontal: 20, gap: 16 },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
-  back: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: theme.colors.surface,
-    alignItems: "center",
-    justifyContent: "center",
-  },
   title: { flex: 1, fontSize: 24, fontWeight: "700", color: theme.colors.text },
   count: { fontSize: 15, fontWeight: "600", color: theme.colors.textSecondary },
 });

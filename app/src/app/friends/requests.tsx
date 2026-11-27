@@ -7,8 +7,8 @@ import { Text } from "../../components/ui/Text";
 import { Stack, router } from "expo-router";
 import { theme } from "../../theme";
 import { Button } from "../../components/ui/Button";
-import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
+import { BackButton } from "../../components/ui/BackButton";
 import { riseIn } from "../../components/ui/entering";
 import { Avatar } from "../../components/Avatar";
 import { PersonRow, pillButtonStyle, pillLabelStyle } from "../../components/social/PersonRow";
@@ -104,19 +104,12 @@ export default function RequestsScreen() {
       <Stack.Screen options={{ headerShown: false }} />
 
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
-        <PressableScale
-          style={styles.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
-          accessibilityRole="button"
-          accessibilityLabel="Voltar"
-        >
-          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-        </PressableScale>
+        <BackButton fallback="/(tabs)/social" />
         <Text variant="display" accessibilityRole="header" style={styles.title}>Pedidos</Text>
       </Animated.View>
 
       {isLoading ? (
-        <ActivityIndicator color={theme.colors.primary} style={{ marginTop: theme.spacing.lg }} />
+        <ActivityIndicator color={theme.colors.green} style={{ marginTop: theme.spacing.lg }} />
       ) : (
         <ScrollView
           contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
@@ -182,16 +175,8 @@ export default function RequestsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingHorizontal: 20, gap: 16 },
+  container: { flex: 1, backgroundColor: theme.colors.ground, paddingHorizontal: 20, gap: 16 },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
-  back: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: theme.colors.surface,
-    alignItems: "center",
-    justifyContent: "center",
-  },
   title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
   section: {
     fontSize: 13,
