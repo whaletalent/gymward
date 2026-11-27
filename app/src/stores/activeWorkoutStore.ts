@@ -31,7 +31,14 @@ interface ActiveWorkoutState {
   sessionBests: Map<string, number>;
   bestsLoaded: boolean;
 
-  startSession: (workoutId: string, workoutName: string, exercises: WorkoutExercise[]) => Promise<void>;
+  // isCancelled: a tela que pediu a sessão saiu durante o await — não escreve no store
+  // (a linha criada no banco fica, como antes; uma sessão mais nova pode já estar no store).
+  startSession: (
+    workoutId: string,
+    workoutName: string,
+    exercises: WorkoutExercise[],
+    isCancelled?: () => boolean,
+  ) => Promise<void>;
   initializeSets: (exercises: WorkoutExercise[]) => void;
   updateSet: (exerciseId: string, setNumber: number, data: Partial<ActiveSet>) => void;
   completeSet: (exerciseId: string, setNumber: number) => Promise<void>;
@@ -57,7 +64,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   sessionBests: new Map(),
   bestsLoaded: false,
 
-  startSession: async (workoutId, workoutName, exercises) => {
+  startSession: async (workoutId, workoutName, exercises, isCancelled) => {
     const session = await startSession(workoutId);
     let exerciseBests = new Map<string, number>();
     let bestsLoaded = false;
@@ -67,6 +74,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     } catch {
       // bests são só pro toast de PR; se falhar, segue sem PR toast
     }
+    if (isCancelled?.()) return;
     // Sessão nova começa limpa: nada de índice/descanso/séries herdados da anterior.
     set({
       sessionId: session.id, workoutName, exercises, startedAt: new Date(),

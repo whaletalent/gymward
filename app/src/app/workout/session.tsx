@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { View, StyleSheet, ScrollView, Alert, Keyboard, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Stack, useLocalSearchParams, router } from "expo-router";
+import { Stack, useLocalSearchParams, useNavigation, router } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Text } from "../../components/ui/Text";
 import { Icon } from "../../components/ui/Icon";
@@ -30,10 +30,10 @@ function exitSession() {
   else router.replace("/(tabs)/home");
 }
 
-function confirmExit() {
+function confirmExit(onExit: () => void) {
   Alert.alert("Sair do treino?", "Seu progresso nas séries já foi salvo.", [
     { text: "Continuar treino", style: "cancel" },
-    { text: "Sair", style: "destructive", onPress: exitSession },
+    { text: "Sair", style: "destructive", onPress: onExit },
   ]);
 }
 
@@ -58,6 +58,30 @@ export default function SessionScreen() {
   const { width, height } = useWindowDimensions();
   // Séries com gravação em andamento — evita duplo ✓ (recordSet/descanso em dobro).
   const pending = useRef(new Set<string>());
+  const navigation = useNavigation();
+  // Saída já confirmada pelo X (ou pelo próprio alerta do gesto) — o beforeRemove não pergunta de novo.
+  const exitConfirmed = useRef(false);
+  // Pergunta antes de sair só com sessão ativa e sem resumo na tela.
+  const guardExit = useRef(false);
+  guardExit.current = store.sessionId !== null && finished === null;
+
+  // Voltar do Android / gesto: mesma confirmação do X.
+  useEffect(() => {
+    return navigation.addListener("beforeRemove", (e) => {
+      if (!guardExit.current || exitConfirmed.current) return;
+      e.preventDefault();
+      confirmExit(() => {
+        exitConfirmed.current = true;
+        navigation.dispatch(e.data.action);
+      });
+    });
+  }, [navigation]);
+
+  const handleConfirmExit = () =>
+    confirmExit(() => {
+      exitConfirmed.current = true;
+      exitSession();
+    });
 
   useEffect(() => {
     if (!workoutId) return;
@@ -68,12 +92,11 @@ export default function SessionScreen() {
     fetchWorkout(workoutId)
       .then(async (w) => {
         if (cancelled) return;
-        await useActiveWorkoutStore.getState().startSession(w.id, w.name, w.exercises);
+        // Se a tela saiu durante o await, startSession não escreve no store (não sobrescreve
+        // uma sessão mais nova aberta nesse meio-tempo).
+        await useActiveWorkoutStore.getState().startSession(w.id, w.name, w.exercises, () => cancelled);
+        if (cancelled) return;
         ownedSessionId = useActiveWorkoutStore.getState().sessionId;
-        // Saiu enquanto a sessão era criada: não deixa o store com ela pendurada.
-        if (cancelled && useActiveWorkoutStore.getState().sessionId === ownedSessionId) {
-          useActiveWorkoutStore.getState().reset();
-        }
       })
       .catch(() => {
         if (cancelled) return;
@@ -238,7 +261,9 @@ export default function SessionScreen() {
 
   return (
     <View style={styles.container}>
-      <Stack.Screen options={{ headerShown: false }} />
+      {/* Swipe-back nativo do iOS não respeita o preventDefault do beforeRemove — desligado
+          durante a sessão; sai pelo X (Android: botão voltar passa pelo beforeRemove). */}
+      <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
 
       <View style={[styles.hero, { height: heroH }]}>
         <View style={{ position: "absolute", top: -16, left: (width - imgSize) / 2 }}>
@@ -252,7 +277,7 @@ export default function SessionScreen() {
 
       <View style={[styles.topBar, { top: insets.top + 8 }]}>
         <PressableScale
-          onPress={confirmExit}
+          onPress={handleConfirmExit}
           accessibilityRole="button"
           accessibilityLabel="Sair do treino"
           style={styles.closeBtn}
