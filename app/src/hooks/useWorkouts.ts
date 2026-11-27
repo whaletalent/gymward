@@ -30,6 +30,7 @@ export function useSaveWorkout() {
 export function useReorderWorkouts() {
   const queryClient = useQueryClient();
   return useMutation({
+    mutationKey: ["reorderWorkouts"],
     mutationFn: reorderWorkouts,
     // Otimista: a lista já aparece na nova ordem; erro restaura o snapshot, e ao fim revalida.
     onMutate: async (ids: string[]) => {
@@ -46,7 +47,12 @@ export function useReorderWorkouts() {
     onError: (_err, _ids, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(queryKeys.workouts, ctx.previous);
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.workouts }),
+    // Só o último reorder em voo revalida, para um refetch não sobrescrever a ordem otimista de outro.
+    onSettled: () => {
+      if (queryClient.isMutating({ mutationKey: ["reorderWorkouts"] }) === 1) {
+        return queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
+      }
+    },
   });
 }
 

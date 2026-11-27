@@ -52,14 +52,14 @@ export async function fetchExercises(filters?: ExerciseFilters): Promise<Exercis
   return (data as ExerciseRow[]).map(mapExercise);
 }
 
-export async function fetchExercise(id: string): Promise<Exercise> {
+export async function fetchExercise(id: string): Promise<Exercise | null> {
   const { data, error } = await supabase
     .from("exercises")
     .select("*")
     .eq("id", id)
-    .single();
+    .maybeSingle();
   if (error) throw error;
-  return mapExercise(data as ExerciseRow);
+  return data ? mapExercise(data as ExerciseRow) : null;
 }
 
 export async function createCustomExercise(input: {

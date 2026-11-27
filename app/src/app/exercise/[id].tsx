@@ -33,7 +33,7 @@ function Tag({ label, primary }: { label: string; primary?: boolean }) {
 
 export default function ExerciseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { data: exercise, isLoading, isError, refetch } = useExercise(String(id));
+  const { data: exercise, isLoading, isFetching, isError, refetch } = useExercise(String(id));
   const { data: assessment } = useAssessment();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -43,7 +43,7 @@ export default function ExerciseDetailScreen() {
       <View style={[styles.container, styles.center]}>
         <Stack.Screen options={{ headerShown: false }} />
         <BackButton fallback="/(tabs)/workouts" style={[styles.back, { top: insets.top + 8 }]} />
-        {isLoading ? (
+        {isLoading || isFetching ? (
           <ActivityIndicator color={theme.colors.green} size="large" />
         ) : isError ? (
           <ErrorState title="Não foi possível carregar o exercício" onRetry={() => refetch()} />

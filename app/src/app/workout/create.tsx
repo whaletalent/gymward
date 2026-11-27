@@ -26,11 +26,13 @@ const BODY_MS = 240;
 // (sem laço medida↔animação). A 1ª medida (card aberto na montagem) entra sem animação.
 function ExpandableBody({ expanded, children }: { expanded: boolean; children: React.ReactNode }) {
   const reduced = useReducedMotion();
-  const h = useSharedValue(0);
+  // -1 = altura automática (card nascido aberto, antes da 1ª medida: sem frame de altura 0).
+  const h = useSharedValue(expanded ? -1 : 0);
   const measured = useRef<number | null>(null);
   const expandedRef = useRef(expanded);
   expandedRef.current = expanded;
   const bornOpen = useRef(expanded);
+  const [measuredOnce, setMeasuredOnce] = useState(!expanded);
   const [mounted, setMounted] = useState(expanded);
 
   const unmountIfCollapsed = useCallback(() => {
@@ -57,17 +59,20 @@ function ExpandableBody({ expanded, children }: { expanded: boolean; children: R
   const onLayout = (e: LayoutChangeEvent) => {
     const next = e.nativeEvent.layout.height;
     const first = measured.current == null;
+    if (!first && measured.current === next) return;
     measured.current = next;
+    if (first) setMeasuredOnce(true);
     if (!expandedRef.current) return;
     // 1ª medida de um card que nasceu aberto: sem animação.
     h.value = (first && bornOpen.current) || reduced ? next : withTiming(next, { duration: BODY_MS, easing: EASE_OUT });
   };
 
-  const style = useAnimatedStyle(() => ({ height: h.value }));
+  const style = useAnimatedStyle(() => (h.value < 0 ? {} : { height: h.value }));
   if (!mounted) return null;
+  const autoHeight = !measuredOnce;
   return (
     <Animated.View style={[styles.bodyClip, style]}>
-      <View style={styles.bodyInner} onLayout={onLayout}>{children}</View>
+      <View style={[styles.bodyInner, autoHeight && styles.bodyInFlow]} onLayout={onLayout}>{children}</View>
     </Animated.View>
   );
 }
@@ -365,6 +370,7 @@ const styles = StyleSheet.create({
   remove: { width: 36, height: 36, borderRadius: 18, backgroundColor: theme.colors.elevated, alignItems: "center", justifyContent: "center" },
   bodyClip: { overflow: "hidden" },
   bodyInner: { position: "absolute", top: 0, left: 0, right: 0, paddingTop: 12 },
+  bodyInFlow: { position: "relative" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   weightInput: {
     height: 44, padding: 0, fontFamily: theme.fonts.display700, fontSize: 20, color: theme.colors.text,

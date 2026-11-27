@@ -14,7 +14,7 @@ interface ErrorStateProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function ErrorState({ title, message, onRetry, icon = "clipboard", style }: ErrorStateProps) {
+export function ErrorState({ title, message, onRetry, icon = "close", style }: ErrorStateProps) {
   return (
     <View style={[styles.wrap, style]} accessibilityRole="alert">
       <View style={styles.iconWrap}>
