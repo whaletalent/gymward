@@ -67,16 +67,16 @@ const ICONS: Record<IconKey, { on: ImageSourcePropType; off: ImageSourcePropType
   },
 };
 
-// Ribbon colour per category, matched to each icon's main colour. The back strap is the same colour
+// Ribbon colour per category. The back strap is the same colour
 // at lower opacity, which reads as a fold.
 const RIBBON: Record<Category, string> = {
   volume: theme.colors.green,
-  frequency: theme.colors.yellow,
+  frequency: theme.colors.blue,
   streak: theme.colors.coral,
   variety: theme.colors.blue,
-  coverage: theme.colors.coral,
-  pr: theme.colors.blue,
-  custom: theme.colors.green,
+  coverage: theme.colors.green,
+  pr: theme.colors.yellow,
+  custom: theme.colors.yellow,
 };
 
 const STROKE = { strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
@@ -121,7 +121,7 @@ export function AchievementBadge({ id, tier, locked = false, size = 32, hanging 
         <Rect x={19.5} y={13.2} width={9} height={3.6} rx={1.4} fill={metal} />
         {/* dark centre with the category icon */}
         <Circle cx={24} cy={31} r={13.2} fill={theme.colors.ground} />
-        <SvgImage x={13} y={20} width={22} height={22} href={locked ? icon.off : icon.on} preserveAspectRatio="xMidYMid meet" />
+        <SvgImage x={15.5} y={22.5} width={17} height={17} href={locked ? icon.off : icon.on} preserveAspectRatio="xMidYMid meet" />
       </G>
     </Svg>
   );
