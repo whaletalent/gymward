@@ -179,7 +179,8 @@ export async function recordSet(
 ): Promise<SessionSet> {
   const { data, error } = await supabase
     .from("session_sets")
-    .insert({
+    .upsert(
+      {
       session_id: sessionId,
       exercise_id: set.exerciseId,
       set_number: set.setNumber,
@@ -191,7 +192,10 @@ export async function recordSet(
       actual_duration_min: set.actualDurationMin,
       completed: set.completed,
       rpe: set.rpe,
-    })
+      },
+      // Idempotent: a retry after an ambiguous timeout updates the same row.
+      { onConflict: "session_id,exercise_id,set_number" }
+    )
     .select("*")
     .single();
   if (error) throw error;
