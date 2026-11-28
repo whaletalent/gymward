@@ -25,7 +25,8 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.gymward.app",
       "permissions": [
-        "POST_NOTIFICATIONS"
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -57,6 +58,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "23f597eb-467b-416d-9c29-7f0dbd44acba"
+      }
+    },
+    "owner": "whaletalent"
   }
 }
