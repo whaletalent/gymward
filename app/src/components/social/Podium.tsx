@@ -33,10 +33,15 @@ export function Podium({ entries, onPress }: PodiumProps) {
           <PressableScale
             key={e.userId}
             variant="card"
-            style={[styles.slot, styles.card, { backgroundColor: slot.bg, height: slot.height }]}
+            // Mesmo tratamento "você" das linhas da lista: borda verde de 2px (sempre presente, só muda a cor)
+            style={[
+              styles.slot,
+              styles.card,
+              { backgroundColor: slot.bg, borderColor: e.isMe ? theme.colors.green : slot.bg, height: slot.height },
+            ]}
             onPress={() => onPress(e.userId)}
             accessibilityRole="button"
-            accessibilityLabel={`${e.rank}º lugar, ${e.name}, nível ${e.level}`}
+            accessibilityLabel={`${e.rank}º lugar, ${e.name}${e.isMe ? " (você)" : ""}, nível ${e.level}`}
           >
             {first ? <Icon name="crown" size={22} color={theme.colors.onAccent} /> : null}
             <Avatar uri={e.avatarUrl} name={e.name} size={slot.avatar} />
@@ -60,6 +65,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     alignItems: "center",
     gap: 6,
+    borderWidth: 2,
   },
   name: { fontSize: 14, fontWeight: "700", color: theme.colors.onAccent, maxWidth: "100%" },
   meta: { fontSize: 13, fontWeight: "700", color: theme.colors.onAccent },

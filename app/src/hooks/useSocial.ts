@@ -7,10 +7,17 @@ import {
   fetchLeaderboard, sendFriendRequest, acceptRequest, removeFriendship, unfriend,
 } from "../services/socialService";
 
+// As mutações sociais aguardam o refetch das listas (isPending cobre o refetch). Com o retry padrão
+// das queries (3, backoff 1+2+4 s) um refetch que falha prende o botão em pending por ~7 s.
+// Queries sociais tentam de novo só 1 vez e mutações nunca, então a falha aparece rápido.
+const QUERY_RETRY = 1;
+const MUTATION_RETRY = 0;
+
 export function useMyUsername() {
   return useQuery({
     queryKey: queryKeys.myUsername,
     queryFn: fetchMyUsername,
+    retry: QUERY_RETRY,
   });
 }
 
@@ -18,6 +25,7 @@ export function useLeaderboard(scope: "global" | "friends") {
   return useQuery({
     queryKey: [...queryKeys.leaderboard, scope],
     queryFn: () => fetchLeaderboard(scope, 50, 0),
+    retry: QUERY_RETRY,
   });
 }
 
@@ -25,6 +33,7 @@ export function useFriends() {
   return useQuery({
     queryKey: queryKeys.friends,
     queryFn: listFriends,
+    retry: QUERY_RETRY,
   });
 }
 
@@ -32,6 +41,7 @@ export function useFriendRequests() {
   return useQuery({
     queryKey: queryKeys.friendRequests,
     queryFn: listFriendRequests,
+    retry: QUERY_RETRY,
   });
 }
 
@@ -39,6 +49,7 @@ export function useUserSearch(query: string) {
   return useQuery({
     queryKey: [...queryKeys.userSearch, query],
     queryFn: () => searchUsers(query, 20, 0),
+    retry: QUERY_RETRY,
     enabled: query.trim().length > 0,
   });
 }
@@ -76,28 +87,29 @@ export function useSetUsername() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: setUsername,
+    retry: MUTATION_RETRY,
     onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.myUsername }),
   });
 }
 
 export function useSendFriendRequest() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: sendFriendRequest, onSuccess: invalidate });
+  return useMutation({ mutationFn: sendFriendRequest, retry: MUTATION_RETRY, onSuccess: invalidate });
 }
 
 export function useAcceptRequest() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: acceptRequest, onSuccess: invalidate });
+  return useMutation({ mutationFn: acceptRequest, retry: MUTATION_RETRY, onSuccess: invalidate });
 }
 
 export function useRemoveFriendship() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: removeFriendship, onSuccess: invalidate });
+  return useMutation({ mutationFn: removeFriendship, retry: MUTATION_RETRY, onSuccess: invalidate });
 }
 
 export function useUnfriend() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: unfriend, onSuccess: invalidate });
+  return useMutation({ mutationFn: unfriend, retry: MUTATION_RETRY, onSuccess: invalidate });
 }
 
 export { isUsernameAvailable };

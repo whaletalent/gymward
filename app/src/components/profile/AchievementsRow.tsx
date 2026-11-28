@@ -14,7 +14,8 @@ export interface AchievementsRowItem {
 }
 
 interface AchievementsRowProps {
-  unlocked: number;
+  /** null = contagem indisponível (falha ao buscar): omite o "u / t" em vez de mostrar 0. */
+  unlocked: number | null;
   total: number;
   items: AchievementsRowItem[];
   onSeeAll: () => void;
@@ -28,7 +29,9 @@ export function AchievementsRow({ unlocked, total, items, onSeeAll, onPressItem 
     <View style={styles.wrap}>
       <View style={styles.header}>
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          CONQUISTAS <Text variant="display" tabular style={styles.count}>{unlocked} / {total}</Text>
+          CONQUISTAS{unlocked != null ? (
+            <Text variant="display" tabular style={styles.count}> {unlocked} / {total}</Text>
+          ) : null}
         </Text>
         <PressableScale onPress={onSeeAll} hitSlop={10} accessibilityRole="button" accessibilityLabel="Ver todas as conquistas">
           <Text style={styles.link}>Ver todas</Text>
@@ -53,13 +56,14 @@ export function AchievementsRow({ unlocked, total, items, onSeeAll, onPressItem 
 }
 
 // Container usado pelo Perfil e pelo perfil de amigo: dados (catálogo + desbloqueadas do usuário),
-// prévia de 4 e o modal de detalhe. Até o catálogo chegar não renderiza nada.
+// prévia de 4 e o modal de detalhe. Até o catálogo e as desbloqueadas chegarem não renderiza nada
+// (sem "0 / n" durante o carregamento); se as desbloqueadas falharem, mostra a prévia sem a contagem.
 export function ProfileAchievements({ userId, onSeeAll }: { userId?: string; onSeeAll: () => void }) {
   const { data: catalog } = useAchievementsCatalog();
-  const { data: unlockedIds } = useUnlockedAchievementIds(userId);
+  const { data: unlockedIds, isPending: unlockedPending } = useUnlockedAchievementIds(userId);
   const [selected, setSelected] = useState<AchievementsRowItem | null>(null);
 
-  if (!catalog) return null;
+  if (!catalog || unlockedPending) return null;
 
   const all = catalog.map((achievement) => ({ achievement, unlocked: unlockedIds?.has(achievement.id) ?? false }));
   const items = [...all.filter((i) => i.unlocked), ...all.filter((i) => !i.unlocked)].slice(0, PREVIEW);
@@ -67,7 +71,7 @@ export function ProfileAchievements({ userId, onSeeAll }: { userId?: string; onS
   return (
     <>
       <AchievementsRow
-        unlocked={unlockedIds?.size ?? 0}
+        unlocked={unlockedIds ? unlockedIds.size : null}
         total={catalog.length}
         items={items}
         onSeeAll={onSeeAll}

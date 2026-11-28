@@ -12,6 +12,7 @@ import { BackButton } from "../components/ui/BackButton";
 import { riseIn } from "../components/ui/entering";
 import { findByUsername } from "../services/socialService";
 import { useSendFriendRequest } from "../hooks/useSocial";
+import { mutationErrorMessage } from "../utils/mutationError";
 
 export default function AddFriendScreen() {
   const insets = useSafeAreaInsets();
@@ -39,9 +40,9 @@ export default function AddFriendScreen() {
         await sendRequest(profile.id);
         setState("done");
         setMessage(`Pedido de amizade enviado para @${username}!`);
-      } catch (e: any) {
+      } catch (e) {
         setState("error");
-        setMessage(e?.message ?? "Não foi possível enviar o pedido.");
+        setMessage(mutationErrorMessage(e));
       }
     })();
   }, [username]);

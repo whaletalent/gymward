@@ -1,6 +1,6 @@
 // app/src/app/(tabs)/profile.tsx
 import React, { useState, useEffect } from "react";
-import { View, StyleSheet, ScrollView, Alert, Switch } from "react-native";
+import { View, StyleSheet, ScrollView, Alert, Switch, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
@@ -9,6 +9,8 @@ import { Button } from "../../components/ui/Button";
 import { useAuthStore } from "../../stores/authStore";
 import { router, type Href } from "expo-router";
 import { useUserStats } from "../../hooks/useUserStats";
+import { useAssessment } from "../../hooks/useAssessment";
+import { useAchievementsCatalog, useUnlockedAchievementIds } from "../../hooks/useAchievements";
 import { StatBlocks } from "../../components/StatBlocks";
 import { useUploadAvatar } from "../../hooks/useAvatar";
 import { isStreakReminderEnabled, setStreakReminderEnabled } from "../../services/notifications";
@@ -19,11 +21,20 @@ import { StreakCard } from "../../components/profile/StreakCard";
 import { AssessmentCard } from "../../components/profile/AssessmentCard";
 import { ProfileAchievements } from "../../components/profile/AchievementsRow";
 
-// Tab root: sem entradas. Só a barra do LevelCard preenche ao montar (monta quando os stats chegam).
+// Tab root: sem entradas. Só a barra do LevelCard preenche ao montar.
+// O corpo só monta quando stats, avaliação e conquistas terminaram de carregar (sucesso ou erro):
+// antes disso, cabeçalho + spinner, pra nada aparecer aos pedaços nem empurrar o layout.
 export default function ProfileScreen() {
   const tabSpace = useTabBarSpace();
   const { user, profile, logout } = useAuthStore();
-  const { data: stats } = useUserStats();
+  const statsQuery = useUserStats();
+  const stats = statsQuery.data;
+  // Mesmas queries que AssessmentCard e ProfileAchievements usam (o cache as compartilha).
+  const assessmentQuery = useAssessment();
+  const catalogQuery = useAchievementsCatalog();
+  const unlockedQuery = useUnlockedAchievementIds();
+  const ready =
+    !statsQuery.isPending && !assessmentQuery.isPending && !catalogQuery.isPending && !unlockedQuery.isPending;
   const uploadAvatar = useUploadAvatar();
   const xp = stats ? levelProgress(stats.totalXp, stats.levelInfo) : null;
 
@@ -66,42 +77,48 @@ export default function ProfileScreen() {
           onNameLongPress={__DEV__ ? () => router.push("/dev-ui" as Href) : undefined}
         />
 
-        {stats && xp ? (
+        {!ready ? (
+          <ActivityIndicator color={theme.colors.green} size="large" style={styles.loading} />
+        ) : (
           <>
-            <LevelCard level={xp.level} totalXp={stats.totalXp} xpInLevel={xp.xpInLevel} xpToNext={xp.xpToNext} />
-            <View style={styles.pair}>
-              <StreakCard weeks={stats.currentStreakWeeks} best={stats.longestStreakWeeks} style={styles.half} />
-              <StatBlocks
-                totalWorkouts={stats.totalWorkouts}
-                totalVolumeKg={stats.totalVolumeKg}
-                uniqueExercises={stats.uniqueExercises}
-                totalPrEvents={stats.totalPrEvents}
-                style={styles.half}
+            {stats && xp ? (
+              <>
+                <LevelCard level={xp.level} totalXp={stats.totalXp} xpInLevel={xp.xpInLevel} xpToNext={xp.xpToNext} />
+                <View style={styles.pair}>
+                  <StreakCard weeks={stats.currentStreakWeeks} best={stats.longestStreakWeeks} style={styles.half} />
+                  <StatBlocks
+                    totalWorkouts={stats.totalWorkouts}
+                    totalVolumeKg={stats.totalVolumeKg}
+                    uniqueExercises={stats.uniqueExercises}
+                    totalPrEvents={stats.totalPrEvents}
+                    style={styles.half}
+                  />
+                </View>
+              </>
+            ) : null}
+
+            <AssessmentCard />
+
+            <ProfileAchievements onSeeAll={() => router.push("/achievements")} />
+
+            <View style={styles.reminderRow}>
+              <View style={styles.reminderInfo}>
+                <Text style={styles.reminderTitle}>Lembrete de streak</Text>
+                <Text style={styles.reminderSub}>Aviso no fim da semana se faltam treinos</Text>
+              </View>
+              <Switch
+                value={reminderEnabled}
+                onValueChange={handleToggleReminder}
+                trackColor={{ true: theme.colors.green, false: theme.colors.elevated }}
+                ios_backgroundColor={theme.colors.elevated}
+                thumbColor={theme.colors.text}
+                accessibilityLabel="Lembrete de streak"
               />
             </View>
+
+            <Button title="Sair" onPress={handleLogout} variant="ghost" style={styles.logout} />
           </>
-        ) : null}
-
-        <AssessmentCard />
-
-        <ProfileAchievements onSeeAll={() => router.push("/achievements")} />
-
-        <View style={styles.reminderRow}>
-          <View style={styles.reminderInfo}>
-            <Text style={styles.reminderTitle}>Lembrete de streak</Text>
-            <Text style={styles.reminderSub}>Aviso no fim da semana se faltam treinos</Text>
-          </View>
-          <Switch
-            value={reminderEnabled}
-            onValueChange={handleToggleReminder}
-            trackColor={{ true: theme.colors.green, false: theme.colors.elevated }}
-            ios_backgroundColor={theme.colors.elevated}
-            thumbColor={theme.colors.text}
-            accessibilityLabel="Lembrete de streak"
-          />
-        </View>
-
-        <Button title="Sair" onPress={handleLogout} variant="ghost" style={styles.logout} />
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -112,6 +129,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingTop: 12, gap: 12 },
   pair: { flexDirection: "row", gap: 10 },
   half: { flex: 1 },
+  loading: { marginVertical: theme.spacing.xl },
   reminderRow: {
     flexDirection: "row",
     alignItems: "center",
