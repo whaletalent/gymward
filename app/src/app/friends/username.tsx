@@ -1,4 +1,5 @@
 // app/src/app/friends/username.tsx
+import { mutationErrorMessage } from "../../utils/mutationError";
 import React, { useEffect, useState } from "react";
 import { View, Image, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
@@ -62,7 +63,7 @@ export default function UsernameScreen() {
       await setUsernameMut.mutateAsync(normalized);
       router.back();
     } catch (e: any) {
-      setError(e?.message ?? "Erro ao salvar username");
+      setError(mutationErrorMessage(e));
     }
   };
 

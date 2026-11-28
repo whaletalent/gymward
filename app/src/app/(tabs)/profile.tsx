@@ -1,4 +1,5 @@
 // app/src/app/(tabs)/profile.tsx
+import { mutationErrorMessage } from "../../utils/mutationError";
 import React, { useState, useEffect } from "react";
 import { View, StyleSheet, ScrollView, Alert, Switch, ActivityIndicator } from "react-native";
 import { Text } from "../../components/ui/Text";
@@ -53,7 +54,7 @@ export default function ProfileScreen() {
     try {
       await uploadAvatar.mutateAsync();
     } catch (e: any) {
-      Alert.alert("Avatar", e?.message ?? "Não foi possível atualizar a foto.");
+      Alert.alert("Avatar", mutationErrorMessage(e));
     }
   };
 
