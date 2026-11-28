@@ -1,7 +1,7 @@
 // app/src/components/WorkoutSummary.tsx
 import React, { useEffect } from "react";
 import { View, StyleSheet, ScrollView } from "react-native";
-import Animated from "react-native-reanimated";
+import Animated, { useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "./ui/Text";
 import { theme } from "../theme";
@@ -13,6 +13,11 @@ import { useCountUp } from "../hooks/useCountUp";
 import { success } from "../utils/haptics";
 import { FinishSessionResult } from "../types";
 import { TIER_COLOR } from "./AchievementGrid";
+
+// Conquistas entram em onda depois do card de nível (popIn(6) = 300 ms): ~60 ms entre as primeiras,
+// com intervalos que encolhem (60/50/40) e teto no 4º item — do 5º em diante chegam junto com o 4º.
+const ACH_OFFSETS = [0, 60, 110, 150];
+const achEntering = (i: number) => popIn(6).delay(300 + ACH_OFFSETS[Math.min(i, ACH_OFFSETS.length - 1)]);
 
 interface WorkoutSummaryProps {
   workoutName: string;
@@ -42,6 +47,7 @@ function XpLine({ label, value }: { label: string; value: number }) {
 
 export function WorkoutSummary({ workoutName, result, kcalEstimate, onDone }: WorkoutSummaryProps) {
   const insets = useSafeAreaInsets();
+  const reduced = useReducedMotion();
   const mins = Math.floor(result.durationSec / 60);
   const totalSets = result.xpBreakdown.sets / 10;
   const stats = [
@@ -117,8 +123,9 @@ export function WorkoutSummary({ workoutName, result, kcalEstimate, onDone }: Wo
           </Animated.View>
         )}
 
-        {result.achievementsUnlocked.map((ach) => (
-          <Animated.View key={ach.id} entering={popIn(6)}>
+        {result.achievementsUnlocked.map((ach, i) => (
+          // Movimento reduzido: aparecem todas de uma vez, sem atraso.
+          <Animated.View key={ach.id} entering={reduced ? undefined : achEntering(i)}>
             <AccentCard color={TIER_COLOR[ach.tier]} radius={theme.radius.cardSm} style={[styles.tile, styles.achRow]}>
               <Text style={styles.achIcon}>{ach.icon}</Text>
               <View style={styles.achInfo}>

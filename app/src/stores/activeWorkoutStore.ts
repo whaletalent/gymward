@@ -31,6 +31,8 @@ interface ActiveWorkoutState {
   restSeconds: number;
   // Date.now() de quando o descanso começou — a contagem deriva daqui (não drifta em background).
   restStartedAt: number | null;
+  // Exercício da série que disparou o descanso — o "A seguir" parte dele, não do exercício exibido.
+  restExerciseId: string | null;
   exerciseBests: Map<string, number>;
   sessionBests: Map<string, number>;
   bestsLoaded: boolean;
@@ -48,12 +50,17 @@ interface ActiveWorkoutState {
   completeSet: (exerciseId: string, setNumber: number) => Promise<void>;
   uncompleteSet: (exerciseId: string, setNumber: number) => Promise<void>;
   setCurrentExercise: (index: number) => void;
-  startRest: (seconds: number) => void;
+  startRest: (seconds: number, exerciseId?: string) => void;
   stopRest: () => void;
   finishSession: () => Promise<FinishSessionResult>;
   reset: () => void;
   registerPotentialPR: (exerciseId: string, volume: number) => boolean;
 }
+
+// Cada startSession pega um token; só o mais recente escreve no store. Uma partida antiga que
+// termina depois (rede lenta) não apaga a sessão mais nova. reset() não mexe no token: o cleanup
+// de uma tela que sai pode rodar depois do mount da próxima e não pode cancelar a partida dela.
+let startToken = 0;
 
 export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   sessionId: null,
@@ -65,11 +72,13 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   isResting: false,
   restSeconds: 0,
   restStartedAt: null,
+  restExerciseId: null,
   exerciseBests: new Map(),
   sessionBests: new Map(),
   bestsLoaded: false,
 
   startSession: async (workoutId, workoutName, exercises, isCancelled) => {
+    const token = ++startToken;
     const session = await startSession(workoutId);
     let exerciseBests = new Map<string, number>();
     let bestsLoaded = false;
@@ -79,12 +88,12 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     } catch {
       // bests são só pro toast de PR; se falhar, segue sem PR toast
     }
-    if (isCancelled?.()) return session.id;
+    if (isCancelled?.() || token !== startToken) return session.id;
     // Sessão nova começa limpa: nada de índice/descanso/séries herdados da anterior.
     set({
       sessionId: session.id, workoutName, exercises, startedAt: new Date(),
       exerciseBests, sessionBests: new Map(), bestsLoaded,
-      currentExerciseIndex: 0, isResting: false, restSeconds: 0, restStartedAt: null, sets: [],
+      currentExerciseIndex: 0, isResting: false, restSeconds: 0, restStartedAt: null, restExerciseId: null, sets: [],
     });
     get().initializeSets(exercises);
     return session.id;
@@ -254,8 +263,9 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
 
   setCurrentExercise: (index) => set({ currentExerciseIndex: index }),
 
-  startRest: (seconds) => set({ isResting: true, restSeconds: seconds, restStartedAt: Date.now() }),
-  stopRest: () => set({ isResting: false, restSeconds: 0, restStartedAt: null }),
+  startRest: (seconds, exerciseId) =>
+    set({ isResting: true, restSeconds: seconds, restStartedAt: Date.now(), restExerciseId: exerciseId ?? null }),
+  stopRest: () => set({ isResting: false, restSeconds: 0, restStartedAt: null, restExerciseId: null }),
 
   finishSession: async () => {
     const state = get();
@@ -268,7 +278,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   reset: () =>
     set({
       sessionId: null, workoutName: "", exercises: [], sets: [],
-      currentExerciseIndex: 0, startedAt: null, isResting: false, restSeconds: 0, restStartedAt: null,
+      currentExerciseIndex: 0, startedAt: null, isResting: false, restSeconds: 0, restStartedAt: null, restExerciseId: null,
       exerciseBests: new Map(), sessionBests: new Map(), bestsLoaded: false,
     }),
 }));

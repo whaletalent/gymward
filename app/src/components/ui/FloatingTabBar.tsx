@@ -13,15 +13,16 @@ export function useTabBarSpace() {
   return theme.spacing.md;
 }
 
-const TABS: { name: string; icon: IconName; label: string }[] = [
-  { name: "home", icon: "home", label: "Início" },
-  { name: "workouts", icon: "dumbbell", label: "Meu Treino" },
-  { name: "social", icon: "trophy", label: "Social" },
-  { name: "profile", icon: "user", label: "Perfil" },
+// Order and icon only. The label comes from each screen's `title` in app/(tabs)/_layout.tsx (single source).
+const TABS: { name: string; icon: IconName }[] = [
+  { name: "home", icon: "home" },
+  { name: "workouts", icon: "dumbbell" },
+  { name: "social", icon: "trophy" },
+  { name: "profile", icon: "user" },
 ];
 
 // Tab switches never animate: the active fill changes instantly; press feedback comes from PressableScale.
-export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
+export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const c = theme.colors;
   const [kbShown, setKbShown] = React.useState(false);
@@ -45,6 +46,7 @@ export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
           const route = state.routes.find((r) => r.name === tab.name);
           if (!route) return null;
           const focused = activeName === tab.name;
+          const label = descriptors[route.key]?.options.title ?? route.name;
           const onPress = () => {
             const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
             if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
@@ -55,7 +57,7 @@ export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
               haptic={focused ? "none" : "select"}
               onPress={onPress}
               accessibilityRole="tab"
-              accessibilityLabel={tab.label}
+              accessibilityLabel={label}
               accessibilityState={{ selected: focused }}
               style={[styles.btn, { backgroundColor: focused ? c.green : c.text }]}
             >

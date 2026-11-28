@@ -55,7 +55,11 @@ export default function SessionScreen() {
   const [finished, setFinished] = useState<FinishedSnapshot | null>(null);
   const [finishing, setFinishing] = useState(false);
   // Toast de topo: recorde ou falha ao salvar/desfazer uma série.
-  const [toast, setToast] = useState<{ title: string; message: string; tone: "success" | "error" } | null>(null);
+  // `id` novo a cada toast: o tempo de exibição é chaveado nele (não no layout nem na mensagem).
+  const [toast, setToastState] = useState<{ id: number; title: string; message: string; tone: "success" | "error" } | null>(null);
+  const toastSeq = useRef(0);
+  const setToast = (t: { title: string; message: string; tone: "success" | "error" } | null) =>
+    setToastState(t ? { ...t, id: ++toastSeq.current } : null);
   const { data: assessment } = useAssessment();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -153,7 +157,7 @@ export default function SessionScreen() {
     const we = store.exercises.find((e) => e.exerciseId === exerciseId);
     // Sem descanso depois da última série pendente do treino — a próxima ação é Finalizar.
     // Descanso 0 s = sem tela de descanso.
-    if (we && we.restSeconds > 0 && after.sets.some((s) => !s.completed)) store.startRest(we.restSeconds);
+    if (we && we.restSeconds > 0 && after.sets.some((s) => !s.completed)) store.startRest(we.restSeconds, exerciseId);
 
     const done = after.sets.find(
       (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
@@ -264,20 +268,24 @@ export default function SessionScreen() {
   const currentSetIdx = exerciseSets.findIndex((s) => !s.completed);
   const setNo = currentSetIdx === -1 ? exerciseSets.length : currentSetIdx + 1;
 
-  // Card "A seguir" do descanso: próxima série pendente deste exercício, senão o próximo exercício pendente.
+  // Card "A seguir" do descanso: parte do exercício da série que acabou de ser concluída (não do exibido —
+  // o usuário pode trocar de aba durante o descanso). Próxima série pendente dele, senão o próximo exercício pendente.
   let nextLabel: string | null = null;
   let nextImage: { imageUrl: string | null; muscleGroup: string } | null = null;
   if (store.isResting) {
-    const nextSet = exerciseSets.find((s) => !s.completed);
+    const restIdx = store.exercises.findIndex((e) => e.exerciseId === store.restExerciseId);
+    const baseIdx = restIdx === -1 ? store.currentExerciseIndex : restIdx;
+    const baseExercise = store.exercises[baseIdx];
+    const nextSet = store.sets.find((s) => s.exerciseId === baseExercise.exerciseId && !s.completed);
     if (nextSet) {
       const w = nextSet.actualWeight ?? nextSet.targetWeight;
       const r = nextSet.actualReps ?? nextSet.targetReps;
       nextLabel = w > 0 ? `S${nextSet.setNumber} · ${formatWeight(w)} kg × ${r}` : `S${nextSet.setNumber} · ${r} reps`;
-      nextImage = { imageUrl: currentExercise.exercise.imageUrl, muscleGroup: currentExercise.exercise.muscleGroup };
+      nextImage = { imageUrl: baseExercise.exercise.imageUrl, muscleGroup: baseExercise.exercise.muscleGroup };
     } else {
       const n = store.exercises.length;
       for (let k = 1; k < n; k++) {
-        const we = store.exercises[(store.currentExerciseIndex + k) % n];
+        const we = store.exercises[(baseIdx + k) % n];
         if (store.sets.some((s) => s.exerciseId === we.exerciseId && !s.completed)) {
           nextLabel = we.exercise.name;
           nextImage = { imageUrl: we.exercise.imageUrl, muscleGroup: we.exercise.muscleGroup };
@@ -444,6 +452,7 @@ export default function SessionScreen() {
 
       {/* Último na árvore: o toast fica acima da sessão e do descanso. */}
       <Toast
+        id={toast?.id}
         title={toast?.title}
         tone={toast?.tone}
         message={toast?.message ?? null}

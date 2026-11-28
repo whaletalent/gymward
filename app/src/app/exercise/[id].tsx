@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   back: {
     position: "absolute",
     left: 20,
-    backgroundColor: theme.colors.elevated,
+    backgroundColor: theme.colors.ground,
   },
   body: { paddingHorizontal: 20, paddingTop: 20, gap: 14 },
   titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },

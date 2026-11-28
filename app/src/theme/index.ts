@@ -24,9 +24,10 @@ export const theme = {
     inkSage: "#1F2E24",
     inkYellow: "#4A4630",
     onAccent: "#0E0F0E",
-    // Track for ink progress bars on accent cards (Home XP hero)
+    // Transparent twins of green/text, so colour transitions fade alpha instead of passing through black
     greenClear: "rgba(125,244,163,0)",
     textClear: "rgba(244,246,244,0)",
+    // Track for ink progress bars on accent cards (Home XP hero)
     xpTrack: "rgba(14,15,14,0.14)",
     // TextField focus ring (green @ 14%)
     greenFocus: "rgba(125,244,163,0.14)",

@@ -15,6 +15,8 @@ interface ToastProps {
   message: string | null;
   visible: boolean;
   onHide: () => void;
+  /** Identidade do toast: o tempo de exibição recomeça só quando ela muda (padrão: a mensagem). */
+  id?: string | number;
   /** Linha em destaque acima da mensagem (ex.: "Novo recorde!"). */
   title?: string;
   /** success = cartão amarelo com troféu (padrão); error = cartão coral com ×. */
@@ -25,7 +27,7 @@ const ENTER_MS = 400;
 const EXIT_MS = 250;
 const HOLD_MS = 2500;
 
-export function Toast({ message, visible, onHide, title, tone = "success" }: ToastProps) {
+export function Toast({ message, visible, onHide, id, title, tone = "success" }: ToastProps) {
   const isError = tone === "error";
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -33,27 +35,39 @@ export function Toast({ message, visible, onHide, title, tone = "success" }: Toa
   const [height, setHeight] = useState<number | null>(null);
   const ty = useSharedValue(0);
   const op = useSharedValue(0);
-  const shown = useRef(false);
+  const toastKey = id ?? message;
+  // Toast cuja entrada já rodou — um relayout do mesmo toast não repete a entrada.
+  const enteredKey = useRef<string | number | null>(null);
+  // Posição fora da tela, atualizada a cada medida; a saída lê daqui (não reinicia o timer).
+  const offscreen = useRef(0);
+  const reducedRef = useRef(reduced);
+  reducedRef.current = reduced;
   const onHideRef = useRef(onHide);
   onHideRef.current = onHide;
 
+  // Entrada: roda na primeira medida de cada toast. Relayout (texto quebrando, fonte) só atualiza a medida.
   useEffect(() => {
-    if (!visible || !message || height == null) return;
-    const offscreen = -(height + top);
-    if (!shown.current) {
-      ty.set(reduced ? 0 : offscreen);
+    if (!visible || toastKey == null || height == null) return;
+    offscreen.current = -(height + top);
+    if (enteredKey.current === toastKey) return;
+    if (enteredKey.current === null) {
+      ty.set(reduced ? 0 : offscreen.current);
       op.set(0);
-      shown.current = true;
     }
+    enteredKey.current = toastKey;
     ty.set(withTiming(0, { duration: ENTER_MS, easing: EASE_OUT }));
     op.set(withTiming(1, { duration: reduced ? DUR.state : ENTER_MS, easing: EASE_OUT }));
+  }, [visible, toastKey, height, top, reduced, ty, op]);
 
+  // Tempo de exibição: chaveado na identidade do toast, não no layout.
+  useEffect(() => {
+    if (!visible || toastKey == null) return;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
     const exitTimer = setTimeout(() => {
-      if (!reduced) ty.set(withTiming(offscreen, { duration: EXIT_MS, easing: EASE_OUT }));
+      if (!reducedRef.current) ty.set(withTiming(offscreen.current, { duration: EXIT_MS, easing: EASE_OUT }));
       op.set(withTiming(0, { duration: EXIT_MS, easing: EASE_OUT }));
       hideTimer = setTimeout(() => {
-        shown.current = false;
+        enteredKey.current = null;
         onHideRef.current();
       }, EXIT_MS);
     }, HOLD_MS);
@@ -62,11 +76,11 @@ export function Toast({ message, visible, onHide, title, tone = "success" }: Toa
       clearTimeout(exitTimer);
       if (hideTimer) clearTimeout(hideTimer);
     };
-  }, [visible, message, height, top, reduced, ty, op]);
+  }, [visible, toastKey, ty, op]);
 
   useEffect(() => {
     if (!visible) {
-      shown.current = false;
+      enteredKey.current = null;
       setHeight(null);
     }
   }, [visible]);

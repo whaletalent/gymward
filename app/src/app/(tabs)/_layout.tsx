@@ -9,7 +9,7 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         animation: "none",
-        sceneStyle: { backgroundColor: theme.colors.background },
+        sceneStyle: { backgroundColor: theme.colors.ground },
       }}
     >
       <Tabs.Screen name="home" options={{ title: "Início" }} />
