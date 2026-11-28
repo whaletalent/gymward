@@ -51,7 +51,7 @@ export function AchievementTile({
         </Text>
       </View>
       <View style={styles.medal}>
-        <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={60} hanging />
+        <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={54} hanging />
       </View>
     </PressableScale>
   );
