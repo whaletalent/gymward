@@ -19,6 +19,8 @@ interface ExerciseRow {
   tips: string[];
   image_url: string | null;
   is_custom: boolean;
+  met: number | null;
+  seconds_per_rep: number | null;
 }
 
 function mapExercise(r: ExerciseRow): Exercise {
@@ -34,6 +36,8 @@ function mapExercise(r: ExerciseRow): Exercise {
     tips: r.tips,
     imageUrl: r.image_url,
     isCustom: r.is_custom,
+    met: r.met != null ? Number(r.met) : null,
+    secondsPerRep: r.seconds_per_rep != null ? Number(r.seconds_per_rep) : null,
   };
 }
 

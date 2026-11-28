@@ -16,6 +16,10 @@ export interface Exercise {
   tips: string[];
   imageUrl: string | null;
   isCustom: boolean;
+  /** MET do banco (Compendium 2024); null = o app estima pelo nome. */
+  met?: number | null;
+  /** Cadência em s/rep do banco; null = o app estima. */
+  secondsPerRep?: number | null;
 }
 
 export interface WorkoutExercise {

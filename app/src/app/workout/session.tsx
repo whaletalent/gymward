@@ -204,6 +204,8 @@ export default function SessionScreen() {
           .map((s) => {
             const we = snap.exercises.find((e) => e.exerciseId === s.exerciseId);
             return {
+              met: we?.exercise.met,
+              secondsPerRep: we?.exercise.secondsPerRep,
               name: we?.exercise.name,
               muscleGroup: we?.exercise.muscleGroup,
               category: we?.exercise.category ?? "",

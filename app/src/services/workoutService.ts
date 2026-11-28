@@ -13,6 +13,8 @@ interface ExerciseRow {
   tips: string[];
   image_url: string | null;
   is_custom: boolean;
+  met: number | null;
+  seconds_per_rep: number | null;
 }
 
 interface WorkoutExerciseRow {
@@ -45,6 +47,8 @@ function mapExercise(r: ExerciseRow): Exercise {
     category: r.category, difficulty: r.difficulty,
     instructions: r.instructions, tips: r.tips,
     imageUrl: r.image_url, isCustom: r.is_custom,
+    met: r.met != null ? Number(r.met) : null,
+    secondsPerRep: r.seconds_per_rep != null ? Number(r.seconds_per_rep) : null,
   };
 }
 
@@ -84,7 +88,7 @@ const WORKOUT_SELECT = `
     target_weight, duration_minutes,
     exercise:exercises (
       id, name, muscle_group, secondary_muscles, equipment, category, difficulty,
-      instructions, tips, image_url, is_custom
+      instructions, tips, image_url, is_custom, met, seconds_per_rep
     )
   )
 `;

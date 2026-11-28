@@ -57,7 +57,15 @@ export function tdee(bmrValue: number, activity: ActivityLevel): number {
 // 5. Descanso entre séries a 1,5 MET. EPOC ("afterburn") somado aos totais:
 //    ~7% na força, 3–12% no cardio conforme a intensidade.
 
-type MetExercise = { name?: string; muscleGroup?: string; category: string; equipment: string };
+type MetExercise = {
+  name?: string;
+  muscleGroup?: string;
+  category: string;
+  equipment: string;
+  // Valores do banco (exercises.met / seconds_per_rep); quando nulos, estima pelas regras abaixo.
+  met?: number | null;
+  secondsPerRep?: number | null;
+};
 
 // Dados da avaliação usados no cálculo. Só o peso é obrigatório.
 export interface EnergyProfile {
@@ -120,6 +128,7 @@ export function isCompound(ex: MetExercise): boolean {
 }
 
 export function exerciseMet(ex: MetExercise): number {
+  if (ex.met != null) return ex.met;
   if (ex.category === "Cardio") {
     const n = norm(ex.name);
     return CARDIO_METS.find(([re]) => re.test(n))?.[1] ?? DEFAULT_CARDIO_MET;
@@ -134,6 +143,7 @@ export function exerciseMet(ex: MetExercise): number {
 }
 
 export function secondsPerRep(ex: MetExercise): number {
+  if (ex.secondsPerRep != null) return ex.secondsPerRep;
   return isCompound(ex) ? 4 : 3;
 }
 
@@ -205,6 +215,8 @@ export function workoutKcal(
 }
 
 export interface SessionKcalItem {
+  met?: number | null;
+  secondsPerRep?: number | null;
   name?: string;
   muscleGroup?: string;
   category: string;
