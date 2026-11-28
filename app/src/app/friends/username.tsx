@@ -1,8 +1,7 @@
 // app/src/app/friends/username.tsx
 import React, { useEffect, useState } from "react";
-import { View, Image, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { View, Image, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
 import { Stack, router } from "expo-router";
 import { theme } from "../../theme";
@@ -10,18 +9,21 @@ import { TextField } from "../../components/ui/TextField";
 import { Button } from "../../components/ui/Button";
 import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
+import { FormScreen } from "../../components/ui/FormScreen";
 import { riseIn } from "../../components/ui/entering";
 import { useMyUsername, useSetUsername, isUsernameAvailable } from "../../hooks/useSocial";
 
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 
+// Result of an availability check, tagged with the name it was made for: a result for another
+// name is stale and simply ignored (no reset effect, so no stale or "falhou" frame).
+type UsernameCheck = { name: string; state: "available" | "taken" | "failed" };
+
 export default function UsernameScreen() {
-  const insets = useSafeAreaInsets();
   const { data: current } = useMyUsername();
   const setUsernameMut = useSetUsername();
   const [value, setValue] = useState("");
-  const [available, setAvailable] = useState<boolean | null>(null);
-  const [checking, setChecking] = useState(false);
+  const [check, setCheck] = useState<UsernameCheck | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -32,18 +34,14 @@ export default function UsernameScreen() {
   const formatOk = USERNAME_RE.test(normalized);
 
   useEffect(() => {
-    let cancelled = false;
-    setAvailable(null);
     if (!formatOk) return;
-    setChecking(true);
+    let cancelled = false;
     const t = setTimeout(async () => {
       try {
-        const result = await isUsernameAvailable(normalized);
-        if (!cancelled) setAvailable(result);
+        const ok = await isUsernameAvailable(normalized);
+        if (!cancelled) setCheck({ name: normalized, state: ok ? "available" : "taken" });
       } catch {
-        if (!cancelled) setAvailable(null);
-      } finally {
-        if (!cancelled) setChecking(false);
+        if (!cancelled) setCheck({ name: normalized, state: "failed" });
       }
     }, 400);
     return () => {
@@ -51,6 +49,12 @@ export default function UsernameScreen() {
       clearTimeout(t);
     };
   }, [normalized, formatOk]);
+
+  // Derived from the check for the *current* name: any edit drops the previous result at once.
+  const checkState = formatOk && check?.name === normalized ? check.state : null;
+  const checking = formatOk && checkState === null;
+  const checkFailed = checkState === "failed";
+  const available = checkState === "available" ? true : checkState === "taken" ? false : null;
 
   const handleSave = async () => {
     setError("");
@@ -72,76 +76,71 @@ export default function UsernameScreen() {
     ? { tone: "error", text: "Já está em uso" }
     : available === true
     ? { tone: "ok", text: "Disponível ✓" }
-    : { tone: "muted", text: "Não foi possível verificar agora" };
+    : checkFailed
+    ? { tone: "muted", text: "Não foi possível verificar agora" }
+    : undefined;
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+    <FormScreen topGap={12} bottomGap={theme.spacing.lg} contentContainerStyle={styles.scroll}>
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView
-        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 }]}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        <Animated.View entering={riseIn(0)} style={styles.topRow}>
-          <PressableScale
-            style={styles.back}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
-            accessibilityRole="button"
-            accessibilityLabel="Voltar"
-          >
-            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-          </PressableScale>
-          <Text variant="display" accessibilityRole="header" style={styles.title}>Seu username</Text>
-        </Animated.View>
+      <Animated.View entering={riseIn(0)} style={styles.topRow}>
+        <PressableScale
+          style={styles.back}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+        >
+          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+        </PressableScale>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>Seu username</Text>
+      </Animated.View>
 
-        <Animated.View entering={riseIn(1)} style={styles.hero}>
-          <View style={styles.heroTop}>
-            <View style={styles.at}>
-              <Text variant="display" style={styles.atText}>@</Text>
-            </View>
-            <Text variant="display" style={styles.lead}>Escolha um @username único pra outros te encontrarem.</Text>
+      <Animated.View entering={riseIn(1)} style={styles.hero}>
+        <View style={styles.heroTop}>
+          <View style={styles.at}>
+            <Text variant="display" style={styles.atText}>@</Text>
           </View>
-          <Image
-            source={require("../../../assets/images/username.webp")}
-            style={styles.heroImage}
-            resizeMode="contain"
-            accessibilityRole="image"
-            accessibilityLabel="Dois amigos batendo as mãos"
-          />
-        </Animated.View>
+          <Text variant="display" style={styles.lead}>Escolha um @username único pra outros te encontrarem.</Text>
+        </View>
+        <Image
+          source={require("../../../assets/images/username.webp")}
+          style={styles.heroImage}
+          resizeMode="contain"
+          accessibilityRole="image"
+          accessibilityLabel="Dois amigos batendo as mãos"
+        />
+      </Animated.View>
 
-        <Animated.View entering={riseIn(2)}>
-          <TextField
-            label="Username"
-            placeholder="ex: joao_silva"
-            prefix="@"
-            value={value}
-            onChangeText={setValue}
-            autoCapitalize="none"
-            autoCorrect={false}
-            status={status}
-            containerStyle={styles.field}
-          />
-          {error ? <Text style={styles.error}>{error}</Text> : null}
-        </Animated.View>
+      <Animated.View entering={riseIn(2)}>
+        <TextField
+          label="Username"
+          placeholder="ex: joao_silva"
+          prefix="@"
+          value={value}
+          onChangeText={setValue}
+          autoCapitalize="none"
+          autoCorrect={false}
+          status={status}
+          containerStyle={styles.field}
+        />
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+      </Animated.View>
 
-        <Animated.View entering={riseIn(3)} style={styles.actions}>
-          <Button
-            title="Salvar"
-            onPress={handleSave}
-            size="lg"
-            loading={setUsernameMut.isPending}
-            disabled={!formatOk || available === false || checking}
-          />
-        </Animated.View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      <Animated.View entering={riseIn(3)} style={styles.actions}>
+        <Button
+          title="Salvar"
+          onPress={handleSave}
+          size="lg"
+          loading={setUsernameMut.isPending}
+          disabled={!formatOk || available === false || checking}
+        />
+      </Animated.View>
+    </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  scroll: { flexGrow: 1, paddingHorizontal: 24, gap: 24 },
+  scroll: { paddingHorizontal: 24, gap: 24 },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
   back: {
     width: 44,

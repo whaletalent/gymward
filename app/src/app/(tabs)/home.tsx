@@ -30,13 +30,16 @@ export default function HomeScreen() {
 
         <View style={styles.sectionHeader}>
           <Text variant="display" style={styles.sectionTitle}>Próximo treino</Text>
-          <PressableScale
-            onPress={() => router.push("/workouts")}
-            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-            accessibilityRole="link"
-          >
-            <Text style={styles.seeAll}>Ver todos</Text>
-          </PressableScale>
+          {/* Só com treino pra ver: some no loading e no estado vazio (o CTA já leva a criar). */}
+          {!isLoading && nextWorkout ? (
+            <PressableScale
+              onPress={() => router.push("/workouts")}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              accessibilityRole="link"
+            >
+              <Text style={styles.seeAll}>Ver todos</Text>
+            </PressableScale>
+          ) : null}
         </View>
 
         {isLoading ? (

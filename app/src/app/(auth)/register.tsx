@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { View, Image, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { View, Image, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
 import { Link, router } from "expo-router";
 import { useAuthStore } from "../../stores/authStore";
@@ -10,11 +9,16 @@ import { TextField } from "../../components/ui/TextField";
 import { AccentCard } from "../../components/ui/AccentCard";
 import { PressableScale } from "../../components/ui/PressableScale";
 import { Icon } from "../../components/ui/Icon";
+import { FormScreen } from "../../components/ui/FormScreen";
 import { riseIn } from "../../components/ui/entering";
 import { isUsernameAvailable } from "../../hooks/useSocial";
 import { theme } from "../../theme";
 
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
+
+// Result of an availability check, tagged with the name it was made for: a result for another
+// name is stale and simply ignored (no reset effect, so no stale or "falhou" frame).
+type UsernameCheck = { name: string; state: "available" | "taken" | "failed" };
 
 export default function RegisterScreen() {
   const [name, setName] = useState("");
@@ -23,27 +27,21 @@ export default function RegisterScreen() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [available, setAvailable] = useState<boolean | null>(null);
-  const [checking, setChecking] = useState(false);
-  const insets = useSafeAreaInsets();
+  const [check, setCheck] = useState<UsernameCheck | null>(null);
   const register = useAuthStore((s) => s.register);
 
   const normalizedUsername = username.trim().toLowerCase();
   const usernameFormatOk = USERNAME_RE.test(normalizedUsername);
 
   useEffect(() => {
-    let cancelled = false;
-    setAvailable(null);
     if (!usernameFormatOk) return;
-    setChecking(true);
+    let cancelled = false;
     const t = setTimeout(async () => {
       try {
-        const result = await isUsernameAvailable(normalizedUsername);
-        if (!cancelled) setAvailable(result);
+        const ok = await isUsernameAvailable(normalizedUsername);
+        if (!cancelled) setCheck({ name: normalizedUsername, state: ok ? "available" : "taken" });
       } catch {
-        if (!cancelled) setAvailable(null);
-      } finally {
-        if (!cancelled) setChecking(false);
+        if (!cancelled) setCheck({ name: normalizedUsername, state: "failed" });
       }
     }, 400);
     return () => {
@@ -51,6 +49,11 @@ export default function RegisterScreen() {
       clearTimeout(t);
     };
   }, [normalizedUsername, usernameFormatOk]);
+
+  const checkState = usernameFormatOk && check?.name === normalizedUsername ? check.state : null;
+  const checking = usernameFormatOk && checkState === null;
+  const checkFailed = checkState === "failed";
+  const available = checkState === "available" ? true : checkState === "taken" ? false : null;
 
   const usernameStatus: { tone: "ok" | "error" | "muted"; text: string } | undefined = !username
     ? { tone: "muted", text: "3-20 caracteres: letras minúsculas, números e _" }
@@ -62,7 +65,9 @@ export default function RegisterScreen() {
     ? { tone: "error", text: "Já está em uso" }
     : available === true
     ? { tone: "ok", text: "Disponível ✓" }
-    : { tone: "muted", text: "Não foi possível verificar agora" };
+    : checkFailed
+    ? { tone: "muted", text: "Não foi possível verificar agora" }
+    : undefined;
 
   const handleRegister = async () => {
     setError("");
@@ -84,104 +89,94 @@ export default function RegisterScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-      <ScrollView
-        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 12, paddingBottom: theme.spacing.xl + insets.bottom }]}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        <Animated.View entering={riseIn(0)} style={styles.topRow}>
-          <PressableScale
-            style={styles.back}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(auth)/login"))}
-            accessibilityRole="button"
-            accessibilityLabel="Voltar"
-          >
-            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-          </PressableScale>
-          <Image
-            source={require("../../../assets/images/icon-w.png")}
-            style={styles.logo}
-            resizeMode="contain"
-            accessibilityRole="image"
-            accessibilityLabel="Gymward"
-          />
-        </Animated.View>
+    <FormScreen topGap={12} contentContainerStyle={styles.scroll}>
+      <Animated.View entering={riseIn(0)} style={styles.topRow}>
+        <PressableScale
+          style={styles.back}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(auth)/login"))}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+        >
+          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+        </PressableScale>
+        <Image
+          source={require("../../../assets/images/icon-w.png")}
+          style={styles.logo}
+          resizeMode="contain"
+          accessibilityRole="image"
+          accessibilityLabel="Gymward"
+        />
+      </Animated.View>
 
-        <Animated.View entering={riseIn(1)}>
-          <AccentCard
-            color={theme.colors.yellow}
-            radius={theme.radius.card}
-            image={require("../../../assets/images/register.webp")}
-            imageStyle={styles.heroImage}
-            imageResizeMode="contain"
-            style={styles.hero}
-          >
-            <View style={styles.heroText}>
-              <Text variant="display" style={styles.title}>Criar conta</Text>
-              <Text style={styles.subtitle}>Crie sua conta e comece a treinar</Text>
-            </View>
-          </AccentCard>
-        </Animated.View>
+      <Animated.View entering={riseIn(1)}>
+        <AccentCard
+          color={theme.colors.yellow}
+          radius={theme.radius.card}
+          image={require("../../../assets/images/register.webp")}
+          imageStyle={styles.heroImage}
+          imageResizeMode="contain"
+          style={styles.hero}
+        >
+          <View style={styles.heroText}>
+            <Text variant="display" style={styles.title}>Criar conta</Text>
+            <Text style={styles.subtitle}>Crie sua conta e comece a treinar</Text>
+          </View>
+        </AccentCard>
+      </Animated.View>
 
-        <Animated.View entering={riseIn(2)}>
-          <TextField label="Nome" placeholder="Seu nome" value={name} onChangeText={setName} containerStyle={styles.field} />
-          <TextField
-            label="Username"
-            placeholder="ex: joao_silva"
-            value={username}
-            onChangeText={setUsername}
-            autoCapitalize="none"
-            autoCorrect={false}
-            prefix="@"
-            status={usernameStatus}
-            containerStyle={styles.field}
-          />
-          <TextField
-            label="Email"
-            placeholder="seu@email.com"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            containerStyle={styles.field}
-          />
-          <TextField
-            label="Senha"
-            placeholder="••••••••"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            containerStyle={styles.field}
-          />
-          {error ? <Text style={styles.error}>{error}</Text> : null}
-        </Animated.View>
+      <Animated.View entering={riseIn(2)}>
+        <TextField label="Nome" placeholder="Seu nome" value={name} onChangeText={setName} containerStyle={styles.field} />
+        <TextField
+          label="Username"
+          placeholder="ex: joao_silva"
+          value={username}
+          onChangeText={setUsername}
+          autoCapitalize="none"
+          autoCorrect={false}
+          prefix="@"
+          status={usernameStatus}
+          containerStyle={styles.field}
+        />
+        <TextField
+          label="Email"
+          placeholder="seu@email.com"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          containerStyle={styles.field}
+        />
+        <TextField
+          label="Senha"
+          placeholder="••••••••"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          containerStyle={styles.field}
+        />
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+      </Animated.View>
 
-        <Animated.View entering={riseIn(3)} style={styles.actions}>
-          <Button
-            title="Criar conta"
-            onPress={handleRegister}
-            loading={loading}
-            disabled={!usernameFormatOk || available === false || checking}
-            size="lg"
-          />
-          <Link href="/(auth)/login" style={styles.link}>
-            <Text style={styles.linkText}>
-              Já tem conta? <Text style={styles.linkHighlight}>Entrar</Text>
-            </Text>
-          </Link>
-        </Animated.View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      <Animated.View entering={riseIn(3)} style={styles.actions}>
+        <Button
+          title="Criar conta"
+          onPress={handleRegister}
+          loading={loading}
+          disabled={!usernameFormatOk || available === false || checking}
+          size="lg"
+        />
+        <Link href="/(auth)/login" style={styles.link}>
+          <Text style={styles.linkText}>
+            Já tem conta? <Text style={styles.linkHighlight}>Entrar</Text>
+          </Text>
+        </Link>
+      </Animated.View>
+    </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  scroll: { flexGrow: 1, paddingHorizontal: 24, paddingBottom: theme.spacing.xl, gap: 22 },
+  scroll: { paddingHorizontal: 24, gap: 22 },
   topRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   back: {
     width: 44,

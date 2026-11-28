@@ -1,13 +1,6 @@
 // app/src/app/assessment.tsx
 import React, { useEffect, useRef, useState } from "react";
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-} from "react-native";
+import { View, StyleSheet, ActivityIndicator } from "react-native";
 import Animated from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,6 +13,7 @@ import { Chip } from "../components/ui/Chip";
 import { Button } from "../components/ui/Button";
 import { Icon } from "../components/ui/Icon";
 import { PressableScale } from "../components/ui/PressableScale";
+import { FormScreen } from "../components/ui/FormScreen";
 import { riseIn } from "../components/ui/entering";
 import { useAssessment, useSaveAssessment } from "../hooks/useAssessment";
 import {
@@ -182,154 +176,149 @@ export default function AssessmentScreen() {
     );
   }
 
-  const footerBottom = Math.max(insets.bottom, 12) + 16;
   const sexIndex = SEX_OPTS.findIndex((o) => o.key === sex);
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+    <FormScreen
+      topGap={12}
+      // The footer fade overlaps the last FOOTER_FADE px of the scroll: pad by it so the last chips stay clear.
+      bottomGap={FOOTER_FADE}
+      contentContainerStyle={styles.scroll}
+      footer={
+        <View style={styles.footer}>
+          <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+            <Defs>
+              <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
+                <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
+                <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
+              </LinearGradient>
+            </Defs>
+            <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
+          </Svg>
+          <View style={styles.errorSlot}>
+            {error ? (
+              <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>
+                {error}
+              </Text>
+            ) : null}
+          </View>
+          <Button title="Salvar" size="lg" onPress={handleSave} loading={save.isPending} />
+        </View>
+      }
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView
-        contentContainerStyle={[
-          styles.scroll,
-          { paddingTop: insets.top + 12, paddingBottom: 24 },
-        ]}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        <Animated.View entering={riseIn(0)} style={styles.topRow}>
-          <PressableScale
-            style={styles.back}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"))}
-            accessibilityRole="button"
-            accessibilityLabel="Voltar"
-          >
-            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
-          </PressableScale>
-          <Text variant="display" accessibilityRole="header" style={styles.title}>Avaliação física</Text>
-        </Animated.View>
+      <Animated.View entering={riseIn(0)} style={styles.topRow}>
+        <PressableScale
+          style={styles.back}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"))}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+        >
+          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+        </PressableScale>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>Avaliação física</Text>
+      </Animated.View>
 
-        <Animated.View entering={riseIn(1)} style={styles.lead}>
-          <Icon name="lock" size={22} color={theme.colors.onAccent} strokeWidth={2} />
-          <Text style={styles.leadText}>
-            Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico) e calorias por
-            exercício. São privados — só você vê.
-          </Text>
-        </Animated.View>
+      <Animated.View entering={riseIn(1)} style={styles.lead}>
+        <Icon name="lock" size={22} color={theme.colors.onAccent} strokeWidth={2} />
+        <Text style={styles.leadText}>
+          Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico) e calorias por
+          exercício. São privados — só você vê.
+        </Text>
+      </Animated.View>
 
-        <Animated.View entering={riseIn(2)} style={styles.fieldsRow}>
-          <TextField
-            label="Peso (kg)"
-            value={weight}
-            onChangeText={setWeight}
-            keyboardType="numeric"
-            placeholder="ex.: 80"
-            shape="rounded"
-            style={styles.numInput}
-            containerStyle={styles.fieldCell}
-          />
-          <TextField
-            label="Altura (cm)"
-            value={height}
-            onChangeText={setHeight}
-            keyboardType="numeric"
-            placeholder="ex.: 180"
-            shape="rounded"
-            style={styles.numInput}
-            containerStyle={styles.fieldCell}
-          />
-          <TextField
-            label="Nascimento"
-            value={birth}
-            onChangeText={(t) => setBirth(maskBrDate(t))}
-            keyboardType="numeric"
-            placeholder="DD/MM/AAAA"
-            maxLength={10}
-            shape="rounded"
-            style={styles.dateInput}
-            containerStyle={styles.fieldCell}
-          />
-        </Animated.View>
+      <Animated.View entering={riseIn(2)} style={styles.fieldsRow}>
+        <TextField
+          label="Peso (kg)"
+          value={weight}
+          onChangeText={setWeight}
+          keyboardType="numeric"
+          placeholder="ex.: 80"
+          shape="rounded"
+          style={styles.numInput}
+          containerStyle={styles.fieldCell}
+        />
+        <TextField
+          label="Altura (cm)"
+          value={height}
+          onChangeText={setHeight}
+          keyboardType="numeric"
+          placeholder="ex.: 180"
+          shape="rounded"
+          style={styles.numInput}
+          containerStyle={styles.fieldCell}
+        />
+        <TextField
+          label="Nascimento"
+          value={birth}
+          onChangeText={(t) => setBirth(maskBrDate(t))}
+          keyboardType="numeric"
+          placeholder="DD/MM/AAAA"
+          maxLength={10}
+          shape="rounded"
+          style={styles.dateInput}
+          containerStyle={styles.fieldCell}
+        />
+      </Animated.View>
 
-        <Animated.View entering={riseIn(3)} style={styles.group}>
-          <SectionLabel>Sexo biológico</SectionLabel>
-          <SegmentedControl
-            options={SEX_OPTS.map((o) => o.label)}
-            value={sexIndex}
-            onChange={(i) => setSex(SEX_OPTS[i].key)}
-          />
-        </Animated.View>
+      <Animated.View entering={riseIn(3)} style={styles.group}>
+        <SectionLabel>Sexo biológico</SectionLabel>
+        <SegmentedControl
+          options={SEX_OPTS.map((o) => o.label)}
+          value={sexIndex}
+          onChange={(i) => setSex(SEX_OPTS[i].key)}
+        />
+      </Animated.View>
 
-        <View style={styles.group}>
-          <SectionLabel>Nível de atividade</SectionLabel>
-          <View style={styles.optsRow}>
-            {ACTIVITY_OPTS.map((o) => (
-              <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={activity === o.key} onPress={() => setActivity(o.key)} />
-            ))}
-          </View>
+      <View style={styles.group}>
+        <SectionLabel>Nível de atividade</SectionLabel>
+        <View style={styles.optsRow}>
+          {ACTIVITY_OPTS.map((o) => (
+            <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={activity === o.key} onPress={() => setActivity(o.key)} />
+          ))}
         </View>
-
-        <View style={styles.group}>
-          <SectionLabel optional>Objetivo</SectionLabel>
-          <View style={styles.goalGrid}>
-            {GOAL_OPTS.map((o) => {
-              const on = goal === o.key;
-              return (
-                <PressableScale
-                  key={o.key}
-                  haptic="select"
-                  style={[styles.goalTile, on ? styles.goalTileOn : null]}
-                  onPress={() => setGoal(on ? null : o.key)}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: on }}
-                >
-                  <Text style={[styles.goalText, on ? styles.goalTextOn : null]}>{o.label}</Text>
-                </PressableScale>
-              );
-            })}
-          </View>
-        </View>
-
-        <View style={styles.group}>
-          <SectionLabel optional>Experiência de treino</SectionLabel>
-          <View style={styles.optsRow}>
-            {EXP_OPTS.map((o) => (
-              <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={exp === o.key} onPress={() => setExp(exp === o.key ? null : o.key)} />
-            ))}
-          </View>
-        </View>
-
-        <View style={styles.group}>
-          <SectionLabel optional>Condições posturais</SectionLabel>
-          <View style={styles.optsRow}>
-            {POSTURE_OPTS.map((o) => (
-              <Chip key={o.key} label={o.label} accent={theme.colors.coral} size="md" selected={posture.includes(o.key)} onPress={() => togglePosture(o.key)} />
-            ))}
-          </View>
-        </View>
-
-      </ScrollView>
-
-      <View style={[styles.footer, { paddingBottom: footerBottom }]}>
-        <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
-          <Defs>
-            <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
-              <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
-              <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
-            </LinearGradient>
-          </Defs>
-          <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
-        </Svg>
-        <View style={styles.errorSlot}>
-          {error ? (
-            <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>
-              {error}
-            </Text>
-          ) : null}
-        </View>
-        <Button title="Salvar" size="lg" onPress={handleSave} loading={save.isPending} />
       </View>
-    </KeyboardAvoidingView>
+
+      <View style={styles.group}>
+        <SectionLabel optional>Objetivo</SectionLabel>
+        <View style={styles.goalGrid}>
+          {GOAL_OPTS.map((o) => {
+            const on = goal === o.key;
+            return (
+              <PressableScale
+                key={o.key}
+                haptic="select"
+                style={[styles.goalTile, on ? styles.goalTileOn : null]}
+                onPress={() => setGoal(on ? null : o.key)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: on }}
+              >
+                <Text style={[styles.goalText, on ? styles.goalTextOn : null]}>{o.label}</Text>
+              </PressableScale>
+            );
+          })}
+        </View>
+      </View>
+
+      <View style={styles.group}>
+        <SectionLabel optional>Experiência de treino</SectionLabel>
+        <View style={styles.optsRow}>
+          {EXP_OPTS.map((o) => (
+            <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={exp === o.key} onPress={() => setExp(exp === o.key ? null : o.key)} />
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.group}>
+        <SectionLabel optional>Condições posturais</SectionLabel>
+        <View style={styles.optsRow}>
+          {POSTURE_OPTS.map((o) => (
+            <Chip key={o.key} label={o.label} accent={theme.colors.coral} size="md" selected={posture.includes(o.key)} onPress={() => togglePosture(o.key)} />
+          ))}
+        </View>
+      </View>
+    </FormScreen>
   );
 }
 
@@ -377,7 +366,8 @@ const styles = StyleSheet.create({
   sectionLabel: { fontSize: 13, fontWeight: "600", color: theme.colors.chipText },
   optional: { color: theme.colors.textMuted, fontWeight: "500" },
   optsRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  footer: { paddingHorizontal: 20, paddingTop: 8, backgroundColor: theme.colors.ground },
+  // FormScreen adds the bottom safe-area inset (min 12) below this.
+  footer: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16, backgroundColor: theme.colors.ground },
   fade: { position: "absolute", left: 0, right: 0, top: -FOOTER_FADE, height: FOOTER_FADE + 8 },
   goalGrid: { flexDirection: "row", gap: 8 },
   goalTile: {
