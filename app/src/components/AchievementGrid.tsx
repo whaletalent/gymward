@@ -136,12 +136,14 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.surface,
     borderWidth: 2,
     alignItems: "center",
-    justifyContent: "center",
+    // Topo fixo: medalha sempre na mesma altura, com nome de 1 ou 2 linhas.
+    justifyContent: "flex-start",
+    paddingTop: 10,
     gap: 4,
     paddingHorizontal: 4,
   },
   tileLocked: { borderColor: theme.colors.surface, opacity: 0.7 },
-  tileName: { fontSize: 11, lineHeight: 13, fontWeight: "600", color: theme.colors.text, textAlign: "center" },
+  tileName: { fontSize: 11, lineHeight: 13, minHeight: 26, textAlignVertical: "top", fontWeight: "600", color: theme.colors.text, textAlign: "center" },
   tileNameLocked: { color: theme.colors.textSecondary },
   modalBg: {
     flex: 1,
