@@ -128,7 +128,7 @@ export function WorkoutSummary({ workoutName, result, kcalEstimate, onDone }: Wo
           // Movimento reduzido: aparecem todas de uma vez, sem atraso.
           <Animated.View key={ach.id} entering={reduced ? undefined : achEntering(i)}>
             <AccentCard color={TIER_COLOR[ach.tier]} radius={theme.radius.cardSm} style={[styles.tile, styles.achRow]}>
-              <AchievementBadge id={ach.id} tier={ach.tier} size={44} />
+              <AchievementBadge id={ach.id} tier={ach.tier} size={48} />
               <View style={styles.achInfo}>
                 <Text style={styles.achTier}>{ach.tier.toUpperCase()} — +{ach.xpReward} XP</Text>
                 <Text variant="display" style={styles.achName}>{ach.name}</Text>

@@ -1,7 +1,7 @@
 // app/src/components/ui/AchievementBadge.tsx
-// Colourful achievement medal, drawn in code with the theme palette.
+// Colourful achievement medal (ribbon + metal disc), drawn in code with the theme palette.
 // - The glyph comes from the category: one icon per family (volume, frequency, streak…).
-// - The ring colour comes from the tier (bronze, silver, gold, platinum).
+// - The metal colour comes from the tier (bronze, silver, gold, platinum); the ribbon from the category.
 // - Locked: the same drawing in neutral greys.
 // The category comes from the id prefix (volume_1k → volume), so the summary's unlocked
 // list, which carries no category, still works.
@@ -132,6 +132,17 @@ function Glyph({ category, c }: { category: Category | null; c: Palette }) {
   }
 }
 
+// Ribbon colour per category. The back strap is the same colour at lower opacity, which reads as a fold.
+const RIBBON: Record<Category, string> = {
+  volume: theme.colors.green,
+  frequency: theme.colors.blue,
+  streak: theme.colors.coral,
+  variety: theme.colors.blue,
+  coverage: theme.colors.green,
+  pr: theme.colors.yellow,
+  custom: theme.colors.yellow,
+};
+
 interface AchievementBadgeProps {
   id: string;
   tier: Tier;
@@ -139,15 +150,26 @@ interface AchievementBadgeProps {
   size?: number;
 }
 
-// Medal: dark disc with a tier-coloured ring, and the category glyph in the middle.
-// Decorative: whoever uses it labels the parent.
+// Medal: a ribbon in the category colours, a metal disc in the tier colour (with a highlight), and the
+// glyph on a dark centre. Decorative: whoever uses it labels the parent.
 export function AchievementBadge({ id, tier, locked = false, size = 32 }: AchievementBadgeProps) {
+  const category = achievementCategory(id);
   const c = locked ? MUTED : COLOR;
+  const ribbon = locked ? theme.colors.checkOff : category ? RIBBON[category] : RIBBON.pr;
+  const metal = locked ? theme.colors.borderStrong : TIER_RING[tier];
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48" accessible={false}>
-      <Circle cx={24} cy={24} r={22.5} fill={theme.colors.ground} stroke={locked ? theme.colors.borderStrong : TIER_RING[tier]} strokeWidth={2.5} />
-      <G transform="translate(8 8) scale(1.3333)">
-        <Glyph category={achievementCategory(id)} c={c} />
+      {/* ribbon: back strap, then the front strap crossing over it */}
+      <Path d="M38 1h-8.5l-9 17h8.5z" fill={ribbon} fillOpacity={0.5} />
+      <Path d="M10 1h8.5l9 17H19z" fill={ribbon} />
+      {/* metal disc + highlight + clasp */}
+      <Circle cx={24} cy={31} r={16} fill={metal} />
+      <Path d="M12.2 27.5a12.4 12.4 0 0 1 9-9.2" stroke={theme.colors.text} strokeOpacity={locked ? 0.15 : 0.55} strokeWidth={1.8} {...STROKE} />
+      <Rect x={19.5} y={13.2} width={9} height={3.6} rx={1.4} fill={metal} />
+      {/* dark centre with the category glyph */}
+      <Circle cx={24} cy={31} r={13.2} fill={theme.colors.ground} />
+      <G transform="translate(12.6 19.6) scale(0.95)">
+        <Glyph category={category} c={c} />
       </G>
     </Svg>
   );

@@ -47,7 +47,7 @@ export function AchievementTile({
         style,
       ]}
     >
-      <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={34} />
+      <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={40} />
       <Text style={[styles.tileName, !unlocked && styles.tileNameLocked]} numberOfLines={2}>
         {achievement.name}
       </Text>
