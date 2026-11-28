@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "342037221827",
+    "project_id": "gymward-5f51f",
+    "storage_bucket": "gymward-5f51f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:342037221827:android:264a854fbc5ff567bead76",
+        "android_client_info": {
+          "package_name": "com.gymward.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdPnzESWAM5vJzMgt5yLCKyPPM61k-IGE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
