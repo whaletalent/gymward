@@ -9,7 +9,7 @@ import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
 import { Workout } from "../types";
 import { useAssessment } from "../hooks/useAssessment";
-import { workoutKcal } from "../utils/metrics";
+import { energyProfile, workoutKcal } from "../utils/metrics";
 import { workoutVisual } from "../utils/workoutVisual";
 import { tapLight } from "../utils/haptics";
 
@@ -27,8 +27,8 @@ const RELEASE_SPRING = { duration: 400, dampingRatio: 0.8 };
 
 export function WorkoutCard({ workout, index, drag, isActive = false, onPress, onStart }: WorkoutCardProps) {
   const { data: assessment } = useAssessment();
-  const weight = assessment?.weightKg ?? null;
-  const kcal = weight != null ? Math.round(workoutKcal(workout.exercises, weight)) : null;
+  const profile = energyProfile(assessment);
+  const kcal = profile ? Math.round(workoutKcal(workout.exercises, profile)) : null;
   const visual = workoutVisual(index);
   const count = workout.exercises.length;
 

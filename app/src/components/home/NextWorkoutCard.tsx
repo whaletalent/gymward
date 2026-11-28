@@ -6,7 +6,7 @@ import { Button } from "../ui/Button";
 import { theme } from "../../theme";
 import { Workout } from "../../types";
 import { useAssessment } from "../../hooks/useAssessment";
-import { workoutKcal } from "../../utils/metrics";
+import { energyProfile, workoutKcal } from "../../utils/metrics";
 import { workoutVisual } from "../../utils/workoutVisual";
 
 interface NextWorkoutCardProps {
@@ -17,8 +17,8 @@ interface NextWorkoutCardProps {
 
 export function NextWorkoutCard({ workout, index, onStart }: NextWorkoutCardProps) {
   const { data: assessment } = useAssessment();
-  const weight = assessment?.weightKg ?? null;
-  const kcal = weight != null ? Math.round(workoutKcal(workout.exercises, weight)) : null;
+  const profile = energyProfile(assessment);
+  const kcal = profile ? Math.round(workoutKcal(workout.exercises, profile)) : null;
   const visual = workoutVisual(index);
   const count = workout.exercises.length;
 

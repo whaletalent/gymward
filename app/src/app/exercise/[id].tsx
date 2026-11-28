@@ -13,7 +13,7 @@ import { Stack, useLocalSearchParams, router } from "expo-router";
 import { theme } from "../../theme";
 import { useExercise } from "../../hooks/useExercises";
 import { useAssessment } from "../../hooks/useAssessment";
-import { exerciseMet, exerciseKcalPerMin, exerciseKcalPerRep, exerciseKcalPerSet } from "../../utils/metrics";
+import { energyProfile, exerciseMet, exerciseKcalPerMin, exerciseKcalPerRep, exerciseKcalPerSet } from "../../utils/metrics";
 import { AnimatedExerciseImage } from "../../components/AnimatedExerciseImage";
 
 const difficultyColor: Record<string, string> = {
@@ -58,18 +58,17 @@ export default function ExerciseDetailScreen() {
     ? exercise.instructions.split("\n").map((s) => s.trim()).filter(Boolean)
     : [];
 
-  const weight = assessment?.weightKg ?? null;
+  const profile = energyProfile(assessment);
   // Cardio é baseado em tempo → kcal por minuto; demais (força/alongamento) → kcal por rep/série.
   let calories:
     | { mode: "min"; perMin: string }
     | { mode: "rep"; perRep: string; perSet: string }
     | null = null;
-  if (weight != null) {
-    const met = exerciseMet(exercise.category, exercise.equipment);
+  if (profile) {
     if (exercise.category === "Cardio") {
-      calories = { mode: "min", perMin: exerciseKcalPerMin(met, weight).toFixed(1) };
+      calories = { mode: "min", perMin: exerciseKcalPerMin(exerciseMet(exercise), profile).toFixed(1) };
     } else {
-      const perRep = exerciseKcalPerRep(met, weight);
+      const perRep = exerciseKcalPerRep(exercise, profile);
       calories = { mode: "rep", perRep: perRep.toFixed(2), perSet: exerciseKcalPerSet(perRep).toFixed(0) };
     }
   }

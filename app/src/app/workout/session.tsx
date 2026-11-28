@@ -22,7 +22,7 @@ import { FinishSessionResult } from "../../types";
 import { queryKeys } from "../../hooks/queryKeys";
 import { syncStreakReminder } from "../../services/notifications";
 import { useAssessment } from "../../hooks/useAssessment";
-import { sessionKcal } from "../../utils/metrics";
+import { energyProfile, sessionKcal, type SessionKcalItem } from "../../utils/metrics";
 import { formatWeight } from "../../utils/weightInput";
 
 // Navega primeiro; o store é zerado no unmount da tela (cleanup do efeito de montagem),
@@ -39,7 +39,7 @@ function confirmExit(onExit: () => void) {
   ]);
 }
 
-type KcalSet = { category: string; equipment: string; actualReps: number | null; actualDurationMin: number | null };
+type KcalSet = SessionKcalItem;
 
 // Retrato do resumo tirado ao finalizar — o resumo não depende do store (que é zerado na saída).
 interface FinishedSnapshot {
@@ -204,9 +204,12 @@ export default function SessionScreen() {
           .map((s) => {
             const we = snap.exercises.find((e) => e.exerciseId === s.exerciseId);
             return {
+              name: we?.exercise.name,
+              muscleGroup: we?.exercise.muscleGroup,
               category: we?.exercise.category ?? "",
               equipment: we?.exercise.equipment ?? "",
               actualReps: s.actualReps,
+              actualWeight: s.actualWeight,
               actualDurationMin: s.actualDurationMin,
             };
           }),
@@ -232,9 +235,9 @@ export default function SessionScreen() {
   };
 
   if (finished) {
-    const weight = assessment?.weightKg ?? null;
+    const profile = energyProfile(assessment);
     const kcalEstimate =
-      weight != null ? sessionKcal(finished.kcalSets, finished.result.durationSec, weight) : null;
+      profile ? sessionKcal(finished.kcalSets, finished.result.durationSec, profile) : null;
     return (
       <WorkoutSummary
         workoutName={finished.workoutName}
