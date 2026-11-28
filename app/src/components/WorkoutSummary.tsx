@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "./ui/Text";
 import { theme } from "../theme";
 import { Button } from "./ui/Button";
+import { AchievementBadge } from "./ui/AchievementBadge";
 import { AccentCard } from "./ui/AccentCard";
 import { Icon } from "./ui/Icon";
 import { popIn, riseIn } from "./ui/entering";
@@ -127,7 +128,7 @@ export function WorkoutSummary({ workoutName, result, kcalEstimate, onDone }: Wo
           // Movimento reduzido: aparecem todas de uma vez, sem atraso.
           <Animated.View key={ach.id} entering={reduced ? undefined : achEntering(i)}>
             <AccentCard color={TIER_COLOR[ach.tier]} radius={theme.radius.cardSm} style={[styles.tile, styles.achRow]}>
-              <Text style={styles.achIcon}>{ach.icon}</Text>
+              <AchievementBadge id={ach.id} tier={ach.tier} size={44} />
               <View style={styles.achInfo}>
                 <Text style={styles.achTier}>{ach.tier.toUpperCase()} — +{ach.xpReward} XP</Text>
                 <Text variant="display" style={styles.achName}>{ach.name}</Text>
@@ -179,7 +180,6 @@ const styles = StyleSheet.create({
   levelLabel: { fontSize: theme.fontSize.sm, fontWeight: "700", color: theme.colors.inkYellow },
   levelText: { fontSize: theme.fontSize.xl, fontWeight: "700", color: theme.colors.onAccent },
   achRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  achIcon: { fontSize: 32 },
   achInfo: { flex: 1, gap: 4 },
   achTier: { fontSize: 12, fontWeight: "800", letterSpacing: 0.7, color: theme.colors.onAccent },
   achName: { fontSize: theme.fontSize.lg, fontWeight: "700", color: theme.colors.onAccent },

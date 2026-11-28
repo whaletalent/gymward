@@ -1,7 +1,7 @@
 import React from "react";
 import { View, StyleSheet, Modal, Pressable, ActivityIndicator, StyleProp, ViewStyle } from "react-native";
 import { Text } from "./ui/Text";
-import { Icon } from "./ui/Icon";
+import { AchievementBadge } from "./ui/AchievementBadge";
 import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
 import { Achievement } from "../types";
@@ -23,7 +23,7 @@ const TIER_LABEL: Record<Achievement["tier"], string> = {
 
 const COLUMNS = 4;
 
-// Ladrilho de conquista: borda na cor do tier e emoji do banco quando desbloqueada; cadeado esmaecido quando não.
+// Ladrilho de conquista: medalha colorida da categoria + borda na cor do tier; bloqueada fica em cinza.
 export function AchievementTile({
   achievement,
   unlocked,
@@ -47,11 +47,7 @@ export function AchievementTile({
         style,
       ]}
     >
-      {unlocked ? (
-        <Text style={styles.emoji}>{achievement.icon}</Text>
-      ) : (
-        <Icon name="lock" size={20} color={theme.colors.textSecondary} strokeWidth={2} />
-      )}
+      <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={34} />
       <Text style={[styles.tileName, !unlocked && styles.tileNameLocked]} numberOfLines={2}>
         {achievement.name}
       </Text>
@@ -74,13 +70,9 @@ export function AchievementDetailModal({
       <Pressable style={styles.modalBg} onPress={onClose}>
         {achievement && (
           <Pressable style={[styles.modalCard, { borderColor: TIER_COLOR[achievement.tier] }]}>
-            {unlocked ? (
-              <Text style={styles.modalIcon}>{achievement.icon}</Text>
-            ) : (
-              <View style={styles.modalLock}>
-                <Icon name="lock" size={40} color={theme.colors.textSecondary} strokeWidth={2} />
-              </View>
-            )}
+            <View style={styles.modalBadge}>
+              <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={72} />
+            </View>
             <Text variant="display" style={styles.modalName}>{achievement.name}</Text>
             <Text variant="display" style={[styles.modalTier, { color: TIER_COLOR[achievement.tier] }]}>
               {TIER_LABEL[achievement.tier]} — {achievement.xpReward} XP
@@ -139,7 +131,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 8 },
   cell: { flex: 1 },
   tile: {
-    height: 74,
+    height: 84,
     borderRadius: 20,
     backgroundColor: theme.colors.surface,
     borderWidth: 2,
@@ -148,8 +140,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingHorizontal: 4,
   },
-  tileLocked: { borderColor: theme.colors.surface, opacity: 0.45 },
-  emoji: { fontSize: 20, lineHeight: 24 },
+  tileLocked: { borderColor: theme.colors.surface, opacity: 0.7 },
   tileName: { fontSize: 11, lineHeight: 13, fontWeight: "600", color: theme.colors.text, textAlign: "center" },
   tileNameLocked: { color: theme.colors.textSecondary },
   modalBg: {
@@ -167,8 +158,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     width: "100%",
   },
-  modalIcon: { fontSize: 56, lineHeight: 68, marginBottom: theme.spacing.md },
-  modalLock: { height: 68, justifyContent: "center", marginBottom: theme.spacing.md },
+  modalBadge: { marginBottom: theme.spacing.md },
   modalName: { fontSize: 24, fontWeight: "700", color: theme.colors.text, textAlign: "center" },
   modalTier: { fontSize: 14, fontWeight: "700", letterSpacing: 1, marginVertical: theme.spacing.sm },
   modalDesc: { fontSize: 15, color: theme.colors.textSecondary, textAlign: "center", marginBottom: theme.spacing.sm },
