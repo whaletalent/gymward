@@ -77,3 +77,15 @@ Files: `app/src/components/WorkoutSummary.tsx`, `app/src/app/workout/session.tsx
 7. **Theme and tabs:**
    - Fix the misplaced `xpTrack` comment in `theme/index.ts`.
    - Remove the duplicated tab labels by keeping a single source.
+
+## Outcome (2026-11-27)
+
+Done in commits `5eb54cc` (A), `7452c65` (B), `f82957d` (D) and the access/home commit (C) on master. Migration `20261127180000_session_sets_unique.sql` is applied locally and was smoke-tested as `authenticated`: an upsert twice gives 1 row. tsc and the Android export pass. **Device QA is owed.**
+
+Notes:
+- Profile shows a spinner until its 4 queries settle.
+- The podium marks "you" with a green border. The artboard shows no marker.
+- sm Chip keeps 700/400 per the artboard, and an invisible bold copy reserves the width.
+- FormScreen drops the bottom inset while the keyboard is open.
+
+Left out: avatar upload still shows the raw `e.message`.
