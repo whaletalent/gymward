@@ -1,7 +1,7 @@
 import React from "react";
 import { View, StyleSheet, Modal, Pressable, ActivityIndicator, StyleProp, ViewStyle } from "react-native";
 import { Text } from "./ui/Text";
-import { AchievementBadge } from "./ui/AchievementBadge";
+import { AchievementBadge, achievementColor } from "./ui/AchievementBadge";
 import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
 import { Achievement } from "../types";
@@ -23,7 +23,8 @@ const TIER_LABEL: Record<Achievement["tier"], string> = {
 
 const COLUMNS = 4;
 
-// Ladrilho de conquista: medalha colorida da categoria + borda na cor do tier; bloqueada fica em cinza.
+// Ladrilho de conquista: pílula com o nome na cor da categoria e a medalha (metal = tier) pendurada nela.
+// Bloqueada: tudo em cinza.
 export function AchievementTile({
   achievement,
   unlocked,
@@ -41,16 +42,17 @@ export function AchievementTile({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${achievement.name}${unlocked ? "" : ", bloqueada"}`}
-      style={[
-        styles.tile,
-        unlocked ? { borderColor: TIER_COLOR[achievement.tier] } : styles.tileLocked,
-        style,
-      ]}
+      style={[styles.tile, style]}
     >
-      <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={40} />
-      <Text style={[styles.tileName, !unlocked && styles.tileNameLocked]} numberOfLines={2}>
-        {achievement.name}
-      </Text>
+      {/* Pílula com o nome (cor da categoria) e a medalha pendurada nela pela fita. */}
+      <View style={[styles.pill, { backgroundColor: achievementColor(achievement.id, !unlocked) }]}>
+        <Text variant="display" style={[styles.tileName, !unlocked && styles.tileNameLocked]} numberOfLines={2}>
+          {achievement.name}
+        </Text>
+      </View>
+      <View style={styles.medal}>
+        <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={60} hanging />
+      </View>
     </PressableScale>
   );
 }
@@ -130,21 +132,21 @@ const styles = StyleSheet.create({
   grid: { gap: 8 },
   row: { flexDirection: "row", gap: 8 },
   cell: { flex: 1 },
-  tile: {
-    height: 84,
-    borderRadius: 20,
-    backgroundColor: theme.colors.surface,
-    borderWidth: 2,
+  tile: { alignItems: "center" },
+  // Altura fixa de 2 linhas: medalhas alinhadas com nomes de 1 ou 2 linhas.
+  pill: {
+    alignSelf: "stretch",
+    height: 38,
+    borderRadius: 19,
+    paddingHorizontal: 6,
     alignItems: "center",
-    // Topo fixo: medalha sempre na mesma altura, com nome de 1 ou 2 linhas.
-    justifyContent: "flex-start",
-    paddingTop: 10,
-    gap: 4,
-    paddingHorizontal: 4,
+    justifyContent: "center",
+    zIndex: 1,
   },
-  tileLocked: { borderColor: theme.colors.surface, opacity: 0.7 },
-  tileName: { fontSize: 11, lineHeight: 13, minHeight: 26, textAlignVertical: "top", fontWeight: "600", color: theme.colors.text, textAlign: "center" },
+  tileName: { fontSize: 11, lineHeight: 13, fontWeight: "600", color: theme.colors.onAccent, textAlign: "center" },
   tileNameLocked: { color: theme.colors.textSecondary },
+  // A fita começa escondida sob a pílula.
+  medal: { marginTop: -4 },
   modalBg: {
     flex: 1,
     backgroundColor: theme.colors.scrim,

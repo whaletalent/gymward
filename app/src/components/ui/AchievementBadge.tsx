@@ -143,33 +143,50 @@ const RIBBON: Record<Category, string> = {
   custom: theme.colors.yellow,
 };
 
+// Category colour (ribbon and the name pill on tiles); grey when locked.
+export function achievementColor(id: string, locked = false): string {
+  if (locked) return theme.colors.checkOff;
+  const category = achievementCategory(id);
+  return category ? RIBBON[category] : RIBBON.pr;
+}
+
+// Extra ribbon length of the hanging variant (viewBox units).
+const HANG = 18;
+
 interface AchievementBadgeProps {
   id: string;
   tier: Tier;
   locked?: boolean;
+  /** Width in px. The hanging variant is taller (width × 66/48). */
   size?: number;
+  /** Long ribbon that hangs from something above it (the name pill on achievement tiles). */
+  hanging?: boolean;
 }
 
-// Medal: a ribbon in the category colours, a metal disc in the tier colour (with a highlight), and the
+// Medal: a ribbon in the category colour, a metal disc in the tier colour (with a highlight), and the
 // glyph on a dark centre. Decorative: whoever uses it labels the parent.
-export function AchievementBadge({ id, tier, locked = false, size = 32 }: AchievementBadgeProps) {
+export function AchievementBadge({ id, tier, locked = false, size = 32, hanging = false }: AchievementBadgeProps) {
   const category = achievementCategory(id);
   const c = locked ? MUTED : COLOR;
-  const ribbon = locked ? theme.colors.checkOff : category ? RIBBON[category] : RIBBON.pr;
+  const ribbon = achievementColor(id, locked);
   const metal = locked ? theme.colors.borderStrong : TIER_RING[tier];
+  const o = hanging ? HANG : 0;
+  const h = 48 + o;
   return (
-    <Svg width={size} height={size} viewBox="0 0 48 48" accessible={false}>
+    <Svg width={size} height={(size * h) / 48} viewBox={`0 0 48 ${h}`} accessible={false}>
       {/* ribbon: back strap, then the front strap crossing over it */}
-      <Path d="M38 1h-8.5l-9 17h8.5z" fill={ribbon} fillOpacity={0.5} />
-      <Path d="M10 1h8.5l9 17H19z" fill={ribbon} />
-      {/* metal disc + highlight + clasp */}
-      <Circle cx={24} cy={31} r={16} fill={metal} />
-      <Path d="M12.2 27.5a12.4 12.4 0 0 1 9-9.2" stroke={theme.colors.text} strokeOpacity={locked ? 0.15 : 0.55} strokeWidth={1.8} {...STROKE} />
-      <Rect x={19.5} y={13.2} width={9} height={3.6} rx={1.4} fill={metal} />
-      {/* dark centre with the category glyph */}
-      <Circle cx={24} cy={31} r={13.2} fill={theme.colors.ground} />
-      <G transform="translate(12.6 19.6) scale(0.95)">
-        <Glyph category={category} c={c} />
+      <Path d={`M38 0h-8.5l-9 ${18 + o}h8.5z`} fill={ribbon} fillOpacity={0.5} />
+      <Path d={`M10 0h8.5l9 ${18 + o}H19z`} fill={ribbon} />
+      <G transform={`translate(0 ${o})`}>
+        {/* metal disc + highlight + clasp */}
+        <Circle cx={24} cy={31} r={16} fill={metal} />
+        <Path d="M12.2 27.5a12.4 12.4 0 0 1 9-9.2" stroke={theme.colors.text} strokeOpacity={locked ? 0.15 : 0.55} strokeWidth={1.8} {...STROKE} />
+        <Rect x={19.5} y={13.2} width={9} height={3.6} rx={1.4} fill={metal} />
+        {/* dark centre with the category glyph */}
+        <Circle cx={24} cy={31} r={13.2} fill={theme.colors.ground} />
+        <G transform="translate(12.6 19.6) scale(0.95)">
+          <Glyph category={category} c={c} />
+        </G>
       </G>
     </Svg>
   );
