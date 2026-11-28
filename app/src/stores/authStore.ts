@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "../services/supabase";
+import { registerForPush, unregisterPush } from "../services/pushService";
 import { Profile } from "../types";
 
 interface AuthState {
@@ -41,6 +42,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: async () => {
+    await unregisterPush();
     await supabase.auth.signOut();
   },
 
@@ -89,4 +91,6 @@ async function applySession(session: Session | null) {
     profile: row ? { id: row.id, name: row.name, avatarUrl: row.avatar_url } : null,
     isAuthenticated: true,
   });
+  // Push of friend requests: fire and forget (no-op in Expo Go).
+  registerForPush();
 }

@@ -7,6 +7,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useAuthStore } from "../stores/authStore";
 import { initNotifications, syncStreakReminder } from "../services/notifications";
+import { listenForPushTaps } from "../services/pushService";
 import { theme } from "../theme";
 import { useFonts } from "expo-font";
 import {
@@ -50,6 +51,13 @@ export default function RootLayout() {
     });
     return () => sub.remove();
   }, []);
+
+  // Push taps (and the tap that launched the app) navigate, so wait until the Stack is mounted.
+  const ready = fontsLoaded || !!fontError;
+  useEffect(() => {
+    if (!ready) return;
+    return listenForPushTaps();
+  }, [ready]);
 
   // Segura a render até as fontes carregarem; se falhar, segue com a fonte do sistema (sem travar).
   if (!fontsLoaded && !fontError) return null;
