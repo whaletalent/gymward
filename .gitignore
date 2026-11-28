@@ -14,3 +14,6 @@ graphify-out/
 # Firebase service-account key (FCM sender credential) — never commit.
 # google-services.json is client config (not secret) and must be committed: EAS only uploads tracked files.
 *firebase-adminsdk*.json
+
+# Supabase cloud secrets
+.env.cloud
