@@ -41,11 +41,13 @@ function Initial({ name, size }: { name: string; size: number }) {
 // Gymward "W" mark (app/assets/images/icon-w.svg), as the notification's monochrome small icon.
 function WMark() {
   return (
-    <svg width={20} height={12} viewBox="0 0 370 217" aria-hidden="true" focusable="false">
-      <path
-        d="M105.05 160.24L164.896 0H207.541L207.576 0.0986328L134.395 201.117L128.343 217H79.6045L0 0H47.9258L105.05 160.24ZM289.989 217H241.251L207.987 128.036L230.862 64.2725L265.888 160.797L324.918 0H370L289.989 217Z"
-        fill="var(--on-accent)"
-      />
+    <svg width={20} height={12} viewBox="0 -0.1 371 217.4" aria-hidden="true" focusable="false">
+      <g fill="var(--on-accent)">
+        <path d="M0.563 -0.072H48.532L125.752 216.554H79.727Z" />
+        <path d="M205.411 0.814H162.352L105.799 160.585L125.744 216.59Z" />
+        <path d="M209.686 128.693L231.627 66.785L265.396 160.672L245.339 217.209Z" />
+        <path d="M370.527 0.572H322.558L245.338 217.199H291.363Z" />
+      </g>
     </svg>
   );
 }
