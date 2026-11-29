@@ -23,6 +23,8 @@ import { MuscleGroup, Exercise } from "../../types";
 import { useExercises } from "../../hooks/useExercises";
 import { ExerciseImage } from "../../components/ExerciseImage";
 import { useWorkoutDraft } from "../../stores/workoutDraftStore";
+import { useTranslation } from "react-i18next";
+import { catalogLabel } from "../../i18n/labels";
 
 const MUSCLES: MuscleGroup[] = [
   "Peito",
@@ -39,6 +41,7 @@ const MUSCLES: MuscleGroup[] = [
 ];
 
 export default function AddExercisesScreen() {
+  const { t } = useTranslation(["workouts", "common"]);
   const insets = useSafeAreaInsets();
   // Aberto pelo editor: volta para ele (que lê o rascunho) em vez de empilhar outro editor.
   const { from } = useLocalSearchParams<{ from?: string }>();
@@ -99,7 +102,7 @@ export default function AddExercisesScreen() {
                 : router.replace("/workout/create")
             }
             accessibilityRole="button"
-            accessibilityLabel="Voltar"
+            accessibilityLabel={t("common:actions.back")}
           >
             <Icon
               name="chevron-left"
@@ -113,18 +116,18 @@ export default function AddExercisesScreen() {
             accessibilityRole="header"
             style={styles.title}
           >
-            Adicionar exercícios
+            {t("picker.title")}
           </Text>
         </View>
 
         <TextField
-          placeholder="Buscar exercício..."
+          placeholder={t("picker.searchPlaceholder")}
           value={search}
-          onChangeText={(t) => {
-            setSearch(t);
+          onChangeText={(text) => {
+            setSearch(text);
             setSelectedMuscle(null);
           }}
-          accessibilityLabel="Buscar exercício"
+          accessibilityLabel={t("picker.searchLabel")}
           returnKeyType="search"
           containerStyle={styles.searchField}
           leftIcon="search"
@@ -141,13 +144,13 @@ export default function AddExercisesScreen() {
           !search ? (
             <View style={styles.musclesBlock}>
               <Text variant="display" style={styles.sectionLabel}>
-                Toque em um músculo
+                {t("picker.tapMuscle")}
               </Text>
               <View style={styles.chips}>
                 {MUSCLES.map((m) => (
                   <Chip
                     key={m}
-                    label={m}
+                    label={catalogLabel("muscle", m)}
                     tone={inWorkoutMuscles.has(m) ? "blue" : "neutral"}
                     selected={selectedMuscle === m}
                     onPress={() => handleSelectMuscle(m)}
@@ -199,8 +202,9 @@ export default function AddExercisesScreen() {
                     {item.name}
                   </Text>
                   <Text style={styles.meta} numberOfLines={1}>
-                    {item.muscleGroup} · {item.equipment}
-                    {isInWorkout ? " · já no treino" : ""}
+                    {catalogLabel("muscle", item.muscleGroup)} ·{" "}
+                    {catalogLabel("equipment", item.equipment)}
+                    {isInWorkout ? ` · ${t("picker.alreadyIn")}` : ""}
                   </Text>
                 </View>
               </PressableScale>
@@ -213,7 +217,9 @@ export default function AddExercisesScreen() {
                   })
                 }
                 accessibilityRole="button"
-                accessibilityLabel={`Ver detalhes do ${item.name}`}
+                accessibilityLabel={t("picker.a11yDetails", {
+                  name: item.name,
+                })}
               >
                 <Icon
                   name="chevron-right"
@@ -227,9 +233,7 @@ export default function AddExercisesScreen() {
         }}
         ListEmptyComponent={
           <Text style={styles.empty}>
-            {search
-              ? "Nenhum exercício encontrado"
-              : "Selecione um músculo acima"}
+            {search ? t("picker.noResults") : t("picker.selectMuscle")}
           </Text>
         }
       />
@@ -267,13 +271,13 @@ export default function AddExercisesScreen() {
           <Text variant="display" style={styles.countNum}>
             {pickedCount}
           </Text>{" "}
-          {pickedCount === 1 ? "selecionado" : "selecionados"}
+          {t("picker.selected", { count: pickedCount })}
         </Text>
         <Button
           title={
             pickedCount === 0
-              ? "Selecione exercícios"
-              : `Adicionar (${pickedCount})`
+              ? t("picker.selectExercises")
+              : t("picker.add", { count: pickedCount })
           }
           size="lg"
           onPress={onConfirm}

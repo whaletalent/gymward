@@ -34,8 +34,10 @@ import {
 import { SearchResult } from "../../types";
 import { relationshipOf, Relationship } from "../../utils/relationship";
 import { alertMutationError } from "../../utils/mutationError";
+import { useTranslation } from "react-i18next";
 
 export default function SearchScreen() {
+  const { t } = useTranslation("social");
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState("");
   const { data: results, isLoading } = useUserSearch(query);
@@ -65,7 +67,9 @@ export default function SearchScreen() {
   const handleInvite = async () => {
     if (!myUsername) return;
     await Share.share({
-      message: `Bora treinar junto no Gymward! Me adiciona: gymward://add-friend?u=${myUsername}`,
+      message: t("search.shareMessage", {
+        link: `gymward://add-friend?u=${myUsername}`,
+      }),
     });
   };
 
@@ -73,13 +77,13 @@ export default function SearchScreen() {
     const status = statusOf(item);
     if (status === "self") return null;
     if (status === "friends")
-      return <StatusPill label="Amigos" tone="friends" />;
+      return <StatusPill label={t("status.friends")} tone="friends" />;
     if (status === "outgoing")
-      return <StatusPill label="Pendente" tone="pending" />;
+      return <StatusPill label={t("status.pending")} tone="pending" />;
     const incoming = status === "incoming";
     return (
       <Button
-        title={incoming ? "Aceitar" : "Adicionar"}
+        title={incoming ? t("actions.accept") : t("actions.add")}
         onPress={() => handleAction(item)}
         loading={sendReq.isPending && sendReq.variables === item.id}
         disabled={sendReq.isPending}
@@ -99,15 +103,15 @@ export default function SearchScreen() {
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/social" />
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          Buscar amigos
+          {t("search.title")}
         </Text>
       </Animated.View>
 
       <Animated.View entering={riseIn(1)}>
         <TextField
           leftIcon="search"
-          placeholder="Buscar por nome ou @username"
-          accessibilityLabel="Buscar por nome ou @username"
+          placeholder={t("search.placeholder")}
+          accessibilityLabel={t("search.placeholder")}
           value={query}
           onChangeText={setQuery}
           autoCapitalize="none"
@@ -123,7 +127,7 @@ export default function SearchScreen() {
           onPress={handleInvite}
           disabled={!myUsername}
           accessibilityRole="button"
-          accessibilityLabel="Compartilhar link de convite"
+          accessibilityLabel={t("search.invite")}
         >
           <View style={styles.inviteIcon}>
             <Icon
@@ -135,15 +139,15 @@ export default function SearchScreen() {
           </View>
           <View style={styles.inviteTexts}>
             <Text variant="display" style={styles.inviteTitle}>
-              Compartilhar link de convite
+              {t("search.invite")}
             </Text>
-            <Text style={styles.inviteSub}>Bora treinar junto no Gymward!</Text>
+            <Text style={styles.inviteSub}>{t("search.inviteSub")}</Text>
           </View>
         </PressableScale>
       </Animated.View>
 
       {query.trim().length === 0 ? (
-        <Text style={styles.hint}>Digite pra buscar usuários.</Text>
+        <Text style={styles.hint}>{t("search.typeToSearch")}</Text>
       ) : isLoading ? (
         <ActivityIndicator
           color={theme.colors.green}
@@ -160,7 +164,7 @@ export default function SearchScreen() {
             { paddingBottom: insets.bottom + 24 },
           ]}
           ListEmptyComponent={
-            <Text style={styles.hint}>Nenhum usuário encontrado.</Text>
+            <Text style={styles.hint}>{t("search.noResults")}</Text>
           }
           renderItem={({ item }) => (
             <PersonRow
@@ -168,8 +172,11 @@ export default function SearchScreen() {
               name={item.name}
               subtitle={
                 item.username
-                  ? `@${item.username} · Lv ${item.level}`
-                  : "sem username"
+                  ? t("search.handleLevel", {
+                      username: item.username,
+                      level: item.level,
+                    })
+                  : t("noUsername")
               }
               onPress={() =>
                 router.push({ pathname: "/user/[id]", params: { id: item.id } })

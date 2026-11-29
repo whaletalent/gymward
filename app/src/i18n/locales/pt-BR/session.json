@@ -1,0 +1,80 @@
+{
+  "loading": "Carregando treino...",
+  "counter": "Série",
+  "exit": {
+    "title": "Sair do treino?",
+    "message": "Seu progresso nas séries já foi salvo.",
+    "stay": "Continuar treino",
+    "leave": "Sair",
+    "a11y": "Sair do treino"
+  },
+  "errors": {
+    "loadTitle": "Não foi possível carregar o treino",
+    "checkConnection": "Verifique sua conexão e tente de novo.",
+    "saveSet": "Não foi possível salvar a série",
+    "undoSet": "Não foi possível desfazer a série",
+    "finishTitle": "Erro ao finalizar",
+    "finishMessage": "Não conseguimos salvar o resumo. Suas séries já estão salvas — pode tentar de novo."
+  },
+  "pr": {
+    "title": "Novo recorde!",
+    "message": "{{name}} — {{weight}} kg × {{reps}}",
+    "fallbackName": "Exercício"
+  },
+  "meta": {
+    "cardio": "{{minutes}} min — {{rest}}s descanso",
+    "strength": "{{sets}}x{{reps}} — {{rest}}s descanso",
+    "strengthWeight": "{{sets}}x{{reps}} @ {{weight}} kg — {{rest}}s descanso"
+  },
+  "columns": {
+    "set": "Série",
+    "weight": "Peso",
+    "reps": "Reps"
+  },
+  "nav": {
+    "previous": "← Anterior",
+    "next": "Próximo →",
+    "finish": "Finalizar"
+  },
+  "rest": {
+    "title": "DESCANSO",
+    "of": "de {{total}}",
+    "next": "A seguir",
+    "skip": "Pular",
+    "skipA11y": "Pular descanso",
+    "nextSetWeight": "S{{number}} · {{weight}} kg × {{reps}}",
+    "nextSetReps_one": "S{{number}} · {{count}} rep",
+    "nextSetReps_other": "S{{number}} · {{count}} reps"
+  },
+  "setRow": {
+    "label": "S{{number}}",
+    "kgPlaceholder": "kg",
+    "weightA11y": "Peso da série {{number}}",
+    "repsA11y": "Repetições da série {{number}}",
+    "completeA11y": "Concluir série {{number}}",
+    "undoA11y": "Desfazer série {{number}}"
+  },
+  "cardioRow": {
+    "duration": "Duração",
+    "durationA11y": "Duração em minutos",
+    "unit": "min",
+    "completeA11y": "Concluir cardio",
+    "undoA11y": "Desfazer cardio"
+  },
+  "summary": {
+    "title": "Treino\nconcluído!",
+    "minutes": "minutos",
+    "sets": "séries",
+    "volume": "kg volume",
+    "kcalEstimate": "≈ {{value}} kcal · estimativa",
+    "xpGained": "+{{value}} XP",
+    "xpSets_one": "Séries ({{count}}×10)",
+    "xpSets_other": "Séries ({{count}}×10)",
+    "xpWorkout": "Treino finalizado",
+    "xpStreak": "Bônus de semana (3º)",
+    "xpAchievements": "Conquistas desbloqueadas",
+    "levelUp": "Subiu de nível",
+    "levelChange": "Level {{from}} → {{to}}",
+    "achievementTier": "{{tier}} — +{{xp}} XP"
+  }
+}

@@ -23,44 +23,42 @@ import {
   SaveAssessmentInput,
   TrainingExperience,
 } from "../types";
+import { useTranslation } from "react-i18next";
+import type { AppLanguage } from "../i18n";
+import { useLanguage } from "../i18n/useLanguage";
 
-const SEX_OPTS: { key: BiologicalSex; label: string }[] = [
-  { key: "masculino", label: "Masculino" },
-  { key: "feminino", label: "Feminino" },
+const SEX_KEYS: BiologicalSex[] = ["masculino", "feminino"];
+const ACTIVITY_KEYS: ActivityLevel[] = [
+  "sedentario",
+  "leve",
+  "moderado",
+  "ativo",
+  "muito_ativo",
 ];
-const ACTIVITY_OPTS: { key: ActivityLevel; label: string }[] = [
-  { key: "sedentario", label: "Sedentário" },
-  { key: "leve", label: "Levemente ativo" },
-  { key: "moderado", label: "Moderadamente ativo" },
-  { key: "ativo", label: "Ativo" },
-  { key: "muito_ativo", label: "Muito ativo" },
+const GOAL_KEYS: Goal[] = ["perder", "manter", "ganhar"];
+const EXP_KEYS: TrainingExperience[] = [
+  "nao_treino",
+  "ate_6m",
+  "6_12m",
+  "1_2a",
+  "2a_mais",
 ];
-const GOAL_OPTS: { key: Goal; label: string }[] = [
-  { key: "perder", label: "Perder peso" },
-  { key: "manter", label: "Manter" },
-  { key: "ganhar", label: "Ganhar massa" },
-];
-const EXP_OPTS: { key: TrainingExperience; label: string }[] = [
-  { key: "nao_treino", label: "Não treino" },
-  { key: "ate_6m", label: "Até 6 meses" },
-  { key: "6_12m", label: "6 a 12 meses" },
-  { key: "1_2a", label: "1 a 2 anos" },
-  { key: "2a_mais", label: "Mais de 2 anos" },
-];
-const POSTURE_OPTS: { key: string; label: string }[] = [
-  { key: "ombros_desalinhados", label: "Ombros desalinhados" },
-  { key: "escoliose", label: "Escoliose" },
-  { key: "hiperlordose", label: "Hiperlordose" },
-  { key: "cifose", label: "Cifose" },
-  { key: "inclinacao_pelvica", label: "Inclinação pélvica" },
-  { key: "assimetrias_musculares", label: "Assimetrias musculares" },
-];
+// Stored values (saved to the DB as-is); only the labels are translated.
+const POSTURE_KEYS = [
+  "ombros_desalinhados",
+  "escoliose",
+  "hiperlordose",
+  "cifose",
+  "inclinacao_pelvica",
+  "assimetrias_musculares",
+] as const;
 
-// "DD/MM/AAAA" -> "AAAA-MM-DD" (ou null se inválido).
-function parseBrDate(s: string): string | null {
+// Birth date as typed: DD/MM/YYYY in Portuguese, MM/DD/YYYY in English. Stored as ISO YYYY-MM-DD.
+function parseDisplayDate(s: string, lang: AppLanguage): string | null {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s.trim());
   if (!m) return null;
-  const [, dd, mm, yyyy] = m;
+  const [, a, b, yyyy] = m;
+  const [dd, mm] = lang === "en" ? [b, a] : [a, b];
   const d = new Date(`${yyyy}-${mm}-${dd}T00:00:00`);
   if (
     d.getFullYear() !== Number(yyyy) ||
@@ -70,14 +68,15 @@ function parseBrDate(s: string): string | null {
     return null;
   return `${yyyy}-${mm}-${dd}`;
 }
-// "AAAA-MM-DD" -> "DD/MM/AAAA"
-function isoToBr(iso: string | null): string {
+// "YYYY-MM-DD" -> display order of the language.
+function isoToDisplay(iso: string | null, lang: AppLanguage): string {
   if (!iso) return "";
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
-  return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
+  if (!m) return "";
+  return lang === "en" ? `${m[2]}/${m[3]}/${m[1]}` : `${m[3]}/${m[2]}/${m[1]}`;
 }
 // Máscara progressiva enquanto digita.
-function maskBrDate(s: string): string {
+function maskDate(s: string): string {
   const digits = s.replace(/\D/g, "").slice(0, 8);
   const parts = [
     digits.slice(0, 2),
@@ -89,6 +88,8 @@ function maskBrDate(s: string): string {
 
 export default function AssessmentScreen() {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation(["assessment", "common"]);
+  const lang = useLanguage();
   const { data: existing, isLoading } = useAssessment();
   const save = useSaveAssessment();
 
@@ -102,6 +103,18 @@ export default function AssessmentScreen() {
   const [posture, setPosture] = useState<string[]>([]);
   const [error, setError] = useState("");
 
+  // Language switched mid-edit: re-order a typed birth date (DD/MM ↔ MM/DD).
+  const prevLang = useRef(lang);
+  useEffect(() => {
+    if (prevLang.current === lang) return;
+    const from = prevLang.current;
+    prevLang.current = lang;
+    setBirth((b) => {
+      const iso = parseDisplayDate(b, from);
+      return iso ? isoToDisplay(iso, lang) : b;
+    });
+  }, [lang]);
+
   // Pré-preenche com os dados existentes uma vez carregados. O guard evita que um
   // refetch em background sobrescreva edições não salvas (preenche só uma vez por montagem).
   const prefilled = useRef(false);
@@ -110,12 +123,13 @@ export default function AssessmentScreen() {
     prefilled.current = true;
     if (existing.weightKg != null) setWeight(String(existing.weightKg));
     if (existing.heightCm != null) setHeight(String(existing.heightCm));
-    setBirth(isoToBr(existing.birthDate));
+    setBirth(isoToDisplay(existing.birthDate, lang));
     setSex(existing.biologicalSex);
     setActivity(existing.activityLevel);
     setGoal(existing.goal);
     setExp(existing.trainingExperience);
     setPosture(existing.posturalConditions ?? []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- prefill once, in the language of that moment
   }, [existing]);
 
   function togglePosture(key: string) {
@@ -129,18 +143,18 @@ export default function AssessmentScreen() {
     const w = weight ? Number(weight.replace(",", ".")) : null;
     const h = height ? Number(height.replace(",", ".")) : null;
     if (w != null && (!Number.isFinite(w) || w <= 0 || w > 400)) {
-      setError("Peso inválido.");
+      setError(t("errors.weight"));
       return;
     }
     if (h != null && (!Number.isFinite(h) || h <= 0 || h > 260)) {
-      setError("Altura inválida (em cm).");
+      setError(t("errors.height"));
       return;
     }
     let birthIso: string | null = null;
     if (birth) {
-      birthIso = parseBrDate(birth);
+      birthIso = parseDisplayDate(birth, lang);
       if (!birthIso) {
-        setError("Data de nascimento inválida (DD/MM/AAAA).");
+        setError(t("errors.birth", { format: t("datePlaceholder") }));
         return;
       }
     }
@@ -158,7 +172,7 @@ export default function AssessmentScreen() {
       await save.mutateAsync(input);
       router.back();
     } catch {
-      setError("Não foi possível salvar. Tente novamente.");
+      setError(t("errors.save"));
     }
   }
 
@@ -177,7 +191,7 @@ export default function AssessmentScreen() {
                 : router.replace("/(tabs)/profile")
             }
             accessibilityRole="button"
-            accessibilityLabel="Voltar"
+            accessibilityLabel={t("common:actions.back")}
           >
             <Icon
               name="chevron-left"
@@ -191,7 +205,7 @@ export default function AssessmentScreen() {
             accessibilityRole="header"
             style={styles.title}
           >
-            Avaliação física
+            {t("title")}
           </Text>
         </View>
         <ActivityIndicator color={theme.colors.green} size="large" />
@@ -199,7 +213,7 @@ export default function AssessmentScreen() {
     );
   }
 
-  const sexIndex = SEX_OPTS.findIndex((o) => o.key === sex);
+  const sexIndex = sex ? SEX_KEYS.indexOf(sex) : -1;
 
   return (
     <FormScreen
@@ -249,7 +263,7 @@ export default function AssessmentScreen() {
             ) : null}
           </View>
           <Button
-            title="Salvar"
+            title={t("common:actions.save")}
             size="lg"
             onPress={handleSave}
             loading={save.isPending}
@@ -267,7 +281,7 @@ export default function AssessmentScreen() {
               : router.replace("/(tabs)/profile")
           }
           accessibilityRole="button"
-          accessibilityLabel="Voltar"
+          accessibilityLabel={t("common:actions.back")}
         >
           <Icon
             name="chevron-left"
@@ -277,7 +291,7 @@ export default function AssessmentScreen() {
           />
         </PressableScale>
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          Avaliação física
+          {t("title")}
         </Text>
       </Animated.View>
 
@@ -288,39 +302,36 @@ export default function AssessmentScreen() {
           color={theme.colors.onAccent}
           strokeWidth={2}
         />
-        <Text style={styles.leadText}>
-          Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico)
-          e calorias por exercício. São privados — só você vê.
-        </Text>
+        <Text style={styles.leadText}>{t("lead")}</Text>
       </Animated.View>
 
       <Animated.View entering={riseIn(2)} style={styles.fieldsRow}>
         <TextField
-          label="Peso (kg)"
+          label={t("fields.weight")}
           value={weight}
           onChangeText={setWeight}
           keyboardType="numeric"
-          placeholder="ex.: 80"
+          placeholder={t("fields.weightPlaceholder")}
           shape="rounded"
           style={styles.numInput}
           containerStyle={styles.fieldCell}
         />
         <TextField
-          label="Altura (cm)"
+          label={t("fields.height")}
           value={height}
           onChangeText={setHeight}
           keyboardType="numeric"
-          placeholder="ex.: 180"
+          placeholder={t("fields.heightPlaceholder")}
           shape="rounded"
           style={styles.numInput}
           containerStyle={styles.fieldCell}
         />
         <TextField
-          label="Nascimento"
+          label={t("fields.birth")}
           value={birth}
-          onChangeText={(t) => setBirth(maskBrDate(t))}
+          onChangeText={(v) => setBirth(maskDate(v))}
           keyboardType="numeric"
-          placeholder="DD/MM/AAAA"
+          placeholder={t("datePlaceholder")}
           maxLength={10}
           shape="rounded"
           style={styles.dateInput}
@@ -329,46 +340,46 @@ export default function AssessmentScreen() {
       </Animated.View>
 
       <Animated.View entering={riseIn(3)} style={styles.group}>
-        <SectionLabel>Sexo biológico</SectionLabel>
+        <SectionLabel>{t("sections.sex")}</SectionLabel>
         <SegmentedControl
-          options={SEX_OPTS.map((o) => o.label)}
+          options={SEX_KEYS.map((k) => t(`sex.${k}`))}
           value={sexIndex}
-          onChange={(i) => setSex(SEX_OPTS[i].key)}
+          onChange={(i) => setSex(SEX_KEYS[i])}
         />
       </Animated.View>
 
       <View style={styles.group}>
-        <SectionLabel>Nível de atividade</SectionLabel>
+        <SectionLabel>{t("sections.activity")}</SectionLabel>
         <View style={styles.optsRow}>
-          {ACTIVITY_OPTS.map((o) => (
+          {ACTIVITY_KEYS.map((k) => (
             <Chip
-              key={o.key}
-              label={o.label}
+              key={k}
+              label={t(`activity.${k}`)}
               accent={theme.colors.green}
               size="md"
-              selected={activity === o.key}
-              onPress={() => setActivity(o.key)}
+              selected={activity === k}
+              onPress={() => setActivity(k)}
             />
           ))}
         </View>
       </View>
 
       <View style={styles.group}>
-        <SectionLabel optional>Objetivo</SectionLabel>
+        <SectionLabel optional>{t("sections.goal")}</SectionLabel>
         <View style={styles.goalGrid}>
-          {GOAL_OPTS.map((o) => {
-            const on = goal === o.key;
+          {GOAL_KEYS.map((k) => {
+            const on = goal === k;
             return (
               <PressableScale
-                key={o.key}
+                key={k}
                 haptic="select"
                 style={[styles.goalTile, on ? styles.goalTileOn : null]}
-                onPress={() => setGoal(on ? null : o.key)}
+                onPress={() => setGoal(on ? null : k)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
               >
                 <Text style={[styles.goalText, on ? styles.goalTextOn : null]}>
-                  {o.label}
+                  {t(`goal.${k}`)}
                 </Text>
               </PressableScale>
             );
@@ -377,32 +388,32 @@ export default function AssessmentScreen() {
       </View>
 
       <View style={styles.group}>
-        <SectionLabel optional>Experiência de treino</SectionLabel>
+        <SectionLabel optional>{t("sections.experience")}</SectionLabel>
         <View style={styles.optsRow}>
-          {EXP_OPTS.map((o) => (
+          {EXP_KEYS.map((k) => (
             <Chip
-              key={o.key}
-              label={o.label}
+              key={k}
+              label={t(`experience.${k}`)}
               accent={theme.colors.green}
               size="md"
-              selected={exp === o.key}
-              onPress={() => setExp(exp === o.key ? null : o.key)}
+              selected={exp === k}
+              onPress={() => setExp(exp === k ? null : k)}
             />
           ))}
         </View>
       </View>
 
       <View style={styles.group}>
-        <SectionLabel optional>Condições posturais</SectionLabel>
+        <SectionLabel optional>{t("sections.posture")}</SectionLabel>
         <View style={styles.optsRow}>
-          {POSTURE_OPTS.map((o) => (
+          {POSTURE_KEYS.map((k) => (
             <Chip
-              key={o.key}
-              label={o.label}
+              key={k}
+              label={t(`posture.${k}`)}
               accent={theme.colors.coral}
               size="md"
-              selected={posture.includes(o.key)}
-              onPress={() => togglePosture(o.key)}
+              selected={posture.includes(k)}
+              onPress={() => togglePosture(k)}
             />
           ))}
         </View>
@@ -418,10 +429,11 @@ function SectionLabel({
   children: string;
   optional?: boolean;
 }) {
+  const { t } = useTranslation(["assessment", "common"]);
   return (
     <Text style={styles.sectionLabel}>
       {children}
-      {optional ? <Text style={styles.optional}> (opcional)</Text> : null}
+      {optional ? <Text style={styles.optional}> {t("optional")}</Text> : null}
     </Text>
   );
 }

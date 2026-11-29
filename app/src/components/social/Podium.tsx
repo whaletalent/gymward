@@ -8,6 +8,7 @@ import { PressableScale } from "../ui/PressableScale";
 import { Avatar } from "../Avatar";
 import { theme } from "../../theme";
 import { LeaderboardEntry } from "../../types";
+import { useTranslation } from "react-i18next";
 
 interface PodiumProps {
   entries: LeaderboardEntry[];
@@ -22,6 +23,7 @@ const SLOTS = [
 ] as const;
 
 export function Podium({ entries, onPress }: PodiumProps) {
+  const { t } = useTranslation("social");
   if (entries.length === 0) return null;
   return (
     <View style={styles.row}>
@@ -45,7 +47,11 @@ export function Podium({ entries, onPress }: PodiumProps) {
             ]}
             onPress={() => onPress(e.userId)}
             accessibilityRole="button"
-            accessibilityLabel={`${e.rank}º lugar, ${e.name}${e.isMe ? " (você)" : ""}, nível ${e.level}`}
+            accessibilityLabel={t(e.isMe ? "podium.a11yMe" : "podium.a11y", {
+              rank: e.rank,
+              name: e.name,
+              level: e.level,
+            })}
           >
             {first ? (
               <Icon name="crown" size={22} color={theme.colors.onAccent} />
@@ -55,7 +61,7 @@ export function Podium({ entries, onPress }: PodiumProps) {
               {e.name}
             </Text>
             <Text variant="display" tabular style={styles.meta}>
-              {`#${e.rank} · Lv ${e.level}`}
+              {t("podium.rankLevel", { rank: e.rank, level: e.level })}
             </Text>
           </PressableScale>
         );

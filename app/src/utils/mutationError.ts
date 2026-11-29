@@ -1,19 +1,19 @@
-// Alerta padrão para falhas de mutação (amizades etc.). Cobre Error e PostgrestError (ambos têm message).
+// Standard alert for failed mutations (friendships etc.). Our own errors are AppError (already
+// translated when thrown); anything else (raw Postgrest/network errors in English) is never shown
+// as-is: it becomes the generic or the offline message in the active language.
 import { Alert } from "react-native";
-
-const FALLBACK = "Não foi possível concluir. Tente de novo.";
-const OFFLINE = "Sem conexão. Tente de novo.";
-// Mensagens pt-BR levantadas por nós (service/RPCs) têm acento ou palavras do domínio; o resto (inglês cru) não vaza.
-const PT_BR = /[áàâãéêíóôõúç]|\b(voc[eê]|n[aã]o|pedido|amig\w*|usu[aá]rio)\b/i;
+import i18n from "../i18n";
+import { AppError } from "./appError";
 
 export function mutationErrorMessage(e: unknown): string {
   const msg = (e as { message?: unknown } | null)?.message;
   const text = typeof msg === "string" ? msg : "";
   if (e instanceof TypeError || /network|fetch|timeout/i.test(text))
-    return OFFLINE;
-  return text && PT_BR.test(text) ? text : FALLBACK;
+    return i18n.t("common:errors.offline");
+  if (e instanceof AppError) return e.message;
+  return i18n.t("common:errors.fallback");
 }
 
 export function alertMutationError(e: unknown) {
-  Alert.alert("Ops", mutationErrorMessage(e));
+  Alert.alert(i18n.t("common:errors.title"), mutationErrorMessage(e));
 }

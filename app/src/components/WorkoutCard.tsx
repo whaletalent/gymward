@@ -17,6 +17,7 @@ import { useAssessment } from "../hooks/useAssessment";
 import { energyProfile, workoutKcal } from "../utils/metrics";
 import { workoutVisual } from "../utils/workoutVisual";
 import { tapLight } from "../utils/haptics";
+import { useTranslation } from "react-i18next";
 
 interface WorkoutCardProps {
   workout: Workout;
@@ -38,6 +39,7 @@ export function WorkoutCard({
   onPress,
   onStart,
 }: WorkoutCardProps) {
+  const { t } = useTranslation(["workouts", "common"]);
   const { data: assessment } = useAssessment();
   const profile = energyProfile(assessment);
   const kcal = profile
@@ -91,10 +93,13 @@ export function WorkoutCard({
             <Icon name="drag" size={20} color={visual.ink} />
           </View>
           <Text tabular style={[styles.meta, { color: visual.ink }]}>
-            {count} exercícios{kcal != null ? ` · ≈ ${kcal} kcal` : ""}
+            {t("common:count.exercises", { count })}
+            {kcal != null
+              ? ` · ≈ ${t("common:units.kcal", { value: kcal })}`
+              : ""}
           </Text>
           <Button
-            title="INICIAR"
+            title={t("card.start")}
             variant="dark"
             accent={visual.color}
             onPress={() => onStart(workout)}

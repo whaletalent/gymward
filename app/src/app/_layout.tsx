@@ -1,3 +1,4 @@
+import i18n from "../i18n"; // first: translations must be ready before any module renders text
 import React, { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { Stack } from "expo-router";
@@ -10,7 +11,11 @@ import {
   initNotifications,
   syncStreakReminder,
 } from "../services/notifications";
-import { listenForPushTaps } from "../services/pushService";
+import { listenForPushTaps, refreshPushLocale } from "../services/pushService";
+import {
+  loadLanguagePreference,
+  refreshSystemLanguage,
+} from "../i18n/language";
 import { theme } from "../theme";
 import * as SplashScreen from "expo-splash-screen";
 import { AnimatedSplash } from "../components/AnimatedSplash";
@@ -37,6 +42,7 @@ export default function RootLayout() {
   const bootstrap = useAuthStore((s) => s.bootstrap);
   const authLoading = useAuthStore((s) => s.isLoading);
   const [splashDone, setSplashDone] = useState(false);
+  const [languageLoaded, setLanguageLoaded] = useState(false);
 
   const [fontsLoaded, fontError] = useFonts({
     Oxanium_500Medium,
@@ -51,13 +57,28 @@ export default function RootLayout() {
 
   useEffect(() => {
     bootstrap();
+    loadLanguagePreference().finally(() => setLanguageLoaded(true));
+  }, []);
+
+  // Language switch: refetch server data that comes back localized (exercise names), reschedule
+  // the local reminder in the new language and tell the server which language to push in.
+  useEffect(() => {
+    const onChange = () => {
+      queryClient.invalidateQueries();
+      syncStreakReminder();
+      refreshPushLocale();
+    };
+    i18n.on("languageChanged", onChange);
+    return () => i18n.off("languageChanged", onChange);
   }, []);
 
   useEffect(() => {
     initNotifications();
     syncStreakReminder();
     const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active") syncStreakReminder();
+      if (state !== "active") return;
+      refreshSystemLanguage();
+      syncStreakReminder();
     });
     return () => sub.remove();
   }, []);
@@ -70,13 +91,13 @@ export default function RootLayout() {
   }, [ready]);
 
   // The splash overlay covers the app until fonts and the auth bootstrap are done.
-  const appReady = ready && !authLoading;
+  const appReady = ready && !authLoading && languageLoaded;
 
   return (
     <GestureHandlerRootView
       style={{ flex: 1, backgroundColor: theme.colors.ground }}
     >
-      {/* Segura a render até as fontes carregarem; se falhar, segue com a fonte do sistema (sem travar). */}
+      {/* Hold rendering until the fonts load; if they fail, carry on with the system font. */}
       {ready && (
         <SafeAreaProvider>
           <QueryClientProvider client={queryClient}>

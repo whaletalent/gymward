@@ -17,6 +17,7 @@ import {
   useSetUsername,
   isUsernameAvailable,
 } from "../../hooks/useSocial";
+import { useTranslation } from "react-i18next";
 
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 
@@ -25,6 +26,7 @@ const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 type UsernameCheck = { name: string; state: "available" | "taken" | "failed" };
 
 export default function UsernameScreen() {
+  const { t } = useTranslation(["social", "common"]);
   const { data: current } = useMyUsername();
   const setUsernameMut = useSetUsername();
   const [value, setValue] = useState("");
@@ -41,7 +43,7 @@ export default function UsernameScreen() {
   useEffect(() => {
     if (!formatOk) return;
     let cancelled = false;
-    const t = setTimeout(async () => {
+    const timer = setTimeout(async () => {
       try {
         const ok = await isUsernameAvailable(normalized);
         if (!cancelled)
@@ -52,7 +54,7 @@ export default function UsernameScreen() {
     }, 400);
     return () => {
       cancelled = true;
-      clearTimeout(t);
+      clearTimeout(timer);
     };
   }, [normalized, formatOk]);
 
@@ -78,18 +80,21 @@ export default function UsernameScreen() {
     !value
       ? {
           tone: "muted",
-          text: "3-20 caracteres: letras minúsculas, números e _",
+          text: t("username.status.hint"),
         }
       : !formatOk
-        ? { tone: "error", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
+        ? { tone: "error", text: t("username.status.invalid") }
         : checking
-          ? { tone: "muted", text: "Verificando disponibilidade..." }
+          ? { tone: "muted", text: t("username.status.checking") }
           : available === false
-            ? { tone: "error", text: "Já está em uso" }
+            ? { tone: "error", text: t("username.status.taken") }
             : available === true
-              ? { tone: "ok", text: "Disponível ✓" }
+              ? { tone: "ok", text: t("username.status.available") }
               : checkFailed
-                ? { tone: "muted", text: "Não foi possível verificar agora" }
+                ? {
+                    tone: "muted",
+                    text: t("username.status.checkFailed"),
+                  }
                 : undefined;
 
   return (
@@ -108,7 +113,7 @@ export default function UsernameScreen() {
               : router.replace("/(tabs)/social")
           }
           accessibilityRole="button"
-          accessibilityLabel="Voltar"
+          accessibilityLabel={t("common:actions.back")}
         >
           <Icon
             name="chevron-left"
@@ -118,7 +123,7 @@ export default function UsernameScreen() {
           />
         </PressableScale>
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          Seu username
+          {t("username.title")}
         </Text>
       </Animated.View>
 
@@ -130,7 +135,7 @@ export default function UsernameScreen() {
             </Text>
           </View>
           <Text variant="display" style={styles.lead}>
-            Escolha um @username único pra outros te encontrarem.
+            {t("username.lead")}
           </Text>
         </View>
         <Image
@@ -138,14 +143,14 @@ export default function UsernameScreen() {
           style={styles.heroImage}
           resizeMode="contain"
           accessibilityRole="image"
-          accessibilityLabel="Dois amigos batendo as mãos"
+          accessibilityLabel={t("username.heroImage")}
         />
       </Animated.View>
 
       <Animated.View entering={riseIn(2)}>
         <TextField
-          label="Username"
-          placeholder="ex: joao_silva"
+          label={t("username.label")}
+          placeholder={t("username.placeholder")}
           prefix="@"
           value={value}
           onChangeText={setValue}
@@ -159,7 +164,7 @@ export default function UsernameScreen() {
 
       <Animated.View entering={riseIn(3)} style={styles.actions}>
         <Button
-          title="Salvar"
+          title={t("common:actions.save")}
           onPress={handleSave}
           size="lg"
           loading={setUsernameMut.isPending}

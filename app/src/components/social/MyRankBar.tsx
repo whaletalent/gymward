@@ -4,6 +4,8 @@ import React from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "../ui/Text";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n/format";
 
 export const MY_RANK_BAR_HEIGHT = 48;
 
@@ -15,15 +17,17 @@ interface MyRankBarProps {
 }
 
 export function MyRankBar({ rank, level, xp, bottom }: MyRankBarProps) {
+  const { t } = useTranslation("social");
+  const vars = { rank, level, xp: formatNumber(xp) };
   return (
     <View
       style={[styles.bar, { bottom }]}
       pointerEvents="none"
       accessible
-      accessibilityLabel={`Sua posição: ${rank}, nível ${level}, ${xp} XP`}
+      accessibilityLabel={t("myRank.a11y", vars)}
     >
       <Text variant="display" tabular style={styles.text}>
-        {`Sua posição: #${rank} · Lv ${level} · ${xp} XP`}
+        {t("myRank.text", vars)}
       </Text>
     </View>
   );

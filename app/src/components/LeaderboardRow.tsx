@@ -6,6 +6,8 @@ import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
 import { LeaderboardEntry } from "../types";
 import { Avatar } from "./Avatar";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../i18n/format";
 
 export function LeaderboardRow({
   entry,
@@ -14,6 +16,7 @@ export function LeaderboardRow({
   entry: LeaderboardEntry;
   onPress: () => void;
 }) {
+  const { t } = useTranslation(["social", "common"]);
   return (
     <PressableScale
       variant="card"
@@ -37,10 +40,10 @@ export function LeaderboardRow({
       </View>
       <View style={styles.right}>
         <Text variant="display" tabular style={styles.level}>
-          Lv {entry.level}
+          {t("level", { level: entry.level })}
         </Text>
         <Text tabular style={styles.xp}>
-          {entry.totalXp} XP
+          {t("common:units.xp", { value: formatNumber(entry.totalXp) })}
         </Text>
       </View>
     </PressableScale>

@@ -3,7 +3,8 @@ import { View, Image, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
 import { Text } from "../../components/ui/Text";
 import { Link, router } from "expo-router";
-import { useAuthStore } from "../../stores/authStore";
+import { useAuthStore, authErrorMessage } from "../../stores/authStore";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../components/ui/Button";
 import { TextField } from "../../components/ui/TextField";
 import { AccentCard } from "../../components/ui/AccentCard";
@@ -21,6 +22,7 @@ const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 type UsernameCheck = { name: string; state: "available" | "taken" | "failed" };
 
 export default function RegisterScreen() {
+  const { t } = useTranslation(["auth", "social", "common"]);
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -36,7 +38,7 @@ export default function RegisterScreen() {
   useEffect(() => {
     if (!usernameFormatOk) return;
     let cancelled = false;
-    const t = setTimeout(async () => {
+    const timer = setTimeout(async () => {
       try {
         const ok = await isUsernameAvailable(normalizedUsername);
         if (!cancelled)
@@ -50,7 +52,7 @@ export default function RegisterScreen() {
     }, 400);
     return () => {
       cancelled = true;
-      clearTimeout(t);
+      clearTimeout(timer);
     };
   }, [normalizedUsername, usernameFormatOk]);
 
@@ -63,17 +65,17 @@ export default function RegisterScreen() {
 
   const usernameStatus:
     { tone: "ok" | "error" | "muted"; text: string } | undefined = !username
-    ? { tone: "muted", text: "3-20 caracteres: letras minúsculas, números e _" }
+    ? { tone: "muted", text: t("social:username.status.hint") }
     : !usernameFormatOk
-      ? { tone: "error", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
+      ? { tone: "error", text: t("social:username.status.invalid") }
       : checking
-        ? { tone: "muted", text: "Verificando disponibilidade..." }
+        ? { tone: "muted", text: t("social:username.status.checking") }
         : available === false
-          ? { tone: "error", text: "Já está em uso" }
+          ? { tone: "error", text: t("social:username.status.taken") }
           : available === true
-            ? { tone: "ok", text: "Disponível ✓" }
+            ? { tone: "ok", text: t("social:username.status.available") }
             : checkFailed
-              ? { tone: "muted", text: "Não foi possível verificar agora" }
+              ? { tone: "muted", text: t("social:username.status.checkFailed") }
               : undefined;
 
   const handleRegister = async () => {
@@ -83,13 +85,7 @@ export default function RegisterScreen() {
       await register(email, password, name, normalizedUsername);
       router.replace("/(tabs)/home");
     } catch (err) {
-      const msg: string = (err as Error | null)?.message ?? "";
-      // Falha do trigger por username duplicado vem como erro genérico de banco
-      setError(
-        /database error|duplicate|unique/i.test(msg)
-          ? "Não foi possível criar a conta. O username pode já estar em uso — tente outro."
-          : msg || "Erro ao criar conta. Tente novamente.",
-      );
+      setError(authErrorMessage(err, "register"));
     } finally {
       setLoading(false);
     }
@@ -104,7 +100,7 @@ export default function RegisterScreen() {
             router.canGoBack() ? router.back() : router.replace("/(auth)/login")
           }
           accessibilityRole="button"
-          accessibilityLabel="Voltar"
+          accessibilityLabel={t("common:actions.back")}
         >
           <Icon
             name="chevron-left"
@@ -133,26 +129,24 @@ export default function RegisterScreen() {
         >
           <View style={styles.heroText}>
             <Text variant="display" style={styles.title}>
-              Criar conta
+              {t("register.title")}
             </Text>
-            <Text style={styles.subtitle}>
-              Crie sua conta e comece a treinar
-            </Text>
+            <Text style={styles.subtitle}>{t("register.subtitle")}</Text>
           </View>
         </AccentCard>
       </Animated.View>
 
       <Animated.View entering={riseIn(2)}>
         <TextField
-          label="Nome"
-          placeholder="Seu nome"
+          label={t("fields.name")}
+          placeholder={t("fields.namePlaceholder")}
           value={name}
           onChangeText={setName}
           containerStyle={styles.field}
         />
         <TextField
-          label="Username"
-          placeholder="ex: joao_silva"
+          label={t("fields.username")}
+          placeholder={t("fields.usernamePlaceholder")}
           value={username}
           onChangeText={setUsername}
           autoCapitalize="none"
@@ -162,8 +156,8 @@ export default function RegisterScreen() {
           containerStyle={styles.field}
         />
         <TextField
-          label="Email"
-          placeholder="seu@email.com"
+          label={t("fields.email")}
+          placeholder={t("fields.emailPlaceholder")}
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
@@ -171,7 +165,7 @@ export default function RegisterScreen() {
           containerStyle={styles.field}
         />
         <TextField
-          label="Senha"
+          label={t("fields.password")}
           placeholder="••••••••"
           value={password}
           onChangeText={setPassword}
@@ -183,7 +177,7 @@ export default function RegisterScreen() {
 
       <Animated.View entering={riseIn(3)} style={styles.actions}>
         <Button
-          title="Criar conta"
+          title={t("register.submit")}
           onPress={handleRegister}
           loading={loading}
           disabled={!usernameFormatOk || available === false || checking}
@@ -191,7 +185,8 @@ export default function RegisterScreen() {
         />
         <Link href="/(auth)/login" style={styles.link}>
           <Text style={styles.linkText}>
-            Já tem conta? <Text style={styles.linkHighlight}>Entrar</Text>
+            {t("register.haveAccount")}{" "}
+            <Text style={styles.linkHighlight}>{t("register.signIn")}</Text>
           </Text>
         </Link>
       </Animated.View>

@@ -9,8 +9,11 @@ import { AssessmentReminderCard } from "../AssessmentReminderCard";
 import { useAssessment } from "../../hooks/useAssessment";
 import { age, bmi, bmiClass, bmr, tdee } from "../../utils/metrics";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n/format";
 
 export function AssessmentCard() {
+  const { t } = useTranslation(["assessment", "common"]);
   const { data: assessment } = useAssessment();
 
   let metrics: { imc: string; imcClass: string; tdee: number } | null = null;
@@ -30,8 +33,11 @@ export function AssessmentCard() {
       assessment.biologicalSex,
     );
     metrics = {
-      imc: imc.toFixed(1),
-      imcClass: bmiClass(imc),
+      imc: formatNumber(imc, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }),
+      imcClass: t(`bmiClass.${bmiClass(imc)}`),
       tdee: Math.round(tdee(b, assessment.activityLevel)),
     };
   }
@@ -42,15 +48,15 @@ export function AssessmentCard() {
     <View style={styles.card}>
       <View style={styles.header}>
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          Avaliação física
+          {t("title")}
         </Text>
         <PressableScale
           onPress={() => router.push("/assessment")}
           hitSlop={10}
           accessibilityRole="button"
-          accessibilityLabel="Editar avaliação física"
+          accessibilityLabel={t("card.editA11y")}
         >
-          <Text style={styles.edit}>Editar</Text>
+          <Text style={styles.edit}>{t("common:actions.edit")}</Text>
         </PressableScale>
       </View>
       <View style={styles.metrics}>
@@ -62,7 +68,9 @@ export function AssessmentCard() {
           >
             {metrics.imc}
           </Text>
-          <Text style={styles.label}>IMC · {metrics.imcClass}</Text>
+          <Text style={styles.label}>
+            {t("card.bmi", { class: metrics.imcClass })}
+          </Text>
         </View>
         <View style={styles.box}>
           <Text
@@ -70,9 +78,9 @@ export function AssessmentCard() {
             tabular
             style={[styles.value, { color: theme.colors.coral }]}
           >
-            {metrics.tdee}
+            {formatNumber(metrics.tdee)}
           </Text>
-          <Text style={styles.label}>kcal/dia (estimado)</Text>
+          <Text style={styles.label}>{t("card.kcalPerDay")}</Text>
         </View>
       </View>
     </View>

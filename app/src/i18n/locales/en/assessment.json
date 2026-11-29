@@ -1,0 +1,72 @@
+{
+  "title": "Body assessment",
+  "lead": "This helps the app estimate your metrics (BMI, energy expenditure) and calories per exercise. It's private — only you can see it.",
+  "optional": "(optional)",
+  "datePlaceholder": "MM/DD/YYYY",
+  "fields": {
+    "weight": "Weight (kg)",
+    "weightPlaceholder": "e.g. 80",
+    "height": "Height (cm)",
+    "heightPlaceholder": "e.g. 180",
+    "birth": "Birth date"
+  },
+  "sections": {
+    "sex": "Biological sex",
+    "activity": "Activity level",
+    "goal": "Goal",
+    "experience": "Training experience",
+    "posture": "Postural conditions"
+  },
+  "sex": {
+    "masculino": "Male",
+    "feminino": "Female"
+  },
+  "activity": {
+    "sedentario": "Sedentary",
+    "leve": "Lightly active",
+    "moderado": "Moderately active",
+    "ativo": "Active",
+    "muito_ativo": "Very active"
+  },
+  "goal": {
+    "perder": "Lose weight",
+    "manter": "Maintain",
+    "ganhar": "Build muscle"
+  },
+  "experience": {
+    "nao_treino": "I don't train",
+    "ate_6m": "Up to 6 months",
+    "6_12m": "6 to 12 months",
+    "1_2a": "1 to 2 years",
+    "2a_mais": "Over 2 years"
+  },
+  "posture": {
+    "ombros_desalinhados": "Uneven shoulders",
+    "escoliose": "Scoliosis",
+    "hiperlordose": "Hyperlordosis",
+    "cifose": "Kyphosis",
+    "inclinacao_pelvica": "Pelvic tilt",
+    "assimetrias_musculares": "Muscle imbalances"
+  },
+  "errors": {
+    "weight": "Invalid weight.",
+    "height": "Invalid height (in cm).",
+    "birth": "Invalid birth date ({{format}}).",
+    "save": "Couldn't save. Please try again."
+  },
+  "bmiClass": {
+    "under": "Underweight",
+    "normal": "Normal",
+    "over": "Overweight",
+    "obese": "Obese"
+  },
+  "card": {
+    "editA11y": "Edit body assessment",
+    "bmi": "BMI · {{class}}",
+    "kcalPerDay": "kcal/day (estimated)"
+  },
+  "reminder": {
+    "title": "Complete your body assessment",
+    "body": "Takes 1 minute and unlocks your metrics and estimated calories."
+  }
+}

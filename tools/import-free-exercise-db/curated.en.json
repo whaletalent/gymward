@@ -1,0 +1,385 @@
+{
+  "Abdominal com Corda (Cabo)": [
+    "Cable Rope Crunch",
+    "Kneel at a high pulley holding a rope and crunch your torso down."
+  ],
+  "Abdominal Crunch": [
+    "Crunch",
+    "Lying down, curl your torso to lift your shoulders off the floor."
+  ],
+  "Abdominal Infra": [
+    "Reverse Crunch",
+    "Lying down, raise your legs while keeping your lower back on the floor."
+  ],
+  "Abdominal na Máquina": [
+    "Machine Crunch",
+    "Seated in the machine, crunch your torso against the resistance."
+  ],
+  "Abdução de Quadril (Máquina)": [
+    "Hip Abduction (Machine)",
+    "Seated in the abductor machine, push your legs apart against the resistance."
+  ],
+  "Agachamento Frontal": [
+    "Front Squat",
+    "Bar across the front of your shoulders, squat keeping your torso upright."
+  ],
+  "Agachamento Goblet": [
+    "Goblet Squat",
+    "Hold a dumbbell at your chest and squat."
+  ],
+  "Agachamento Livre": [
+    "Barbell Back Squat",
+    "Bar on your traps, squat to parallel and stand back up."
+  ],
+  "Agachamento no Smith": [
+    "Smith Machine Squat",
+    "Guided squat on the Smith machine."
+  ],
+  "Agachamento Sumô": [
+    "Sumo Squat",
+    "Feet wide and turned out, squat holding a dumbbell."
+  ],
+  "Alongamento de Ombros (Braço Cruzado)": [
+    "Cross-Body Shoulder Stretch",
+    "Pull your straight arm across your chest with the other hand."
+  ],
+  "Alongamento de Peito na Parede": [
+    "Wall Chest Stretch",
+    "Arm straight against the wall, turn your body away from it."
+  ],
+  "Alongamento de Posterior (Toque nos Pés)": [
+    "Hamstring Stretch (Toe Touch)",
+    "Standing or seated, bend forward trying to touch your feet."
+  ],
+  "Alongamento de Quadríceps em Pé": [
+    "Standing Quad Stretch",
+    "Standing, pull your foot toward your glutes."
+  ],
+  "Avanço com Halteres": [
+    "Dumbbell Lunge",
+    "Step forward and lower your back knee close to the floor."
+  ],
+  "Barra Fixa (Pronada)": [
+    "Pull-Up (Overhand)",
+    "Overhand grip on the bar, pull yourself up until your chin clears the bar."
+  ],
+  "Barra Fixa (Supinada)": [
+    "Chin-Up (Underhand)",
+    "Underhand grip, pull yourself up until your chin clears the bar."
+  ],
+  "Bicicleta Ergométrica": [
+    "Stationary Bike",
+    "Pedal at your chosen pace, adjusting the resistance."
+  ],
+  "Bicycle Crunch": [
+    "Bicycle Crunch",
+    "Lying down, pedal in the air bringing each elbow to the opposite knee."
+  ],
+  "Búlgaro": [
+    "Bulgarian Split Squat",
+    "Back foot raised on a bench, squat with the front leg."
+  ],
+  "Burpee": [
+    "Burpee",
+    "Squat, put your hands down, jump your feet back, do a push-up, come back and jump."
+  ],
+  "Cadeira Extensora": [
+    "Leg Extension",
+    "Seated, extend your legs all the way."
+  ],
+  "Cadeira Flexora": ["Seated Leg Curl", "Seated, curl your legs down."],
+  "Cross Over": [
+    "Cable Crossover",
+    "Standing between the pulleys, pull the cables down and forward, crossing in front of your body."
+  ],
+  "Crucifixo Inclinado": [
+    "Incline Dumbbell Fly",
+    "Same movement as the flat fly, on an incline bench."
+  ],
+  "Crucifixo Inverso": [
+    "Reverse Fly",
+    "Lean your torso forward and open your arms out to the sides, focusing on the rear delts."
+  ],
+  "Crucifixo Reto": [
+    "Flat Dumbbell Fly",
+    "Lie on the bench, arms open with a slight bend in the elbows, bring the dumbbells together over your chest."
+  ],
+  "Desenvolvimento Arnold": [
+    "Arnold Press",
+    "Start with palms facing you and rotate as you press, finishing with palms facing forward."
+  ],
+  "Desenvolvimento com Barra": [
+    "Barbell Overhead Press",
+    "Seated or standing, press the bar overhead."
+  ],
+  "Desenvolvimento com Halteres": [
+    "Dumbbell Shoulder Press",
+    "Seated, dumbbells at shoulder height, press up."
+  ],
+  "Desenvolvimento na Máquina": [
+    "Machine Shoulder Press",
+    "Seated in the machine, press up."
+  ],
+  "Elevação de Pernas na Barra": [
+    "Hanging Leg Raise",
+    "Hanging from the bar, raise your legs to horizontal."
+  ],
+  "Elevação Frontal": [
+    "Front Raise",
+    "Standing, raise the dumbbells in front of you to shoulder height."
+  ],
+  "Elevação Lateral": [
+    "Lateral Raise",
+    "Standing, raise the dumbbells out to the sides to shoulder height."
+  ],
+  "Elevação Lateral no Cabo": [
+    "Cable Lateral Raise",
+    "Low pulley, raise the cable out to the side."
+  ],
+  "Elevação Pélvica": [
+    "Glute Bridge",
+    "Lying on the floor, raise your hips squeezing your glutes."
+  ],
+  "Elíptico": [
+    "Elliptical",
+    "Continuous elliptical motion with arms and legs."
+  ],
+  "Encolhimento com Halteres": [
+    "Dumbbell Shrug",
+    "Standing, shrug your shoulders up holding the dumbbells."
+  ],
+  "Esteira (Corrida)": [
+    "Treadmill (Running)",
+    "Run continuously on the treadmill at your chosen pace."
+  ],
+  "Face Pull": [
+    "Face Pull",
+    "High pulley with a rope, pull toward your face spreading your arms."
+  ],
+  "Farmer's Walk": [
+    "Farmer's Walk",
+    "Hold heavy dumbbells and walk with an upright posture."
+  ],
+  "Flexão de Braço": [
+    "Push-Up",
+    "Hands shoulder-width apart, lower your chest close to the floor and push back up."
+  ],
+  "Good Morning": [
+    "Good Morning",
+    "Bar on your traps, hinge your torso forward keeping your back straight."
+  ],
+  "Hack Squat": ["Hack Squat", "On the hack machine, squat down and stand up."],
+  "Hip Thrust com Barra": [
+    "Barbell Hip Thrust",
+    "Upper back on the bench, bar over your hips, drive your hips up."
+  ],
+  "Kickback no Cabo": [
+    "Cable Glute Kickback",
+    "Low pulley strapped to your ankle, kick your leg back."
+  ],
+  "Leg Press 45°": [
+    "45° Leg Press",
+    "Feet shoulder-width apart on the platform, push."
+  ],
+  "Levantamento Terra": [
+    "Deadlift",
+    "Feet shoulder-width apart, squat down and grip the bar, lift keeping your back straight."
+  ],
+  "Mergulho nas Paralelas": [
+    "Parallel Bar Dip",
+    "On the parallel bars, lower to 90° and push back up."
+  ],
+  "Mergulho no Banco": [
+    "Bench Dip",
+    "Hands on the bench behind you, lower and rise by bending your arms."
+  ],
+  "Mesa Flexora": [
+    "Lying Leg Curl",
+    "Lying face down, curl your legs bringing the weight toward your glutes."
+  ],
+  "Mountain Climber": [
+    "Mountain Climber",
+    "In a plank, alternate bringing your knees to your chest quickly."
+  ],
+  "Nordic Curl": [
+    "Nordic Curl",
+    "Kneeling, lower your body under control using your hamstrings."
+  ],
+  "Panturrilha em Pé (Máquina)": [
+    "Standing Calf Raise (Machine)",
+    "On the standing calf machine, rise onto your toes."
+  ],
+  "Panturrilha no Leg Press": [
+    "Leg Press Calf Raise",
+    "Balls of your feet on the leg press platform, push by extending your ankles."
+  ],
+  "Panturrilha no Smith": [
+    "Smith Machine Calf Raise",
+    "On the Smith machine, rise onto your toes with the bar on your shoulders."
+  ],
+  "Panturrilha Sentado": [
+    "Seated Calf Raise",
+    "Seated in the machine, rise onto your toes."
+  ],
+  "Panturrilha Unilateral": [
+    "Single-Leg Calf Raise",
+    "On a step, rise onto the toes of one foot."
+  ],
+  "Passada Lateral com Elástico": [
+    "Banded Lateral Walk",
+    "Mini band around your ankles, step sideways keeping tension."
+  ],
+  "Peck Deck": [
+    "Pec Deck",
+    "Seated in the machine, bring your arms together in front of your body."
+  ],
+  "Prancha Frontal": [
+    "Front Plank",
+    "On your forearms and toes, keep your body straight."
+  ],
+  "Prancha Lateral": [
+    "Side Plank",
+    "On one forearm, body sideways, hold the position."
+  ],
+  "Pular Corda": [
+    "Jump Rope",
+    "Jump, passing the rope under your feet at a steady pace."
+  ],
+  "Pulldown com Corda": [
+    "Rope Pulldown",
+    "High pulley with a rope, pull down to chest height spreading your arms."
+  ],
+  "Pullover com Haltere": [
+    "Dumbbell Pullover",
+    "Lie on the bench, hold the dumbbell over your chest and lower it behind your head."
+  ],
+  "Puxada Frontal": [
+    "Lat Pulldown",
+    "Seated at the high pulley, pull the bar to your upper chest."
+  ],
+  "Puxada Supinada": [
+    "Underhand Lat Pulldown",
+    "Same machine, underhand grip (palms facing you)."
+  ],
+  "Remada Baixa (Cabo)": [
+    "Seated Cable Row",
+    "Seated at the low pulley, pull the V-handle to your stomach."
+  ],
+  "Remada Cavalinho": [
+    "T-Bar Row",
+    "On the T-bar machine, pull the weight to your chest."
+  ],
+  "Remada Curvada com Barra": [
+    "Barbell Bent-Over Row",
+    "Lean your torso to 45° and pull the bar to your stomach."
+  ],
+  "Remada Unilateral com Haltere": [
+    "One-Arm Dumbbell Row",
+    "One knee and hand on the bench, pull the dumbbell to your waist."
+  ],
+  "Rosca 21": [
+    "21s Curl",
+    "7 lower partial reps + 7 upper partial reps + 7 full reps."
+  ],
+  "Rosca Alternada com Halteres": [
+    "Alternating Dumbbell Curl",
+    "Standing, curl alternating arms with a supinating twist."
+  ],
+  "Rosca Concentrada": [
+    "Concentration Curl",
+    "Seated, elbow braced on your thigh, curl the dumbbell."
+  ],
+  "Rosca de Punho": [
+    "Wrist Curl",
+    "Forearms supported, curl your wrists up with the bar."
+  ],
+  "Rosca de Punho Invertida": [
+    "Reverse Wrist Curl",
+    "Forearms supported with an overhand grip, curl your wrists up."
+  ],
+  "Rosca Direta com Barra": [
+    "Barbell Curl",
+    "Standing, curl the bar to your shoulders keeping your elbows still."
+  ],
+  "Rosca Inclinada": [
+    "Incline Dumbbell Curl",
+    "Seated on a 45° incline bench, curl the dumbbells."
+  ],
+  "Rosca Martelo": [
+    "Hammer Curl",
+    "Neutral grip (palms facing in), curl up to your shoulders."
+  ],
+  "Rosca no Cabo": [
+    "Cable Curl",
+    "Low pulley, curl with a straight bar or rope."
+  ],
+  "Rosca Scott": ["Preacher Curl", "Arms on the preacher bench, curl the bar."],
+  "Russian Twist": [
+    "Russian Twist",
+    "Seated with your torso leaning back, twist from side to side."
+  ],
+  "Sissy Squat": [
+    "Sissy Squat",
+    "Standing, lean back while bending your knees, all the focus on the quads."
+  ],
+  "Stiff com Barra": [
+    "Barbell Stiff-Leg Deadlift",
+    "Legs almost straight, hinge forward lowering the bar."
+  ],
+  "Stiff com Halteres": [
+    "Dumbbell Stiff-Leg Deadlift",
+    "Same movement as the stiff-leg deadlift, with dumbbells."
+  ],
+  "Stiff Unilateral": [
+    "Single-Leg Stiff-Leg Deadlift",
+    "Stiff-leg deadlift on one leg, the other leg rises behind you for balance."
+  ],
+  "Supino Declinado com Barra": [
+    "Decline Barbell Bench Press",
+    "Decline bench, lower the bar to your lower chest."
+  ],
+  "Supino Inclinado com Barra": [
+    "Incline Barbell Bench Press",
+    "Bench inclined to 30-45°, lower the bar to your upper chest."
+  ],
+  "Supino Inclinado com Halteres": [
+    "Incline Dumbbell Bench Press",
+    "Bench inclined to 30-45°, with dumbbells."
+  ],
+  "Supino na Máquina": [
+    "Machine Chest Press",
+    "Seated in the chest press machine, push forward."
+  ],
+  "Supino Reto com Barra": [
+    "Barbell Bench Press",
+    "Lie on a flat bench, grip the bar shoulder-width apart, lower it to your chest and press until your arms are straight."
+  ],
+  "Supino Reto com Halteres": [
+    "Dumbbell Bench Press",
+    "Lie on a flat bench with dumbbells, lower under control and press up."
+  ],
+  "Tríceps Coice": [
+    "Triceps Kickback",
+    "Bent over, elbow fixed, extend your arm back."
+  ],
+  "Tríceps Francês com Haltere": [
+    "Dumbbell Overhead Triceps Extension",
+    "Seated or standing, dumbbell behind your head, extend your arms up."
+  ],
+  "Tríceps na Máquina": [
+    "Machine Triceps Press",
+    "Seated in the machine, push down extending your arms."
+  ],
+  "Tríceps Pulley (Barra)": [
+    "Triceps Pushdown (Bar)",
+    "High pulley with a straight bar, push down."
+  ],
+  "Tríceps Pulley (Corda)": [
+    "Triceps Pushdown (Rope)",
+    "High pulley with a rope, push down extending your arms."
+  ],
+  "Tríceps Testa com Barra": [
+    "Barbell Skull Crusher",
+    "Lying down, lower the bar to your forehead and extend your arms."
+  ]
+}

@@ -12,6 +12,7 @@ import { theme } from "../theme";
 import { COLOR_TRANSITION } from "../theme/motion";
 import { formatWeight } from "../utils/weightInput";
 import { useWeightText } from "../hooks/useWeightText";
+import { useTranslation } from "react-i18next";
 
 interface SetRowProps {
   setNumber: number;
@@ -41,6 +42,7 @@ export function SetRow({
   onComplete,
   onUndo,
 }: SetRowProps) {
+  const { t } = useTranslation(["session", "common"]);
   const weight = useWeightText(actualWeight, onChangeWeight);
 
   const colors = setRowColors(completed, current);
@@ -63,7 +65,7 @@ export function SetRow({
       ]}
     >
       <Text variant="display" style={[styles.label, { color: colors.text }]}>
-        S{setNumber}
+        {t("setRow.label", { number: setNumber })}
       </Text>
 
       {completed ? (
@@ -74,7 +76,9 @@ export function SetRow({
             style={[styles.value, { color: colors.text }]}
             numberOfLines={1}
           >
-            {actualWeight ? `${formatWeight(actualWeight)} kg` : "—"}
+            {actualWeight
+              ? t("common:units.kg", { value: formatWeight(actualWeight) })
+              : "—"}
           </Text>
           <Text style={[styles.times, { color: colors.text }]}>×</Text>
           <Text
@@ -98,22 +102,22 @@ export function SetRow({
               targetWeight > 0
                 ? current
                   ? formatWeight(targetWeight)
-                  : `${formatWeight(targetWeight)} kg`
-                : "kg"
+                  : t("common:units.kg", { value: formatWeight(targetWeight) })
+                : t("setRow.kgPlaceholder")
             }
             placeholderTextColor={ghost}
             keyboardType="decimal-pad"
-            accessibilityLabel={`Peso da série ${setNumber}`}
+            accessibilityLabel={t("setRow.weightA11y", { number: setNumber })}
           />
           <Text style={[styles.times, { color: colors.text }]}>×</Text>
           <TextInput
             style={fieldStyle}
             value={actualReps?.toString() || ""}
-            onChangeText={(t) => onChangeReps(t ? Number(t) || 0 : null)}
+            onChangeText={(v) => onChangeReps(v ? Number(v) || 0 : null)}
             placeholder={targetReps.toString()}
             placeholderTextColor={ghost}
             keyboardType="numeric"
-            accessibilityLabel={`Repetições da série ${setNumber}`}
+            accessibilityLabel={t("setRow.repsA11y", { number: setNumber })}
           />
         </>
       )}
@@ -129,8 +133,8 @@ export function SetRow({
           }}
           accessibilityLabel={
             completed
-              ? `Desfazer série ${setNumber}`
-              : `Concluir série ${setNumber}`
+              ? t("setRow.undoA11y", { number: setNumber })
+              : t("setRow.completeA11y", { number: setNumber })
           }
         />
       </View>

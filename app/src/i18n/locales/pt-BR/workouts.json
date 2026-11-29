@@ -1,0 +1,67 @@
+{
+  "list": {
+    "title": "Meu Treino",
+    "new": "Novo treino",
+    "helper": "Segure e arraste para reordenar a rotação.",
+    "empty": "Nenhum treino ainda. Toque em \"Novo treino\"."
+  },
+  "card": {
+    "start": "INICIAR"
+  },
+  "editor": {
+    "newTitle": "Novo treino",
+    "editTitle": "Editar treino",
+    "errorTitle": "Erro",
+    "loadFailed": "Não foi possível carregar o treino.",
+    "nameRequired": "Dê um nome ao treino.",
+    "exercisesRequired": "Adicione pelo menos um exercício.",
+    "saveFailed": "Não foi possível salvar o treino.",
+    "nameLabel": "Nome do treino",
+    "namePlaceholder": "Ex: Treino A — Peito + Tríceps",
+    "exercises": "Exercícios",
+    "addExercises": "Adicionar exercícios",
+    "saving": "Salvando...",
+    "save": "Salvar treino",
+    "a11yDrag": "Arrastar {{name}}",
+    "a11yExpand": "{{name}}, expandir",
+    "a11yCollapse": "{{name}}, recolher",
+    "a11yRemove": "Remover {{name}}",
+    "minutes": "Minutos",
+    "sets": "Séries",
+    "reps": "Reps",
+    "weightKg": "Peso (kg)",
+    "restSeconds": "Descanso (s)",
+    "a11yWeight": "Peso em quilos"
+  },
+  "stepper": {
+    "decrease": "Diminuir {{label}}",
+    "increase": "Aumentar {{label}}"
+  },
+  "picker": {
+    "title": "Adicionar exercícios",
+    "searchPlaceholder": "Buscar exercício...",
+    "searchLabel": "Buscar exercício",
+    "tapMuscle": "Toque em um músculo",
+    "alreadyIn": "já no treino",
+    "a11yDetails": "Ver detalhes do {{name}}",
+    "noResults": "Nenhum exercício encontrado",
+    "selectMuscle": "Selecione um músculo acima",
+    "selected_one": "selecionado",
+    "selected_other": "selecionados",
+    "selectExercises": "Selecione exercícios",
+    "add_one": "Adicionar ({{count}})",
+    "add_other": "Adicionar ({{count}})"
+  },
+  "exercise": {
+    "loadFailed": "Não foi possível carregar o exercício",
+    "notFound": "Exercício não encontrado",
+    "caloriesTitle": "Gasto calórico (estimativa)",
+    "kcalPerMinute": "kcal por minuto",
+    "kcalPerRep": "kcal por repetição",
+    "kcalPerSet": "kcal por série (12 reps)",
+    "caloriesNote": "Estimativa baseada no seu peso e no tipo de exercício.",
+    "caloriesCta": "Complete sua avaliação física para ver as calorias estimadas",
+    "instructions": "Instruções",
+    "tips": "Dicas"
+  }
+}

@@ -18,6 +18,7 @@ import { Text } from "../ui/Text";
 import { PressableScale } from "../ui/PressableScale";
 import { ExerciseImage } from "../ExerciseImage";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
 import { success } from "../../utils/haptics";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -128,6 +129,7 @@ export function RestScreen({
     strokeDashoffset: CIRC * (1 - frac.get()),
   }));
 
+  const { t } = useTranslation("session");
   const size = Math.min(VIEW, width - 40, Math.round(height * 0.36));
   const k = size / VIEW;
 
@@ -143,7 +145,7 @@ export function RestScreen({
       ]}
     >
       <Text variant="display" style={styles.label}>
-        DESCANSO
+        {t("rest.title")}
       </Text>
 
       <View style={[styles.ringWrap, { width: size, height: size }]}>
@@ -185,7 +187,9 @@ export function RestScreen({
           >
             {fmt(leftSec)}
           </Text>
-          <Text style={styles.of}>de {fmt(totalSeconds)}</Text>
+          <Text style={styles.of}>
+            {t("rest.of", { total: fmt(totalSeconds) })}
+          </Text>
         </View>
       </View>
 
@@ -197,7 +201,7 @@ export function RestScreen({
             </View>
           ) : null}
           <View style={styles.nextTexts}>
-            <Text style={styles.nextCaption}>A seguir</Text>
+            <Text style={styles.nextCaption}>{t("rest.next")}</Text>
             <Text
               variant="display"
               tabular
@@ -215,11 +219,11 @@ export function RestScreen({
           haptic="light"
           onPress={onSkip}
           accessibilityRole="button"
-          accessibilityLabel="Pular descanso"
+          accessibilityLabel={t("rest.skipA11y")}
           style={styles.skip}
         >
           <Text variant="display" style={styles.skipText}>
-            Pular
+            {t("rest.skip")}
           </Text>
         </PressableScale>
       </View>

@@ -1,0 +1,130 @@
+{
+  "actions": {
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "delete": "Excluir",
+    "remove": "Remover",
+    "back": "Voltar",
+    "close": "Fechar",
+    "retry": "Tentar de novo",
+    "continue": "Continuar",
+    "confirm": "Confirmar",
+    "edit": "Editar",
+    "done": "Concluir",
+    "seeAll": "Ver todos",
+    "clear": "Limpar"
+  },
+  "tabs": {
+    "home": "Início",
+    "workouts": "Meu Treino",
+    "social": "Social",
+    "profile": "Perfil"
+  },
+  "errors": {
+    "title": "Ops",
+    "fallback": "Não foi possível concluir. Tente de novo.",
+    "offline": "Sem conexão. Tente de novo.",
+    "notAuthenticated": "Não autenticado",
+    "loadFailed": "Não foi possível carregar",
+    "imageRead": "Não foi possível ler a imagem."
+  },
+  "units": {
+    "kg": "{{value}} kg",
+    "kcal": "{{value}} kcal",
+    "minutes": "{{value}} min",
+    "seconds": "{{value}}s",
+    "xp": "{{value}} XP"
+  },
+  "count": {
+    "workouts_one": "{{count}} treino",
+    "workouts_other": "{{count}} treinos",
+    "exercises_one": "{{count}} exercício",
+    "exercises_other": "{{count}} exercícios",
+    "sets_one": "{{count}} série",
+    "sets_other": "{{count}} séries",
+    "reps_one": "{{count}} rep",
+    "reps_other": "{{count}} reps",
+    "weeks_one": "{{count}} semana",
+    "weeks_other": "{{count}} semanas",
+    "friends_one": "{{count}} amigo",
+    "friends_other": "{{count}} amigos"
+  },
+  "weekdays": {
+    "short": {
+      "0": "Dom",
+      "1": "Seg",
+      "2": "Ter",
+      "3": "Qua",
+      "4": "Qui",
+      "5": "Sex",
+      "6": "Sáb"
+    },
+    "letter": {
+      "0": "D",
+      "1": "S",
+      "2": "T",
+      "3": "Q",
+      "4": "Q",
+      "5": "S",
+      "6": "S"
+    }
+  },
+  "muscle": {
+    "Peito": "Peito",
+    "Costas": "Costas",
+    "Ombros": "Ombros",
+    "Bíceps": "Bíceps",
+    "Tríceps": "Tríceps",
+    "Antebraço": "Antebraço",
+    "Abdômen": "Abdômen",
+    "Quadríceps": "Quadríceps",
+    "Posterior": "Posterior",
+    "Glúteos": "Glúteos",
+    "Panturrilha": "Panturrilha",
+    "Oblíquos": "Oblíquos",
+    "Ombro Anterior": "Ombro Anterior",
+    "Trapézio": "Trapézio"
+  },
+  "equipment": {
+    "Barra": "Barra",
+    "Haltere": "Haltere",
+    "Cabo": "Cabo",
+    "Máquina": "Máquina",
+    "Corpo": "Peso corporal",
+    "Kettlebell": "Kettlebell",
+    "Elástico": "Elástico",
+    "Bola": "Bola",
+    "Rolo": "Rolo",
+    "Outro": "Outro",
+    "Nenhum": "Nenhum"
+  },
+  "category": {
+    "Força": "Força",
+    "Cardio": "Cardio",
+    "Alongamento": "Alongamento"
+  },
+  "difficulty": {
+    "Iniciante": "Iniciante",
+    "Intermediário": "Intermediário",
+    "Avançado": "Avançado"
+  },
+  "setType": {
+    "Normal": "Normal",
+    "Aquecimento": "Aquecimento",
+    "Drop": "Drop",
+    "Falha": "Falha"
+  },
+  "tier": {
+    "bronze": "Bronze",
+    "silver": "Prata",
+    "gold": "Ouro",
+    "platinum": "Platina"
+  },
+  "language": {
+    "title": "Idioma",
+    "system": "Sistema",
+    "en": "English",
+    "pt-BR": "Português"
+  }
+}

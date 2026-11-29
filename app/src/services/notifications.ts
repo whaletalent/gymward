@@ -4,10 +4,11 @@ import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { supabase } from "./supabase";
 import { fetchWeekProgress } from "./userStatsService";
+import i18n from "../i18n";
 
 const STREAK_REMINDER_KEY = "streakReminderEnabled";
 const WEEKLY_GOAL = 3;
-const REMINDER_DOW = 6; // sábado (getDay: 0=domingo … 6=sábado)
+const REMINDER_DOW = 6; // Saturday (getDay: 0=Sunday … 6=Saturday)
 const REMINDER_HOUR = 9;
 
 let initialized = false;
@@ -25,12 +26,16 @@ export async function initNotifications(): Promise<void> {
     }),
   });
 
-  if (Platform.OS === "android") {
-    await Notifications.setNotificationChannelAsync("default", {
-      name: "Lembretes",
-      importance: Notifications.AndroidImportance.DEFAULT,
-    });
-  }
+  await ensureReminderChannel();
+}
+
+// Android channel for local reminders; re-run on sync so its name follows the app language.
+async function ensureReminderChannel(): Promise<void> {
+  if (Platform.OS !== "android") return;
+  await Notifications.setNotificationChannelAsync("default", {
+    name: i18n.t("notifications:channels.reminders"),
+    importance: Notifications.AndroidImportance.DEFAULT,
+  });
 }
 
 export async function isStreakReminderEnabled(): Promise<boolean> {
@@ -87,6 +92,7 @@ export async function syncStreakReminder(): Promise<void> {
 
   if (!(await ensurePermission())) return;
 
+  await ensureReminderChannel();
   const count = await fetchWeekProgress();
   await cancelStreakReminder();
   if (count >= WEEKLY_GOAL) return;
@@ -97,8 +103,8 @@ export async function syncStreakReminder(): Promise<void> {
   const remaining = WEEKLY_GOAL - count;
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: "🔥 Não perca o ritmo!",
-      body: `Faltam ${remaining} treino${remaining > 1 ? "s" : ""} pra fechar sua semana.`,
+      title: i18n.t("notifications:streakReminder.title"),
+      body: i18n.t("notifications:streakReminder.body", { count: remaining }),
     },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
   });

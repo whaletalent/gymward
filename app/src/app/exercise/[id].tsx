@@ -27,6 +27,15 @@ import {
   exerciseKcalPerSet,
 } from "../../utils/metrics";
 import { AnimatedExerciseImage } from "../../components/AnimatedExerciseImage";
+import { useTranslation } from "react-i18next";
+import { catalogLabel } from "../../i18n/labels";
+import { formatNumber } from "../../i18n/format";
+
+const fixed = (n: number, digits: number) =>
+  formatNumber(n, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 
 const difficultyColor: Record<string, string> = {
   Iniciante: theme.colors.green,
@@ -46,6 +55,7 @@ function Tag({ label, primary }: { label: string; primary?: boolean }) {
 }
 
 export default function ExerciseDetailScreen() {
+  const { t } = useTranslation(["workouts", "common"]);
   const { id } = useLocalSearchParams<{ id: string }>();
   const {
     data: exercise,
@@ -70,11 +80,11 @@ export default function ExerciseDetailScreen() {
           <ActivityIndicator color={theme.colors.green} size="large" />
         ) : isError ? (
           <ErrorState
-            title="Não foi possível carregar o exercício"
+            title={t("exercise.loadFailed")}
             onRetry={() => refetch()}
           />
         ) : (
-          <ErrorState title="Exercício não encontrado" />
+          <ErrorState title={t("exercise.notFound")} />
         )}
       </View>
     );
@@ -97,14 +107,14 @@ export default function ExerciseDetailScreen() {
     if (exercise.category === "Cardio") {
       calories = {
         mode: "min",
-        perMin: exerciseKcalPerMin(exerciseMet(exercise), profile).toFixed(1),
+        perMin: fixed(exerciseKcalPerMin(exerciseMet(exercise), profile), 1),
       };
     } else {
       const perRep = exerciseKcalPerRep(exercise, profile);
       calories = {
         mode: "rep",
-        perRep: perRep.toFixed(2),
-        perSet: exerciseKcalPerSet(perRep).toFixed(0),
+        perRep: fixed(perRep, 2),
+        perSet: fixed(exerciseKcalPerSet(perRep), 0),
       };
     }
   }
@@ -140,17 +150,19 @@ export default function ExerciseDetailScreen() {
               },
             ]}
           >
-            <Text style={styles.badgeText}>{exercise.difficulty}</Text>
+            <Text style={styles.badgeText}>
+              {catalogLabel("difficulty", exercise.difficulty)}
+            </Text>
           </View>
         </Animated.View>
 
         <Animated.View entering={riseIn(1)} style={styles.chips}>
-          <Tag label={exercise.muscleGroup} primary />
+          <Tag label={catalogLabel("muscle", exercise.muscleGroup)} primary />
           {exercise.secondaryMuscles.map((m) => (
-            <Tag key={m} label={m} />
+            <Tag key={m} label={catalogLabel("muscle", m)} />
           ))}
-          <Tag label={exercise.equipment} />
-          <Tag label={exercise.category} />
+          <Tag label={catalogLabel("equipment", exercise.equipment)} />
+          <Tag label={catalogLabel("category", exercise.category)} />
         </Animated.View>
 
         <Animated.View entering={riseIn(2)}>
@@ -160,14 +172,16 @@ export default function ExerciseDetailScreen() {
               radius={26}
               style={styles.calCard}
             >
-              <Text style={styles.calTitle}>Gasto calórico (estimativa)</Text>
+              <Text style={styles.calTitle}>{t("exercise.caloriesTitle")}</Text>
               {calories.mode === "min" ? (
                 <View style={styles.calGrid}>
                   <View style={styles.calCell}>
                     <Text variant="display" style={styles.calValue}>
                       ≈ {calories.perMin}
                     </Text>
-                    <Text style={styles.calLabel}>kcal por minuto</Text>
+                    <Text style={styles.calLabel}>
+                      {t("exercise.kcalPerMinute")}
+                    </Text>
                   </View>
                 </View>
               ) : (
@@ -176,26 +190,26 @@ export default function ExerciseDetailScreen() {
                     <Text variant="display" style={styles.calValue}>
                       ≈ {calories.perRep}
                     </Text>
-                    <Text style={styles.calLabel}>kcal por repetição</Text>
+                    <Text style={styles.calLabel}>
+                      {t("exercise.kcalPerRep")}
+                    </Text>
                   </View>
                   <View style={styles.calCell}>
                     <Text variant="display" style={styles.calValue}>
                       ≈ {calories.perSet}
                     </Text>
                     <Text style={styles.calLabel}>
-                      kcal por série (12 reps)
+                      {t("exercise.kcalPerSet")}
                     </Text>
                   </View>
                 </View>
               )}
-              <Text style={styles.calNote}>
-                Estimativa baseada no seu peso e no tipo de exercício.
-              </Text>
+              <Text style={styles.calNote}>{t("exercise.caloriesNote")}</Text>
             </AccentCard>
           ) : (
             <View style={styles.section}>
               <Text variant="display" style={styles.sectionTitle}>
-                Gasto calórico (estimativa)
+                {t("exercise.caloriesTitle")}
               </Text>
               <PressableScale
                 variant="card"
@@ -204,7 +218,7 @@ export default function ExerciseDetailScreen() {
                 accessibilityRole="link"
               >
                 <Text style={styles.calCtaText}>
-                  Complete sua avaliação física para ver as calorias estimadas
+                  {t("exercise.caloriesCta")}
                 </Text>
               </PressableScale>
             </View>
@@ -214,7 +228,7 @@ export default function ExerciseDetailScreen() {
         {instructionParas.length > 0 ? (
           <Animated.View entering={riseIn(3)} style={styles.section}>
             <Text variant="display" style={styles.sectionTitle}>
-              Instruções
+              {t("exercise.instructions")}
             </Text>
             {instructionParas.map((p, i) => (
               <Text key={i} style={styles.paragraph}>
@@ -227,12 +241,12 @@ export default function ExerciseDetailScreen() {
         {exercise.tips.length > 0 ? (
           <Animated.View entering={riseIn(4)} style={styles.section}>
             <Text variant="display" style={styles.sectionTitle}>
-              Dicas
+              {t("exercise.tips")}
             </Text>
-            {exercise.tips.map((t, i) => (
+            {exercise.tips.map((tip, i) => (
               <View key={i} style={styles.tipRow}>
                 <Text style={styles.paragraph}>•</Text>
-                <Text style={[styles.paragraph, styles.tipText]}>{t}</Text>
+                <Text style={[styles.paragraph, styles.tipText]}>{tip}</Text>
               </View>
             ))}
           </Animated.View>

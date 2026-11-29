@@ -19,8 +19,10 @@ import { riseIn } from "../components/ui/entering";
 import { findByUsername } from "../services/socialService";
 import { useSendFriendRequest } from "../hooks/useSocial";
 import { mutationErrorMessage } from "../utils/mutationError";
+import { useTranslation } from "react-i18next";
 
 export default function AddFriendScreen() {
+  const { t } = useTranslation("social");
   const insets = useSafeAreaInsets();
   const { u } = useLocalSearchParams<{ u: string }>();
   const username = typeof u === "string" ? u : "";
@@ -34,18 +36,18 @@ export default function AddFriendScreen() {
       try {
         if (!username) {
           setState("error");
-          setMessage("Link de convite inválido.");
+          setMessage(t("addFriend.invalidLink"));
           return;
         }
         const profile = await findByUsername(username);
         if (!profile) {
           setState("error");
-          setMessage(`Usuário @${username} não encontrado.`);
+          setMessage(t("addFriend.notFound", { username }));
           return;
         }
         await sendRequest(profile.id);
         setState("done");
-        setMessage(`Pedido de amizade enviado para @${username}!`);
+        setMessage(t("addFriend.sent", { username }));
       } catch (e) {
         setState("error");
         setMessage(mutationErrorMessage(e));
@@ -65,7 +67,7 @@ export default function AddFriendScreen() {
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/social" />
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          Convite
+          {t("addFriend.title")}
         </Text>
       </Animated.View>
 
@@ -100,7 +102,9 @@ export default function AddFriendScreen() {
                   },
                 ]}
                 accessibilityRole="image"
-                accessibilityLabel={done ? "Sucesso" : "Erro"}
+                accessibilityLabel={
+                  done ? t("addFriend.success") : t("addFriend.error")
+                }
               >
                 <Icon
                   name={done ? "check" : "close"}
@@ -126,16 +130,13 @@ export default function AddFriendScreen() {
                 )}
               </Text>
               {done ? (
-                <Text style={styles.explainer}>
-                  Quando aceitar, vocês aparecem no ranking de Amigos um do
-                  outro.
-                </Text>
+                <Text style={styles.explainer}>{t("addFriend.explainer")}</Text>
               ) : null}
             </Animated.View>
 
             <Animated.View entering={riseIn(3)} style={styles.actions}>
               <Button
-                title="Ir pro Social"
+                title={t("addFriend.goToSocial")}
                 size="lg"
                 onPress={() => router.replace("/(tabs)/social")}
               />

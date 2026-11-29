@@ -8,6 +8,8 @@ import { Workout } from "../../types";
 import { useAssessment } from "../../hooks/useAssessment";
 import { energyProfile, workoutKcal } from "../../utils/metrics";
 import { workoutVisual } from "../../utils/workoutVisual";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n/format";
 
 interface NextWorkoutCardProps {
   workout: Workout;
@@ -20,6 +22,7 @@ export function NextWorkoutCard({
   index,
   onStart,
 }: NextWorkoutCardProps) {
+  const { t } = useTranslation("home");
   const { data: assessment } = useAssessment();
   const profile = energyProfile(assessment);
   const kcal = profile
@@ -43,14 +46,16 @@ export function NextWorkoutCard({
             {workout.name}
           </Text>
           <Text tabular style={[styles.count, { color: visual.ink }]}>
-            {count} exercícios · estimativa
+            {t("card.exercises", { count })}
           </Text>
         </View>
         {kcal != null ? (
           <View
             style={styles.badge}
             accessible
-            accessibilityLabel={`Aproximadamente ${kcal} kcal`}
+            accessibilityLabel={t("card.kcalA11y", {
+              kcal: formatNumber(kcal),
+            })}
           >
             <Text
               variant="display"
@@ -59,7 +64,7 @@ export function NextWorkoutCard({
               adjustsFontSizeToFit
               style={styles.badgeValue}
             >
-              {kcal}
+              {formatNumber(kcal)}
             </Text>
             <Text variant="display" style={styles.badgeUnit}>
               kcal
@@ -84,13 +89,13 @@ export function NextWorkoutCard({
             tabular
             style={[styles.exercise, styles.more, { color: visual.ink }]}
           >
-            +{count - 3} mais
+            {t("card.more", { count: count - 3 })}
           </Text>
         ) : null}
       </View>
 
       <Button
-        title="INICIAR"
+        title={t("card.start")}
         icon="play"
         iconPosition="end"
         variant="dark"

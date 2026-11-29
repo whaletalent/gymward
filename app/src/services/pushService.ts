@@ -9,6 +9,7 @@ import Constants, { ExecutionEnvironment } from "expo-constants";
 import { Platform } from "react-native";
 import { router, type Href } from "expo-router";
 import { supabase } from "./supabase";
+import i18n, { currentLanguage } from "../i18n";
 
 let currentToken: string | null = null;
 
@@ -31,7 +32,7 @@ function pushSupported(): boolean {
 // Android channel used by the server (`channelId: "social"` in send_push_to_user).
 async function ensureChannel() {
   await Notifications.setNotificationChannelAsync("social", {
-    name: "Amigos",
+    name: i18n.t("notifications:channels.social"),
     importance: Notifications.AndroidImportance.HIGH,
   });
 }
@@ -49,15 +50,33 @@ export async function registerForPush(): Promise<void> {
     const { data: token } = await Notifications.getExpoPushTokenAsync({
       projectId: projectId(),
     });
-    const { error } = await supabase.rpc("register_push_token", {
-      p_token: token,
-      p_platform: Platform.OS,
-    });
-    if (error) throw error;
+    await saveToken(token);
     currentToken = token;
   } catch (e) {
     // Best effort: no push is not a reason to break sign-in.
     console.warn("[push] register failed", e);
+  }
+}
+
+// The server writes friend-request pushes in the language stored with the token.
+async function saveToken(token: string) {
+  const { error } = await supabase.rpc("register_push_token", {
+    p_token: token,
+    p_platform: Platform.OS,
+    p_locale: currentLanguage(),
+  });
+  if (error) throw error;
+}
+
+// Call when the app language changes: re-saves this device's token with the new language
+// and renames the Android channel.
+export async function refreshPushLocale(): Promise<void> {
+  if (!currentToken) return;
+  try {
+    await ensureChannel();
+    await saveToken(currentToken);
+  } catch (e) {
+    console.warn("[push] locale update failed", e);
   }
 }
 

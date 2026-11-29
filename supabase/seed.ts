@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const envPath = join(dirname(fileURLToPath(import.meta.url)), ".env");
+const here = dirname(fileURLToPath(import.meta.url));
+const envPath = join(here, ".env");
 const envText = readFileSync(envPath, "utf8");
 for (const line of envText.split("\n")) {
   const m = line.match(/^([A-Z_]+)=(.*)$/);
@@ -977,6 +978,15 @@ const exercises: Exercise[] = [
   },
 ];
 
+// English name/instructions per Portuguese name: [name_en, instructions_en] (also used by the
+// 20261129200000_exercises_english migration).
+const curatedEn: Record<string, [string, string]> = JSON.parse(
+  readFileSync(
+    join(here, "../tools/import-free-exercise-db/curated.en.json"),
+    "utf8",
+  ),
+);
+
 async function main() {
   console.log("Limpando exercises públicos existentes...");
   const { error: delError } = await supabase
@@ -986,9 +996,14 @@ async function main() {
   if (delError) throw delError;
 
   console.log(`Inserindo ${exercises.length} exercícios...`);
-  const { error: insError } = await supabase
-    .from("exercises")
-    .insert(exercises.map((e) => ({ ...e, is_custom: false })));
+  const { error: insError } = await supabase.from("exercises").insert(
+    exercises.map((e) => ({
+      ...e,
+      is_custom: false,
+      name_en: curatedEn[e.name]?.[0] ?? null,
+      instructions_en: curatedEn[e.name]?.[1] ?? null,
+    })),
+  );
   if (insError) throw insError;
 
   const { count } = await supabase

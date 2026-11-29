@@ -1,0 +1,80 @@
+{
+  "loading": "Loading workout...",
+  "counter": "Set",
+  "exit": {
+    "title": "Leave workout?",
+    "message": "Your set progress is already saved.",
+    "stay": "Keep training",
+    "leave": "Leave",
+    "a11y": "Leave workout"
+  },
+  "errors": {
+    "loadTitle": "Couldn't load the workout",
+    "checkConnection": "Check your connection and try again.",
+    "saveSet": "Couldn't save the set",
+    "undoSet": "Couldn't undo the set",
+    "finishTitle": "Couldn't finish",
+    "finishMessage": "We couldn't save the summary. Your sets are already saved — you can try again."
+  },
+  "pr": {
+    "title": "New record!",
+    "message": "{{name}} — {{weight}} kg × {{reps}}",
+    "fallbackName": "Exercise"
+  },
+  "meta": {
+    "cardio": "{{minutes}} min — {{rest}}s rest",
+    "strength": "{{sets}}x{{reps}} — {{rest}}s rest",
+    "strengthWeight": "{{sets}}x{{reps}} @ {{weight}} kg — {{rest}}s rest"
+  },
+  "columns": {
+    "set": "Set",
+    "weight": "Weight",
+    "reps": "Reps"
+  },
+  "nav": {
+    "previous": "← Previous",
+    "next": "Next →",
+    "finish": "Finish"
+  },
+  "rest": {
+    "title": "REST",
+    "of": "of {{total}}",
+    "next": "Up next",
+    "skip": "Skip",
+    "skipA11y": "Skip rest",
+    "nextSetWeight": "S{{number}} · {{weight}} kg × {{reps}}",
+    "nextSetReps_one": "S{{number}} · {{count}} rep",
+    "nextSetReps_other": "S{{number}} · {{count}} reps"
+  },
+  "setRow": {
+    "label": "S{{number}}",
+    "kgPlaceholder": "kg",
+    "weightA11y": "Weight for set {{number}}",
+    "repsA11y": "Reps for set {{number}}",
+    "completeA11y": "Complete set {{number}}",
+    "undoA11y": "Undo set {{number}}"
+  },
+  "cardioRow": {
+    "duration": "Duration",
+    "durationA11y": "Duration in minutes",
+    "unit": "min",
+    "completeA11y": "Complete cardio",
+    "undoA11y": "Undo cardio"
+  },
+  "summary": {
+    "title": "Workout\ncomplete!",
+    "minutes": "minutes",
+    "sets": "sets",
+    "volume": "kg volume",
+    "kcalEstimate": "≈ {{value}} kcal · estimate",
+    "xpGained": "+{{value}} XP",
+    "xpSets_one": "Sets ({{count}}×10)",
+    "xpSets_other": "Sets ({{count}}×10)",
+    "xpWorkout": "Workout finished",
+    "xpStreak": "Weekly bonus (3rd)",
+    "xpAchievements": "Achievements unlocked",
+    "levelUp": "Level up",
+    "levelChange": "Level {{from}} → {{to}}",
+    "achievementTier": "{{tier}} — +{{xp}} XP"
+  }
+}

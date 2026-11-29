@@ -43,6 +43,8 @@ import {
   type SessionKcalItem,
 } from "../../utils/metrics";
 import { formatWeight } from "../../utils/weightInput";
+import { useTranslation } from "react-i18next";
+import i18n from "../../i18n";
 
 // Navega primeiro; o store é zerado no unmount da tela (cleanup do efeito de montagem),
 // para a tela não piscar vazia/"Carregando" durante a animação de saída.
@@ -52,9 +54,13 @@ function exitSession() {
 }
 
 function confirmExit(onExit: () => void) {
-  Alert.alert("Sair do treino?", "Seu progresso nas séries já foi salvo.", [
-    { text: "Continuar treino", style: "cancel" },
-    { text: "Sair", style: "destructive", onPress: onExit },
+  Alert.alert(i18n.t("session:exit.title"), i18n.t("session:exit.message"), [
+    { text: i18n.t("session:exit.stay"), style: "cancel" },
+    {
+      text: i18n.t("session:exit.leave"),
+      style: "destructive",
+      onPress: onExit,
+    },
   ]);
 }
 
@@ -68,6 +74,7 @@ interface FinishedSnapshot {
 }
 
 export default function SessionScreen() {
+  const { t } = useTranslation(["session", "common"]);
   const { workoutId } = useLocalSearchParams<{ workoutId: string }>();
   const store = useActiveWorkoutStore();
   const queryClient = useQueryClient();
@@ -83,8 +90,8 @@ export default function SessionScreen() {
   } | null>(null);
   const toastSeq = useRef(0);
   const setToast = (
-    t: { title: string; message: string; tone: "success" | "error" } | null,
-  ) => setToastState(t ? { ...t, id: ++toastSeq.current } : null);
+    next: { title: string; message: string; tone: "success" | "error" } | null,
+  ) => setToastState(next ? { ...next, id: ++toastSeq.current } : null);
   const { data: assessment } = useAssessment();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -126,8 +133,8 @@ export default function SessionScreen() {
       .catch(() => {
         if (cancelled) return;
         Alert.alert(
-          "Não foi possível carregar o treino",
-          "Verifique sua conexão e tente de novo.",
+          i18n.t("session:errors.loadTitle"),
+          i18n.t("session:errors.checkConnection"),
         );
         exitSession();
       });
@@ -181,8 +188,8 @@ export default function SessionScreen() {
     } catch {
       // A série voltou a pendente no store; sem descanso e sem PR.
       setToast({
-        title: "Não foi possível salvar a série",
-        message: "Verifique sua conexão e tente de novo.",
+        title: t("errors.saveSet"),
+        message: t("errors.checkConnection"),
         tone: "error",
       });
       return;
@@ -204,10 +211,14 @@ export default function SessionScreen() {
     if (done?.actualWeight && done?.actualReps) {
       const vol = done.actualWeight * done.actualReps;
       if (store.registerPotentialPR(exerciseId, vol)) {
-        const name = we?.exercise.name ?? "Exercício";
+        const name = we?.exercise.name ?? t("pr.fallbackName");
         setToast({
-          title: "Novo recorde!",
-          message: `${name} — ${formatWeight(done.actualWeight)} kg × ${done.actualReps}`,
+          title: t("pr.title"),
+          message: t("pr.message", {
+            name,
+            weight: formatWeight(done.actualWeight),
+            reps: done.actualReps,
+          }),
           tone: "success",
         });
       }
@@ -223,8 +234,8 @@ export default function SessionScreen() {
       await store.uncompleteSet(exerciseId, setNumber);
     } catch {
       setToast({
-        title: "Não foi possível desfazer a série",
-        message: "Verifique sua conexão e tente de novo.",
+        title: t("errors.undoSet"),
+        message: t("errors.checkConnection"),
         tone: "error",
       });
     } finally {
@@ -269,14 +280,10 @@ export default function SessionScreen() {
       });
       syncStreakReminder();
     } catch {
-      Alert.alert(
-        "Erro ao finalizar",
-        "Não conseguimos salvar o resumo. Suas séries já estão salvas — pode tentar de novo.",
-        [
-          { text: "Tentar de novo", onPress: handleFinish },
-          { text: "Cancelar", style: "cancel" },
-        ],
-      );
+      Alert.alert(t("errors.finishTitle"), t("errors.finishMessage"), [
+        { text: t("common:actions.retry"), onPress: handleFinish },
+        { text: t("common:actions.cancel"), style: "cancel" },
+      ]);
     } finally {
       setFinishing(false);
     }
@@ -316,7 +323,7 @@ export default function SessionScreen() {
           <PressableScale
             onPress={exitSession}
             accessibilityRole="button"
-            accessibilityLabel="Sair do treino"
+            accessibilityLabel={t("exit.a11y")}
             style={styles.closeBtn}
           >
             <Icon
@@ -327,7 +334,7 @@ export default function SessionScreen() {
             />
           </PressableScale>
         </View>
-        <Text style={styles.loading}>Carregando treino...</Text>
+        <Text style={styles.loading}>{t("loading")}</Text>
       </View>
     );
   }
@@ -354,8 +361,12 @@ export default function SessionScreen() {
       const r = nextSet.actualReps ?? nextSet.targetReps;
       nextLabel =
         w > 0
-          ? `S${nextSet.setNumber} · ${formatWeight(w)} kg × ${r}`
-          : `S${nextSet.setNumber} · ${r} reps`;
+          ? t("rest.nextSetWeight", {
+              number: nextSet.setNumber,
+              weight: formatWeight(w),
+              reps: r,
+            })
+          : t("rest.nextSetReps", { number: nextSet.setNumber, count: r });
       nextImage = {
         imageUrl: baseExercise.exercise.imageUrl,
         muscleGroup: baseExercise.exercise.muscleGroup,
@@ -407,7 +418,7 @@ export default function SessionScreen() {
         <PressableScale
           onPress={handleConfirmExit}
           accessibilityRole="button"
-          accessibilityLabel="Sair do treino"
+          accessibilityLabel={t("exit.a11y")}
           style={styles.closeBtn}
         >
           <Icon
@@ -457,17 +468,27 @@ export default function SessionScreen() {
               </Text>
               <Text style={styles.exerciseMeta}>
                 {isCardio
-                  ? `${currentExercise.durationMinutes ?? 10} min — ${currentExercise.restSeconds}s descanso`
-                  : `${currentExercise.targetSets}x${currentExercise.targetReps}${
-                      currentExercise.targetWeight
-                        ? ` @ ${currentExercise.targetWeight} kg`
-                        : ""
-                    } — ${currentExercise.restSeconds}s descanso`}
+                  ? t("meta.cardio", {
+                      minutes: currentExercise.durationMinutes ?? 10,
+                      rest: currentExercise.restSeconds,
+                    })
+                  : currentExercise.targetWeight
+                    ? t("meta.strengthWeight", {
+                        sets: currentExercise.targetSets,
+                        reps: currentExercise.targetReps,
+                        weight: formatWeight(currentExercise.targetWeight),
+                        rest: currentExercise.restSeconds,
+                      })
+                    : t("meta.strength", {
+                        sets: currentExercise.targetSets,
+                        reps: currentExercise.targetReps,
+                        rest: currentExercise.restSeconds,
+                      })}
               </Text>
             </View>
             {!isCardio && exerciseSets.length > 0 ? (
               <Text variant="display" tabular style={styles.counter}>
-                Série{" "}
+                {t("counter")}{" "}
                 <Text variant="display" tabular style={styles.counterNo}>
                   {setNo}
                 </Text>
@@ -499,14 +520,14 @@ export default function SessionScreen() {
                 <Text
                   style={[styles.setsHeaderText, { width: SET_GRID.label }]}
                 >
-                  Série
+                  {t("columns.set")}
                 </Text>
                 <Text style={[styles.setsHeaderText, styles.flexCol]}>
-                  Peso
+                  {t("columns.weight")}
                 </Text>
                 <View style={{ width: SET_GRID.times }} />
                 <Text style={[styles.setsHeaderText, styles.flexCol]}>
-                  Reps
+                  {t("columns.reps")}
                 </Text>
                 <View style={{ width: SET_GRID.check }} />
               </View>
@@ -557,13 +578,13 @@ export default function SessionScreen() {
               ]}
             >
               <Text variant="display" style={styles.prevText}>
-                ← Anterior
+                {t("nav.previous")}
               </Text>
             </PressableScale>
 
             {isLastExercise ? (
               <Button
-                title="Finalizar"
+                title={t("nav.finish")}
                 variant="primary"
                 onPress={handleFinish}
                 loading={finishing}
@@ -572,7 +593,7 @@ export default function SessionScreen() {
               />
             ) : (
               <Button
-                title="Próximo →"
+                title={t("nav.next")}
                 variant="dark"
                 onPress={() =>
                   store.setCurrentExercise(store.currentExerciseIndex + 1)

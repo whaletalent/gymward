@@ -1,0 +1,41 @@
+{
+  "logout": "Sair",
+  "avatar": {
+    "title": "Avatar",
+    "permissionDenied": "Permissão da galeria negada. Habilite nas configurações para escolher uma foto."
+  },
+  "reminder": {
+    "title": "Lembrete de streak",
+    "subtitle": "Aviso no fim da semana se faltam treinos"
+  },
+  "header": {
+    "changePhoto": "Trocar a foto"
+  },
+  "level": {
+    "title": "Level {{level}}",
+    "total": "{{xp}} XP totais",
+    "progress": "{{current}} / {{target}} XP — faltam {{left}} pro level {{next}}"
+  },
+  "streak": {
+    "value_one": "{{count}} sem",
+    "value_other": "{{count}} sem",
+    "label": "de streak",
+    "best_one": "Recorde: {{count}} semana",
+    "best_other": "Recorde: {{count}} semanas"
+  },
+  "stats": {
+    "workouts": "treinos",
+    "volume": "kg total",
+    "exercises": "exercícios",
+    "prs": "PRs"
+  },
+  "achievements": {
+    "title": "Conquistas",
+    "header": "CONQUISTAS",
+    "seeAll": "Ver todas",
+    "seeAllA11y": "Ver todas as conquistas",
+    "lockedA11y": "{{name}}, bloqueada",
+    "tierXp": "{{tier}} — {{xp}} XP",
+    "goal": "Meta: {{value}}"
+  }
+}

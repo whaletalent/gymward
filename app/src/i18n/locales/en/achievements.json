@@ -1,0 +1,83 @@
+{
+  "volume_1k": {
+    "name": "Pumping Iron",
+    "description": "Lift 1,000 kg in total"
+  },
+  "volume_10k": {
+    "name": "Ten Tonnes",
+    "description": "Lift 10,000 kg in total"
+  },
+  "volume_100k": {
+    "name": "Hundred Tonnes",
+    "description": "Lift 100,000 kg in total"
+  },
+  "volume_1m": {
+    "name": "Millionaire",
+    "description": "Lift 1,000,000 kg in total"
+  },
+  "frequency_1": {
+    "name": "First Workout",
+    "description": "Finish your first workout"
+  },
+  "frequency_10": {
+    "name": "Dedicated Beginner",
+    "description": "Finish 10 workouts"
+  },
+  "frequency_50": { "name": "Regular", "description": "Finish 50 workouts" },
+  "frequency_100": {
+    "name": "Centurion",
+    "description": "Finish 100 workouts"
+  },
+  "frequency_250": { "name": "Veteran", "description": "Finish 250 workouts" },
+  "streak_4w": {
+    "name": "Full Month",
+    "description": "4 weeks in a row with 3+ workouts"
+  },
+  "streak_12w": {
+    "name": "Quarter",
+    "description": "12 weeks in a row with 3+ workouts"
+  },
+  "streak_26w": {
+    "name": "Half Year",
+    "description": "26 weeks in a row with 3+ workouts"
+  },
+  "streak_52w": {
+    "name": "Year of Discipline",
+    "description": "52 weeks in a row with 3+ workouts"
+  },
+  "variety_5": {
+    "name": "Explorer",
+    "description": "Do 5 different exercises"
+  },
+  "variety_25": {
+    "name": "Curious",
+    "description": "Do 25 different exercises"
+  },
+  "variety_50": {
+    "name": "Eclectic",
+    "description": "Do 50 different exercises"
+  },
+  "variety_75": {
+    "name": "Master of Movement",
+    "description": "Do 75 different exercises"
+  },
+  "coverage_all": {
+    "name": "Full Body",
+    "description": "Train all 11 muscle groups"
+  },
+  "pr_1": {
+    "name": "New Record",
+    "description": "Set your first PR (weight × reps)"
+  },
+  "pr_10": { "name": "Record Breaker", "description": "Set 10 PRs" },
+  "pr_50": { "name": "PR Hunter", "description": "Set 50 PRs" },
+  "custom_1": { "name": "Creator", "description": "Create 1 custom exercise" },
+  "custom_5": {
+    "name": "Inventor",
+    "description": "Create 5 custom exercises"
+  },
+  "custom_10": {
+    "name": "Choreographer",
+    "description": "Create 10 custom exercises"
+  }
+}

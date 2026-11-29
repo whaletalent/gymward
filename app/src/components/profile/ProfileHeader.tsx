@@ -8,6 +8,7 @@ import { PressableScale } from "../ui/PressableScale";
 import { AccentCard } from "../ui/AccentCard";
 import { Avatar } from "../Avatar";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
 
 interface ProfileHeaderProps {
   avatarUrl?: string | null;
@@ -32,6 +33,7 @@ export function ProfileHeader({
   action,
   tone = "plain",
 }: ProfileHeaderProps) {
+  const { t } = useTranslation("profile");
   const blue = tone === "blue";
 
   const avatar = (
@@ -73,7 +75,7 @@ export function ProfileHeader({
           onPress={onAvatarPress}
           disabled={avatarBusy}
           accessibilityRole="button"
-          accessibilityLabel="Trocar a foto"
+          accessibilityLabel={t("header.changePhoto")}
         >
           {avatar}
         </PressableScale>
