@@ -159,11 +159,11 @@ function Stacked() {
 export function Features() {
   const wide = useMedia(WIDE);
   return (
-    <section id="recursos" className="section features">
+    <section id="funcionalidades" className="section features">
       <div className="wrap">
         <Reveal className="section__head">
-          <span className="eyebrow">Recursos</span>
-          <h2 className="section__title">Do primeiro aquecimento ao último recorde.</h2>
+          <span className="eyebrow">Funcionalidades</span>
+          <h2 className="section__title">Veja o app por dentro.</h2>
         </Reveal>
         {wide ? <Pinned /> : <Stacked />}
       </div>

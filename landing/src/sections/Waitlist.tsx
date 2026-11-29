@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { EASE_OUT, useReducedMotionPref } from "../lib/motion";
 import { WaitlistError, isValidEmail, joinWaitlist, normalizeEmail } from "../lib/waitlist";
@@ -43,14 +43,19 @@ export function Waitlist() {
   return (
     <section id="lista" className="waitlist">
       <div className="waitlist__glow" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
       <div className="wrap waitlist__inner">
-        <h2 className="waitlist__title">
+        <h2 className="waitlist__title" data-reveal>
           Bora{" "}
           <br />
           <span>treinar?</span>
         </h2>
-        <p className="waitlist__sub">Entre na lista e seja dos primeiros a baixar.</p>
+        <p className="waitlist__sub" data-reveal style={{ "--d": "80ms" } as CSSProperties}>
+          O Gymward ainda não está nas lojas. Entre na lista e seja dos primeiros a montar o treino A e fazer a
+          primeira série. Seu Level 1 está esperando.
+        </p>
 
+        <div className="waitlist__slot" data-reveal style={{ "--d": "140ms" } as CSSProperties}>
         {status === "success" ? (
           <motion.div
             ref={okRef}
@@ -91,6 +96,7 @@ export function Waitlist() {
             </div>
           </form>
         )}
+        </div>
 
         <p
           id="waitlist-msg"

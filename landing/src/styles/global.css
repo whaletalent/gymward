@@ -14,7 +14,7 @@ body {
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; }
 a { color: inherit; text-decoration: none; }
 img, svg { display: block; max-width: 100%; }
-.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -29,8 +29,8 @@ img, svg { display: block; max-width: 100%; }
 }
 .header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .header__brand img { height: 22px; width: auto; }
-.header__nav { display: flex; gap: 28px; font-weight: 500; color: var(--text-secondary); }
-@media (max-width: 719px) { .header__nav { display: none; } }
+.header__nav { display: flex; gap: 28px; margin-left: auto; }
+@media (max-width: 859px) { .header__nav { display: none; } }
 .pill {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 40px; padding: 0 18px; border-radius: var(--radius-pill);
@@ -40,7 +40,6 @@ img, svg { display: block; max-width: 100%; }
 }
 .pill:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
-  .header__nav a:hover { color: var(--text); }
   .pill:hover { filter: brightness(1.06); }
 }
 

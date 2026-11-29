@@ -1,4 +1,4 @@
-/* Page sections: hero, how it works, feature showcase, social band. */
+/* Shared section bits + the feature showcase. v1-ported sections live in v1.css. */
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
@@ -34,45 +34,9 @@
   .btn--ghost:hover { border-color: var(--text-secondary); }
 }
 
-/* Phone slots shared by hero, features and social. */
+/* Phone slots shared by features and social. */
 .phone-box { position: relative; width: 100%; max-width: 340px; margin-inline: auto; }
 .phone-slot { width: 100%; aspect-ratio: 414 / 868; border-radius: 56px; background: var(--surface); }
-
-/* Hero */
-.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(64px, 8vw, 110px); overflow: hidden; }
-.hero__grid { display: grid; gap: 56px; align-items: center; }
-.hero__copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.hero__title {
-  font-weight: 800; font-size: clamp(44px, 12.5vw, 128px); line-height: 0.9;
-  letter-spacing: -0.04em; text-transform: uppercase;
-}
-.hero__xp { color: var(--green); }
-.hero__lead { margin: 0; max-width: 30ch; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--chip-text); }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero__phone { width: min(320px, 82vw); margin-inline: auto; }
-@media (min-width: 960px) {
-  .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; }
-  .hero__phone { width: min(340px, calc((100svh - var(--header-h) - 64px) * 0.477)); }
-}
-
-/* How it works */
-.how__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.how__step {
-  display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; row-gap: 6px;
-  padding: 24px 0; border-top: 1px solid var(--border);
-}
-.how__step:last-child { border-bottom: 1px solid var(--border); }
-.how__num { grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; }
-.how__num--1 { color: var(--blue); }
-.how__num--2 { color: var(--yellow); }
-.how__num--3 { color: var(--coral); }
-.how__title { font-size: 22px; font-weight: 700; }
-.how__body { margin: 0; color: var(--text-secondary); line-height: 1.5; }
-@media (min-width: 960px) {
-  .how__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .how__step { grid-template-columns: 1fr; row-gap: 12px; padding: 28px 0 0; border-bottom: 0 !important; }
-  .how__num { grid-row: auto; font-size: 40px; }
-}
 
 /* Features */
 .features { padding-bottom: clamp(48px, 6vw, 80px); }
@@ -102,20 +66,6 @@
 .features__sticky .phone-box { width: min(340px, calc((100svh - var(--header-h) - 64px) * 0.477)); }
 .features__layer { position: absolute; inset: 0; }
 .features__sticky .phone-box::before { content: ""; display: block; aspect-ratio: 414 / 868; }
-
-/* Social band (v1 #ranking) */
-.social {
-  position: relative; overflow: hidden; background: var(--blue); color: var(--on-accent);
-  border-radius: clamp(32px, 5vw, 64px) clamp(32px, 5vw, 64px) 0 0;
-  padding: clamp(72px, 10vw, 140px) 0 clamp(64px, 8vw, 110px);
-}
-.social__grid { display: grid; gap: 48px; align-items: center; }
-.social__copy { display: flex; flex-direction: column; gap: 20px; }
-.social__lead { margin: 0; max-width: 34ch; font-size: 18px; line-height: 1.55; font-weight: 500; color: #1A1D3A; }
-.social__phone .phone-box { width: min(320px, 82vw); }
-@media (min-width: 960px) {
-  .social__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
 
 /* Narrow phones: keep the header CTA on one line. */
 .header .pill { white-space: nowrap; }
