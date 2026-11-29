@@ -9,7 +9,7 @@
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash-blank.png",
       "resizeMode": "contain",
       "backgroundColor": "#0E0F0E"
     },
@@ -46,6 +46,15 @@
         {
           "color": "#7DF4A3",
           "defaultChannel": "social"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-blank.png",
+          "imageWidth": 288,
+          "resizeMode": "contain",
+          "backgroundColor": "#0E0F0E"
         }
       ]
     ],
