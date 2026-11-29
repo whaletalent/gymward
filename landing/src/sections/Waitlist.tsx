@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { EASE_OUT, useReducedMotionPref } from "../lib/motion";
-import { isValidEmail, joinWaitlist, normalizeEmail } from "../lib/waitlist";
+import { WaitlistError, isValidEmail, joinWaitlist, normalizeEmail } from "../lib/waitlist";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -11,6 +11,11 @@ export function Waitlist() {
   const [invalid, setInvalid] = useState(false);
   const inFlight = useRef(false);
   const reduced = useReducedMotionPref();
+  const okRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "success") okRef.current?.focus();
+  }, [status]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -25,7 +30,8 @@ export function Waitlist() {
     try {
       await joinWaitlist(normalizeEmail(email), "landing");
       setStatus("success");
-    } catch {
+    } catch (err) {
+      if (err instanceof WaitlistError && err.kind === "invalid") setInvalid(true);
       setStatus("error");
     } finally {
       inFlight.current = false;
@@ -45,10 +51,24 @@ export function Waitlist() {
         </h2>
         <p className="waitlist__sub">Entre na lista e seja dos primeiros a baixar.</p>
 
+        <p
+          id="waitlist-msg"
+          className={status === "success" ? "sr-only" : "waitlist__msg"}
+          role="status" aria-live="polite"
+        >
+          {status === "success"
+            ? "Pronto! Você está na lista."
+            : invalid
+              ? "Confere o e-mail?"
+              : status === "error"
+                ? "Não deu certo agora. Tenta de novo?"
+                : ""}
+        </p>
+
         {status === "success" ? (
           <motion.div
-            role="status"
-            aria-live="polite"
+            ref={okRef}
+            tabIndex={-1}
             className="waitlist__ok"
             initial={reduced ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -72,16 +92,16 @@ export function Waitlist() {
                 value={email}
                 aria-invalid={invalid}
                 aria-describedby="waitlist-msg"
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setInvalid(false);
+                }}
               />
               <button className="waitlist__btn" type="submit" disabled={sending}>
                 {sending ? <span className="waitlist__spinner" aria-hidden="true" /> : null}
                 <span>{sending ? "Enviando" : "Entrar na lista"}</span>
               </button>
             </div>
-            <p id="waitlist-msg" className="waitlist__msg" role="status" aria-live="polite">
-              {invalid ? "Confere o e-mail?" : status === "error" ? "Não deu certo agora. Tenta de novo?" : ""}
-            </p>
           </form>
         )}
       </div>

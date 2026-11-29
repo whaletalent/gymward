@@ -43,10 +43,16 @@ describe("<Waitlist />", () => {
   it("shows success", async () => {
     mock.mockResolvedValue(undefined);
     render(<Waitlist />);
+    const region = screen.getByRole("status");
+    expect(region).toBeEmptyDOMElement();
     type("ana@gmail.com");
     fireEvent.click(submit());
-    const msg = await screen.findByText("Pronto! Você está na lista.");
-    expect(msg.closest('[role="status"]')).not.toBeNull();
+    await waitFor(() => expect(region).toHaveTextContent("Pronto! Você está na lista."));
+    expect(screen.getByRole("status")).toBe(region);
+    const ok = screen
+      .getAllByText("Pronto! Você está na lista.")
+      .find((el) => el.getAttribute("tabindex") === "-1")!;
+    expect(ok).toHaveFocus();
     expect(screen.queryByLabelText(/e-mail/i)).toBeNull();
   });
 
@@ -58,5 +64,24 @@ describe("<Waitlist />", () => {
     expect(await screen.findByText("Não deu certo agora. Tenta de novo?")).toBeVisible();
     await waitFor(() => expect(submit()).toBeEnabled());
     expect(screen.getByLabelText(/e-mail/i)).toHaveValue("ana@gmail.com");
+  });
+
+  it("shows Confere o e-mail? when the server says invalid", async () => {
+    mock.mockRejectedValue(new WaitlistError("invalid"));
+    render(<Waitlist />);
+    type("ana@gmail.com");
+    fireEvent.click(submit());
+    expect(await screen.findByText("Confere o e-mail?")).toBeVisible();
+    expect(screen.getByLabelText(/e-mail/i)).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("clears the invalid state when the input changes", () => {
+    render(<Waitlist />);
+    type("ana@");
+    fireEvent.click(submit());
+    expect(screen.getByLabelText(/e-mail/i)).toHaveAttribute("aria-invalid", "true");
+    type("ana@g");
+    expect(screen.getByLabelText(/e-mail/i)).toHaveAttribute("aria-invalid", "false");
+    expect(screen.queryByText("Confere o e-mail?")).toBeNull();
   });
 });

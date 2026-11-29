@@ -81,3 +81,16 @@ describe("demo screens (reduced motion → final state)", () => {
     expect(container.textContent).not.toMatch(/seman/i);
   });
 });
+
+describe("Rest demo start step (default motion)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("opens on the countdown by default and on the PR toast with startAt", () => {
+    const a = render(<RestDemo />);
+    expect(screen.queryByText("Novo recorde!")).toBeNull();
+    a.unmount();
+    render(<RestDemo startAt="prToast" />);
+    expect(screen.getByText("Novo recorde!")).toBeInTheDocument();
+  });
+});
+

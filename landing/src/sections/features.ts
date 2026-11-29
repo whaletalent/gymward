@@ -12,6 +12,7 @@ export type Feature = {
 const workouts = () => import("../demos/screens/WorkoutsDemo").then((m) => ({ default: m.WorkoutsDemo }));
 const session = () => import("../demos/screens/SessionDemo").then((m) => ({ default: m.SessionDemo }));
 const rest = () => import("../demos/screens/RestDemo").then((m) => ({ default: m.RestDemo }));
+const records = () => import("../demos/screens/RestDemo").then((m) => ({ default: m.RecordsDemo }));
 const summary = () => import("../demos/screens/SummaryDemo").then((m) => ({ default: m.SummaryDemo }));
 const achievements = () =>
   import("../demos/screens/AchievementsDemo").then((m) => ({ default: m.AchievementsDemo }));
@@ -45,7 +46,7 @@ export const FEATURES: Feature[] = [
     "recordes",
     "Recordes na hora",
     "Levantou mais que da última vez? O recorde aparece na tela ali mesmo, no meio do descanso.",
-    rest,
+    records,
   ),
   feature(
     "resumo",

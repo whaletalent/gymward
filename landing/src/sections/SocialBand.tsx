@@ -16,7 +16,7 @@ export function SocialBand() {
           </h2>
           <p className="social__lead">
             Adicione amigos pelo @username e veja quem está na frente no ranking por XP. Quando alguém te
-            chama para treinar, o pedido chega como notificação no celular.
+            adiciona, o pedido chega como notificação no celular.
           </p>
         </Reveal>
         <div className="social__phone">

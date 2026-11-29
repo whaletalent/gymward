@@ -19,15 +19,27 @@ export function isValidEmail(raw: string): boolean {
   return email.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
 }
 
+let envWarned = false;
+
 export async function joinWaitlist(email: string, source = "landing"): Promise<void> {
-  const url = import.meta.env.VITE_SUPABASE_URL as string;
-  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+  const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+  if (!url || !key) {
+    if (!envWarned) {
+      envWarned = true;
+      console.error(
+        "Waitlist: VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY must be set; the form cannot submit.",
+      );
+    }
+    throw new WaitlistError("network");
+  }
   let res: Response;
   try {
     res = await fetch(`${url}/rest/v1/rpc/join_waitlist`, {
       method: "POST",
       headers: { apikey: key, "Content-Type": "application/json" },
       body: JSON.stringify({ p_email: normalizeEmail(email), p_source: source }),
+      signal: AbortSignal.timeout(12000),
     });
   } catch {
     throw new WaitlistError("network");
