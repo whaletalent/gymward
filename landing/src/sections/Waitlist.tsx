@@ -1,0 +1,90 @@
+import { useRef, useState, type FormEvent } from "react";
+import { motion } from "motion/react";
+import { EASE_OUT, useReducedMotionPref } from "../lib/motion";
+import { isValidEmail, joinWaitlist, normalizeEmail } from "../lib/waitlist";
+
+type Status = "idle" | "sending" | "success" | "error";
+
+export function Waitlist() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [invalid, setInvalid] = useState(false);
+  const inFlight = useRef(false);
+  const reduced = useReducedMotionPref();
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (inFlight.current) return;
+    if (!isValidEmail(email)) {
+      setInvalid(true);
+      return;
+    }
+    setInvalid(false);
+    inFlight.current = true;
+    setStatus("sending");
+    try {
+      await joinWaitlist(normalizeEmail(email), "landing");
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    } finally {
+      inFlight.current = false;
+    }
+  }
+
+  const sending = status === "sending";
+
+  return (
+    <section id="lista" className="waitlist">
+      <div className="waitlist__glow" aria-hidden="true" />
+      <div className="wrap waitlist__inner">
+        <h2 className="waitlist__title">
+          Bora{" "}
+          <br />
+          <span>treinar?</span>
+        </h2>
+        <p className="waitlist__sub">Entre na lista e seja dos primeiros a baixar.</p>
+
+        {status === "success" ? (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            className="waitlist__ok"
+            initial={reduced ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
+          >
+            Pronto! Você está na lista.
+          </motion.div>
+        ) : (
+          <form className="waitlist__form" onSubmit={onSubmit} noValidate>
+            <label htmlFor="waitlist-email" className="sr-only">
+              Seu e-mail
+            </label>
+            <div className="waitlist__row">
+              <input
+                id="waitlist-email"
+                className="waitlist__input"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                placeholder="seu@email.com"
+                value={email}
+                aria-invalid={invalid}
+                aria-describedby="waitlist-msg"
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button className="waitlist__btn" type="submit" disabled={sending}>
+                {sending ? <span className="waitlist__spinner" aria-hidden="true" /> : null}
+                <span>{sending ? "Enviando" : "Entrar na lista"}</span>
+              </button>
+            </div>
+            <p id="waitlist-msg" className="waitlist__msg" role="status" aria-live="polite">
+              {invalid ? "Confere o e-mail?" : status === "error" ? "Não deu certo agora. Tenta de novo?" : ""}
+            </p>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}

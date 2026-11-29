@@ -1,4 +1,5 @@
 import { Header } from "./sections/Header";
+import { Waitlist } from "./sections/Waitlist";
 import { Footer } from "./sections/Footer";
 
 export default function App() {
@@ -10,7 +11,7 @@ export default function App() {
         <section id="como" />
         <section id="recursos" />
         <section id="social" />
-        <section id="lista" />
+        <Waitlist />
       </main>
       <Footer />
     </>
