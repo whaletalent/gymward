@@ -142,7 +142,7 @@ html[data-athlete="curl-f"] .rep-frame--2 { background-image: url(/img/hero-curl
 html[data-athlete="curl-f"] .rep-frame--3 { background-image: url(/img/hero-curlf-3.webp); }
 .hero-float { position: absolute; }
 .hero-float--record { left: 0; top: 30%; }
-.hero-float--level { right: 2%; top: 12%; }
+.hero-float--level { right: -3%; top: 40%; } /* beside the torso: clear of every athlete's face and of the hold button */
 .hero-record {
   background: var(--ground); border: 1px solid var(--border); border-radius: 22px; padding: 12px 16px 12px 12px;
   display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
@@ -220,8 +220,7 @@ html[data-athlete="curl-f"] .rep-frame--3 { background-image: url(/img/hero-curl
 }
 
 @media (max-width: 520px) {
-  .hero-float--level { right: 0; top: 19%; }
-  .rep-frame { background-position: 0 100%; } /* keep the face clear of the level chip */
+  .hero-float--level { right: 0; top: 40%; }
   .hero-level { width: 180px; }
   .hero-hold { height: 58px; padding: 0 22px; font-size: 16px; }
 }

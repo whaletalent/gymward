@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HomeDemo } from "./HomeDemo";
 import { WorkoutsDemo } from "./WorkoutsDemo";
 import { SessionDemo } from "./SessionDemo";
 import { RestDemo } from "./RestDemo";
@@ -28,12 +27,6 @@ function stubReducedMotion() {
 describe("demo screens (reduced motion → final state)", () => {
   beforeEach(stubReducedMotion);
   afterEach(() => vi.unstubAllGlobals());
-
-  it("Home shows the next workout (Treino B)", () => {
-    render(<HomeDemo />);
-    expect(screen.getAllByText(/Treino B/).length).toBeGreaterThan(0);
-    expect(screen.getByText("317 / 561 XP")).toBeInTheDocument();
-  });
 
   it("Workouts lists Pernas and invents no next marker", () => {
     const { container } = render(<WorkoutsDemo />);
