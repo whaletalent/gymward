@@ -11,18 +11,35 @@ updates:
     directory: /landing
     schedule:
       interval: monthly
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
-  # The Expo app pins React Native and the expo-* modules to its SDK; upgrade
-  # those with `npx expo install --fix`, so only patch bumps come from here.
+  # The Expo app pins React, React Native and the expo-* modules to its SDK;
+  # upgrade those with `npx expo upgrade` / `npx expo install --fix`, never here.
   - package-ecosystem: npm
     directory: /app
     schedule:
       interval: monthly
+    ignore:
+      - dependency-name: "expo"
+      - dependency-name: "expo-*"
+      - dependency-name: "@expo/*"
+      - dependency-name: "@expo-google-fonts/*"
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+      - dependency-name: "react-native"
+      - dependency-name: "react-native-*"
+      - dependency-name: "@react-native-async-storage/*"
+      - dependency-name: "@types/react"
+      - dependency-name: "babel-preset-expo"
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
-      patch:
-        update-types: [patch]
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:

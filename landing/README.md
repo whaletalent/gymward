@@ -4,7 +4,7 @@ Vite + React + TypeScript.
 
 - Run: `npm i && npm run dev`
 - Test: `npm test`
-- Build: `npm run build` (output in `dist`)
+- Build: `npm run build` (output in `dist`; set `BASE_PATH=/gymward` to build for GitHub Pages)
 
 Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
@@ -19,12 +19,9 @@ localStorage as `gymward.lang`) → any Portuguese entry in `navigator.languages
 script in `index.html` repeats this before first paint so `<html lang>` is right; the app then keeps
 `<html lang>`, the title, the description and the og tags in sync.
 
-## Deploy (Vercel)
+## Deploy
 
-- Root directory: `landing`
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variables: set both `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+GitHub Pages, from the repo root workflow `.github/workflows/deploy.yml` on every push to `main` that touches `landing/`. Public files must be referenced through `asset()` (`src/lib/asset.ts`) or `%BASE_URL%` in `index.html` so they work under `/gymward/`.
 
 ## React Bits
 
