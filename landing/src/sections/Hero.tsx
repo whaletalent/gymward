@@ -424,7 +424,7 @@ export function Hero() {
             </div>
           </div>
           <div data-parallax="0.6" className="hero-athlete-wrap">
-            <div className="hero-athlete" role="img" aria-label="Atleta fazendo rosca direta com halter">
+            <div className="hero-athlete" role="img" aria-label="Atleta fazendo agachamento com halter">
               <span className="rep-frame rep-frame--1" />
               <span className="rep-frame rep-frame--2" />
               <span className="rep-frame rep-frame--3" />

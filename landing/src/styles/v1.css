@@ -128,12 +128,12 @@ main p { text-wrap: pretty; }
 }
 .hero-athlete-wrap { position: absolute; left: 12%; right: -4%; top: 0; bottom: 0; pointer-events: none; }
 .hero-athlete { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform 220ms var(--ease-out); }
-/* rep frames: arm down → mid curl → top. Each frame fades in over the last, then the one below
+/* rep frames: standing → halfway → bottom of the squat (hero-rep-* = the dumbbell-curl athlete, kept for later). Each frame fades in over the last, then the one below
    switches off once covered, so the opaque body never thins out mid-swap. */
 .rep-frame { position: absolute; inset: 0; background: center bottom / contain no-repeat; opacity: 0; }
-.rep-frame--1 { background-image: url(/img/hero-rep-1.webp); opacity: 1; }
-.rep-frame--2 { background-image: url(/img/hero-rep-2.webp); }
-.rep-frame--3 { background-image: url(/img/hero-rep-3.webp); }
+.rep-frame--1 { background-image: url(/img/hero-squat-1.webp); opacity: 1; }
+.rep-frame--2 { background-image: url(/img/hero-squat-2.webp); }
+.rep-frame--3 { background-image: url(/img/hero-squat-3.webp); }
 .hero-float { position: absolute; }
 .hero-float--record { left: 0; top: 30%; }
 .hero-float--level { right: 2%; top: 12%; }
