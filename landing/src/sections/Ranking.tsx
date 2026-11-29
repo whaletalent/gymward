@@ -1,5 +1,5 @@
-// Ranking band ported from landing v1 (#ranking): Global/Amigos podium + friends photo, followed by the
-// v2 Social demo phone (ranking by total XP and the friend-request push notification).
+// Social: v1's blue ranking band (headline, copy, Global/Amigos podium) beside the v2 Social demo phone
+// (friends ranked by total XP, then the friend-request push). The phone is aria-hidden; the copy is its text.
 import { useState, type CSSProperties } from "react";
 import { LazyDemo } from "../components/LazyDemo";
 
@@ -37,7 +37,8 @@ export function Ranking() {
               rende mais.
             </h2>
             <p className="ranking__lead">
-              Adicione amigos pelo @username e compare níveis no ranking global ou só entre a sua turma.
+              Adicione amigos pelo @username e veja quem está na frente pelo XP total, no ranking global ou só
+              entre a sua turma. Quando alguém te adiciona, o pedido chega como notificação no celular.
             </p>
           </div>
 
@@ -67,21 +68,9 @@ export function Ranking() {
           </div>
         </div>
 
-        <div className="ranking__art" style={{ "--d": "120ms" } as CSSProperties} data-reveal="clip">
-          <div role="img" aria-label="Dois amigos batendo as mãos na academia" data-parallax="0.4" />
+        <div className="ranking__phone" data-reveal style={{ "--d": "120ms" } as CSSProperties}>
+          <LazyDemo load={loadSocial} />
         </div>
-      </div>
-
-      <div className="wrap ranking__more">
-        <div className="ranking__more-copy" data-reveal>
-          <span className="eyebrow eyebrow--ink">No app</span>
-          <h3>Quem está na frente, por XP total.</h3>
-          <p className="ranking__lead">
-            O pódio mostra você e seus amigos pelo XP acumulado. Quando alguém te adiciona, o pedido chega como
-            notificação no celular.
-          </p>
-        </div>
-        <LazyDemo load={loadSocial} />
       </div>
     </section>
   );

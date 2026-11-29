@@ -341,8 +341,11 @@ main p { text-wrap: pretty; }
   position: relative; background: var(--blue); color: var(--on-accent); overflow: hidden;
   border-radius: clamp(32px, 5vw, 64px) clamp(32px, 5vw, 64px) 0 0; padding: clamp(80px, 10vw, 140px) 0 0;
 }
-.ranking__grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(40px, 6vw, 80px); align-items: end; }
-.ranking__copy { display: flex; flex-direction: column; gap: 24px; padding-bottom: clamp(48px, 6vw, 96px); min-width: 0; }
+.ranking__grid {
+  position: relative; display: grid; gap: clamp(48px, 6vw, 80px); align-items: center;
+  padding-bottom: clamp(64px, 8vw, 120px);
+}
+.ranking__copy { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .ranking__head { display: flex; flex-direction: column; gap: 18px; }
 .ranking__lead { margin: 0; max-width: 440px; font-size: 18px; line-height: 1.55; color: #1A1D3A; font-weight: 500; }
 .ranking__board { display: flex; flex-direction: column; gap: 16px; max-width: 440px; }
@@ -365,19 +368,10 @@ main p { text-wrap: pretty; }
 .pod b { font-family: var(--font-display); }
 .pod > span { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
 .pod small { font-size: 13px; font-weight: 600; }
-.ranking__art { position: relative; height: clamp(360px, 42vw, 560px); }
-.ranking__art > div { position: absolute; inset: 0; background: url(/img/friends.webp) center bottom / contain no-repeat; }
-.ranking__more {
-  position: relative; border-top: 1px solid rgba(14, 15, 14, 0.18);
-  padding-block: clamp(56px, 8vw, 110px) clamp(64px, 8vw, 110px);
-  display: grid; gap: clamp(40px, 6vw, 80px); align-items: center;
-}
-.ranking__more-copy { display: flex; flex-direction: column; gap: 16px; }
-.ranking__more-copy h3 { font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.025em; }
-.ranking__more .phone-box { width: min(320px, 82vw); }
-@media (min-width: 900px) {
-  .ranking__more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .ranking__more .phone-box { order: -1; }
+.ranking__phone { min-width: 0; }
+.ranking__phone .phone-box { width: min(320px, 82vw); }
+@media (min-width: 960px) {
+  .ranking__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ================= LISTA — "Bora treinar?" ================= */
