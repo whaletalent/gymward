@@ -1,0 +1,125 @@
+/* Page sections: hero, how it works, feature showcase, social band. */
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--green);
+}
+.eyebrow--chip {
+  align-self: flex-start; height: 34px; padding: 0 14px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); color: var(--text-secondary); letter-spacing: 0.12em;
+}
+.eyebrow__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.eyebrow--ink { color: var(--ink-blue); }
+
+.section { padding: clamp(80px, 11vw, 150px) 0; }
+.section__head { display: flex; flex-direction: column; gap: 16px; margin-bottom: clamp(40px, 6vw, 72px); }
+.section__title {
+  font-weight: 800; font-size: clamp(36px, 5.4vw, 76px); line-height: 0.95; letter-spacing: -0.03em;
+  max-width: 14ch; text-wrap: balance;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 58px; padding: 0 28px; border-radius: var(--radius-pill);
+  font-family: var(--font-display); font-weight: 700; font-size: 17px;
+  transition: transform 160ms var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn--primary { background: var(--green); color: var(--on-accent); }
+.btn--ghost { border: 1px solid var(--border-strong); color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { filter: brightness(1.06); }
+  .btn--ghost:hover { border-color: var(--text-secondary); }
+}
+
+/* Phone slots shared by hero, features and social. */
+.phone-box { position: relative; width: 100%; max-width: 340px; margin-inline: auto; }
+.phone-slot { width: 100%; aspect-ratio: 414 / 868; border-radius: 56px; background: var(--surface); }
+
+/* Hero */
+.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(64px, 8vw, 110px); overflow: hidden; }
+.hero__grid { display: grid; gap: 56px; align-items: center; }
+.hero__copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.hero__title {
+  font-weight: 800; font-size: clamp(44px, 12.5vw, 128px); line-height: 0.9;
+  letter-spacing: -0.04em; text-transform: uppercase;
+}
+.hero__xp { color: var(--green); }
+.hero__lead { margin: 0; max-width: 30ch; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--chip-text); }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__phone { width: min(320px, 82vw); margin-inline: auto; }
+@media (min-width: 960px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; }
+  .hero__phone { width: min(340px, calc((100svh - var(--header-h) - 64px) * 0.477)); }
+}
+
+/* How it works */
+.how__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.how__step {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; row-gap: 6px;
+  padding: 24px 0; border-top: 1px solid var(--border);
+}
+.how__step:last-child { border-bottom: 1px solid var(--border); }
+.how__num { grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; }
+.how__num--1 { color: var(--blue); }
+.how__num--2 { color: var(--yellow); }
+.how__num--3 { color: var(--coral); }
+.how__title { font-size: 22px; font-weight: 700; }
+.how__body { margin: 0; color: var(--text-secondary); line-height: 1.5; }
+@media (min-width: 960px) {
+  .how__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .how__step { grid-template-columns: 1fr; row-gap: 12px; padding: 28px 0 0; border-bottom: 0 !important; }
+  .how__num { grid-row: auto; font-size: 40px; }
+}
+
+/* Features */
+.features { padding-bottom: clamp(48px, 6vw, 80px); }
+.feature { display: flex; flex-direction: column; gap: 14px; }
+.feature__index { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--text-muted); letter-spacing: 0.08em; }
+.feature__title { font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.025em; }
+.feature__body { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--chip-text); }
+.feature__stat { margin: 8px 0 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.feature__stat-num { font-family: var(--font-display); font-weight: 800; font-size: clamp(56px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; color: var(--green); }
+.feature__stat-label { color: var(--text-secondary); font-weight: 600; }
+
+.features__stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 96px; }
+.feature--stacked { gap: 36px; }
+.feature--stacked .phone-box { width: min(300px, 82vw); }
+.feature--stacked > div:first-child { display: flex; flex-direction: column; gap: 14px; }
+
+.features__pinned { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+/* 15vh below the last text: when it sits centred, the stage still reaches the viewport bottom. */
+.features__texts { list-style: none; margin: 0; padding: 0 0 15vh; }
+.feature--tall { min-height: 70vh; justify-content: center; transition: opacity 200ms ease; }
+.feature--tall[data-active="false"] { opacity: 0.35; }
+.features__stage { position: relative; }
+.features__sticky {
+  position: sticky; top: var(--header-h);
+  height: calc(100svh - var(--header-h)); display: flex; align-items: center; justify-content: center;
+}
+.features__sticky .phone-box { width: min(340px, calc((100svh - var(--header-h) - 64px) * 0.477)); }
+.features__layer { position: absolute; inset: 0; }
+.features__sticky .phone-box::before { content: ""; display: block; aspect-ratio: 414 / 868; }
+
+/* Social band (v1 #ranking) */
+.social {
+  position: relative; overflow: hidden; background: var(--blue); color: var(--on-accent);
+  border-radius: clamp(32px, 5vw, 64px) clamp(32px, 5vw, 64px) 0 0;
+  padding: clamp(72px, 10vw, 140px) 0 clamp(64px, 8vw, 110px);
+}
+.social__grid { display: grid; gap: 48px; align-items: center; }
+.social__copy { display: flex; flex-direction: column; gap: 20px; }
+.social__lead { margin: 0; max-width: 34ch; font-size: 18px; line-height: 1.55; font-weight: 500; color: #1A1D3A; }
+.social__phone .phone-box { width: min(320px, 82vw); }
+@media (min-width: 960px) {
+  .social__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Narrow phones: keep the header CTA on one line. */
+.header .pill { white-space: nowrap; }
+@media (max-width: 359px) {
+  .header .pill { padding: 0 14px; font-size: 14px; }
+  .header__brand img { height: 18px; }
+}
