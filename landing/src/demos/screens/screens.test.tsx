@@ -31,9 +31,10 @@ describe("demo screens (reduced motion → final state)", () => {
     expect(screen.getByText("317 / 561 XP")).toBeInTheDocument();
   });
 
-  it("Workouts lists Pernas", () => {
-    render(<WorkoutsDemo />);
+  it("Workouts lists Pernas and invents no next marker", () => {
+    const { container } = render(<WorkoutsDemo />);
     expect(screen.getAllByText(/Pernas/).length).toBeGreaterThan(0);
+    expect(container.textContent).not.toMatch(/próximo/i);
   });
 
   it("Session shows Supino Reto and no XP", () => {

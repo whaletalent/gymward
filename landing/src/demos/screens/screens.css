@@ -277,21 +277,6 @@
   font-size: 13px;
   font-weight: 600;
 }
-.ds-wcard__badge-slot {
-  height: 22px;
-}
-.ds-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: var(--radius-pill);
-  background: var(--on-accent);
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
 .demo-btn.ds-btn-42 {
   display: flex;
   margin-top: auto;
