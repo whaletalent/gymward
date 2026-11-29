@@ -13,8 +13,10 @@ import { useWorkouts, useReorderWorkouts } from "../../hooks/useWorkouts";
 import { WorkoutCard } from "../../components/WorkoutCard";
 import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 import { Workout } from "../../types";
+import { useTranslation } from "react-i18next";
 
 export default function WorkoutsScreen() {
+  const { t } = useTranslation(["workouts", "common"]);
   const tabSpace = useTabBarSpace();
   const { data: workouts, isLoading } = useWorkouts();
   const reorder = useReorderWorkouts();
@@ -29,18 +31,16 @@ export default function WorkoutsScreen() {
     <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.header}>
         <Text variant="display" style={styles.title}>
-          Meu Treino
+          {t("list.title")}
         </Text>
         <Button
-          title="Novo treino"
+          title={t("list.new")}
           icon="plus"
           onPress={onNew}
           style={styles.newBtn}
         />
       </View>
-      <Text style={styles.helper}>
-        Segure e arraste para reordenar a rotação.
-      </Text>
+      <Text style={styles.helper}>{t("list.helper")}</Text>
 
       {isLoading ? (
         <ActivityIndicator
@@ -56,9 +56,7 @@ export default function WorkoutsScreen() {
           containerStyle={styles.listContainer}
           contentContainerStyle={[styles.list, { paddingBottom: tabSpace }]}
           ListEmptyComponent={
-            <Text style={styles.empty}>
-              Nenhum treino ainda. Toque em "Novo treino".
-            </Text>
+            <Text style={styles.empty}>{t("list.empty")}</Text>
           }
           renderItem={({ item, drag, isActive }: RenderItemParams<Workout>) => (
             <WorkoutCard

@@ -1,4 +1,5 @@
 // Estado de erro/vazio de tela: ícone + título + mensagem opcional + "Tentar de novo" (ghost) quando há retry.
+import { useTranslation } from "react-i18next";
 import React from "react";
 import {
   ActivityIndicator,
@@ -30,6 +31,7 @@ export function ErrorState({
   icon = "close",
   style,
 }: ErrorStateProps) {
+  const { t } = useTranslation();
   return (
     <View style={[styles.wrap, style]} accessibilityRole="alert">
       <View style={styles.iconWrap}>
@@ -48,7 +50,7 @@ export function ErrorState({
         <ActivityIndicator color={theme.colors.green} style={styles.retry} />
       ) : onRetry ? (
         <Button
-          title="Tentar de novo"
+          title={t("actions.retry")}
           variant="ghost"
           onPress={onRetry}
           style={styles.retry}

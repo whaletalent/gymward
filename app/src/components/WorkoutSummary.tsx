@@ -14,6 +14,9 @@ import { useCountUp } from "../hooks/useCountUp";
 import { success } from "../utils/haptics";
 import { FinishSessionResult } from "../types";
 import { TIER_COLOR } from "./AchievementGrid";
+import { useTranslation } from "react-i18next";
+import { formatNumber, toUpper } from "../i18n/format";
+import { achievementText, catalogLabel } from "../i18n/labels";
 
 // Conquistas entram em onda depois do card de nível (popIn(6) = 300 ms): ~60 ms entre as primeiras,
 // com intervalos que encolhem (60/50/40) e teto no 4º item — do 5º em diante chegam junto com o 4º.
@@ -30,16 +33,19 @@ interface WorkoutSummaryProps {
 
 // Contagem em ~30ms via useCountUp (setState, não animatedProps: Fabric pode ignorar updates de `text`).
 function XpTotal({ value }: { value: number }) {
+  const { t } = useTranslation("session");
   const shown = useCountUp(value);
   return (
     <Animated.View entering={popIn(5)}>
       <Text
         variant="display"
         tabular
-        accessibilityLabel={`+${value} XP`}
+        accessibilityLabel={t("summary.xpGained", {
+          value: formatNumber(value),
+        })}
         style={styles.xpTotal}
       >
-        +{shown} XP
+        {t("summary.xpGained", { value: formatNumber(shown) })}
       </Text>
     </Animated.View>
   );
@@ -50,7 +56,7 @@ function XpLine({ label, value }: { label: string; value: number }) {
     <View style={styles.xpRow}>
       <Text style={styles.xpLine}>{label}</Text>
       <Text tabular style={styles.xpLine}>
-        +{value}
+        +{formatNumber(value)}
       </Text>
     </View>
   );
@@ -62,16 +68,18 @@ export function WorkoutSummary({
   kcalEstimate,
   onDone,
 }: WorkoutSummaryProps) {
+  const { t } = useTranslation(["session", "common"]);
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
   const mins = Math.floor(result.durationSec / 60);
   const totalSets = result.xpBreakdown.sets / 10;
   const stats = [
-    { value: String(mins), label: "minutos" },
-    { value: String(totalSets), label: "séries" },
+    { key: "minutes", value: formatNumber(mins), label: t("summary.minutes") },
+    { key: "sets", value: formatNumber(totalSets), label: t("summary.sets") },
     {
-      value: Math.round(result.sessionVolumeKg).toLocaleString("pt-BR"),
-      label: "kg volume",
+      key: "volume",
+      value: formatNumber(Math.round(result.sessionVolumeKg)),
+      label: t("summary.volume"),
     },
   ];
 
@@ -91,7 +99,7 @@ export function WorkoutSummary({
         <View style={styles.hero}>
           <Animated.View entering={riseIn(0)} style={styles.heroText}>
             <Text variant="display" style={styles.title}>
-              {"Treino\nconcluído!"}
+              {t("summary.title")}
             </Text>
             <Text style={styles.workoutName} numberOfLines={2}>
               {workoutName}
@@ -109,7 +117,7 @@ export function WorkoutSummary({
 
         <Animated.View entering={riseIn(2)} style={styles.stats}>
           {stats.map((s) => (
-            <View key={s.label} style={styles.stat}>
+            <View key={s.key} style={styles.stat}>
               <Text variant="display" tabular style={styles.statValue}>
                 {s.value}
               </Text>
@@ -122,7 +130,9 @@ export function WorkoutSummary({
           <Animated.View entering={riseIn(3)} style={styles.kcal}>
             <Icon name="flame" size={16} color={theme.colors.coral} />
             <Text tabular style={styles.kcalText}>
-              ≈ {Math.round(kcalEstimate)} kcal · estimativa
+              {t("summary.kcalEstimate", {
+                value: formatNumber(Math.round(kcalEstimate)),
+              })}
             </Text>
           </Animated.View>
         )}
@@ -136,22 +146,22 @@ export function WorkoutSummary({
             <XpTotal value={result.xpTotalGained} />
             <View style={styles.xpDivider} />
             <XpLine
-              label={`Séries (${totalSets}×10)`}
+              label={t("summary.xpSets", { count: totalSets })}
               value={result.xpBreakdown.sets}
             />
             <XpLine
-              label="Treino finalizado"
+              label={t("summary.xpWorkout")}
               value={result.xpBreakdown.workout}
             />
             {result.xpBreakdown.streak > 0 && (
               <XpLine
-                label="Bônus de semana (3º)"
+                label={t("summary.xpStreak")}
                 value={result.xpBreakdown.streak}
               />
             )}
             {result.xpBreakdown.achievements > 0 && (
               <XpLine
-                label="Conquistas desbloqueadas"
+                label={t("summary.xpAchievements")}
                 value={result.xpBreakdown.achievements}
               />
             )}
@@ -165,9 +175,12 @@ export function WorkoutSummary({
               radius={theme.radius.cardSm}
               style={styles.tile}
             >
-              <Text style={styles.levelLabel}>Subiu de nível</Text>
+              <Text style={styles.levelLabel}>{t("summary.levelUp")}</Text>
               <Text variant="display" tabular style={styles.levelText}>
-                Level {result.levelBefore} → {result.levelAfter}
+                {t("summary.levelChange", {
+                  from: result.levelBefore,
+                  to: result.levelAfter,
+                })}
               </Text>
             </AccentCard>
           </Animated.View>
@@ -187,10 +200,13 @@ export function WorkoutSummary({
               <AchievementBadge id={ach.id} tier={ach.tier} size={48} />
               <View style={styles.achInfo}>
                 <Text style={styles.achTier}>
-                  {ach.tier.toUpperCase()} — +{ach.xpReward} XP
+                  {t("summary.achievementTier", {
+                    tier: toUpper(catalogLabel("tier", ach.tier)),
+                    xp: formatNumber(ach.xpReward),
+                  })}
                 </Text>
                 <Text variant="display" style={styles.achName}>
-                  {ach.name}
+                  {achievementText(ach.id, "name", ach.name)}
                 </Text>
               </View>
             </AccentCard>
@@ -205,7 +221,7 @@ export function WorkoutSummary({
         ]}
       >
         <Button
-          title="Fechar"
+          title={t("common:actions.close")}
           onPress={onDone}
           size="lg"
           style={styles.close}

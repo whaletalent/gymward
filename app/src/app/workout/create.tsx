@@ -36,6 +36,8 @@ import { useWorkoutDraft, EditorItem } from "../../stores/workoutDraftStore";
 import { useSaveWorkout } from "../../hooks/useWorkouts";
 import { fetchWorkout } from "../../services/workoutService";
 import { useWeightText } from "../../hooks/useWeightText";
+import { useTranslation } from "react-i18next";
+import { catalogLabel } from "../../i18n/labels";
 
 const BODY_MS = 240;
 
@@ -122,6 +124,7 @@ function ExpandableBody({
 }
 
 export default function WorkoutEditorScreen() {
+  const { t } = useTranslation(["workouts", "common"]);
   const { id } = useLocalSearchParams<{ id?: string }>();
   const insets = useSafeAreaInsets();
   const draft = useWorkoutDraft();
@@ -142,10 +145,12 @@ export default function WorkoutEditorScreen() {
       setLoading(true);
       fetchWorkout(String(id))
         .then((w) => draft.loadFromWorkout(w))
-        .catch(() => Alert.alert("Erro", "Não foi possível carregar o treino."))
+        .catch(() =>
+          Alert.alert(t("editor.errorTitle"), t("editor.loadFailed")),
+        )
         .finally(() => setLoading(false));
     }
-  }, [id, draft]);
+  }, [id, draft, t]);
 
   const onAddExercises = () =>
     router.push({
@@ -155,11 +160,11 @@ export default function WorkoutEditorScreen() {
 
   const onSave = async () => {
     if (!draft.name.trim()) {
-      Alert.alert("Erro", "Dê um nome ao treino.");
+      Alert.alert(t("editor.errorTitle"), t("editor.nameRequired"));
       return;
     }
     if (draft.items.length === 0) {
-      Alert.alert("Erro", "Adicione pelo menos um exercício.");
+      Alert.alert(t("editor.errorTitle"), t("editor.exercisesRequired"));
       return;
     }
     try {
@@ -180,7 +185,7 @@ export default function WorkoutEditorScreen() {
       router.dismissAll();
       router.replace("/workouts");
     } catch {
-      Alert.alert("Erro", "Não foi possível salvar o treino.");
+      Alert.alert(t("editor.errorTitle"), t("editor.saveFailed"));
     }
   };
 
@@ -209,7 +214,7 @@ export default function WorkoutEditorScreen() {
           style={styles.back}
           onPress={onBack}
           accessibilityRole="button"
-          accessibilityLabel="Voltar"
+          accessibilityLabel={t("common:actions.back")}
         >
           <Icon
             name="chevron-left"
@@ -219,7 +224,7 @@ export default function WorkoutEditorScreen() {
           />
         </PressableScale>
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          {draft.id ? "Editar treino" : "Novo treino"}
+          {draft.id ? t("editor.editTitle") : t("editor.newTitle")}
         </Text>
       </View>
 
@@ -235,9 +240,9 @@ export default function WorkoutEditorScreen() {
           ListHeaderComponent={
             <View style={styles.header}>
               <TextField
-                label="Nome do treino"
+                label={t("editor.nameLabel")}
                 shape="rounded"
-                placeholder="Ex: Treino A — Peito + Tríceps"
+                placeholder={t("editor.namePlaceholder")}
                 value={draft.name}
                 onChangeText={draft.setName}
                 containerStyle={styles.nameField}
@@ -249,7 +254,7 @@ export default function WorkoutEditorScreen() {
                   accessibilityRole="header"
                   style={styles.sectionTitle}
                 >
-                  Exercícios{" "}
+                  {t("editor.exercises")}{" "}
                   <Text variant="display" style={styles.sectionCount}>
                     ({draft.items.length})
                   </Text>
@@ -258,9 +263,11 @@ export default function WorkoutEditorScreen() {
                   onPress={onAddExercises}
                   hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
                   accessibilityRole="button"
-                  accessibilityLabel="Adicionar exercícios"
+                  accessibilityLabel={t("editor.addExercises")}
                 >
-                  <Text style={styles.addLink}>+ Adicionar exercícios</Text>
+                  <Text style={styles.addLink}>
+                    + {t("editor.addExercises")}
+                  </Text>
                 </PressableScale>
               </View>
             </View>
@@ -317,7 +324,7 @@ export default function WorkoutEditorScreen() {
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
         </Svg>
         <Button
-          title={save.isPending ? "Salvando..." : "Salvar treino"}
+          title={save.isPending ? t("editor.saving") : t("editor.save")}
           size="lg"
           onPress={onSave}
           disabled={save.isPending}
@@ -344,10 +351,11 @@ function EditorRow({
   onChange: (patch: Partial<EditorItem>) => void;
   onRemove: () => void;
 }) {
+  const { t } = useTranslation(["workouts", "common"]);
   const isCardio = item.exercise.category === "Cardio";
   const summary = isCardio
-    ? `${item.durationMinutes ?? 10} min · ${item.restSeconds}s`
-    : `${item.targetSets}x${item.targetReps} · ${item.restSeconds}s`;
+    ? `${t("common:units.minutes", { value: item.durationMinutes ?? 10 })} · ${t("common:units.seconds", { value: item.restSeconds })}`
+    : `${item.targetSets}x${item.targetReps} · ${t("common:units.seconds", { value: item.restSeconds })}`;
 
   return (
     <Animated.View
@@ -364,7 +372,9 @@ function EditorRow({
           hitSlop={{ top: 4, bottom: 4, left: 8, right: 8 }}
           style={styles.dragHandle}
           accessibilityRole="button"
-          accessibilityLabel={`Arrastar ${item.exercise.name}`}
+          accessibilityLabel={t("editor.a11yDrag", {
+            name: item.exercise.name,
+          })}
         >
           <Icon
             name="drag"
@@ -379,14 +389,19 @@ function EditorRow({
           style={styles.headMain}
           accessibilityRole="button"
           accessibilityState={{ expanded }}
-          accessibilityLabel={`${item.exercise.name}, ${expanded ? "recolher" : "expandir"}`}
+          accessibilityLabel={t(
+            expanded ? "editor.a11yCollapse" : "editor.a11yExpand",
+            { name: item.exercise.name },
+          )}
         >
           <Text variant="display" style={styles.name} numberOfLines={1}>
             {item.exercise.name}
           </Text>
           {isCardio ? (
             <View style={styles.badge}>
-              <Text style={styles.badgeText}>Cardio</Text>
+              <Text style={styles.badgeText}>
+                {catalogLabel("category", "Cardio")}
+              </Text>
             </View>
           ) : null}
           {expanded ? null : <Text style={styles.summary}>{summary}</Text>}
@@ -397,7 +412,9 @@ function EditorRow({
             hitSlop={4}
             style={styles.remove}
             accessibilityRole="button"
-            accessibilityLabel={`Remover ${item.exercise.name}`}
+            accessibilityLabel={t("editor.a11yRemove", {
+              name: item.exercise.name,
+            })}
           >
             <Icon
               name="close"
@@ -413,7 +430,7 @@ function EditorRow({
         <View style={styles.grid}>
           {isCardio ? (
             <Stepper
-              label="Minutos"
+              label={t("editor.minutes")}
               value={item.durationMinutes ?? 10}
               max={120}
               onChange={(v) => onChange({ durationMinutes: v })}
@@ -421,19 +438,19 @@ function EditorRow({
           ) : (
             <>
               <Stepper
-                label="Séries"
+                label={t("editor.sets")}
                 value={item.targetSets}
                 max={10}
                 onChange={(v) => onChange({ targetSets: v })}
               />
               <Stepper
-                label="Reps"
+                label={t("editor.reps")}
                 value={item.targetReps}
                 max={50}
                 onChange={(v) => onChange({ targetReps: v })}
               />
               <View style={tileStyles.tile}>
-                <Text style={tileStyles.label}>Peso (kg)</Text>
+                <Text style={tileStyles.label}>{t("editor.weightKg")}</Text>
                 <WeightField
                   value={item.targetWeight ?? null}
                   onChange={(w) => onChange({ targetWeight: w })}
@@ -442,7 +459,7 @@ function EditorRow({
             </>
           )}
           <Stepper
-            label="Descanso (s)"
+            label={t("editor.restSeconds")}
             value={item.restSeconds}
             step={15}
             min={0}
@@ -463,6 +480,7 @@ function WeightField({
   value: number | null;
   onChange: (w: number | null) => void;
 }) {
+  const { t } = useTranslation(["workouts", "common"]);
   const { text, onChangeText, commit } = useWeightText(value, onChange);
 
   return (
@@ -471,7 +489,7 @@ function WeightField({
       keyboardType="decimal-pad"
       placeholder="—"
       placeholderTextColor={theme.colors.textMuted}
-      accessibilityLabel="Peso em quilos"
+      accessibilityLabel={t("editor.a11yWeight")}
       value={text}
       onChangeText={onChangeText}
       onBlur={commit}

@@ -6,10 +6,13 @@ import { ProgressBar } from "../ui/ProgressBar";
 import { theme } from "../../theme";
 import { useUserStats, useWeekProgress } from "../../hooks/useUserStats";
 import { levelProgress } from "../../utils/xp";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n/format";
 
 const HERO = require("../../../assets/images/hero-athlete.webp");
 
 export function XPHeroCard() {
+  const { t } = useTranslation(["home", "profile"]);
   const { data: stats } = useUserStats();
   const week = useWeekProgress();
   const xp = stats ? levelProgress(stats.totalXp, stats.levelInfo) : null;
@@ -30,13 +33,13 @@ export function XPHeroCard() {
       {ready ? (
         <>
           <View style={styles.column}>
-            <Text style={styles.label}>Progresso</Text>
+            <Text style={styles.label}>{t("hero.progress")}</Text>
             <Text variant="display" tabular style={styles.level}>
-              Level {xp.level}
+              {t("profile:level.title", { level: xp.level })}
             </Text>
             {week.data != null ? (
               <Text tabular style={styles.label}>
-                Esta semana: {week.data}/3 treinos
+                {t("hero.week", { done: week.data, goal: 3 })}
               </Text>
             ) : null}
           </View>
@@ -47,7 +50,10 @@ export function XPHeroCard() {
               fillColor={theme.colors.onAccent}
             />
             <Text variant="display" tabular style={styles.xp}>
-              {xp.xpInLevel} / {xp.xpToNext} XP
+              {t("hero.xp", {
+                current: formatNumber(xp.xpInLevel),
+                target: formatNumber(xp.xpToNext),
+              })}
             </Text>
           </View>
         </>

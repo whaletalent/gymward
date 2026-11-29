@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p app && tsc --noEmit -p landing",
-    "test": "npm test --prefix landing"
+    "test": "npm test --prefix landing && npm test --prefix app"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

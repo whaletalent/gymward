@@ -23,6 +23,7 @@ import { Button } from "../../components/ui/Button";
 import { Icon } from "../../components/ui/Icon";
 import { ErrorState } from "../../components/ui/ErrorState";
 import { LeaderboardEntry } from "../../types";
+import { useTranslation } from "react-i18next";
 
 type Scope = "global" | "friends";
 const SCOPES: Scope[] = ["global", "friends"];
@@ -31,6 +32,7 @@ const openProfile = (id: string) =>
   router.push({ pathname: "/user/[id]", params: { id } });
 
 export default function SocialScreen() {
+  const { t } = useTranslation("social");
   const tabSpace = useTabBarSpace();
   const { data: username, isLoading: loadingUsername } = useMyUsername();
   const [scope, setScope] = useState<Scope>("global");
@@ -58,14 +60,11 @@ export default function SocialScreen() {
       <SafeAreaView edges={["top"]} style={[styles.container, styles.center]}>
         <Text style={styles.gateEmoji}>👋</Text>
         <Text variant="display" style={styles.gateTitle}>
-          Defina seu @username
+          {t("tab.gate.title")}
         </Text>
-        <Text style={styles.gateText}>
-          Você precisa de um username pra usar o Social e ser encontrado por
-          amigos.
-        </Text>
+        <Text style={styles.gateText}>{t("tab.gate.text")}</Text>
         <Button
-          title="Escolher username"
+          title={t("tab.gate.cta")}
           size="lg"
           onPress={() => router.push("/friends/username")}
         />
@@ -81,8 +80,8 @@ export default function SocialScreen() {
   const barBottom = tabSpace + 8;
   const listBottom = showMe ? barBottom + MY_RANK_BAR_HEIGHT + 12 : tabSpace;
 
-  const friendsHint = "Adicione amigos pra ver o ranking deles.";
-  const emptyText = scope === "friends" ? friendsHint : "Nenhum usuário ainda.";
+  const friendsHint = t("tab.friendsHint");
+  const emptyText = scope === "friends" ? friendsHint : t("tab.empty");
   // Só você no ranking de amigos: o pódio aparece, mas ainda vale o convite pra adicionar amigos
   const showFriendsHint = scope === "friends" && entries.length === 1;
 
@@ -90,13 +89,13 @@ export default function SocialScreen() {
     <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.header}>
         <Text variant="display" style={styles.title}>
-          Ranking
+          {t("tab.title")}
         </Text>
         <PressableScale
           style={styles.iconBtn}
           onPress={() => router.push("/friends/search")}
           accessibilityRole="button"
-          accessibilityLabel="Buscar amigos"
+          accessibilityLabel={t("tab.searchFriends")}
         >
           <Icon name="search" size={20} color={theme.colors.text} />
         </PressableScale>
@@ -106,8 +105,8 @@ export default function SocialScreen() {
           accessibilityRole="button"
           accessibilityLabel={
             pendingCount > 0
-              ? `Pedidos de amizade, ${pendingCount} pendentes`
-              : "Pedidos de amizade"
+              ? t("tab.requestsPending", { count: pendingCount })
+              : t("tab.requests")
           }
         >
           <Icon name="users" size={20} color={theme.colors.text} />
@@ -121,7 +120,7 @@ export default function SocialScreen() {
 
       <View style={styles.segWrap}>
         <SegmentedControl
-          options={["Global", "Amigos"]}
+          options={[t("tab.scopeGlobal"), t("tab.scopeFriends")]}
           value={SCOPES.indexOf(scope)}
           onChange={(i) => setScope(SCOPES[i])}
         />
@@ -135,8 +134,8 @@ export default function SocialScreen() {
         />
       ) : isError && !board ? (
         <ErrorState
-          title="Não foi possível carregar o ranking"
-          message="Confira sua conexão e tente de novo."
+          title={t("tab.loadError")}
+          message={t("checkConnection")}
           onRetry={() => refetch()}
           retrying={isFetching}
           style={{ marginTop: theme.spacing.xl }}

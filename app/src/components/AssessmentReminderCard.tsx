@@ -6,6 +6,7 @@ import { Icon } from "./ui/Icon";
 import { PressableScale } from "./ui/PressableScale";
 import { router } from "expo-router";
 import { theme } from "../theme";
+import { useTranslation } from "react-i18next";
 import { useAssessment, isAssessmentComplete } from "../hooks/useAssessment";
 
 // Card não-bloqueante: aparece enquanto a avaliação física não foi concluída.
@@ -14,6 +15,7 @@ export function AssessmentReminderCard({
 }: {
   style?: StyleProp<ViewStyle>;
 }) {
+  const { t } = useTranslation("assessment");
   const { data: assessment } = useAssessment();
   if (isAssessmentComplete(assessment)) return null;
 
@@ -23,16 +25,14 @@ export function AssessmentReminderCard({
       style={[styles.card, style]}
       onPress={() => router.push("/assessment")}
       accessibilityRole="button"
-      accessibilityLabel="Complete sua avaliação física"
+      accessibilityLabel={t("reminder.title")}
     >
       <View style={styles.iconTile}>
         <Icon name="clipboard" size={22} color={theme.colors.onAccent} />
       </View>
       <View style={styles.body}>
-        <Text style={styles.title}>Complete sua avaliação física</Text>
-        <Text style={styles.sub}>
-          Leva 1 minuto e libera suas métricas e calorias estimadas.
-        </Text>
+        <Text style={styles.title}>{t("reminder.title")}</Text>
+        <Text style={styles.sub}>{t("reminder.body")}</Text>
       </View>
       <Icon name="chevron-right" size={18} color={theme.colors.textSecondary} />
     </PressableScale>

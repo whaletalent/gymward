@@ -1,6 +1,7 @@
 // app/src/components/ui/BackButton.tsx
 // Botão "Voltar" circular (44px) das telas sem header nativo. Volta na pilha ou, sem histórico
 // (ex.: aberto por deep link), substitui pela rota `fallback`.
+import { useTranslation } from "react-i18next";
 import React from "react";
 import { StyleSheet, StyleProp, ViewStyle } from "react-native";
 import { router, Href } from "expo-router";
@@ -14,6 +15,7 @@ interface BackButtonProps {
 }
 
 export function BackButton({ fallback, style }: BackButtonProps) {
+  const { t } = useTranslation();
   return (
     <PressableScale
       style={[styles.back, style]}
@@ -21,7 +23,7 @@ export function BackButton({ fallback, style }: BackButtonProps) {
         router.canGoBack() ? router.back() : router.replace(fallback)
       }
       accessibilityRole="button"
-      accessibilityLabel="Voltar"
+      accessibilityLabel={t("actions.back")}
     >
       <Icon
         name="chevron-left"

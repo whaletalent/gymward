@@ -5,6 +5,8 @@ import { Text } from "../ui/Text";
 import { AccentCard } from "../ui/AccentCard";
 import { ProgressBar } from "../ui/ProgressBar";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n/format";
 
 interface LevelCardProps {
   level: number;
@@ -19,15 +21,16 @@ export function LevelCard({
   xpInLevel,
   xpToNext,
 }: LevelCardProps) {
+  const { t } = useTranslation("profile");
   const progress = xpToNext > 0 ? Math.min(1, xpInLevel / xpToNext) : 0;
   return (
     <AccentCard color={theme.colors.yellow} radius={28} style={styles.card}>
       <View style={styles.top}>
         <Text variant="display" tabular style={styles.level}>
-          Level {level}
+          {t("level.title", { level })}
         </Text>
         <Text tabular style={styles.total}>
-          {totalXp} XP totais
+          {t("level.total", { xp: formatNumber(totalXp) })}
         </Text>
       </View>
       <ProgressBar
@@ -36,8 +39,12 @@ export function LevelCard({
         fillColor={theme.colors.onAccent}
       />
       <Text tabular style={styles.line}>
-        {xpInLevel} / {xpToNext} XP — faltam {Math.max(0, xpToNext - xpInLevel)}{" "}
-        pro level {level + 1}
+        {t("level.progress", {
+          current: formatNumber(xpInLevel),
+          target: formatNumber(xpToNext),
+          left: formatNumber(Math.max(0, xpToNext - xpInLevel)),
+          next: level + 1,
+        })}
       </Text>
     </AccentCard>
   );

@@ -4,6 +4,7 @@ import { StyleSheet, StyleProp, ViewStyle } from "react-native";
 import { Text } from "../ui/Text";
 import { AccentCard } from "../ui/AccentCard";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
 
 export function StreakCard({
   weeks,
@@ -14,6 +15,7 @@ export function StreakCard({
   best: number;
   style?: StyleProp<ViewStyle>;
 }) {
+  const { t } = useTranslation("profile");
   return (
     <AccentCard
       color={theme.colors.coral}
@@ -21,11 +23,11 @@ export function StreakCard({
       style={[styles.card, style]}
     >
       <Text variant="display" tabular style={styles.value}>
-        {weeks} sem
+        {t("streak.value", { count: weeks })}
       </Text>
-      <Text style={styles.label}>de streak</Text>
+      <Text style={styles.label}>{t("streak.label")}</Text>
       <Text tabular style={styles.best}>
-        Recorde: {best} {best === 1 ? "semana" : "semanas"}
+        {t("streak.best", { count: best })}
       </Text>
     </AccentCard>
   );

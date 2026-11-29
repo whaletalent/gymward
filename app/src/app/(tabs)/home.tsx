@@ -6,6 +6,7 @@ import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
 import { PressableScale } from "../../components/ui/PressableScale";
 import { router } from "expo-router";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
 import { useNextWorkout } from "../../hooks/useWorkouts";
 import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 import { AssessmentReminderCard } from "../../components/AssessmentReminderCard";
@@ -15,6 +16,7 @@ import { NextWorkoutCard } from "../../components/home/NextWorkoutCard";
 
 // Tab root: sem animação de entrada; só a barra de XP preenche ao montar.
 export default function HomeScreen() {
+  const { t } = useTranslation(["home", "common"]);
   const tabSpace = useTabBarSpace();
   const { nextWorkout, nextIndex, isLoading } = useNextWorkout();
   const startNew = useWorkoutDraft((s) => s.startNew);
@@ -32,7 +34,7 @@ export default function HomeScreen() {
 
         <View style={styles.sectionHeader}>
           <Text variant="display" style={styles.sectionTitle}>
-            Próximo treino
+            {t("nextWorkout")}
           </Text>
           {/* Só com treino pra ver: some no loading e no estado vazio (o CTA já leva a criar). */}
           {!isLoading && nextWorkout ? (
@@ -41,7 +43,7 @@ export default function HomeScreen() {
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               accessibilityRole="link"
             >
-              <Text style={styles.seeAll}>Ver todos</Text>
+              <Text style={styles.seeAll}>{t("common:actions.seeAll")}</Text>
             </PressableScale>
           ) : null}
         </View>
@@ -67,11 +69,9 @@ export default function HomeScreen() {
             accessibilityRole="button"
           >
             <Text variant="display" style={styles.emptyCtaTitle}>
-              Criar seu primeiro treino
+              {t("empty.title")}
             </Text>
-            <Text style={styles.emptyCtaText}>
-              Monte seu plano e comece a ganhar XP.
-            </Text>
+            <Text style={styles.emptyCtaText}>{t("empty.body")}</Text>
           </PressableScale>
         )}
       </ScrollView>

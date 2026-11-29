@@ -8,6 +8,7 @@ import { Text } from "./ui/Text";
 import { SetCheck, setRowColors } from "./session/SetCheck";
 import { theme } from "../theme";
 import { COLOR_TRANSITION } from "../theme/motion";
+import { useTranslation } from "react-i18next";
 
 interface CardioRowProps {
   targetDurationMin: number;
@@ -26,6 +27,7 @@ export function CardioRow({
   onComplete,
   onUndo,
 }: CardioRowProps) {
+  const { t } = useTranslation("session");
   // Cardio tem um único "set": enquanto pendente ele é sempre a linha atual.
   const colors = setRowColors(completed, true);
 
@@ -41,7 +43,7 @@ export function CardioRow({
       ]}
     >
       <Text variant="display" style={[styles.label, { color: colors.text }]}>
-        Duração
+        {t("cardioRow.duration")}
       </Text>
 
       {completed ? (
@@ -57,22 +59,26 @@ export function CardioRow({
         <TextInput
           style={[styles.input, { color: colors.text }]}
           value={actualDurationMin?.toString() || ""}
-          onChangeText={(t) => onChangeDuration(t ? Number(t) || 0 : null)}
+          onChangeText={(v) => onChangeDuration(v ? Number(v) || 0 : null)}
           placeholder={targetDurationMin.toString()}
           placeholderTextColor={theme.colors.sheetGhost}
           keyboardType="numeric"
-          accessibilityLabel="Duração em minutos"
+          accessibilityLabel={t("cardioRow.durationA11y")}
         />
       )}
 
-      <Text style={[styles.unit, { color: colors.text }]}>min</Text>
+      <Text style={[styles.unit, { color: colors.text }]}>
+        {t("cardioRow.unit")}
+      </Text>
 
       <View style={styles.checkCol}>
         <SetCheck
           completed={completed}
           current
           onPress={completed ? onUndo : onComplete}
-          accessibilityLabel={completed ? "Desfazer cardio" : "Concluir cardio"}
+          accessibilityLabel={
+            completed ? t("cardioRow.undoA11y") : t("cardioRow.completeA11y")
+          }
         />
       </View>
     </Animated.View>

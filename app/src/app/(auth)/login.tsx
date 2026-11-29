@@ -3,7 +3,8 @@ import { View, Image, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
 import { Text } from "../../components/ui/Text";
 import { Link, router } from "expo-router";
-import { useAuthStore } from "../../stores/authStore";
+import { useAuthStore, authErrorMessage } from "../../stores/authStore";
+import { useTranslation } from "react-i18next";
 import { Button } from "../../components/ui/Button";
 import { TextField } from "../../components/ui/TextField";
 import { AuthHero } from "../../components/auth/AuthHero";
@@ -12,6 +13,7 @@ import { riseIn } from "../../components/ui/entering";
 import { theme } from "../../theme";
 
 export default function LoginScreen() {
+  const { t } = useTranslation("auth");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -25,7 +27,7 @@ export default function LoginScreen() {
       await login(email, password);
       router.replace("/(tabs)/home");
     } catch (err) {
-      setError((err as Error | null)?.message ?? "Email ou senha incorretos");
+      setError(authErrorMessage(err, "login"));
     } finally {
       setLoading(false);
     }
@@ -46,13 +48,13 @@ export default function LoginScreen() {
             accessibilityRole="image"
             accessibilityLabel="Gymward"
           />
-          <Text style={styles.subtitle}>Sua jornada fitness começa aqui</Text>
+          <Text style={styles.subtitle}>{t("login.subtitle")}</Text>
         </Animated.View>
 
         <Animated.View entering={riseIn(2)}>
           <TextField
-            label="Email"
-            placeholder="seu@email.com"
+            label={t("fields.email")}
+            placeholder={t("fields.emailPlaceholder")}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
@@ -60,7 +62,7 @@ export default function LoginScreen() {
             containerStyle={styles.field}
           />
           <TextField
-            label="Senha"
+            label={t("fields.password")}
             placeholder="••••••••"
             value={password}
             onChangeText={setPassword}
@@ -72,15 +74,15 @@ export default function LoginScreen() {
 
         <Animated.View entering={riseIn(3)} style={styles.actions}>
           <Button
-            title="Entrar"
+            title={t("login.submit")}
             onPress={handleLogin}
             loading={loading}
             size="lg"
           />
           <Link href="/(auth)/register" style={styles.link}>
             <Text style={styles.linkText}>
-              Não tem conta?{" "}
-              <Text style={styles.linkHighlight}>Cadastre-se</Text>
+              {t("login.noAccount")}{" "}
+              <Text style={styles.linkHighlight}>{t("login.signUp")}</Text>
             </Text>
           </Link>
         </Animated.View>

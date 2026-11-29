@@ -9,6 +9,7 @@ import {
   useUnlockedAchievementIds,
 } from "../../hooks/useAchievements";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
 import type { Achievement } from "../../types";
 
 export interface AchievementsRowItem {
@@ -34,11 +35,12 @@ export function AchievementsRow({
   onSeeAll,
   onPressItem,
 }: AchievementsRowProps) {
+  const { t } = useTranslation("profile");
   return (
     <View style={styles.wrap}>
       <View style={styles.header}>
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          CONQUISTAS
+          {t("achievements.header")}
           {unlocked != null ? (
             <Text variant="display" tabular style={styles.count}>
               {" "}
@@ -50,9 +52,9 @@ export function AchievementsRow({
           onPress={onSeeAll}
           hitSlop={10}
           accessibilityRole="button"
-          accessibilityLabel="Ver todas as conquistas"
+          accessibilityLabel={t("achievements.seeAllA11y")}
         >
-          <Text style={styles.link}>Ver todas</Text>
+          <Text style={styles.link}>{t("achievements.seeAll")}</Text>
         </PressableScale>
       </View>
       <View style={styles.row}>

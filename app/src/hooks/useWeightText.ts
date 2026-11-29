@@ -3,6 +3,7 @@
 // não mexe nele; commit (blur/submit/✓) confirma e normaliza ("62." → "62", inválido volta ao valor).
 import { useEffect, useState } from "react";
 import { formatWeight, parseWeightInput } from "../utils/weightInput";
+import { useLanguage } from "../i18n/useLanguage";
 
 export function useWeightText(
   value: number | null,
@@ -10,10 +11,17 @@ export function useWeightText(
 ) {
   const [text, setText] = useState(() => formatWeight(value));
 
-  // Valor mudou por fora (ex.: desfazer restaura o digitado) — reflete no campo se o texto não bate.
+  // Value changed from outside (e.g. undo restores what was typed) — reflect it if the text disagrees.
   useEffect(() => {
     setText((t) => (parseWeightInput(t) === value ? t : formatWeight(value)));
   }, [value]);
+
+  // Language changed: show the value with the new decimal separator.
+  const language = useLanguage();
+  useEffect(() => {
+    setText((t) => (parseWeightInput(t) === value ? formatWeight(value) : t));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language]);
 
   const onChangeText = (t: string) => {
     setText(t);

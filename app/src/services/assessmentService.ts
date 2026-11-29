@@ -1,5 +1,7 @@
 import { supabase } from "./supabase";
 import { Assessment, SaveAssessmentInput } from "../types";
+import i18n from "../i18n";
+import { AppError } from "../utils/appError";
 
 const COLS =
   "weight_kg, height_cm, birth_date, biological_sex, activity_level, goal, training_experience, postural_conditions, assessment_completed_at";
@@ -46,7 +48,7 @@ export async function saveAssessment(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
+  if (!user) throw new AppError(i18n.t("common:errors.notAuthenticated"));
   const { error } = await supabase
     .from("profiles")
     .update({

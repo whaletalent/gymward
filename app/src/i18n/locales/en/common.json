@@ -1,0 +1,130 @@
+{
+  "actions": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "remove": "Remove",
+    "back": "Back",
+    "close": "Close",
+    "retry": "Try again",
+    "continue": "Continue",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "done": "Done",
+    "seeAll": "See all",
+    "clear": "Clear"
+  },
+  "tabs": {
+    "home": "Home",
+    "workouts": "My Workouts",
+    "social": "Social",
+    "profile": "Profile"
+  },
+  "errors": {
+    "title": "Oops",
+    "fallback": "Something went wrong. Please try again.",
+    "offline": "No connection. Please try again.",
+    "notAuthenticated": "Not signed in",
+    "loadFailed": "Couldn't load",
+    "imageRead": "Couldn't read the image."
+  },
+  "units": {
+    "kg": "{{value}} kg",
+    "kcal": "{{value}} kcal",
+    "minutes": "{{value}} min",
+    "seconds": "{{value}}s",
+    "xp": "{{value}} XP"
+  },
+  "count": {
+    "workouts_one": "{{count}} workout",
+    "workouts_other": "{{count}} workouts",
+    "exercises_one": "{{count}} exercise",
+    "exercises_other": "{{count}} exercises",
+    "sets_one": "{{count}} set",
+    "sets_other": "{{count}} sets",
+    "reps_one": "{{count}} rep",
+    "reps_other": "{{count}} reps",
+    "weeks_one": "{{count}} week",
+    "weeks_other": "{{count}} weeks",
+    "friends_one": "{{count}} friend",
+    "friends_other": "{{count}} friends"
+  },
+  "weekdays": {
+    "short": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    },
+    "letter": {
+      "0": "S",
+      "1": "M",
+      "2": "T",
+      "3": "W",
+      "4": "T",
+      "5": "F",
+      "6": "S"
+    }
+  },
+  "muscle": {
+    "Peito": "Chest",
+    "Costas": "Back",
+    "Ombros": "Shoulders",
+    "Bíceps": "Biceps",
+    "Tríceps": "Triceps",
+    "Antebraço": "Forearms",
+    "Abdômen": "Abs",
+    "Quadríceps": "Quads",
+    "Posterior": "Hamstrings",
+    "Glúteos": "Glutes",
+    "Panturrilha": "Calves",
+    "Oblíquos": "Obliques",
+    "Ombro Anterior": "Front Delts",
+    "Trapézio": "Traps"
+  },
+  "equipment": {
+    "Barra": "Barbell",
+    "Haltere": "Dumbbell",
+    "Cabo": "Cable",
+    "Máquina": "Machine",
+    "Corpo": "Bodyweight",
+    "Kettlebell": "Kettlebell",
+    "Elástico": "Band",
+    "Bola": "Ball",
+    "Rolo": "Foam roller",
+    "Outro": "Other",
+    "Nenhum": "None"
+  },
+  "category": {
+    "Força": "Strength",
+    "Cardio": "Cardio",
+    "Alongamento": "Stretching"
+  },
+  "difficulty": {
+    "Iniciante": "Beginner",
+    "Intermediário": "Intermediate",
+    "Avançado": "Advanced"
+  },
+  "setType": {
+    "Normal": "Normal",
+    "Aquecimento": "Warm-up",
+    "Drop": "Drop",
+    "Falha": "Failure"
+  },
+  "tier": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
+  "language": {
+    "title": "Language",
+    "system": "System",
+    "en": "English",
+    "pt-BR": "Português"
+  }
+}

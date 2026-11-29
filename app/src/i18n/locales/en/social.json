@@ -1,0 +1,92 @@
+{
+  "checkConnection": "Check your connection and try again.",
+  "noUsername": "no username",
+  "level": "Lv {{level}}",
+  "actions": {
+    "accept": "Accept",
+    "decline": "Decline",
+    "add": "Add",
+    "addFriend": "Add friend"
+  },
+  "status": {
+    "friends": "Friends",
+    "pending": "Pending"
+  },
+  "errors": {
+    "usernameTaken": "That username is already taken",
+    "usernameInvalid": "Invalid username (3-20, a-z 0-9 _)",
+    "cannotAddSelf": "You can't add yourself"
+  },
+  "tab": {
+    "title": "Leaderboard",
+    "gate": {
+      "title": "Pick your @username",
+      "text": "You need a username to use Social and be found by friends.",
+      "cta": "Choose username"
+    },
+    "friendsHint": "Add friends to see their ranking.",
+    "empty": "No users yet.",
+    "searchFriends": "Find friends",
+    "requests": "Friend requests",
+    "requestsPending_one": "Friend requests, {{count}} pending",
+    "requestsPending_other": "Friend requests, {{count}} pending",
+    "scopeGlobal": "Global",
+    "scopeFriends": "Friends",
+    "loadError": "Couldn't load the leaderboard"
+  },
+  "myRank": {
+    "a11y": "Your position: {{rank}}, level {{level}}, {{xp}} XP",
+    "text": "Your position: #{{rank}} · Lv {{level}} · {{xp}} XP"
+  },
+  "podium": {
+    "a11y": "Place {{rank}}, {{name}}, level {{level}}",
+    "a11yMe": "Place {{rank}}, {{name}} (you), level {{level}}",
+    "rankLevel": "#{{rank}} · Lv {{level}}"
+  },
+  "addFriend": {
+    "title": "Invite",
+    "invalidLink": "Invalid invite link.",
+    "notFound": "User @{{username}} not found.",
+    "sent": "Friend request sent to @{{username}}!",
+    "success": "Success",
+    "error": "Error",
+    "explainer": "Once they accept, you'll show up in each other's Friends leaderboard.",
+    "goToSocial": "Go to Social"
+  },
+  "requests": {
+    "title": "Requests",
+    "received": "RECEIVED",
+    "sent": "SENT",
+    "noneReceived": "No requests received.",
+    "noneSent": "No requests sent."
+  },
+  "search": {
+    "title": "Find friends",
+    "placeholder": "Search by name or @username",
+    "invite": "Share invite link",
+    "inviteSub": "Let's train together on Gymward!",
+    "shareMessage": "Let's train together on Gymward! Add me: {{link}}",
+    "typeToSearch": "Type to search for users.",
+    "noResults": "No users found.",
+    "handleLevel": "@{{username}} · Lv {{level}}"
+  },
+  "username": {
+    "title": "Your username",
+    "lead": "Pick a unique @username so others can find you.",
+    "heroImage": "Two friends giving a high five",
+    "label": "Username",
+    "placeholder": "e.g. john_smith",
+    "status": {
+      "hint": "3-20 characters: lowercase letters, numbers and _",
+      "invalid": "Invalid: use 3-20 chars (a-z, 0-9, _)",
+      "checking": "Checking availability...",
+      "taken": "Already taken",
+      "available": "Available ✓",
+      "checkFailed": "Couldn't check right now"
+    }
+  },
+  "user": {
+    "rank": "#{{rank}} on the leaderboard",
+    "loadError": "Couldn't load the profile"
+  }
+}

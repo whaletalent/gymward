@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "O Gymward usa suas fotos para definir seu avatar.",
+    "NSCameraUsageDescription": "Permitir que o Gymward acesse sua câmera.",
+    "NSMicrophoneUsageDescription": "Permitir que o Gymward acesse seu microfone."
+  }
+}

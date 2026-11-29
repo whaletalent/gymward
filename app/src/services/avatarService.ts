@@ -2,15 +2,15 @@
 import * as ImagePicker from "expo-image-picker";
 import { decode } from "base64-arraybuffer";
 import { supabase } from "./supabase";
+import i18n from "../i18n";
+import { AppError } from "../utils/appError";
 
 // Abre a galeria, faz upload do avatar e atualiza profiles.avatar_url.
 // Retorna a URL pública (com cache-bust) ou null se o usuário cancelou.
 export async function pickAndUploadAvatar(): Promise<string | null> {
   const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!perm.granted) {
-    throw new Error(
-      "Permissão da galeria negada. Habilite nas configurações para escolher uma foto.",
-    );
+    throw new AppError(i18n.t("profile:avatar.permissionDenied"));
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({
@@ -23,12 +23,12 @@ export async function pickAndUploadAvatar(): Promise<string | null> {
   if (result.canceled) return null;
 
   const asset = result.assets[0];
-  if (!asset?.base64) throw new Error("Não foi possível ler a imagem.");
+  if (!asset?.base64) throw new AppError(i18n.t("common:errors.imageRead"));
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
+  if (!user) throw new AppError(i18n.t("common:errors.notAuthenticated"));
 
   const path = `${user.id}/avatar.jpg`;
   const { error: uploadError } = await supabase.storage

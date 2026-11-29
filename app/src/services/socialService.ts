@@ -1,5 +1,7 @@
 // app/src/services/socialService.ts
 import { supabase } from "./supabase";
+import i18n from "../i18n";
+import { AppError } from "../utils/appError";
 import {
   PublicProfile,
   Friendship,
@@ -75,7 +77,7 @@ async function requireUserId(): Promise<string> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
+  if (!user) throw new AppError(i18n.t("common:errors.notAuthenticated"));
   return user.id;
 }
 
@@ -107,9 +109,10 @@ export async function setUsername(username: string): Promise<void> {
     .update({ username: username.toLowerCase() })
     .eq("id", userId);
   if (error) {
-    if (error.code === "23505") throw new Error("Esse username já está em uso");
+    if (error.code === "23505")
+      throw new AppError(i18n.t("social:errors.usernameTaken"));
     if (error.code === "23514")
-      throw new Error("Username inválido (3-20, a-z 0-9 _)");
+      throw new AppError(i18n.t("social:errors.usernameInvalid"));
     throw error;
   }
 }
@@ -248,7 +251,8 @@ export async function findByUsername(
 
 export async function sendFriendRequest(addresseeId: string): Promise<void> {
   const me = await requireUserId();
-  if (me === addresseeId) throw new Error("Você não pode se adicionar");
+  if (me === addresseeId)
+    throw new AppError(i18n.t("social:errors.cannotAddSelf"));
 
   const existing = (await listFriendships()).find(
     (f) =>

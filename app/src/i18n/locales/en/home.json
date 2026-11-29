@@ -1,0 +1,29 @@
+{
+  "nextWorkout": "Next workout",
+  "empty": {
+    "title": "Create your first workout",
+    "body": "Build your plan and start earning XP."
+  },
+  "header": {
+    "fallbackName": "Athlete",
+    "greeting": "Hey, {{name}}!",
+    "subtitle": "Ready to train?",
+    "streakA11y_one": "{{count}}-week streak",
+    "streakA11y_other": "{{count}}-week streak",
+    "streakShort_one": "{{count}} wk",
+    "streakShort_other": "{{count}} wks"
+  },
+  "card": {
+    "exercises_one": "{{count}} exercise · estimate",
+    "exercises_other": "{{count}} exercises · estimate",
+    "kcalA11y": "About {{kcal}} kcal",
+    "more_one": "+{{count}} more",
+    "more_other": "+{{count}} more",
+    "start": "START"
+  },
+  "hero": {
+    "progress": "Progress",
+    "week": "This week: {{done}}/{{goal}} workouts",
+    "xp": "{{current}} / {{target}} XP"
+  }
+}

@@ -12,6 +12,9 @@ import { Text } from "./ui/Text";
 import { AchievementBadge, achievementColor } from "./ui/AchievementBadge";
 import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
+import { useTranslation } from "react-i18next";
+import { achievementText, catalogLabel } from "../i18n/labels";
+import { formatNumber, toUpper } from "../i18n/format";
 import { Achievement } from "../types";
 import {
   useAchievementsCatalog,
@@ -23,13 +26,6 @@ export const TIER_COLOR: Record<Achievement["tier"], string> = {
   silver: theme.colors.tierSilver,
   gold: theme.colors.tierGold,
   platinum: theme.colors.tierPlatinum,
-};
-
-const TIER_LABEL: Record<Achievement["tier"], string> = {
-  bronze: "BRONZE",
-  silver: "PRATA",
-  gold: "OURO",
-  platinum: "PLATINA",
 };
 
 const COLUMNS = 4;
@@ -47,12 +43,16 @@ export function AchievementTile({
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
 }) {
+  const { t } = useTranslation("profile");
+  const name = achievementText(achievement.id, "name", achievement.name);
   return (
     <PressableScale
       variant="card"
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${achievement.name}${unlocked ? "" : ", bloqueada"}`}
+      accessibilityLabel={
+        unlocked ? name : t("achievements.lockedA11y", { name })
+      }
       style={[styles.tile, style]}
     >
       {/* Pílula com o nome (cor da categoria) e a medalha pendurada nela pela fita. */}
@@ -67,7 +67,7 @@ export function AchievementTile({
           style={[styles.tileName, !unlocked && styles.tileNameLocked]}
           numberOfLines={2}
         >
-          {achievement.name}
+          {name}
         </Text>
       </View>
       <View style={styles.medal}>
@@ -93,6 +93,7 @@ export function AchievementDetailModal({
   unlocked: boolean;
   onClose: () => void;
 }) {
+  const { t } = useTranslation("profile");
   return (
     <Modal
       visible={!!achievement}
@@ -117,7 +118,7 @@ export function AchievementDetailModal({
               />
             </View>
             <Text variant="display" style={styles.modalName}>
-              {achievement.name}
+              {achievementText(achievement.id, "name", achievement.name)}
             </Text>
             <Text
               variant="display"
@@ -126,12 +127,23 @@ export function AchievementDetailModal({
                 { color: TIER_COLOR[achievement.tier] },
               ]}
             >
-              {TIER_LABEL[achievement.tier]} — {achievement.xpReward} XP
+              {t("achievements.tierXp", {
+                tier: toUpper(catalogLabel("tier", achievement.tier)),
+                xp: formatNumber(achievement.xpReward),
+              })}
             </Text>
-            <Text style={styles.modalDesc}>{achievement.description}</Text>
+            <Text style={styles.modalDesc}>
+              {achievementText(
+                achievement.id,
+                "description",
+                achievement.description,
+              )}
+            </Text>
             {!unlocked && (
               <Text style={styles.modalThreshold}>
-                Meta: {achievement.threshold}
+                {t("achievements.goal", {
+                  value: formatNumber(achievement.threshold),
+                })}
               </Text>
             )}
           </Pressable>

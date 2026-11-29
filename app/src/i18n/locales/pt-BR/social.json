@@ -1,0 +1,92 @@
+{
+  "checkConnection": "Confira sua conexão e tente de novo.",
+  "noUsername": "sem username",
+  "level": "Lv {{level}}",
+  "actions": {
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "add": "Adicionar",
+    "addFriend": "Adicionar amigo"
+  },
+  "status": {
+    "friends": "Amigos",
+    "pending": "Pendente"
+  },
+  "errors": {
+    "usernameTaken": "Esse username já está em uso",
+    "usernameInvalid": "Username inválido (3-20, a-z 0-9 _)",
+    "cannotAddSelf": "Você não pode se adicionar"
+  },
+  "tab": {
+    "title": "Ranking",
+    "gate": {
+      "title": "Defina seu @username",
+      "text": "Você precisa de um username pra usar o Social e ser encontrado por amigos.",
+      "cta": "Escolher username"
+    },
+    "friendsHint": "Adicione amigos pra ver o ranking deles.",
+    "empty": "Nenhum usuário ainda.",
+    "searchFriends": "Buscar amigos",
+    "requests": "Pedidos de amizade",
+    "requestsPending_one": "Pedidos de amizade, {{count}} pendente",
+    "requestsPending_other": "Pedidos de amizade, {{count}} pendentes",
+    "scopeGlobal": "Global",
+    "scopeFriends": "Amigos",
+    "loadError": "Não foi possível carregar o ranking"
+  },
+  "myRank": {
+    "a11y": "Sua posição: {{rank}}, nível {{level}}, {{xp}} XP",
+    "text": "Sua posição: #{{rank}} · Lv {{level}} · {{xp}} XP"
+  },
+  "podium": {
+    "a11y": "{{rank}}º lugar, {{name}}, nível {{level}}",
+    "a11yMe": "{{rank}}º lugar, {{name}} (você), nível {{level}}",
+    "rankLevel": "#{{rank}} · Lv {{level}}"
+  },
+  "addFriend": {
+    "title": "Convite",
+    "invalidLink": "Link de convite inválido.",
+    "notFound": "Usuário @{{username}} não encontrado.",
+    "sent": "Pedido de amizade enviado para @{{username}}!",
+    "success": "Sucesso",
+    "error": "Erro",
+    "explainer": "Quando aceitar, vocês aparecem no ranking de Amigos um do outro.",
+    "goToSocial": "Ir pro Social"
+  },
+  "requests": {
+    "title": "Pedidos",
+    "received": "RECEBIDOS",
+    "sent": "ENVIADOS",
+    "noneReceived": "Nenhum pedido recebido.",
+    "noneSent": "Nenhum pedido enviado."
+  },
+  "search": {
+    "title": "Buscar amigos",
+    "placeholder": "Buscar por nome ou @username",
+    "invite": "Compartilhar link de convite",
+    "inviteSub": "Bora treinar junto no Gymward!",
+    "shareMessage": "Bora treinar junto no Gymward! Me adiciona: {{link}}",
+    "typeToSearch": "Digite pra buscar usuários.",
+    "noResults": "Nenhum usuário encontrado.",
+    "handleLevel": "@{{username}} · Lv {{level}}"
+  },
+  "username": {
+    "title": "Seu username",
+    "lead": "Escolha um @username único pra outros te encontrarem.",
+    "heroImage": "Dois amigos batendo as mãos",
+    "label": "Username",
+    "placeholder": "ex: joao_silva",
+    "status": {
+      "hint": "3-20 caracteres: letras minúsculas, números e _",
+      "invalid": "Inválido: use 3-20 chars (a-z, 0-9, _)",
+      "checking": "Verificando disponibilidade...",
+      "taken": "Já está em uso",
+      "available": "Disponível ✓",
+      "checkFailed": "Não foi possível verificar agora"
+    }
+  },
+  "user": {
+    "rank": "#{{rank}} no ranking",
+    "loadError": "Não foi possível carregar o perfil"
+  }
+}

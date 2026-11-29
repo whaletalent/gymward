@@ -4,6 +4,8 @@ import React from "react";
 import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import { Text } from "./ui/Text";
 import { theme } from "../theme";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../i18n/format";
 
 interface StatBlocksProps {
   totalWorkouts: number;
@@ -13,10 +15,10 @@ interface StatBlocksProps {
   style?: StyleProp<ViewStyle>;
 }
 
-// 312400 → "312k"; abaixo de 10 mil mostra o número inteiro.
+// 312400 → "312k"; abaixo de 10 mil mostra o número inteiro (com separador do idioma).
 function formatKg(kg: number) {
   const n = Math.round(kg);
-  return n >= 10000 ? `${Math.round(n / 1000)}k` : String(n);
+  return n >= 10000 ? `${Math.round(n / 1000)}k` : formatNumber(n);
 }
 
 export function StatBlocks({
@@ -26,18 +28,27 @@ export function StatBlocks({
   totalPrEvents,
   style,
 }: StatBlocksProps) {
+  const { t } = useTranslation("profile");
   const items = [
-    { value: String(totalWorkouts), label: "treinos" },
-    { value: formatKg(totalVolumeKg), label: "kg total" },
-    { value: String(uniqueExercises), label: "exercícios" },
-    { value: String(totalPrEvents), label: "PRs" },
+    {
+      key: "workouts",
+      value: formatNumber(totalWorkouts),
+      label: t("stats.workouts"),
+    },
+    { key: "volume", value: formatKg(totalVolumeKg), label: t("stats.volume") },
+    {
+      key: "exercises",
+      value: formatNumber(uniqueExercises),
+      label: t("stats.exercises"),
+    },
+    { key: "prs", value: formatNumber(totalPrEvents), label: t("stats.prs") },
   ];
   return (
     <View style={[styles.tile, style]}>
       {[items.slice(0, 2), items.slice(2)].map((row, r) => (
         <View key={r} style={styles.row}>
           {row.map((it) => (
-            <View key={it.label} style={styles.cell}>
+            <View key={it.key} style={styles.cell}>
               <Text
                 variant="display"
                 tabular

@@ -1,0 +1,72 @@
+{
+  "title": "Avaliação física",
+  "lead": "Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico) e calorias por exercício. São privados — só você vê.",
+  "optional": "(opcional)",
+  "datePlaceholder": "DD/MM/AAAA",
+  "fields": {
+    "weight": "Peso (kg)",
+    "weightPlaceholder": "ex.: 80",
+    "height": "Altura (cm)",
+    "heightPlaceholder": "ex.: 180",
+    "birth": "Nascimento"
+  },
+  "sections": {
+    "sex": "Sexo biológico",
+    "activity": "Nível de atividade",
+    "goal": "Objetivo",
+    "experience": "Experiência de treino",
+    "posture": "Condições posturais"
+  },
+  "sex": {
+    "masculino": "Masculino",
+    "feminino": "Feminino"
+  },
+  "activity": {
+    "sedentario": "Sedentário",
+    "leve": "Levemente ativo",
+    "moderado": "Moderadamente ativo",
+    "ativo": "Ativo",
+    "muito_ativo": "Muito ativo"
+  },
+  "goal": {
+    "perder": "Perder peso",
+    "manter": "Manter",
+    "ganhar": "Ganhar massa"
+  },
+  "experience": {
+    "nao_treino": "Não treino",
+    "ate_6m": "Até 6 meses",
+    "6_12m": "6 a 12 meses",
+    "1_2a": "1 a 2 anos",
+    "2a_mais": "Mais de 2 anos"
+  },
+  "posture": {
+    "ombros_desalinhados": "Ombros desalinhados",
+    "escoliose": "Escoliose",
+    "hiperlordose": "Hiperlordose",
+    "cifose": "Cifose",
+    "inclinacao_pelvica": "Inclinação pélvica",
+    "assimetrias_musculares": "Assimetrias musculares"
+  },
+  "errors": {
+    "weight": "Peso inválido.",
+    "height": "Altura inválida (em cm).",
+    "birth": "Data de nascimento inválida ({{format}}).",
+    "save": "Não foi possível salvar. Tente novamente."
+  },
+  "bmiClass": {
+    "under": "Abaixo do peso",
+    "normal": "Normal",
+    "over": "Sobrepeso",
+    "obese": "Obesidade"
+  },
+  "card": {
+    "editA11y": "Editar avaliação física",
+    "bmi": "IMC · {{class}}",
+    "kcalPerDay": "kcal/dia (estimado)"
+  },
+  "reminder": {
+    "title": "Complete sua avaliação física",
+    "body": "Leva 1 minuto e libera suas métricas e calorias estimadas."
+  }
+}

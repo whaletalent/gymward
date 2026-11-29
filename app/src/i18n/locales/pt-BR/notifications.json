@@ -1,0 +1,11 @@
+{
+  "channels": {
+    "reminders": "Lembretes",
+    "social": "Amigos"
+  },
+  "streakReminder": {
+    "title": "🔥 Não perca o ritmo!",
+    "body_one": "Falta {{count}} treino pra fechar sua semana.",
+    "body_other": "Faltam {{count}} treinos pra fechar sua semana."
+  }
+}

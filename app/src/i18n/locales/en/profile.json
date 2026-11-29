@@ -1,0 +1,41 @@
+{
+  "logout": "Sign out",
+  "avatar": {
+    "title": "Avatar",
+    "permissionDenied": "Photo library access denied. Enable it in Settings to choose a photo."
+  },
+  "reminder": {
+    "title": "Streak reminder",
+    "subtitle": "A heads-up at the end of the week if you're short on workouts"
+  },
+  "header": {
+    "changePhoto": "Change photo"
+  },
+  "level": {
+    "title": "Level {{level}}",
+    "total": "{{xp}} XP total",
+    "progress": "{{current}} / {{target}} XP — {{left}} to level {{next}}"
+  },
+  "streak": {
+    "value_one": "{{count}} wk",
+    "value_other": "{{count}} wks",
+    "label": "streak",
+    "best_one": "Best: {{count}} week",
+    "best_other": "Best: {{count}} weeks"
+  },
+  "stats": {
+    "workouts": "workouts",
+    "volume": "kg total",
+    "exercises": "exercises",
+    "prs": "PRs"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "header": "ACHIEVEMENTS",
+    "seeAll": "See all",
+    "seeAllA11y": "See all achievements",
+    "lockedA11y": "{{name}}, locked",
+    "tierXp": "{{tier}} — {{xp}} XP",
+    "goal": "Goal: {{value}}"
+  }
+}

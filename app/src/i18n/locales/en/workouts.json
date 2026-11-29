@@ -1,0 +1,67 @@
+{
+  "list": {
+    "title": "My Workouts",
+    "new": "New workout",
+    "helper": "Press and drag to reorder the rotation.",
+    "empty": "No workouts yet. Tap \"New workout\"."
+  },
+  "card": {
+    "start": "START"
+  },
+  "editor": {
+    "newTitle": "New workout",
+    "editTitle": "Edit workout",
+    "errorTitle": "Error",
+    "loadFailed": "Couldn't load the workout.",
+    "nameRequired": "Give the workout a name.",
+    "exercisesRequired": "Add at least one exercise.",
+    "saveFailed": "Couldn't save the workout.",
+    "nameLabel": "Workout name",
+    "namePlaceholder": "E.g. Workout A — Chest + Triceps",
+    "exercises": "Exercises",
+    "addExercises": "Add exercises",
+    "saving": "Saving...",
+    "save": "Save workout",
+    "a11yDrag": "Drag {{name}}",
+    "a11yExpand": "{{name}}, expand",
+    "a11yCollapse": "{{name}}, collapse",
+    "a11yRemove": "Remove {{name}}",
+    "minutes": "Minutes",
+    "sets": "Sets",
+    "reps": "Reps",
+    "weightKg": "Weight (kg)",
+    "restSeconds": "Rest (s)",
+    "a11yWeight": "Weight in kilograms"
+  },
+  "stepper": {
+    "decrease": "Decrease {{label}}",
+    "increase": "Increase {{label}}"
+  },
+  "picker": {
+    "title": "Add exercises",
+    "searchPlaceholder": "Search exercises...",
+    "searchLabel": "Search exercises",
+    "tapMuscle": "Tap a muscle",
+    "alreadyIn": "already in workout",
+    "a11yDetails": "See details for {{name}}",
+    "noResults": "No exercises found",
+    "selectMuscle": "Select a muscle above",
+    "selected_one": "selected",
+    "selected_other": "selected",
+    "selectExercises": "Select exercises",
+    "add_one": "Add ({{count}})",
+    "add_other": "Add ({{count}})"
+  },
+  "exercise": {
+    "loadFailed": "Couldn't load the exercise",
+    "notFound": "Exercise not found",
+    "caloriesTitle": "Calories burned (estimate)",
+    "kcalPerMinute": "kcal per minute",
+    "kcalPerRep": "kcal per rep",
+    "kcalPerSet": "kcal per set (12 reps)",
+    "caloriesNote": "Estimate based on your weight and the type of exercise.",
+    "caloriesCta": "Complete your fitness assessment to see estimated calories",
+    "instructions": "Instructions",
+    "tips": "Tips"
+  }
+}

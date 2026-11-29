@@ -1,5 +1,7 @@
 import { supabase } from "./supabase";
 import { UserStats, Achievement } from "../types";
+import i18n from "../i18n";
+import { AppError } from "../utils/appError";
 
 interface UserStatsRow {
   user_id: string;
@@ -68,7 +70,7 @@ export async function fetchUserStats(): Promise<UserStats> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
+  if (!user) throw new AppError(i18n.t("common:errors.notAuthenticated"));
 
   const { data, error } = await supabase
     .from("user_stats")

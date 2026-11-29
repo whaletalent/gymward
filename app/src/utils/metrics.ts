@@ -25,11 +25,14 @@ export function bmi(weightKg: number, heightCm: number): number {
   return weightKg / (h * h);
 }
 
-export function bmiClass(bmiValue: number): string {
-  if (bmiValue < 18.5) return "Abaixo do peso";
-  if (bmiValue < 25) return "Normal";
-  if (bmiValue < 30) return "Sobrepeso";
-  return "Obesidade";
+// BMI class as a key; the label lives in the assessment namespace (bmiClass.<key>).
+export type BmiClass = "under" | "normal" | "over" | "obese";
+
+export function bmiClass(bmiValue: number): BmiClass {
+  if (bmiValue < 18.5) return "under";
+  if (bmiValue < 25) return "normal";
+  if (bmiValue < 30) return "over";
+  return "obese";
 }
 
 // Taxa metabólica basal — Mifflin-St Jeor.

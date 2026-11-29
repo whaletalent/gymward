@@ -1,0 +1,29 @@
+{
+  "nextWorkout": "Próximo treino",
+  "empty": {
+    "title": "Criar seu primeiro treino",
+    "body": "Monte seu plano e comece a ganhar XP."
+  },
+  "header": {
+    "fallbackName": "Atleta",
+    "greeting": "Fala, {{name}}!",
+    "subtitle": "Bora treinar?",
+    "streakA11y_one": "Sequência de {{count}} semana",
+    "streakA11y_other": "Sequência de {{count}} semanas",
+    "streakShort_one": "{{count}} sem",
+    "streakShort_other": "{{count}} sem"
+  },
+  "card": {
+    "exercises_one": "{{count}} exercício · estimativa",
+    "exercises_other": "{{count}} exercícios · estimativa",
+    "kcalA11y": "Aproximadamente {{kcal}} kcal",
+    "more_one": "+{{count}} mais",
+    "more_other": "+{{count}} mais",
+    "start": "INICIAR"
+  },
+  "hero": {
+    "progress": "Progresso",
+    "week": "Esta semana: {{done}}/{{goal}} treinos",
+    "xp": "{{current}} / {{target}} XP"
+  }
+}

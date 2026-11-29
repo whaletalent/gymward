@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { Text } from "../ui/Text";
 import { PressableScale } from "../ui/PressableScale";
 import { theme } from "../../theme";
+import { useTranslation } from "react-i18next";
 
 interface StepperProps {
   value: number;
@@ -24,6 +25,7 @@ export function Stepper({
   max,
   unit,
 }: StepperProps) {
+  const { t } = useTranslation(["workouts", "common"]);
   const atMin = value <= min;
   const atMax = max != null && value >= max;
   const dec = () => {
@@ -43,7 +45,9 @@ export function Stepper({
           disabled={atMin}
           style={[styles.btn, styles.btnDark, atMin && styles.btnLimit]}
           accessibilityRole="button"
-          accessibilityLabel={`Diminuir ${label.toLowerCase()}`}
+          accessibilityLabel={t("stepper.decrease", {
+            label: label.toLowerCase(),
+          })}
         >
           <Text
             variant="display"
@@ -67,7 +71,9 @@ export function Stepper({
           disabled={atMax}
           style={[styles.btn, styles.btnGreen, atMax && styles.btnLimit]}
           accessibilityRole="button"
-          accessibilityLabel={`Aumentar ${label.toLowerCase()}`}
+          accessibilityLabel={t("stepper.increase", {
+            label: label.toLowerCase(),
+          })}
         >
           <Text
             variant="display"

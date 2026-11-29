@@ -1,5 +1,7 @@
 import { supabase } from "./supabase";
 import { Exercise } from "../types";
+import i18n, { currentLanguage } from "../i18n";
+import { AppError } from "../utils/appError";
 
 interface ExerciseFilters {
   muscleGroup?: string;
@@ -7,9 +9,12 @@ interface ExerciseFilters {
   search?: string;
 }
 
-interface ExerciseRow {
+export interface ExerciseRow {
   id: string;
   name: string;
+  /** English name/instructions of catalog exercises (null for custom ones). */
+  name_en?: string | null;
+  instructions_en?: string | null;
   muscle_group: string;
   secondary_muscles: string[];
   equipment: string;
@@ -23,16 +28,23 @@ interface ExerciseRow {
   seconds_per_rep: number | null;
 }
 
-function mapExercise(r: ExerciseRow): Exercise {
+/** Columns of an exercise row, for selects that embed exercises. */
+export const EXERCISE_COLUMNS =
+  "id, name, name_en, muscle_group, secondary_muscles, equipment, category, difficulty, instructions, instructions_en, tips, image_url, is_custom, met, seconds_per_rep";
+
+// Name and instructions come in the active language: the catalog has English columns
+// (name_en/instructions_en); the Portuguese ones are the original and the fallback.
+export function mapExercise(r: ExerciseRow): Exercise {
+  const en = currentLanguage() === "en";
   return {
     id: r.id,
-    name: r.name,
+    name: (en && r.name_en) || r.name,
     muscleGroup: r.muscle_group,
     secondaryMuscles: r.secondary_muscles,
     equipment: r.equipment,
     category: r.category,
     difficulty: r.difficulty,
-    instructions: r.instructions,
+    instructions: (en && r.instructions_en) || r.instructions,
     tips: r.tips,
     imageUrl: r.image_url,
     isCustom: r.is_custom,
@@ -44,29 +56,34 @@ function mapExercise(r: ExerciseRow): Exercise {
 export async function fetchExercises(
   filters?: ExerciseFilters,
 ): Promise<Exercise[]> {
-  let query = supabase
-    .from("exercises")
-    .select("*")
-    .order("name", { ascending: true });
+  let query = supabase.from("exercises").select(EXERCISE_COLUMNS);
 
   if (filters?.muscleGroup)
     query = query.eq("muscle_group", filters.muscleGroup);
   if (filters?.equipment) query = query.eq("equipment", filters.equipment);
-  if (filters?.search) query = query.ilike("name", `%${filters.search}%`);
+  if (filters?.search) {
+    // Matches the name in either language. Characters that are syntax in a PostgREST
+    // or() filter are dropped from the term.
+    const term = filters.search.replace(/[,()*%\\"]/g, " ").trim();
+    if (term) query = query.or(`name.ilike.*${term}*,name_en.ilike.*${term}*`);
+  }
 
   const { data, error } = await query;
   if (error) throw error;
-  return (data as ExerciseRow[]).map(mapExercise);
+  const lang = currentLanguage();
+  return (data as unknown as ExerciseRow[])
+    .map(mapExercise)
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
 }
 
 export async function fetchExercise(id: string): Promise<Exercise | null> {
   const { data, error } = await supabase
     .from("exercises")
-    .select("*")
+    .select(EXERCISE_COLUMNS)
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
-  return data ? mapExercise(data as ExerciseRow) : null;
+  return data ? mapExercise(data as unknown as ExerciseRow) : null;
 }
 
 export async function createCustomExercise(input: {
@@ -82,7 +99,7 @@ export async function createCustomExercise(input: {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
+  if (!user) throw new AppError(i18n.t("common:errors.notAuthenticated"));
 
   const { data, error } = await supabase
     .from("exercises")
@@ -98,8 +115,8 @@ export async function createCustomExercise(input: {
       is_custom: true,
       created_by_id: user.id,
     })
-    .select("*")
+    .select(EXERCISE_COLUMNS)
     .single();
   if (error) throw error;
-  return mapExercise(data as ExerciseRow);
+  return mapExercise(data as unknown as ExerciseRow);
 }

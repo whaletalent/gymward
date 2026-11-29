@@ -23,11 +23,13 @@ import {
 } from "../../hooks/useSocial";
 import { PublicProfile } from "../../types";
 import { alertMutationError } from "../../utils/mutationError";
+import { useTranslation } from "react-i18next";
+import i18n from "../../i18n";
 
 const openUser = (id: string) =>
   router.push({ pathname: "/user/[id]", params: { id } });
 const handleOf = (user: PublicProfile) =>
-  user.username ? `@${user.username}` : "sem username";
+  user.username ? `@${user.username}` : i18n.t("social:noUsername");
 
 function ReceivedCard({
   user,
@@ -46,6 +48,7 @@ function ReceivedCard({
   onAccept: () => void;
   onDecline: () => void;
 }) {
+  const { t } = useTranslation(["social", "common"]);
   return (
     <View
       style={[
@@ -93,7 +96,7 @@ function ReceivedCard({
       </PressableScale>
       <View style={styles.cardActions}>
         <Button
-          title="Aceitar"
+          title={t("actions.accept")}
           variant={highlight ? "dark" : "primary"}
           onPress={onAccept}
           loading={accepting}
@@ -102,7 +105,7 @@ function ReceivedCard({
           labelStyle={styles.cardBtnLabel}
         />
         <Button
-          title="Recusar"
+          title={t("actions.decline")}
           variant="ghost"
           onPress={onDecline}
           loading={declining}
@@ -124,6 +127,7 @@ function ReceivedCard({
 }
 
 export default function RequestsScreen() {
+  const { t } = useTranslation(["social", "common"]);
   const insets = useSafeAreaInsets();
   const { data, isLoading } = useFriendRequests();
   const accept = useAcceptRequest();
@@ -141,7 +145,7 @@ export default function RequestsScreen() {
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/social" />
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          Pedidos
+          {t("requests.title")}
         </Text>
       </Animated.View>
 
@@ -157,7 +161,7 @@ export default function RequestsScreen() {
         >
           <Animated.View entering={riseIn(1)}>
             <Text variant="display" style={styles.section}>
-              RECEBIDOS{" "}
+              {t("requests.received")}{" "}
               <Text variant="display" style={styles.count}>
                 ({data?.incoming.length ?? 0})
               </Text>
@@ -182,13 +186,13 @@ export default function RequestsScreen() {
                 ))}
               </View>
             ) : (
-              <Text style={styles.empty}>Nenhum pedido recebido.</Text>
+              <Text style={styles.empty}>{t("requests.noneReceived")}</Text>
             )}
           </Animated.View>
 
           <Animated.View entering={riseIn(2)} style={styles.sent}>
             <Text variant="display" style={styles.section}>
-              ENVIADOS ({data?.outgoing.length ?? 0})
+              {t("requests.sent")} ({data?.outgoing.length ?? 0})
             </Text>
             {data && data.outgoing.length > 0 ? (
               <View style={styles.group}>
@@ -201,7 +205,7 @@ export default function RequestsScreen() {
                     onPress={() => openUser(user.id)}
                     action={
                       <Button
-                        title="Cancelar"
+                        title={t("common:actions.cancel")}
                         variant="ghost"
                         onPress={() => onRemove(friendshipId)}
                         loading={
@@ -222,7 +226,7 @@ export default function RequestsScreen() {
                 ))}
               </View>
             ) : (
-              <Text style={styles.empty}>Nenhum pedido enviado.</Text>
+              <Text style={styles.empty}>{t("requests.noneSent")}</Text>
             )}
           </Animated.View>
         </ScrollView>

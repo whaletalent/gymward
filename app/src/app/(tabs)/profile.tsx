@@ -34,12 +34,20 @@ import { LevelCard } from "../../components/profile/LevelCard";
 import { StreakCard } from "../../components/profile/StreakCard";
 import { AssessmentCard } from "../../components/profile/AssessmentCard";
 import { ProfileAchievements } from "../../components/profile/AchievementsRow";
+import { SegmentedControl } from "../../components/ui/SegmentedControl";
+import { useTranslation } from "react-i18next";
+import { LanguagePreference, useLanguageStore } from "../../i18n/language";
+
+const LANGUAGE_OPTIONS: LanguagePreference[] = ["system", "en", "pt-BR"];
 
 // Tab root: sem entradas. Só a barra do LevelCard preenche ao montar.
 // O corpo só monta quando stats, avaliação e conquistas terminaram de carregar (sucesso ou erro):
 // antes disso, cabeçalho + spinner, pra nada aparecer aos pedaços nem empurrar o layout.
 export default function ProfileScreen() {
+  const { t } = useTranslation(["profile", "common"]);
   const tabSpace = useTabBarSpace();
+  const languagePref = useLanguageStore((s) => s.preference);
+  const setLanguagePref = useLanguageStore((s) => s.setPreference);
   const { user, profile, logout } = useAuthStore();
   const statsQuery = useUserStats();
   const stats = statsQuery.data;
@@ -70,7 +78,7 @@ export default function ProfileScreen() {
     try {
       await uploadAvatar.mutateAsync();
     } catch (e) {
-      Alert.alert("Avatar", mutationErrorMessage(e));
+      Alert.alert(t("avatar.title"), mutationErrorMessage(e));
     }
   };
 
@@ -137,10 +145,8 @@ export default function ProfileScreen() {
 
             <View style={styles.reminderRow}>
               <View style={styles.reminderInfo}>
-                <Text style={styles.reminderTitle}>Lembrete de streak</Text>
-                <Text style={styles.reminderSub}>
-                  Aviso no fim da semana se faltam treinos
-                </Text>
+                <Text style={styles.reminderTitle}>{t("reminder.title")}</Text>
+                <Text style={styles.reminderSub}>{t("reminder.subtitle")}</Text>
               </View>
               <Switch
                 value={reminderEnabled}
@@ -151,12 +157,23 @@ export default function ProfileScreen() {
                 }}
                 ios_backgroundColor={theme.colors.elevated}
                 thumbColor={theme.colors.text}
-                accessibilityLabel="Lembrete de streak"
+                accessibilityLabel={t("reminder.title")}
+              />
+            </View>
+
+            <View style={styles.languageCard}>
+              <Text style={styles.reminderTitle}>
+                {t("common:language.title")}
+              </Text>
+              <SegmentedControl
+                options={LANGUAGE_OPTIONS.map((o) => t(`common:language.${o}`))}
+                value={LANGUAGE_OPTIONS.indexOf(languagePref)}
+                onChange={(i) => setLanguagePref(LANGUAGE_OPTIONS[i])}
               />
             </View>
 
             <Button
-              title="Sair"
+              title={t("logout")}
               onPress={handleLogout}
               variant="ghost"
               style={styles.logout}
@@ -182,6 +199,13 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 16,
     marginTop: 4,
+  },
+  languageCard: {
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.radius.cardSm,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    gap: 10,
   },
   reminderInfo: { flex: 1, marginRight: theme.spacing.md, gap: 2 },
   reminderTitle: { fontSize: 15, fontWeight: "700", color: theme.colors.text },

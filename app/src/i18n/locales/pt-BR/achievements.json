@@ -1,0 +1,83 @@
+{
+  "volume_1k": {
+    "name": "Levantando Pesos",
+    "description": "Levante 1.000 kg no total acumulado"
+  },
+  "volume_10k": {
+    "name": "Tonelada",
+    "description": "Levante 10.000 kg no total acumulado"
+  },
+  "volume_100k": {
+    "name": "Cem Toneladas",
+    "description": "Levante 100.000 kg no total acumulado"
+  },
+  "volume_1m": {
+    "name": "Milhão",
+    "description": "Levante 1.000.000 kg no total acumulado"
+  },
+  "frequency_1": {
+    "name": "Primeiro Treino",
+    "description": "Finalize seu 1º treino"
+  },
+  "frequency_10": {
+    "name": "Iniciante Dedicado",
+    "description": "Finalize 10 treinos"
+  },
+  "frequency_50": { "name": "Habituado", "description": "Finalize 50 treinos" },
+  "frequency_100": {
+    "name": "Centurião",
+    "description": "Finalize 100 treinos"
+  },
+  "frequency_250": {
+    "name": "Veterano",
+    "description": "Finalize 250 treinos"
+  },
+  "streak_4w": {
+    "name": "Mês Inteiro",
+    "description": "4 semanas consecutivas com 3+ treinos"
+  },
+  "streak_12w": {
+    "name": "Trimestre",
+    "description": "12 semanas consecutivas com 3+ treinos"
+  },
+  "streak_26w": {
+    "name": "Semestre",
+    "description": "26 semanas consecutivas com 3+ treinos"
+  },
+  "streak_52w": {
+    "name": "Ano de Disciplina",
+    "description": "52 semanas consecutivas com 3+ treinos"
+  },
+  "variety_5": {
+    "name": "Explorador",
+    "description": "Realize 5 exercícios únicos"
+  },
+  "variety_25": {
+    "name": "Curioso",
+    "description": "Realize 25 exercícios únicos"
+  },
+  "variety_50": {
+    "name": "Eclético",
+    "description": "Realize 50 exercícios únicos"
+  },
+  "variety_75": {
+    "name": "Mestre dos Movimentos",
+    "description": "Realize 75 exercícios únicos"
+  },
+  "coverage_all": {
+    "name": "Corpo Todo",
+    "description": "Treine todos os 11 grupos musculares"
+  },
+  "pr_1": {
+    "name": "Novo Recorde",
+    "description": "Bata seu primeiro PR (peso × reps)"
+  },
+  "pr_10": { "name": "Quebrador de Marcas", "description": "Bata 10 PRs" },
+  "pr_50": { "name": "Caça-PRs", "description": "Bata 50 PRs" },
+  "custom_1": { "name": "Criador", "description": "Crie 1 exercício custom" },
+  "custom_5": { "name": "Inventor", "description": "Crie 5 exercícios custom" },
+  "custom_10": {
+    "name": "Coreógrafo",
+    "description": "Crie 10 exercícios custom"
+  }
+}

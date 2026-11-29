@@ -4,25 +4,11 @@ import {
   WorkoutSession,
   SessionSet,
   WorkoutExercise,
-  Exercise,
   FinishSessionResult,
 } from "../types";
-
-interface ExerciseRow {
-  id: string;
-  name: string;
-  muscle_group: string;
-  secondary_muscles: string[];
-  equipment: string;
-  category: string;
-  difficulty: string;
-  instructions: string;
-  tips: string[];
-  image_url: string | null;
-  is_custom: boolean;
-  met: number | null;
-  seconds_per_rep: number | null;
-}
+import { EXERCISE_COLUMNS, ExerciseRow, mapExercise } from "./exerciseService";
+import i18n from "../i18n";
+import { AppError } from "../utils/appError";
 
 interface WorkoutExerciseRow {
   id: string;
@@ -45,24 +31,6 @@ interface WorkoutRow {
   position: number;
   created_at: string;
   workout_exercises: WorkoutExerciseRow[];
-}
-
-function mapExercise(r: ExerciseRow): Exercise {
-  return {
-    id: r.id,
-    name: r.name,
-    muscleGroup: r.muscle_group,
-    secondaryMuscles: r.secondary_muscles,
-    equipment: r.equipment,
-    category: r.category,
-    difficulty: r.difficulty,
-    instructions: r.instructions,
-    tips: r.tips,
-    imageUrl: r.image_url,
-    isCustom: r.is_custom,
-    met: r.met != null ? Number(r.met) : null,
-    secondsPerRep: r.seconds_per_rep != null ? Number(r.seconds_per_rep) : null,
-  };
 }
 
 function mapWorkoutExercise(r: WorkoutExerciseRow): WorkoutExercise {
@@ -99,10 +67,7 @@ const WORKOUT_SELECT = `
   workout_exercises (
     id, exercise_id, "order", target_sets, target_reps, rest_seconds, notes, superset_group,
     target_weight, duration_minutes,
-    exercise:exercises (
-      id, name, muscle_group, secondary_muscles, equipment, category, difficulty,
-      instructions, tips, image_url, is_custom, met, seconds_per_rep
-    )
+    exercise:exercises ( ${EXERCISE_COLUMNS} )
   )
 `;
 
@@ -173,7 +138,7 @@ export async function startSession(workoutId: string): Promise<WorkoutSession> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
+  if (!user) throw new AppError(i18n.t("common:errors.notAuthenticated"));
 
   const { data, error } = await supabase
     .from("workout_sessions")

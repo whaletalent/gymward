@@ -6,11 +6,14 @@ import { Avatar } from "../Avatar";
 import { theme } from "../../theme";
 import { useAuthStore } from "../../stores/authStore";
 import { useUserStats } from "../../hooks/useUserStats";
+import { useTranslation } from "react-i18next";
+import { toUpper } from "../../i18n/format";
 
 export function HomeHeader() {
+  const { t } = useTranslation("home");
   const profile = useAuthStore((s) => s.profile);
   const { data: stats } = useUserStats();
-  const firstName = profile?.name?.split(" ")[0] || "Atleta";
+  const firstName = profile?.name?.split(" ")[0] || t("header.fallbackName");
   const streak = stats?.currentStreakWeeks ?? 0;
 
   return (
@@ -22,19 +25,19 @@ export function HomeHeader() {
       />
       <View style={styles.titles}>
         <Text variant="display" style={styles.greeting} numberOfLines={1}>
-          {`Fala, ${firstName}!`.toLocaleUpperCase("pt-BR")}
+          {toUpper(t("header.greeting", { name: firstName }))}
         </Text>
-        <Text style={styles.subtitle}>Bora treinar?</Text>
+        <Text style={styles.subtitle}>{t("header.subtitle")}</Text>
       </View>
       {streak > 0 ? (
         <View
           style={styles.streak}
           accessible
-          accessibilityLabel={`Sequência de ${streak} ${streak === 1 ? "semana" : "semanas"}`}
+          accessibilityLabel={t("header.streakA11y", { count: streak })}
         >
           <Icon name="flame" size={18} color={theme.colors.coral} />
           <Text variant="display" tabular style={styles.streakText}>
-            {streak} sem
+            {t("header.streakShort", { count: streak })}
           </Text>
         </View>
       ) : null}

@@ -28,9 +28,11 @@ import { StreakCard } from "../../components/profile/StreakCard";
 import { ProfileAchievements } from "../../components/profile/AchievementsRow";
 import { relationshipOf, incomingRequestId } from "../../utils/relationship";
 import { alertMutationError } from "../../utils/mutationError";
+import { useTranslation } from "react-i18next";
 
 // Perfil público (somente leitura). A avaliação física é privada e não aparece aqui.
 export default function UserProfileScreen() {
+  const { t } = useTranslation("social");
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = String(id);
@@ -55,7 +57,7 @@ export default function UserProfileScreen() {
   const relationFailed = !relationLoaded && (friendsError || requestsError);
   const handle = profile?.username ? `@${profile.username}` : null;
   const subtitle =
-    [handle, rank != null ? `#${rank} no ranking` : null]
+    [handle, rank != null ? t("user.rank", { rank }) : null]
       .filter(Boolean)
       .join(" · ") || null;
 
@@ -73,8 +75,8 @@ export default function UserProfileScreen() {
         <Stack.Screen options={{ headerShown: false }} />
         <View style={styles.topRow}>{back}</View>
         <ErrorState
-          title="Não foi possível carregar o perfil"
-          message="Confira sua conexão e tente de novo."
+          title={t("user.loadError")}
+          message={t("checkConnection")}
           onRetry={() => refetch()}
           retrying={isFetching}
           style={styles.loading}
@@ -116,7 +118,7 @@ export default function UserProfileScreen() {
     if (relationship === "none") {
       action = (
         <Button
-          title="Adicionar amigo"
+          title={t("actions.addFriend")}
           variant="dark"
           icon="user-plus"
           onPress={handleAdd}
@@ -128,7 +130,7 @@ export default function UserProfileScreen() {
     } else if (relationship === "incoming") {
       action = (
         <Button
-          title="Aceitar"
+          title={t("actions.accept")}
           variant="dark"
           icon="check"
           onPress={handleAccept}
@@ -138,9 +140,9 @@ export default function UserProfileScreen() {
         />
       );
     } else if (relationship === "outgoing") {
-      action = <StatusPill label="Pendente" tone="pending" />;
+      action = <StatusPill label={t("status.pending")} tone="pending" />;
     } else if (relationship === "friends") {
-      action = <StatusPill label="Amigos" tone="friends" />;
+      action = <StatusPill label={t("status.friends")} tone="friends" />;
     }
   }
 

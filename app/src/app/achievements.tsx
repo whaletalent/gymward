@@ -14,9 +14,11 @@ import {
   useUnlockedAchievementIds,
 } from "../hooks/useAchievements";
 import { theme } from "../theme";
+import { useTranslation } from "react-i18next";
 
 export default function AchievementsScreen() {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation("profile");
   const { userId } = useLocalSearchParams<{ userId?: string }>();
   const uid = userId ? String(userId) : undefined;
   const { data: catalog } = useAchievementsCatalog();
@@ -28,7 +30,7 @@ export default function AchievementsScreen() {
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/profile" />
         <Text variant="display" accessibilityRole="header" style={styles.title}>
-          Conquistas
+          {t("achievements.title")}
         </Text>
         {catalog ? (
           <Text variant="display" tabular style={styles.count}>

@@ -1,0 +1,11 @@
+{
+  "channels": {
+    "reminders": "Reminders",
+    "social": "Friends"
+  },
+  "streakReminder": {
+    "title": "🔥 Keep the streak going!",
+    "body_one": "{{count}} more workout to close out your week.",
+    "body_other": "{{count}} more workouts to close out your week."
+  }
+}
