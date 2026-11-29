@@ -51,20 +51,6 @@ export function Waitlist() {
         </h2>
         <p className="waitlist__sub">Entre na lista e seja dos primeiros a baixar.</p>
 
-        <p
-          id="waitlist-msg"
-          className={status === "success" ? "sr-only" : "waitlist__msg"}
-          role="status" aria-live="polite"
-        >
-          {status === "success"
-            ? "Pronto! Você está na lista."
-            : invalid
-              ? "Confere o e-mail?"
-              : status === "error"
-                ? "Não deu certo agora. Tenta de novo?"
-                : ""}
-        </p>
-
         {status === "success" ? (
           <motion.div
             ref={okRef}
@@ -95,6 +81,7 @@ export function Waitlist() {
                 onChange={(e) => {
                   setEmail(e.target.value);
                   setInvalid(false);
+                  setStatus((s) => (s === "error" ? "idle" : s));
                 }}
               />
               <button className="waitlist__btn" type="submit" disabled={sending}>
@@ -104,6 +91,20 @@ export function Waitlist() {
             </div>
           </form>
         )}
+
+        <p
+          id="waitlist-msg"
+          className={status === "success" ? "sr-only" : "waitlist__msg"}
+          role="status" aria-live="polite"
+        >
+          {status === "success"
+            ? "Pronto! Você está na lista."
+            : invalid
+              ? "Confere o e-mail?"
+              : status === "error"
+                ? "Não deu certo agora. Tenta de novo?"
+                : ""}
+        </p>
       </div>
     </section>
   );

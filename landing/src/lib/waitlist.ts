@@ -39,7 +39,8 @@ export async function joinWaitlist(email: string, source = "landing"): Promise<v
       method: "POST",
       headers: { apikey: key, "Content-Type": "application/json" },
       body: JSON.stringify({ p_email: normalizeEmail(email), p_source: source }),
-      signal: AbortSignal.timeout(12000),
+      // AbortSignal.timeout is missing on Safari < 16.4: send without a timeout there rather than fail.
+      signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(12000) : undefined,
     });
   } catch {
     throw new WaitlistError("network");
