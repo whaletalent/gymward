@@ -1,0 +1,38 @@
+:root {
+  --ground: #0E0F0E;
+  --surface: #1A1C1B;
+  --elevated: #242725;
+  --border: #2E3230;
+  --border-strong: #3A403C;
+  --text: #F4F6F4;
+  --text-secondary: #A7B0AA;
+  --text-muted: #7C857F;
+  --chip-text: #C9D0CB;
+  --check-off: #4A524C;
+  --green: #7DF4A3;
+  --yellow: #F5DC7D;
+  --coral: #F57F7D;
+  --blue: #7D84F5;
+  --blue-label: #B7BBFA;
+  --sage: #87A08F;
+  --ink-blue: #22264A;
+  --ink-coral: #4A1F1E;
+  --ink-sage: #1F2E24;
+  --ink-yellow: #4A4630;
+  --on-accent: #0E0F0E;
+  --green-focus: rgba(125, 244, 163, 0.14);
+  --tier-bronze: #cd7f32;
+  --tier-silver: #c0c0c0;
+  --tier-gold: #ffd700;
+  --tier-platinum: #e5e4e2;
+  --radius-pill: 999px;
+  --radius-card: 30px;
+  --radius-card-sm: 24px;
+  --radius-tile: 22px;
+  --radius-tile-sm: 16px;
+  --font-display: "Oxanium", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gutter: 16px;
+  --header-h: 64px;
+}
