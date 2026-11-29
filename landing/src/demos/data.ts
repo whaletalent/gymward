@@ -127,7 +127,8 @@ export const USER = {
   /** XP inside the current level / XP needed for the next. */
   xp: 317,
   xpNext: 561,
-  totalXp: 2_840,
+  /** Level 6 starts at 1543 XP (ceil(100 × 5^1.7)); 1543 + 317 = 1860. */
+  totalXp: 1_860,
   streakWeeks: 2,
   weekDone: 2,
   weekGoal: 3,
@@ -135,11 +136,14 @@ export const USER = {
 
 export type DemoFriend = { name: string; username: string; initials: string; color: string; level: number; totalXp: number };
 
+// Levels follow the server formula: level N starts at ceil(100 × (N-1)^1.7) total XP.
 export const FRIENDS: DemoFriend[] = [
-  { name: "Bia Santos", username: "bia.santos", initials: "BS", color: "var(--green)", level: 9, totalXp: 4_920 },
-  { name: "Caio Lima", username: "caiolima", initials: "CL", color: "var(--blue)", level: 7, totalXp: 3_310 },
-  { name: "Duda Rocha", username: "duda.rocha", initials: "DR", color: "var(--coral)", level: 5, totalXp: 2_150 },
-  { name: "Igor Melo", username: "igormelo", initials: "IM", color: "var(--yellow)", level: 4, totalXp: 1_480 },
+  { name: "Bia Santos", username: "bia.santos", initials: "BS", color: "var(--green)", level: 7, totalXp: 2_480 },
+  { name: "Caio Lima", username: "caiolima", initials: "CL", color: "var(--blue)", level: 6, totalXp: 1_690 },
+  { name: "Duda Rocha", username: "duda.rocha", initials: "DR", color: "var(--coral)", level: 5, totalXp: 1_210 },
+  { name: "Igor Melo", username: "igormelo", initials: "IM", color: "var(--yellow)", level: 4, totalXp: 940 },
+  { name: "Lu Prado", username: "luprado", initials: "LP", color: "var(--sage)", level: 3, totalXp: 610 },
+  { name: "Teo Nunes", username: "teo.nunes", initials: "TN", color: "var(--blue)", level: 2, totalXp: 280 },
 ];
 
 export type DemoAchievement = {

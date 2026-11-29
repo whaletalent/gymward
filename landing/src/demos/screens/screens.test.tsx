@@ -4,6 +4,10 @@ import { HomeDemo } from "./HomeDemo";
 import { WorkoutsDemo } from "./WorkoutsDemo";
 import { SessionDemo } from "./SessionDemo";
 import { RestDemo } from "./RestDemo";
+import { SummaryDemo } from "./SummaryDemo";
+import { AchievementsDemo } from "./AchievementsDemo";
+import { LibraryDemo } from "./LibraryDemo";
+import { SocialDemo } from "./SocialDemo";
 
 function stubReducedMotion() {
   vi.stubGlobal(
@@ -48,5 +52,32 @@ describe("demo screens (reduced motion → final state)", () => {
     expect(screen.getByText("Novo recorde!")).toBeInTheDocument();
     expect(screen.getByText("0:52")).toBeInTheDocument();
     expect(screen.getByText("Supino Inclinado com Halteres")).toBeInTheDocument();
+  });
+
+  it("Session never shows XP per set", () => {
+    const { container } = render(<SessionDemo />);
+    expect(container.textContent).not.toMatch(/\+\s?\d+\s?XP/);
+  });
+
+  it("Summary shows the calorie estimate", () => {
+    render(<SummaryDemo />);
+    expect(screen.getByText(/≈ 350 kcal/)).toBeInTheDocument();
+  });
+
+  it("Achievements ends with 3 unlocked medals", () => {
+    const { container } = render(<AchievementsDemo />);
+    expect(container.querySelectorAll('[data-unlocked="true"]').length).toBe(3);
+  });
+
+  it("Library shows a Supino exercise", () => {
+    render(<LibraryDemo />);
+    expect(screen.getAllByText(/Supino/).length).toBeGreaterThan(0);
+  });
+
+  it("Social shows the friend request push and nothing weekly", () => {
+    const { container } = render(<SocialDemo />);
+    expect(screen.getByText("Novo pedido de amizade")).toBeInTheDocument();
+    expect(screen.getByText("@marina quer treinar com você.")).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/seman/i);
   });
 });

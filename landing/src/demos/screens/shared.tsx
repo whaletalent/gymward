@@ -15,6 +15,27 @@ export const enter = (reduced: boolean, delay = 0, y = 8) =>
         transition: { duration: 0.34, ease: EASE_OUT, delay },
       };
 
+/** popIn: fade + scale from 0.94 (never from 0), ≤ 400 ms. Instant under reduced motion. */
+export const pop = (reduced: boolean, delay = 0) =>
+  reduced
+    ? { initial: false as const }
+    : {
+        initial: { opacity: 0, scale: 0.94 },
+        animate: { opacity: 1, scale: 1 },
+        transition: { duration: 0.4, ease: EASE_OUT, delay },
+      };
+
+/** Shown/hidden by a script step: rise (y) or pop (scale) in, same move back out when the loop restarts. */
+export const reveal = (shown: boolean, reduced: boolean, kind: "rise" | "pop" = "rise", delay = 0) => ({
+  initial: false as const,
+  animate: shown
+    ? { opacity: 1, y: 0, scale: 1 }
+    : kind === "rise"
+      ? { opacity: 0, y: 10, scale: 1 }
+      : { opacity: 0, y: 0, scale: 0.94 },
+  transition: reduced ? { duration: 0 } : { duration: shown ? 0.4 : 0.2, ease: EASE_OUT, delay: shown ? delay : 0 },
+});
+
 /** app workoutVisual(index) illustrations, same order as WORKOUTS colours (blue / coral / sage). */
 export const WORKOUT_IMAGES = ["/demo/workouts/workout-blue.jpg", "/demo/workouts/workout-coral.jpg", "/demo/workouts/workout-sage.jpg"];
 
