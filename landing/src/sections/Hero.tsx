@@ -16,6 +16,18 @@ const prefersReduced = () => media("(prefers-reduced-motion: reduce)");
 const finePointer = () => media("(hover: hover) and (pointer: fine)");
 
 /** Letters as inline-block spans; words stay unbroken. Screen readers read the h1's aria-label. */
+// The athlete is picked in index.html before first paint (html[data-athlete]).
+const ATHLETES: Record<string, string> = {
+  "curl-m": "Atleta fazendo rosca direta com halter",
+  "squat-f": "Atleta fazendo agachamento com halter",
+  "curl-f": "Atleta fazendo rosca direta com halter",
+};
+
+function athleteLabel(): string {
+  const key = typeof document === "undefined" ? "" : document.documentElement.dataset.athlete ?? "";
+  return ATHLETES[key] ?? ATHLETES["curl-m"];
+}
+
 function Split({ text }: { text: string }) {
   return (
     <>
@@ -424,7 +436,7 @@ export function Hero() {
             </div>
           </div>
           <div data-parallax="0.6" className="hero-athlete-wrap">
-            <div className="hero-athlete" role="img" aria-label="Atleta fazendo agachamento com halter">
+            <div className="hero-athlete" role="img" aria-label={athleteLabel()}>
               <span className="rep-frame rep-frame--1" />
               <span className="rep-frame rep-frame--2" />
               <span className="rep-frame rep-frame--3" />

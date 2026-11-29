@@ -14,7 +14,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/img/hero-rep-1.webp">
+<script>
+  // Pick the hero athlete before first paint, so the page never swaps people mid-load.
+  // Keys match html[data-athlete] rules in src/styles/v1.css and ATHLETES in src/sections/Hero.tsx.
+  (function () {
+    var files = { "curl-m": "hero-rep", "squat-f": "hero-squat", "curl-f": "hero-curlf" };
+    var keys = Object.keys(files);
+    var key = keys[Math.floor(Math.random() * keys.length)];
+    document.documentElement.setAttribute("data-athlete", key);
+    var link = document.createElement("link");
+    link.rel = "preload"; link.as = "image"; link.href = "/img/" + files[key] + "-1.webp";
+    document.head.appendChild(link);
+  })();
+</script>
 </head>
 <body>
 <div id="root"></div>
