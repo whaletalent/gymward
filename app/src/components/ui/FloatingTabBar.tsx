@@ -6,7 +6,6 @@ import { Icon, IconName } from "./Icon";
 import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
 
-
 // The bar is laid out in flow (not floating), so the navigator already ends each tab scene above it,
 // bottom safe-area inset included. Screens only need a little breathing room after their last item.
 export function useTabBarSpace() {
@@ -22,14 +21,24 @@ const TABS: { name: string; icon: IconName }[] = [
 ];
 
 // Tab switches never animate: the active fill changes instantly; press feedback comes from PressableScale.
-export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+export function FloatingTabBar({
+  state,
+  descriptors,
+  navigation,
+}: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const c = theme.colors;
   const [kbShown, setKbShown] = React.useState(false);
   React.useEffect(() => {
     // custom tabBar bypasses tabBarHideOnKeyboard; hide the floating bar while the keyboard is up
-    const show = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow", () => setKbShown(true));
-    const hide = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide", () => setKbShown(false));
+    const show = Keyboard.addListener(
+      Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow",
+      () => setKbShown(true),
+    );
+    const hide = Keyboard.addListener(
+      Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide",
+      () => setKbShown(false),
+    );
     return () => {
       show.remove();
       hide.remove();
@@ -48,8 +57,13 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
           const focused = activeName === tab.name;
           const label = descriptors[route.key]?.options.title ?? route.name;
           const onPress = () => {
-            const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-            if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
+            const event = navigation.emit({
+              type: "tabPress",
+              target: route.key,
+              canPreventDefault: true,
+            });
+            if (!focused && !event.defaultPrevented)
+              navigation.navigate(route.name);
           };
           return (
             <PressableScale
@@ -59,7 +73,10 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
               accessibilityRole="tab"
               accessibilityLabel={label}
               accessibilityState={{ selected: focused }}
-              style={[styles.btn, { backgroundColor: focused ? c.green : c.text }]}
+              style={[
+                styles.btn,
+                { backgroundColor: focused ? c.green : c.text },
+              ]}
             >
               <Icon name={tab.icon} size={22} color={c.onAccent} />
             </PressableScale>
@@ -71,7 +88,11 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: "center", paddingTop: 10, backgroundColor: theme.colors.ground },
+  wrap: {
+    alignItems: "center",
+    paddingTop: 10,
+    backgroundColor: theme.colors.ground,
+  },
   bar: {
     flexDirection: "row",
     gap: 8,
@@ -84,5 +105,11 @@ const styles = StyleSheet.create({
     shadowRadius: 30,
     elevation: 16,
   },
-  btn: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
+  btn: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

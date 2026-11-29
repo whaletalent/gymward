@@ -29,8 +29,17 @@ interface SetRowProps {
 }
 
 export function SetRow({
-  setNumber, targetReps, targetWeight, actualReps, actualWeight, completed, current,
-  onChangeReps, onChangeWeight, onComplete, onUndo,
+  setNumber,
+  targetReps,
+  targetWeight,
+  actualReps,
+  actualWeight,
+  completed,
+  current,
+  onChangeReps,
+  onChangeWeight,
+  onComplete,
+  onUndo,
 }: SetRowProps) {
   const weight = useWeightText(actualWeight, onChangeWeight);
 
@@ -46,19 +55,34 @@ export function SetRow({
     <Animated.View
       style={[
         styles.row,
-        { backgroundColor: colors.backgroundColor, borderColor: colors.borderColor },
+        {
+          backgroundColor: colors.backgroundColor,
+          borderColor: colors.borderColor,
+        },
         COLOR_TRANSITION,
       ]}
     >
-      <Text variant="display" style={[styles.label, { color: colors.text }]}>S{setNumber}</Text>
+      <Text variant="display" style={[styles.label, { color: colors.text }]}>
+        S{setNumber}
+      </Text>
 
       {completed ? (
         <>
-          <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
+          <Text
+            variant="display"
+            tabular
+            style={[styles.value, { color: colors.text }]}
+            numberOfLines={1}
+          >
             {actualWeight ? `${formatWeight(actualWeight)} kg` : "—"}
           </Text>
           <Text style={[styles.times, { color: colors.text }]}>×</Text>
-          <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
+          <Text
+            variant="display"
+            tabular
+            style={[styles.value, { color: colors.text }]}
+            numberOfLines={1}
+          >
             {actualReps ?? targetReps}
           </Text>
         </>
@@ -70,7 +94,13 @@ export function SetRow({
             onChangeText={weight.onChangeText}
             onBlur={weight.commit}
             onSubmitEditing={weight.commit}
-            placeholder={targetWeight > 0 ? (current ? formatWeight(targetWeight) : `${formatWeight(targetWeight)} kg`) : "kg"}
+            placeholder={
+              targetWeight > 0
+                ? current
+                  ? formatWeight(targetWeight)
+                  : `${formatWeight(targetWeight)} kg`
+                : "kg"
+            }
             placeholderTextColor={ghost}
             keyboardType="decimal-pad"
             accessibilityLabel={`Peso da série ${setNumber}`}
@@ -97,7 +127,11 @@ export function SetRow({
             weight.commit();
             onComplete();
           }}
-          accessibilityLabel={completed ? `Desfazer série ${setNumber}` : `Concluir série ${setNumber}`}
+          accessibilityLabel={
+            completed
+              ? `Desfazer série ${setNumber}`
+              : `Concluir série ${setNumber}`
+          }
         />
       </View>
     </Animated.View>
@@ -132,6 +166,9 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontVariant: ["tabular-nums"],
   },
-  inputCurrent: { backgroundColor: theme.colors.sheetField, paddingHorizontal: 10 },
+  inputCurrent: {
+    backgroundColor: theme.colors.sheetField,
+    paddingHorizontal: 10,
+  },
   checkCol: { width: SET_GRID.check, alignItems: "center" },
 });

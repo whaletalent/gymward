@@ -1,5 +1,11 @@
 import React, { useState } from "react";
-import { View, StyleSheet, FlatList, KeyboardAvoidingView, Platform } from "react-native";
+import {
+  View,
+  StyleSheet,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
 import Animated from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -19,15 +25,26 @@ import { ExerciseImage } from "../../components/ExerciseImage";
 import { useWorkoutDraft } from "../../stores/workoutDraftStore";
 
 const MUSCLES: MuscleGroup[] = [
-  "Peito", "Costas", "Ombros", "Bíceps", "Tríceps", "Antebraço",
-  "Abdômen", "Quadríceps", "Posterior", "Glúteos", "Panturrilha",
+  "Peito",
+  "Costas",
+  "Ombros",
+  "Bíceps",
+  "Tríceps",
+  "Antebraço",
+  "Abdômen",
+  "Quadríceps",
+  "Posterior",
+  "Glúteos",
+  "Panturrilha",
 ];
 
 export default function AddExercisesScreen() {
   const insets = useSafeAreaInsets();
   // Aberto pelo editor: volta para ele (que lê o rascunho) em vez de empilhar outro editor.
   const { from } = useLocalSearchParams<{ from?: string }>();
-  const [selectedMuscle, setSelectedMuscle] = useState<MuscleGroup | null>(null);
+  const [selectedMuscle, setSelectedMuscle] = useState<MuscleGroup | null>(
+    null,
+  );
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<Record<string, Exercise>>({});
 
@@ -39,7 +56,9 @@ export default function AddExercisesScreen() {
   const addExercises = useWorkoutDraft((s) => s.addExercises);
 
   const alreadyIn = new Set(draftItems.map((i) => i.key));
-  const inWorkoutMuscles = new Set(draftItems.map((i) => i.exercise.muscleGroup));
+  const inWorkoutMuscles = new Set(
+    draftItems.map((i) => i.exercise.muscleGroup),
+  );
   const pickedCount = Object.keys(picked).length;
 
   const toggle = (ex: Exercise) =>
@@ -64,31 +83,52 @@ export default function AddExercisesScreen() {
   const footerBottom = Math.max(insets.bottom, 12) + 16;
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
       <Stack.Screen options={{ headerShown: false }} />
 
       <View style={[styles.top, { paddingTop: insets.top + 12 }]}>
         <View style={styles.topRow}>
           <PressableScale
             style={styles.back}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/workout/create"))}
+            onPress={() =>
+              router.canGoBack()
+                ? router.back()
+                : router.replace("/workout/create")
+            }
             accessibilityRole="button"
             accessibilityLabel="Voltar"
           >
-            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+            <Icon
+              name="chevron-left"
+              size={20}
+              color={theme.colors.text}
+              strokeWidth={2}
+            />
           </PressableScale>
-          <Text variant="display" accessibilityRole="header" style={styles.title}>Adicionar exercícios</Text>
+          <Text
+            variant="display"
+            accessibilityRole="header"
+            style={styles.title}
+          >
+            Adicionar exercícios
+          </Text>
         </View>
 
         <TextField
-            placeholder="Buscar exercício..."
-            value={search}
-            onChangeText={(t) => { setSearch(t); setSelectedMuscle(null); }}
-            accessibilityLabel="Buscar exercício"
-            returnKeyType="search"
-            containerStyle={styles.searchField}
-            leftIcon="search"
-          />
+          placeholder="Buscar exercício..."
+          value={search}
+          onChangeText={(t) => {
+            setSearch(t);
+            setSelectedMuscle(null);
+          }}
+          accessibilityLabel="Buscar exercício"
+          returnKeyType="search"
+          containerStyle={styles.searchField}
+          leftIcon="search"
+        />
       </View>
 
       <FlatList
@@ -100,10 +140,18 @@ export default function AddExercisesScreen() {
         ListHeaderComponent={
           !search ? (
             <View style={styles.musclesBlock}>
-              <Text variant="display" style={styles.sectionLabel}>Toque em um músculo</Text>
+              <Text variant="display" style={styles.sectionLabel}>
+                Toque em um músculo
+              </Text>
               <View style={styles.chips}>
                 {MUSCLES.map((m) => (
-                  <Chip key={m} label={m} tone={inWorkoutMuscles.has(m) ? "blue" : "neutral"} selected={selectedMuscle === m} onPress={() => handleSelectMuscle(m)} />
+                  <Chip
+                    key={m}
+                    label={m}
+                    tone={inWorkoutMuscles.has(m) ? "blue" : "neutral"}
+                    selected={selectedMuscle === m}
+                    onPress={() => handleSelectMuscle(m)}
+                  />
                 ))}
               </View>
             </View>
@@ -117,7 +165,11 @@ export default function AddExercisesScreen() {
             <Animated.View
               style={[
                 styles.row,
-                { borderColor: isPicked ? theme.colors.green : theme.colors.greenClear },
+                {
+                  borderColor: isPicked
+                    ? theme.colors.green
+                    : theme.colors.greenClear,
+                },
                 isInWorkout ? styles.rowLocked : null,
                 COLOR_TRANSITION,
               ]}
@@ -129,51 +181,100 @@ export default function AddExercisesScreen() {
                 onPress={() => toggle(item)}
                 disabled={isInWorkout}
                 accessibilityRole="button"
-                accessibilityState={{ selected: isPicked, disabled: isInWorkout }}
+                accessibilityState={{
+                  selected: isPicked,
+                  disabled: isInWorkout,
+                }}
                 accessibilityLabel={item.name}
               >
-                <Checkbox checked={isPicked || isInWorkout} disabled={isInWorkout} />
+                <Checkbox
+                  checked={isPicked || isInWorkout}
+                  disabled={isInWorkout}
+                />
                 <View style={styles.tile}>
                   <ExerciseImage imageUrl={item.imageUrl} size={52} />
                 </View>
                 <View style={styles.info}>
-                  <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
+                  <Text style={styles.name} numberOfLines={1}>
+                    {item.name}
+                  </Text>
                   <Text style={styles.meta} numberOfLines={1}>
-                    {item.muscleGroup} · {item.equipment}{isInWorkout ? " · já no treino" : ""}
+                    {item.muscleGroup} · {item.equipment}
+                    {isInWorkout ? " · já no treino" : ""}
                   </Text>
                 </View>
               </PressableScale>
               <PressableScale
                 style={styles.detail}
-                onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: item.id } })}
+                onPress={() =>
+                  router.push({
+                    pathname: "/exercise/[id]",
+                    params: { id: item.id },
+                  })
+                }
                 accessibilityRole="button"
                 accessibilityLabel={`Ver detalhes do ${item.name}`}
               >
-                <Icon name="chevron-right" size={18} color={theme.colors.textSecondary} strokeWidth={2} />
+                <Icon
+                  name="chevron-right"
+                  size={18}
+                  color={theme.colors.textSecondary}
+                  strokeWidth={2}
+                />
               </PressableScale>
             </Animated.View>
           );
         }}
-        ListEmptyComponent={<Text style={styles.empty}>{search ? "Nenhum exercício encontrado" : "Selecione um músculo acima"}</Text>}
+        ListEmptyComponent={
+          <Text style={styles.empty}>
+            {search
+              ? "Nenhum exercício encontrado"
+              : "Selecione um músculo acima"}
+          </Text>
+        }
       />
 
       <View style={[styles.footer, { paddingBottom: footerBottom }]}>
-        <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+        <Svg
+          style={styles.fade}
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          pointerEvents="none"
+        >
           <Defs>
             <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
-              <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
-              <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
+              <Stop
+                offset="0"
+                stopColor={theme.colors.ground}
+                stopOpacity="0"
+              />
+              <Stop
+                offset="0.45"
+                stopColor={theme.colors.ground}
+                stopOpacity="1"
+              />
+              <Stop
+                offset="1"
+                stopColor={theme.colors.ground}
+                stopOpacity="1"
+              />
             </LinearGradient>
           </Defs>
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
         </Svg>
         <Text variant="display" style={styles.count}>
-          <Text variant="display" style={styles.countNum}>{pickedCount}</Text>
-          {" "}{pickedCount === 1 ? "selecionado" : "selecionados"}
+          <Text variant="display" style={styles.countNum}>
+            {pickedCount}
+          </Text>{" "}
+          {pickedCount === 1 ? "selecionado" : "selecionados"}
         </Text>
         <Button
-          title={pickedCount === 0 ? "Selecione exercícios" : `Adicionar (${pickedCount})`}
+          title={
+            pickedCount === 0
+              ? "Selecione exercícios"
+              : `Adicionar (${pickedCount})`
+          }
           size="lg"
           onPress={onConfirm}
           disabled={pickedCount === 0}
@@ -224,13 +325,35 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   rowLocked: { opacity: 0.55 },
-  rowMain: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 12 },
-  tile: { width: 52, height: 52, borderRadius: theme.radius.tileSm, overflow: "hidden" },
+  rowMain: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  tile: {
+    width: 52,
+    height: 52,
+    borderRadius: theme.radius.tileSm,
+    overflow: "hidden",
+  },
   info: { flex: 1, gap: 2 },
   name: { fontSize: 15, fontWeight: "700", color: theme.colors.text },
   meta: { fontSize: 13, color: theme.colors.textSecondary },
-  detail: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
-  empty: { color: theme.colors.textMuted, textAlign: "center", marginTop: 24, fontSize: theme.fontSize.md },
+  detail: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  empty: {
+    color: theme.colors.textMuted,
+    textAlign: "center",
+    marginTop: 24,
+    fontSize: theme.fontSize.md,
+  },
   footer: {
     flexDirection: "row",
     alignItems: "center",
@@ -239,7 +362,13 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     backgroundColor: theme.colors.ground,
   },
-  fade: { position: "absolute", left: 0, right: 0, top: -FOOTER_FADE, height: FOOTER_FADE + 8 },
+  fade: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: -FOOTER_FADE,
+    height: FOOTER_FADE + 8,
+  },
   count: { fontSize: 15, fontWeight: "700", color: theme.colors.textSecondary },
   countNum: { fontSize: 20, fontWeight: "700", color: theme.colors.green },
   cta: { flex: 1 },

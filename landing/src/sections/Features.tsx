@@ -9,7 +9,9 @@ import { FEATURES, type Feature } from "./features";
 const WIDE = "(min-width: 960px)";
 
 function useMedia(query: string): boolean {
-  const [match, setMatch] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+  const [match, setMatch] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(query).matches,
+  );
   useEffect(() => {
     const mql = window.matchMedia(query);
     const onChange = () => setMatch(mql.matches);
@@ -23,12 +25,19 @@ function useMedia(query: string): boolean {
 function FeatureText({ f, index }: { f: Feature; index: number }) {
   return (
     <>
-      <span className="feature__index">{String(index + 1).padStart(2, "0")}</span>
+      <span className="feature__index">
+        {String(index + 1).padStart(2, "0")}
+      </span>
       <h3 className="feature__title">{f.title}</h3>
       <p className="feature__body">{f.body}</p>
       {f.id === "biblioteca" ? (
         <p className="feature__stat">
-          <CountUp to={870} suffix="+" duration={1.2} className="feature__stat-num" />
+          <CountUp
+            to={870}
+            suffix="+"
+            duration={1.2}
+            className="feature__stat-num"
+          />
           <span className="feature__stat-label">exercícios com foto</span>
         </p>
       ) : null}
@@ -116,21 +125,31 @@ function Pinned() {
       <div className="features__stage">
         <div className="features__sticky">
           <div className="phone-box">
-            {shown ? null : <div className="features__layer"><PhonePlaceholder /></div>}
+            {shown ? null : (
+              <div className="features__layer">
+                <PhonePlaceholder />
+              </div>
+            )}
             <AnimatePresence initial={false}>
               {shown ? (
-              <motion.div
-                key={current.id}
-                className="features__layer"
-                initial={reduced ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.18, ease: "easeOut" } }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-              >
-                <Suspense fallback={<PhonePlaceholder />}>
-                  <Demo />
-                </Suspense>
-              </motion.div>
+                <motion.div
+                  key={current.id}
+                  className="features__layer"
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{
+                    opacity: 0,
+                    transition: {
+                      duration: reduced ? 0 : 0.18,
+                      ease: "easeOut",
+                    },
+                  }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                >
+                  <Suspense fallback={<PhonePlaceholder />}>
+                    <Demo />
+                  </Suspense>
+                </motion.div>
               ) : null}
             </AnimatePresence>
           </div>

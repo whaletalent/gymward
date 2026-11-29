@@ -1,6 +1,7 @@
 // Workout summary (app/src/components/WorkoutSummary.tsx + Summary.dc.html): "Treino concluído!", stats,
 // calorie pill, the green XP card counting up, then the level-up tile and the unlocked achievements.
 // Order follows the app's stagger: kcal pill before the XP card.
+import { asset } from "../../lib/asset";
 import { useEffect, useState } from "react";
 import { animate, motion } from "motion/react";
 import { PhoneFrame } from "../PhoneFrame";
@@ -22,14 +23,29 @@ const STEPS = [
 
 const WORKOUT = WORKOUTS[0];
 const TOTAL_SETS = WORKOUT.exercises.reduce((n, e) => n + e.sets.length, 0); // 10
-const VOLUME = WORKOUT.exercises.reduce((v, e) => v + e.sets.reduce((s, x) => s + x.weight * x.reps, 0), 0);
+const VOLUME = WORKOUT.exercises.reduce(
+  (v, e) => v + e.sets.reduce((s, x) => s + x.weight * x.reps, 0),
+  0,
+);
 const MINUTES = 48;
 const KCAL = 350; // demo value
 
 // Achievements from the seed (xp_reward): the PR from the Rest demo, and the 10th workout.
-const UNLOCKED: { id: string; name: string; category: MedalCategory; tier: MedalTier; xp: number }[] = [
+const UNLOCKED: {
+  id: string;
+  name: string;
+  category: MedalCategory;
+  tier: MedalTier;
+  xp: number;
+}[] = [
   { id: "pr_1", name: "Novo Recorde", category: "pr", tier: "bronze", xp: 100 },
-  { id: "frequency_10", name: "Iniciante Dedicado", category: "frequency", tier: "bronze", xp: 100 },
+  {
+    id: "frequency_10",
+    name: "Iniciante Dedicado",
+    category: "frequency",
+    tier: "bronze",
+    xp: 100,
+  },
 ];
 
 // finish_workout_session: 10 XP per set, 100 per finished workout, plus achievement rewards.
@@ -63,7 +79,12 @@ export function SummaryDemo() {
       setXp(0);
       return;
     }
-    const c = animate(0, XP_TOTAL, { duration: 0.6, delay: 0.3, ease: EASE_OUT, onUpdate: (v) => setXp(Math.round(v)) });
+    const c = animate(0, XP_TOTAL, {
+      duration: 0.6,
+      delay: 0.3,
+      ease: EASE_OUT,
+      onUpdate: (v) => setXp(Math.round(v)),
+    });
     return () => c.stop();
   }, [showXp, reduced]);
 
@@ -85,11 +106,13 @@ export function SummaryDemo() {
                   <br />
                   concluído!
                 </span>
-                <span className="ds-summary__workout">{workoutTitle(WORKOUT)}</span>
+                <span className="ds-summary__workout">
+                  {workoutTitle(WORKOUT)}
+                </span>
               </motion.div>
               <motion.img
                 className="ds-summary__heroImg"
-                src="/demo/summary.webp"
+                src={asset("/demo/summary.webp")}
                 alt=""
                 draggable={false}
                 {...pop(reduced, 0.05)}
@@ -99,19 +122,28 @@ export function SummaryDemo() {
             <motion.div className="ds-summary__stats" {...enter(reduced, 0.1)}>
               {stats.map((s) => (
                 <div key={s.label} className="ds-summary__stat">
-                  <span className="ds-display ds-summary__statValue">{s.value}</span>
+                  <span className="ds-display ds-summary__statValue">
+                    {s.value}
+                  </span>
                   <span className="ds-summary__statLabel">{s.label}</span>
                 </div>
               ))}
             </motion.div>
 
-            <motion.div className="ds-summary__kcal" {...reveal(showKcal, reduced)}>
+            <motion.div
+              className="ds-summary__kcal"
+              {...reveal(showKcal, reduced)}
+            >
               <Icon name="flame" size={16} color="var(--coral)" />
               <span>≈ {KCAL} kcal · estimativa</span>
             </motion.div>
 
             <motion.div {...reveal(showXp, reduced)}>
-              <Card color="var(--green)" ink="var(--on-accent)" className="ds-summary__xpCard">
+              <Card
+                color="var(--green)"
+                ink="var(--on-accent)"
+                className="ds-summary__xpCard"
+              >
                 <span className="ds-summary__xpTotal">+{xp} XP</span>
                 <span className="ds-summary__divider" />
                 <span className="ds-summary__xpRow">
@@ -130,7 +162,11 @@ export function SummaryDemo() {
             </motion.div>
 
             <motion.div {...reveal(showLevel, reduced, "pop")}>
-              <Card color="var(--yellow)" radius={24} className="ds-summary__tile">
+              <Card
+                color="var(--yellow)"
+                radius={24}
+                className="ds-summary__tile"
+              >
                 <span className="ds-summary__levelLabel">Subiu de nível</span>
                 <span className="ds-display ds-summary__levelText">
                   Level {USER.level - 1} → {USER.level}
@@ -139,14 +175,23 @@ export function SummaryDemo() {
             </motion.div>
 
             {UNLOCKED.map((a, i) => (
-              <motion.div key={a.id} {...reveal(showLevel, reduced, "pop", 0.3 + i * 0.06)}>
-                <Card color={TIER_COLOR[a.tier]} radius={24} className="ds-summary__tile ds-summary__ach">
+              <motion.div
+                key={a.id}
+                {...reveal(showLevel, reduced, "pop", 0.3 + i * 0.06)}
+              >
+                <Card
+                  color={TIER_COLOR[a.tier]}
+                  radius={24}
+                  className="ds-summary__tile ds-summary__ach"
+                >
                   <Medal category={a.category} tier={a.tier} size={48} />
                   <span className="ds-summary__achInfo">
                     <span className="ds-summary__achTier">
                       {a.tier.toUpperCase()} — +{a.xp} XP
                     </span>
-                    <span className="ds-display ds-summary__achName">{a.name}</span>
+                    <span className="ds-display ds-summary__achName">
+                      {a.name}
+                    </span>
                   </span>
                 </Card>
               </motion.div>

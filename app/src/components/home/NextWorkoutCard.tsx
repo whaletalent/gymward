@@ -15,10 +15,16 @@ interface NextWorkoutCardProps {
   onStart: (workout: Workout) => void;
 }
 
-export function NextWorkoutCard({ workout, index, onStart }: NextWorkoutCardProps) {
+export function NextWorkoutCard({
+  workout,
+  index,
+  onStart,
+}: NextWorkoutCardProps) {
   const { data: assessment } = useAssessment();
   const profile = energyProfile(assessment);
-  const kcal = profile ? Math.round(workoutKcal(workout.exercises, profile)) : null;
+  const kcal = profile
+    ? Math.round(workoutKcal(workout.exercises, profile))
+    : null;
   const visual = workoutVisual(index);
   const count = workout.exercises.length;
 
@@ -33,29 +39,65 @@ export function NextWorkoutCard({ workout, index, onStart }: NextWorkoutCardProp
     >
       <View style={styles.top}>
         <View style={styles.titles}>
-          <Text variant="display" style={styles.name} numberOfLines={2}>{workout.name}</Text>
-          <Text tabular style={[styles.count, { color: visual.ink }]}>{count} exercícios · estimativa</Text>
+          <Text variant="display" style={styles.name} numberOfLines={2}>
+            {workout.name}
+          </Text>
+          <Text tabular style={[styles.count, { color: visual.ink }]}>
+            {count} exercícios · estimativa
+          </Text>
         </View>
         {kcal != null ? (
-          <View style={styles.badge} accessible accessibilityLabel={`Aproximadamente ${kcal} kcal`}>
-            <Text variant="display" tabular numberOfLines={1} adjustsFontSizeToFit style={styles.badgeValue}>{kcal}</Text>
-            <Text variant="display" style={styles.badgeUnit}>kcal</Text>
+          <View
+            style={styles.badge}
+            accessible
+            accessibilityLabel={`Aproximadamente ${kcal} kcal`}
+          >
+            <Text
+              variant="display"
+              tabular
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={styles.badgeValue}
+            >
+              {kcal}
+            </Text>
+            <Text variant="display" style={styles.badgeUnit}>
+              kcal
+            </Text>
           </View>
         ) : null}
       </View>
 
       <View style={styles.list}>
         {workout.exercises.slice(0, 3).map((we) => (
-          <Text key={we.id} tabular numberOfLines={1} style={[styles.exercise, { color: visual.ink }]}>
+          <Text
+            key={we.id}
+            tabular
+            numberOfLines={1}
+            style={[styles.exercise, { color: visual.ink }]}
+          >
             {we.exercise.name} — {we.targetSets}x{we.targetReps}
           </Text>
         ))}
         {count > 3 ? (
-          <Text tabular style={[styles.exercise, styles.more, { color: visual.ink }]}>+{count - 3} mais</Text>
+          <Text
+            tabular
+            style={[styles.exercise, styles.more, { color: visual.ink }]}
+          >
+            +{count - 3} mais
+          </Text>
         ) : null}
       </View>
 
-      <Button title="INICIAR" icon="play" iconPosition="end" variant="dark" onPress={() => onStart(workout)} style={styles.start} labelStyle={styles.startLabel} />
+      <Button
+        title="INICIAR"
+        icon="play"
+        iconPosition="end"
+        variant="dark"
+        onPress={() => onStart(workout)}
+        style={styles.start}
+        labelStyle={styles.startLabel}
+      />
     </AccentCard>
   );
 }
@@ -73,9 +115,19 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tile,
     backgroundColor: theme.colors.surface,
   },
-  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 12 },
+  top: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: 12,
+  },
   titles: { flex: 1, gap: 6 },
-  name: { fontSize: 22, lineHeight: 24, fontWeight: "700", color: theme.colors.onAccent },
+  name: {
+    fontSize: 22,
+    lineHeight: 24,
+    fontWeight: "700",
+    color: theme.colors.onAccent,
+  },
   count: { fontSize: 14, fontWeight: "600" },
   badge: {
     width: 64,
@@ -87,11 +139,26 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  badgeValue: { fontSize: 17, lineHeight: 18, fontWeight: "700", color: theme.colors.onAccent },
-  badgeUnit: { fontSize: 10, lineHeight: 11, fontWeight: "600", color: theme.colors.onAccent },
+  badgeValue: {
+    fontSize: 17,
+    lineHeight: 18,
+    fontWeight: "700",
+    color: theme.colors.onAccent,
+  },
+  badgeUnit: {
+    fontSize: 10,
+    lineHeight: 11,
+    fontWeight: "600",
+    color: theme.colors.onAccent,
+  },
   list: { marginLeft: 140, gap: 4 },
   exercise: { fontSize: 14, fontWeight: "600" },
   more: { opacity: 0.75 },
   startLabel: { letterSpacing: 0.6 },
-  start: { marginLeft: 140, marginTop: "auto", height: 48, paddingHorizontal: 16 },
+  start: {
+    marginLeft: 140,
+    marginTop: "auto",
+    height: 48,
+    paddingHorizontal: 16,
+  },
 });

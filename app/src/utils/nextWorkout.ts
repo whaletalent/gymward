@@ -5,7 +5,7 @@ import { Workout } from "../types";
 // Sem histórico, ou treino do histórico deletado → primeiro da lista.
 export function getNextWorkout(
   workouts: Workout[],
-  lastWorkoutId: string | null
+  lastWorkoutId: string | null,
 ): Workout | null {
   if (workouts.length === 0) return null;
   if (!lastWorkoutId) return workouts[0];

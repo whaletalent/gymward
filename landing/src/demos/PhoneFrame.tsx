@@ -1,6 +1,12 @@
 // Android-style phone. The device is laid out at logical size (screen + 12 px bezel) and scaled with
 // transform: scale() to the rendered width, so screens always draw at 390×844 logical px.
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { StatusBar } from "./ui/StatusBar";
 import "./ui/demo.css";
 
@@ -59,7 +65,10 @@ export function PhoneFrame({
           visibility: scale ? "visible" : "hidden",
         }}
       >
-        <div className="demo-phone__screen" style={{ width: screenWidth, height: screenHeight }}>
+        <div
+          className="demo-phone__screen"
+          style={{ width: screenWidth, height: screenHeight }}
+        >
           <div className="demo-phone__content">{children}</div>
           <StatusBar color={statusBarColor} />
           <div className="demo-phone__camera" />

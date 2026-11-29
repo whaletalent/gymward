@@ -2,13 +2,19 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const outPath = process.argv[2];
-if (!outPath) { console.error("uso: node generate-sql.mjs <caminho-da-migracao>"); process.exit(1); }
+if (!outPath) {
+  console.error("uso: node generate-sql.mjs <caminho-da-migracao>");
+  process.exit(1);
+}
 
-const t = JSON.parse(readFileSync("supabase/seeds/exercises.transform.json", "utf8"));
+const t = JSON.parse(
+  readFileSync("supabase/seeds/exercises.transform.json", "utf8"),
+);
 const pt = JSON.parse(readFileSync("supabase/seeds/exercises.pt.json", "utf8"));
 
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`;
-const arr = (a) => (a.length ? `ARRAY[${a.map(q).join(",")}]::text[]` : `ARRAY[]::text[]`);
+const arr = (a) =>
+  a.length ? `ARRAY[${a.map(q).join(",")}]::text[]` : `ARRAY[]::text[]`;
 
 const rows = [];
 for (const x of t) {
@@ -17,8 +23,8 @@ for (const x of t) {
   const instructions = p.instructions.join("\n");
   rows.push(
     `  (${q(p.name)}, ${q(x.muscle_group)}, ${arr(x.secondary_muscles)}, ${q(x.equipment)}, ` +
-    `${q(x.category)}, ${q(x.difficulty)}, ${q(instructions)}, ARRAY[]::text[], NULL, false, ` +
-    `'free-exercise-db', ${q(x.external_id)})`,
+      `${q(x.category)}, ${q(x.difficulty)}, ${q(instructions)}, ARRAY[]::text[], NULL, false, ` +
+      `'free-exercise-db', ${q(x.external_id)})`,
   );
 }
 

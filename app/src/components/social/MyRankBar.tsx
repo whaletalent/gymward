@@ -16,7 +16,12 @@ interface MyRankBarProps {
 
 export function MyRankBar({ rank, level, xp, bottom }: MyRankBarProps) {
   return (
-    <View style={[styles.bar, { bottom }]} pointerEvents="none" accessible accessibilityLabel={`Sua posição: ${rank}, nível ${level}, ${xp} XP`}>
+    <View
+      style={[styles.bar, { bottom }]}
+      pointerEvents="none"
+      accessible
+      accessibilityLabel={`Sua posição: ${rank}, nível ${level}, ${xp} XP`}
+    >
       <Text variant="display" tabular style={styles.text}>
         {`Sua posição: #${rank} · Lv ${level} · ${xp} XP`}
       </Text>

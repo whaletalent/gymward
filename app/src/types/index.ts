@@ -69,15 +69,23 @@ export interface WorkoutSession {
 }
 
 export type MuscleGroup =
-  | "Peito" | "Costas" | "Ombros" | "Bíceps" | "Tríceps"
-  | "Antebraço" | "Abdômen" | "Quadríceps" | "Posterior"
-  | "Glúteos" | "Panturrilha";
+  | "Peito"
+  | "Costas"
+  | "Ombros"
+  | "Bíceps"
+  | "Tríceps"
+  | "Antebraço"
+  | "Abdômen"
+  | "Quadríceps"
+  | "Posterior"
+  | "Glúteos"
+  | "Panturrilha";
 
 // Calculado no servidor (fonte única da fórmula de level no Postgres).
 export interface LevelInfo {
   level: number;
   levelXpStart: number; // XP total em que o level atual começa
-  levelXpNext: number;  // XP total em que o próximo level começa
+  levelXpNext: number; // XP total em que o próximo level começa
 }
 
 export interface UserStats {
@@ -98,7 +106,14 @@ export interface Achievement {
   id: string;
   name: string;
   description: string;
-  category: "volume" | "frequency" | "streak" | "variety" | "coverage" | "pr" | "custom";
+  category:
+    | "volume"
+    | "frequency"
+    | "streak"
+    | "variety"
+    | "coverage"
+    | "pr"
+    | "custom";
   tier: "bronze" | "silver" | "gold" | "platinum";
   threshold: number;
   xpReward: number;
@@ -190,9 +205,11 @@ export interface LeaderboardResult {
 }
 
 export type BiologicalSex = "masculino" | "feminino";
-export type ActivityLevel = "sedentario" | "leve" | "moderado" | "ativo" | "muito_ativo";
+export type ActivityLevel =
+  "sedentario" | "leve" | "moderado" | "ativo" | "muito_ativo";
 export type Goal = "perder" | "manter" | "ganhar";
-export type TrainingExperience = "nao_treino" | "ate_6m" | "6_12m" | "1_2a" | "2a_mais";
+export type TrainingExperience =
+  "nao_treino" | "ate_6m" | "6_12m" | "1_2a" | "2a_mais";
 
 export interface Assessment {
   weightKg: number | null;

@@ -5,18 +5,23 @@ import { readFileSync, writeFileSync } from "node:fs";
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!SUPABASE_URL || !SERVICE_KEY) {
-  console.error("Faltam SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (use --env-file=supabase/.env)");
+  console.error(
+    "Faltam SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (use --env-file=supabase/.env)",
+  );
   process.exit(1);
 }
 
 const BUCKET = "exercise-images";
-const RAW = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises";
+const RAW =
+  "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises";
 const CONCURRENCY = 10;
 
-const ids = JSON.parse(readFileSync("supabase/seeds/exercises.transform.json", "utf8"))
-  .map((x) => x.external_id);
+const ids = JSON.parse(
+  readFileSync("supabase/seeds/exercises.transform.json", "utf8"),
+).map((x) => x.external_id);
 
-const publicUrl = (path) => `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
+const publicUrl = (path) =>
+  `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
 
 async function alreadyUploaded(path) {
   try {
@@ -33,15 +38,18 @@ async function uploadOne(id, file) {
   const src = await fetch(`${RAW}/${id}/${file}`);
   if (!src.ok) return false; // 404 na fonte
   const body = Buffer.from(await src.arrayBuffer());
-  const up = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${SERVICE_KEY}`,
-      "Content-Type": "image/jpeg",
-      "x-upsert": "true",
+  const up = await fetch(
+    `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${SERVICE_KEY}`,
+        "Content-Type": "image/jpeg",
+        "x-upsert": "true",
+      },
+      body,
     },
-    body,
-  });
+  );
   return up.ok;
 }
 
@@ -61,7 +69,9 @@ for (let i = 0; i < ids.length; i += CONCURRENCY) {
   );
   for (const { id, ok } of results) (ok ? succeeded : failed).push(id);
   done += chunk.length;
-  console.log(`progresso: ${done}/${ids.length} (ok=${succeeded.length} falhas=${failed.length})`);
+  console.log(
+    `progresso: ${done}/${ids.length} (ok=${succeeded.length} falhas=${failed.length})`,
+  );
 }
 
 const dir = "tools/populate-exercise-images";
@@ -79,4 +89,6 @@ where source = 'free-exercise-db'
 writeFileSync(`${dir}/set-image-urls.sql`, sql);
 
 console.log(`\nconcluído: ok=${succeeded.length} falhas=${failed.length}`);
-console.log(`aplique: docker exec -i supabase_db_maxxrep psql -U postgres -d postgres < ${dir}/set-image-urls.sql`);
+console.log(
+  `aplique: docker exec -i supabase_db_maxxrep psql -U postgres -d postgres < ${dir}/set-image-urls.sql`,
+);

@@ -15,7 +15,11 @@ export function ExerciseImage({ imageUrl, size = 64 }: ExerciseImageProps) {
     setFailed(false);
   }, [imageUrl]);
 
-  const dim = { width: size, height: size, borderRadius: theme.borderRadius.md };
+  const dim = {
+    width: size,
+    height: size,
+    borderRadius: theme.borderRadius.md,
+  };
 
   if (imageUrl && !failed) {
     return (
@@ -36,5 +40,9 @@ export function ExerciseImage({ imageUrl, size = 64 }: ExerciseImageProps) {
 }
 
 const styles = StyleSheet.create({
-  placeholder: { alignItems: "center", justifyContent: "center", backgroundColor: theme.colors.elevated },
+  placeholder: {
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: theme.colors.elevated,
+  },
 });

@@ -1,8 +1,23 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View, StyleSheet, ScrollView, Alert, Keyboard, useWindowDimensions } from "react-native";
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  Alert,
+  Keyboard,
+  useWindowDimensions,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Stack, useLocalSearchParams, useNavigation, router } from "expo-router";
-import { usePreventRemove, type NavigationAction } from "@react-navigation/native";
+import {
+  Stack,
+  useLocalSearchParams,
+  useNavigation,
+  router,
+} from "expo-router";
+import {
+  usePreventRemove,
+  type NavigationAction,
+} from "@react-navigation/native";
 import { useQueryClient } from "@tanstack/react-query";
 import { Text } from "../../components/ui/Text";
 import { Icon } from "../../components/ui/Icon";
@@ -22,7 +37,11 @@ import { FinishSessionResult } from "../../types";
 import { queryKeys } from "../../hooks/queryKeys";
 import { syncStreakReminder } from "../../services/notifications";
 import { useAssessment } from "../../hooks/useAssessment";
-import { energyProfile, sessionKcal, type SessionKcalItem } from "../../utils/metrics";
+import {
+  energyProfile,
+  sessionKcal,
+  type SessionKcalItem,
+} from "../../utils/metrics";
 import { formatWeight } from "../../utils/weightInput";
 
 // Navega primeiro; o store é zerado no unmount da tela (cleanup do efeito de montagem),
@@ -56,10 +75,16 @@ export default function SessionScreen() {
   const [finishing, setFinishing] = useState(false);
   // Toast de topo: recorde ou falha ao salvar/desfazer uma série.
   // `id` novo a cada toast: o tempo de exibição é chaveado nele (não no layout nem na mensagem).
-  const [toast, setToastState] = useState<{ id: number; title: string; message: string; tone: "success" | "error" } | null>(null);
+  const [toast, setToastState] = useState<{
+    id: number;
+    title: string;
+    message: string;
+    tone: "success" | "error";
+  } | null>(null);
   const toastSeq = useRef(0);
-  const setToast = (t: { title: string; message: string; tone: "success" | "error" } | null) =>
-    setToastState(t ? { ...t, id: ++toastSeq.current } : null);
+  const setToast = (
+    t: { title: string; message: string; tone: "success" | "error" } | null,
+  ) => setToastState(t ? { ...t, id: ++toastSeq.current } : null);
   const { data: assessment } = useAssessment();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -100,7 +125,10 @@ export default function SessionScreen() {
       })
       .catch(() => {
         if (cancelled) return;
-        Alert.alert("Não foi possível carregar o treino", "Verifique sua conexão e tente de novo.");
+        Alert.alert(
+          "Não foi possível carregar o treino",
+          "Verifique sua conexão e tente de novo.",
+        );
         exitSession();
       });
     return () => {
@@ -113,21 +141,27 @@ export default function SessionScreen() {
 
   const currentExercise = store.exercises[store.currentExerciseIndex];
   const exerciseSets = store.sets.filter(
-    (s) => s.exerciseId === currentExercise?.exerciseId
+    (s) => s.exerciseId === currentExercise?.exerciseId,
   );
   const isCardio = currentExercise?.exercise.category === "Cardio";
-  const isLastExercise = store.currentExerciseIndex >= store.exercises.length - 1;
+  const isLastExercise =
+    store.currentExerciseIndex >= store.exercises.length - 1;
 
   const navigation = useNavigation();
   // Saída confirmada: "x" = botão X; senão, a ação de navegação do gesto/voltar a refazer.
   // É estado (não ref): o usePreventRemove só deixa sair depois de renderizar com guard desligado.
-  const [exitAction, setExitAction] = useState<NavigationAction | "x" | null>(null);
+  const [exitAction, setExitAction] = useState<NavigationAction | "x" | null>(
+    null,
+  );
   // Pergunta antes de sair só com sessão carregada, sem resumo na tela e sem saída já confirmada.
-  const guardActive = !!store.sessionId && !!currentExercise && !finished && exitAction === null;
+  const guardActive =
+    !!store.sessionId && !!currentExercise && !finished && exitAction === null;
 
   // Voltar do Android / swipe do iOS: mesma confirmação do X. O provider propaga o
   // preventNativeDismiss à rota pai (`workout`), então o swipe nativo é cancelado e cai aqui.
-  usePreventRemove(guardActive, ({ data }) => confirmExit(() => setExitAction(data.action)));
+  usePreventRemove(guardActive, ({ data }) =>
+    confirmExit(() => setExitAction(data.action)),
+  );
 
   useEffect(() => {
     if (exitAction === null) return;
@@ -146,7 +180,11 @@ export default function SessionScreen() {
       await store.completeSet(exerciseId, setNumber);
     } catch {
       // A série voltou a pendente no store; sem descanso e sem PR.
-      setToast({ title: "Não foi possível salvar a série", message: "Verifique sua conexão e tente de novo.", tone: "error" });
+      setToast({
+        title: "Não foi possível salvar a série",
+        message: "Verifique sua conexão e tente de novo.",
+        tone: "error",
+      });
       return;
     } finally {
       clearPending(key);
@@ -157,16 +195,21 @@ export default function SessionScreen() {
     const we = store.exercises.find((e) => e.exerciseId === exerciseId);
     // Sem descanso depois da última série pendente do treino — a próxima ação é Finalizar.
     // Descanso 0 s = sem tela de descanso.
-    if (we && we.restSeconds > 0 && after.sets.some((s) => !s.completed)) store.startRest(we.restSeconds, exerciseId);
+    if (we && we.restSeconds > 0 && after.sets.some((s) => !s.completed))
+      store.startRest(we.restSeconds, exerciseId);
 
     const done = after.sets.find(
-      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
+      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber,
     );
     if (done?.actualWeight && done?.actualReps) {
       const vol = done.actualWeight * done.actualReps;
       if (store.registerPotentialPR(exerciseId, vol)) {
         const name = we?.exercise.name ?? "Exercício";
-        setToast({ title: "Novo recorde!", message: `${name} — ${formatWeight(done.actualWeight)} kg × ${done.actualReps}`, tone: "success" });
+        setToast({
+          title: "Novo recorde!",
+          message: `${name} — ${formatWeight(done.actualWeight)} kg × ${done.actualReps}`,
+          tone: "success",
+        });
       }
     }
   };
@@ -179,7 +222,11 @@ export default function SessionScreen() {
     try {
       await store.uncompleteSet(exerciseId, setNumber);
     } catch {
-      setToast({ title: "Não foi possível desfazer a série", message: "Verifique sua conexão e tente de novo.", tone: "error" });
+      setToast({
+        title: "Não foi possível desfazer a série",
+        message: "Verifique sua conexão e tente de novo.",
+        tone: "error",
+      });
     } finally {
       clearPending(key);
     }
@@ -191,7 +238,9 @@ export default function SessionScreen() {
     try {
       const result = await store.finishSession();
       queryClient.invalidateQueries({ queryKey: queryKeys.userStats });
-      queryClient.invalidateQueries({ queryKey: queryKeys.unlockedAchievements });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.unlockedAchievements,
+      });
       queryClient.invalidateQueries({ queryKey: queryKeys.weekProgress });
       queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
       queryClient.invalidateQueries({ queryKey: queryKeys.lastSessionWorkout });
@@ -202,7 +251,9 @@ export default function SessionScreen() {
         kcalSets: snap.sets
           .filter((s) => s.completed)
           .map((s) => {
-            const we = snap.exercises.find((e) => e.exerciseId === s.exerciseId);
+            const we = snap.exercises.find(
+              (e) => e.exerciseId === s.exerciseId,
+            );
             return {
               met: we?.exercise.met,
               secondsPerRep: we?.exercise.secondsPerRep,
@@ -217,7 +268,7 @@ export default function SessionScreen() {
           }),
       });
       syncStreakReminder();
-    } catch (e) {
+    } catch {
       Alert.alert(
         "Erro ao finalizar",
         "Não conseguimos salvar o resumo. Suas séries já estão salvas — pode tentar de novo.",
@@ -238,8 +289,9 @@ export default function SessionScreen() {
 
   if (finished) {
     const profile = energyProfile(assessment);
-    const kcalEstimate =
-      profile ? sessionKcal(finished.kcalSets, finished.result.durationSec, profile) : null;
+    const kcalEstimate = profile
+      ? sessionKcal(finished.kcalSets, finished.result.durationSec, profile)
+      : null;
     return (
       <WorkoutSummary
         workoutName={finished.workoutName}
@@ -252,7 +304,13 @@ export default function SessionScreen() {
 
   if (!currentExercise) {
     return (
-      <View style={[styles.container, styles.loadingWrap, { paddingTop: insets.top }]}>
+      <View
+        style={[
+          styles.container,
+          styles.loadingWrap,
+          { paddingTop: insets.top },
+        ]}
+      >
         <Stack.Screen options={{ headerShown: false }} />
         <View style={[styles.topBar, { top: insets.top + 8 }]}>
           <PressableScale
@@ -261,7 +319,12 @@ export default function SessionScreen() {
             accessibilityLabel="Sair do treino"
             style={styles.closeBtn}
           >
-            <Icon name="close" size={18} strokeWidth={2.4} color={theme.colors.text} />
+            <Icon
+              name="close"
+              size={18}
+              strokeWidth={2.4}
+              color={theme.colors.text}
+            />
           </PressableScale>
         </View>
         <Text style={styles.loading}>Carregando treino...</Text>
@@ -278,22 +341,37 @@ export default function SessionScreen() {
   let nextLabel: string | null = null;
   let nextImage: { imageUrl: string | null; muscleGroup: string } | null = null;
   if (store.isResting) {
-    const restIdx = store.exercises.findIndex((e) => e.exerciseId === store.restExerciseId);
+    const restIdx = store.exercises.findIndex(
+      (e) => e.exerciseId === store.restExerciseId,
+    );
     const baseIdx = restIdx === -1 ? store.currentExerciseIndex : restIdx;
     const baseExercise = store.exercises[baseIdx];
-    const nextSet = store.sets.find((s) => s.exerciseId === baseExercise.exerciseId && !s.completed);
+    const nextSet = store.sets.find(
+      (s) => s.exerciseId === baseExercise.exerciseId && !s.completed,
+    );
     if (nextSet) {
       const w = nextSet.actualWeight ?? nextSet.targetWeight;
       const r = nextSet.actualReps ?? nextSet.targetReps;
-      nextLabel = w > 0 ? `S${nextSet.setNumber} · ${formatWeight(w)} kg × ${r}` : `S${nextSet.setNumber} · ${r} reps`;
-      nextImage = { imageUrl: baseExercise.exercise.imageUrl, muscleGroup: baseExercise.exercise.muscleGroup };
+      nextLabel =
+        w > 0
+          ? `S${nextSet.setNumber} · ${formatWeight(w)} kg × ${r}`
+          : `S${nextSet.setNumber} · ${r} reps`;
+      nextImage = {
+        imageUrl: baseExercise.exercise.imageUrl,
+        muscleGroup: baseExercise.exercise.muscleGroup,
+      };
     } else {
       const n = store.exercises.length;
       for (let k = 1; k < n; k++) {
         const we = store.exercises[(baseIdx + k) % n];
-        if (store.sets.some((s) => s.exerciseId === we.exerciseId && !s.completed)) {
+        if (
+          store.sets.some((s) => s.exerciseId === we.exerciseId && !s.completed)
+        ) {
           nextLabel = we.exercise.name;
-          nextImage = { imageUrl: we.exercise.imageUrl, muscleGroup: we.exercise.muscleGroup };
+          nextImage = {
+            imageUrl: we.exercise.imageUrl,
+            muscleGroup: we.exercise.muscleGroup,
+          };
           break;
         }
       }
@@ -311,7 +389,13 @@ export default function SessionScreen() {
       <Stack.Screen options={{ headerShown: false }} />
 
       <View style={[styles.hero, { height: heroH }]}>
-        <View style={{ position: "absolute", top: -16, left: (width - imgSize) / 2 }}>
+        <View
+          style={{
+            position: "absolute",
+            top: -16,
+            left: (width - imgSize) / 2,
+          }}
+        >
           <AnimatedExerciseImage
             imageUrl={currentExercise.exercise.imageUrl}
             size={imgSize}
@@ -326,15 +410,25 @@ export default function SessionScreen() {
           accessibilityLabel="Sair do treino"
           style={styles.closeBtn}
         >
-          <Icon name="close" size={18} strokeWidth={2.4} color={theme.colors.text} />
+          <Icon
+            name="close"
+            size={18}
+            strokeWidth={2.4}
+            color={theme.colors.text}
+          />
         </PressableScale>
         <View style={styles.titlePill}>
-          <Text variant="display" style={styles.title} numberOfLines={1}>{store.workoutName}</Text>
+          <Text variant="display" style={styles.title} numberOfLines={1}>
+            {store.workoutName}
+          </Text>
         </View>
       </View>
       <View style={[styles.tabs, { top: insets.top + 64 }]}>
         <ExerciseTabs
-          items={store.exercises.map((we) => ({ key: we.id, label: we.exercise.name }))}
+          items={store.exercises.map((we) => ({
+            key: we.id,
+            label: we.exercise.name,
+          }))}
           activeIndex={store.currentExerciseIndex}
           onSelect={(i) => store.setCurrentExercise(i)}
         />
@@ -342,7 +436,10 @@ export default function SessionScreen() {
 
       <View style={[styles.sheet, { top: sheetTop }]}>
         <ScrollView
-          contentContainerStyle={[styles.sheetContent, { paddingBottom: insets.bottom + 28 }]}
+          contentContainerStyle={[
+            styles.sheetContent,
+            { paddingBottom: insets.bottom + 28 },
+          ]}
           keyboardShouldPersistTaps="handled"
           automaticallyAdjustKeyboardInsets
           showsVerticalScrollIndicator={false}
@@ -351,20 +448,30 @@ export default function SessionScreen() {
 
           <View style={styles.exerciseHeader}>
             <View style={styles.exerciseTitles}>
-              <Text variant="display" accessibilityRole="header" style={styles.exerciseName}>
+              <Text
+                variant="display"
+                accessibilityRole="header"
+                style={styles.exerciseName}
+              >
                 {currentExercise.exercise.name}
               </Text>
               <Text style={styles.exerciseMeta}>
                 {isCardio
                   ? `${currentExercise.durationMinutes ?? 10} min — ${currentExercise.restSeconds}s descanso`
                   : `${currentExercise.targetSets}x${currentExercise.targetReps}${
-                      currentExercise.targetWeight ? ` @ ${currentExercise.targetWeight} kg` : ""
+                      currentExercise.targetWeight
+                        ? ` @ ${currentExercise.targetWeight} kg`
+                        : ""
                     } — ${currentExercise.restSeconds}s descanso`}
               </Text>
             </View>
             {!isCardio && exerciseSets.length > 0 ? (
               <Text variant="display" tabular style={styles.counter}>
-                Série <Text variant="display" tabular style={styles.counterNo}>{setNo}</Text>/{exerciseSets.length}
+                Série{" "}
+                <Text variant="display" tabular style={styles.counterNo}>
+                  {setNo}
+                </Text>
+                /{exerciseSets.length}
               </Text>
             ) : null}
           </View>
@@ -376,19 +483,31 @@ export default function SessionScreen() {
                 actualDurationMin={exerciseSets[0].actualDurationMin}
                 completed={exerciseSets[0].completed}
                 onChangeDuration={(m) =>
-                  store.updateSet(currentExercise.exerciseId, 1, { actualDurationMin: m })
+                  store.updateSet(currentExercise.exerciseId, 1, {
+                    actualDurationMin: m,
+                  })
                 }
-                onComplete={() => handleCompleteSet(currentExercise.exerciseId, 1)}
+                onComplete={() =>
+                  handleCompleteSet(currentExercise.exerciseId, 1)
+                }
                 onUndo={() => handleUndoSet(currentExercise.exerciseId, 1)}
               />
             )
           ) : (
             <>
               <View style={styles.setsHeader}>
-                <Text style={[styles.setsHeaderText, { width: SET_GRID.label }]}>Série</Text>
-                <Text style={[styles.setsHeaderText, styles.flexCol]}>Peso</Text>
+                <Text
+                  style={[styles.setsHeaderText, { width: SET_GRID.label }]}
+                >
+                  Série
+                </Text>
+                <Text style={[styles.setsHeaderText, styles.flexCol]}>
+                  Peso
+                </Text>
                 <View style={{ width: SET_GRID.times }} />
-                <Text style={[styles.setsHeaderText, styles.flexCol]}>Reps</Text>
+                <Text style={[styles.setsHeaderText, styles.flexCol]}>
+                  Reps
+                </Text>
                 <View style={{ width: SET_GRID.check }} />
               </View>
 
@@ -402,9 +521,19 @@ export default function SessionScreen() {
                   actualWeight={s.actualWeight}
                   completed={s.completed}
                   current={i === currentSetIdx}
-                  onChangeWeight={(w) => store.updateSet(s.exerciseId, s.setNumber, { actualWeight: w })}
-                  onChangeReps={(r) => store.updateSet(s.exerciseId, s.setNumber, { actualReps: r })}
-                  onComplete={() => handleCompleteSet(s.exerciseId, s.setNumber)}
+                  onChangeWeight={(w) =>
+                    store.updateSet(s.exerciseId, s.setNumber, {
+                      actualWeight: w,
+                    })
+                  }
+                  onChangeReps={(r) =>
+                    store.updateSet(s.exerciseId, s.setNumber, {
+                      actualReps: r,
+                    })
+                  }
+                  onComplete={() =>
+                    handleCompleteSet(s.exerciseId, s.setNumber)
+                  }
                   onUndo={() => handleUndoSet(s.exerciseId, s.setNumber)}
                 />
               ))}
@@ -413,13 +542,23 @@ export default function SessionScreen() {
 
           <View style={styles.nav}>
             <PressableScale
-              onPress={() => store.setCurrentExercise(store.currentExerciseIndex - 1)}
+              onPress={() =>
+                store.setCurrentExercise(store.currentExerciseIndex - 1)
+              }
               disabled={store.currentExerciseIndex === 0}
               accessibilityRole="button"
-              accessibilityState={{ disabled: store.currentExerciseIndex === 0 }}
-              style={[styles.navBtn, styles.prevBtn, store.currentExerciseIndex === 0 && styles.navDisabled]}
+              accessibilityState={{
+                disabled: store.currentExerciseIndex === 0,
+              }}
+              style={[
+                styles.navBtn,
+                styles.prevBtn,
+                store.currentExerciseIndex === 0 && styles.navDisabled,
+              ]}
             >
-              <Text variant="display" style={styles.prevText}>← Anterior</Text>
+              <Text variant="display" style={styles.prevText}>
+                ← Anterior
+              </Text>
             </PressableScale>
 
             {isLastExercise ? (
@@ -435,7 +574,9 @@ export default function SessionScreen() {
               <Button
                 title="Próximo →"
                 variant="dark"
-                onPress={() => store.setCurrentExercise(store.currentExerciseIndex + 1)}
+                onPress={() =>
+                  store.setCurrentExercise(store.currentExerciseIndex + 1)
+                }
                 style={styles.navBtn}
               />
             )}
@@ -471,9 +612,27 @@ export default function SessionScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.ground },
   loadingWrap: { alignItems: "center" },
-  loading: { color: theme.colors.textMuted, marginTop: 100, fontSize: theme.fontSize.lg },
-  hero: { position: "absolute", left: 0, right: 0, top: 0, overflow: "hidden", backgroundColor: theme.colors.surface },
-  topBar: { position: "absolute", left: 20, right: 20, flexDirection: "row", alignItems: "center", gap: 10 },
+  loading: {
+    color: theme.colors.textMuted,
+    marginTop: 100,
+    fontSize: theme.fontSize.lg,
+  },
+  hero: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: 0,
+    overflow: "hidden",
+    backgroundColor: theme.colors.surface,
+  },
+  topBar: {
+    position: "absolute",
+    left: 20,
+    right: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
   closeBtn: {
     width: 44,
     height: 44,
@@ -503,15 +662,42 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   sheetContent: { flexGrow: 1, paddingTop: 12, paddingHorizontal: 20, gap: 12 },
-  handle: { width: 40, height: 5, borderRadius: theme.radius.pill, backgroundColor: theme.colors.chipText, alignSelf: "center" },
-  exerciseHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", gap: 12 },
+  handle: {
+    width: 40,
+    height: 5,
+    borderRadius: theme.radius.pill,
+    backgroundColor: theme.colors.chipText,
+    alignSelf: "center",
+  },
+  exerciseHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+    gap: 12,
+  },
   exerciseTitles: { flex: 1, minWidth: 0, gap: 2 },
-  exerciseName: { fontSize: 24, fontWeight: "700", color: theme.colors.onAccent },
-  exerciseMeta: { fontSize: 14, fontWeight: "600", color: theme.colors.sheetInkSoft },
-  counter: { fontSize: 15, fontWeight: "700", color: theme.colors.sheetInkSoft },
+  exerciseName: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: theme.colors.onAccent,
+  },
+  exerciseMeta: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: theme.colors.sheetInkSoft,
+  },
+  counter: {
+    fontSize: 15,
+    fontWeight: "700",
+    color: theme.colors.sheetInkSoft,
+  },
   counterNo: { fontSize: 22, fontWeight: "700", color: theme.colors.onAccent },
   setsHeader: { flexDirection: "row", gap: SET_GRID.gap, paddingHorizontal: 4 },
-  setsHeaderText: { fontSize: 12, fontWeight: "700", color: theme.colors.sheetMuted },
+  setsHeaderText: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: theme.colors.sheetMuted,
+  },
   flexCol: { flex: 1, minWidth: 0 },
   nav: { marginTop: "auto", flexDirection: "row", gap: 10, paddingTop: 12 },
   navBtn: { flex: 1, height: 56 },

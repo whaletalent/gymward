@@ -1,6 +1,12 @@
 // app/src/app/add-friend.tsx
 import React, { useEffect, useState } from "react";
-import { View, Image, StyleSheet, ActivityIndicator, ScrollView } from "react-native";
+import {
+  View,
+  Image,
+  StyleSheet,
+  ActivityIndicator,
+  ScrollView,
+} from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../components/ui/Text";
@@ -58,12 +64,17 @@ export default function AddFriendScreen() {
 
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/social" />
-        <Text variant="display" accessibilityRole="header" style={styles.title}>Convite</Text>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>
+          Convite
+        </Text>
       </Animated.View>
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 32 }]}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: insets.bottom + 32 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {state === "loading" ? (
@@ -80,11 +91,23 @@ export default function AddFriendScreen() {
                 accessibilityIgnoresInvertColors
               />
               <View
-                style={[styles.badge, { backgroundColor: done ? theme.colors.green : theme.colors.coral }]}
+                style={[
+                  styles.badge,
+                  {
+                    backgroundColor: done
+                      ? theme.colors.green
+                      : theme.colors.coral,
+                  },
+                ]}
                 accessibilityRole="image"
                 accessibilityLabel={done ? "Sucesso" : "Erro"}
               >
-                <Icon name={done ? "check" : "close"} size={30} color={theme.colors.onAccent} strokeWidth={3} />
+                <Icon
+                  name={done ? "check" : "close"}
+                  size={30}
+                  color={theme.colors.onAccent}
+                  strokeWidth={3}
+                />
               </View>
             </Animated.View>
 
@@ -93,7 +116,9 @@ export default function AddFriendScreen() {
                 {idx >= 0 ? (
                   <>
                     {message.slice(0, idx)}
-                    <Text variant="display" style={styles.handle}>{handle}</Text>
+                    <Text variant="display" style={styles.handle}>
+                      {handle}
+                    </Text>
                     {message.slice(idx + handle.length)}
                   </>
                 ) : (
@@ -102,13 +127,18 @@ export default function AddFriendScreen() {
               </Text>
               {done ? (
                 <Text style={styles.explainer}>
-                  Quando aceitar, vocês aparecem no ranking de Amigos um do outro.
+                  Quando aceitar, vocês aparecem no ranking de Amigos um do
+                  outro.
                 </Text>
               ) : null}
             </Animated.View>
 
             <Animated.View entering={riseIn(3)} style={styles.actions}>
-              <Button title="Ir pro Social" size="lg" onPress={() => router.replace("/(tabs)/social")} />
+              <Button
+                title="Ir pro Social"
+                size="lg"
+                onPress={() => router.replace("/(tabs)/social")}
+              />
             </Animated.View>
           </>
         )}
@@ -118,13 +148,27 @@ export default function AddFriendScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.ground, paddingHorizontal: 20, gap: 20 },
+  container: {
+    flex: 1,
+    backgroundColor: theme.colors.ground,
+    paddingHorizontal: 20,
+    gap: 20,
+  },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
-  title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
+  title: {
+    fontSize: 24,
+    color: theme.colors.text,
+    fontWeight: theme.fontWeight.bold,
+  },
   scroll: { flex: 1 },
   scrollContent: { flexGrow: 1, gap: 20 },
   loading: { flex: 1, alignItems: "center", justifyContent: "center" },
-  hero: { height: 340, borderRadius: 36, backgroundColor: theme.colors.surface, overflow: "hidden" },
+  hero: {
+    height: 340,
+    borderRadius: 36,
+    backgroundColor: theme.colors.surface,
+    overflow: "hidden",
+  },
   badge: {
     position: "absolute",
     right: 18,
@@ -136,8 +180,18 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   texts: { gap: 8 },
-  message: { fontSize: 26, lineHeight: 30, fontWeight: "700", color: theme.colors.text },
-  handle: { fontSize: 26, lineHeight: 30, fontWeight: "700", color: theme.colors.green },
+  message: {
+    fontSize: 26,
+    lineHeight: 30,
+    fontWeight: "700",
+    color: theme.colors.text,
+  },
+  handle: {
+    fontSize: 26,
+    lineHeight: 30,
+    fontWeight: "700",
+    color: theme.colors.green,
+  },
   explainer: { fontSize: 15, color: theme.colors.textSecondary },
   actions: { marginTop: "auto" },
 });

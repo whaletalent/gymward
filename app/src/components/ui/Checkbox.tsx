@@ -1,6 +1,11 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { Icon } from "./Icon";
 import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
@@ -20,14 +25,23 @@ export function Checkbox({ checked, onChange, disabled }: CheckboxProps) {
 
   React.useEffect(() => {
     p.value = withTiming(checked ? 1 : 0, { duration: 150, easing: EASE_OUT });
-    s.value = withTiming(checked ? 1 : 0.6, { duration: DUR.thumb, easing: EASE_OUT });
+    s.value = withTiming(checked ? 1 : 0.6, {
+      duration: DUR.thumb,
+      easing: EASE_OUT,
+    });
   }, [checked, p, s]);
 
   const iconStyle = useAnimatedStyle(() =>
-    reduced ? { opacity: p.value } : { opacity: p.value, transform: [{ scale: s.value }] },
+    reduced
+      ? { opacity: p.value }
+      : { opacity: p.value, transform: [{ scale: s.value }] },
   );
 
-  const borderColor = checked ? c.green : disabled ? c.borderStrong : c.checkOff;
+  const borderColor = checked
+    ? c.green
+    : disabled
+      ? c.borderStrong
+      : c.checkOff;
 
   const box = (
     <Animated.View
@@ -49,7 +63,11 @@ export function Checkbox({ checked, onChange, disabled }: CheckboxProps) {
   // Display-only: no handler, so let a parent tappable row receive the tap.
   if (!onChange) {
     return (
-      <View pointerEvents="none" accessibilityRole="checkbox" accessibilityState={{ checked, disabled: !!disabled }}>
+      <View
+        pointerEvents="none"
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked, disabled: !!disabled }}
+      >
         {box}
       </View>
     );

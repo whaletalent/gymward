@@ -9,7 +9,11 @@ import { theme } from "../theme";
 import { useAssessment, isAssessmentComplete } from "../hooks/useAssessment";
 
 // Card não-bloqueante: aparece enquanto a avaliação física não foi concluída.
-export function AssessmentReminderCard({ style }: { style?: StyleProp<ViewStyle> }) {
+export function AssessmentReminderCard({
+  style,
+}: {
+  style?: StyleProp<ViewStyle>;
+}) {
   const { data: assessment } = useAssessment();
   if (isAssessmentComplete(assessment)) return null;
 
@@ -26,7 +30,9 @@ export function AssessmentReminderCard({ style }: { style?: StyleProp<ViewStyle>
       </View>
       <View style={styles.body}>
         <Text style={styles.title}>Complete sua avaliação física</Text>
-        <Text style={styles.sub}>Leva 1 minuto e libera suas métricas e calorias estimadas.</Text>
+        <Text style={styles.sub}>
+          Leva 1 minuto e libera suas métricas e calorias estimadas.
+        </Text>
       </View>
       <Icon name="chevron-right" size={18} color={theme.colors.textSecondary} />
     </PressableScale>

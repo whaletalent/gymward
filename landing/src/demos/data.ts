@@ -1,5 +1,6 @@
 // Mock data for the landing demos (pt-BR). Exercise names are real catalog names; photos are the
 // catalog's first image, re-encoded into /demo/exercises/<externalId>.jpg.
+import { asset } from "../lib/asset";
 import type { MedalCategory, MedalTier } from "./ui/Medal";
 
 export type DemoSet = { weight: number; reps: number };
@@ -23,7 +24,8 @@ export type DemoWorkout = {
   exercises: DemoExercise[];
 };
 
-export const exerciseImage = (externalId: string) => `/demo/exercises/${externalId}.jpg`;
+export const exerciseImage = (externalId: string) =>
+  asset(`demo/exercises/${externalId}.jpg`);
 
 const sets = (n: number, weight: number, reps: number): DemoSet[] =>
   Array.from({ length: n }, () => ({ weight, reps }));
@@ -134,16 +136,65 @@ export const USER = {
   weekGoal: 3,
 };
 
-export type DemoFriend = { name: string; username: string; initials: string; color: string; level: number; totalXp: number };
+export type DemoFriend = {
+  name: string;
+  username: string;
+  initials: string;
+  color: string;
+  level: number;
+  totalXp: number;
+};
 
 // Levels follow the server formula: level N starts at ceil(100 × (N-1)^1.7) total XP.
 export const FRIENDS: DemoFriend[] = [
-  { name: "Bia Santos", username: "bia.santos", initials: "BS", color: "var(--green)", level: 7, totalXp: 2_480 },
-  { name: "Caio Lima", username: "caiolima", initials: "CL", color: "var(--blue)", level: 6, totalXp: 1_690 },
-  { name: "Duda Rocha", username: "duda.rocha", initials: "DR", color: "var(--coral)", level: 5, totalXp: 1_210 },
-  { name: "Igor Melo", username: "igormelo", initials: "IM", color: "var(--yellow)", level: 4, totalXp: 940 },
-  { name: "Lu Prado", username: "luprado", initials: "LP", color: "var(--sage)", level: 3, totalXp: 610 },
-  { name: "Teo Nunes", username: "teo.nunes", initials: "TN", color: "var(--blue)", level: 2, totalXp: 280 },
+  {
+    name: "Bia Santos",
+    username: "bia.santos",
+    initials: "BS",
+    color: "var(--green)",
+    level: 7,
+    totalXp: 2_480,
+  },
+  {
+    name: "Caio Lima",
+    username: "caiolima",
+    initials: "CL",
+    color: "var(--blue)",
+    level: 6,
+    totalXp: 1_690,
+  },
+  {
+    name: "Duda Rocha",
+    username: "duda.rocha",
+    initials: "DR",
+    color: "var(--coral)",
+    level: 5,
+    totalXp: 1_210,
+  },
+  {
+    name: "Igor Melo",
+    username: "igormelo",
+    initials: "IM",
+    color: "var(--yellow)",
+    level: 4,
+    totalXp: 940,
+  },
+  {
+    name: "Lu Prado",
+    username: "luprado",
+    initials: "LP",
+    color: "var(--sage)",
+    level: 3,
+    totalXp: 610,
+  },
+  {
+    name: "Teo Nunes",
+    username: "teo.nunes",
+    initials: "TN",
+    color: "var(--blue)",
+    level: 2,
+    totalXp: 280,
+  },
 ];
 
 export type DemoAchievement = {
@@ -157,10 +208,52 @@ export type DemoAchievement = {
 
 // Names/descriptions from the achievements seed (supabase/migrations).
 export const ACHIEVEMENTS: DemoAchievement[] = [
-  { id: "frequency_1", name: "Primeiro Treino", description: "Finalize seu 1º treino", category: "frequency", tier: "bronze", locked: false },
-  { id: "volume_1k", name: "Levantando Pesos", description: "Levante 1.000 kg no total acumulado", category: "volume", tier: "bronze", locked: false },
-  { id: "pr_1", name: "Novo Recorde", description: "Bata seu primeiro PR (peso × reps)", category: "pr", tier: "bronze", locked: false },
-  { id: "volume_10k", name: "Tonelada", description: "Levante 10.000 kg no total acumulado", category: "volume", tier: "silver", locked: false },
-  { id: "coverage_all", name: "Corpo Todo", description: "Treine todos os 11 grupos musculares", category: "coverage", tier: "gold", locked: true },
-  { id: "streak_52w", name: "Ano de Disciplina", description: "52 semanas consecutivas com 3+ treinos", category: "streak", tier: "platinum", locked: true },
+  {
+    id: "frequency_1",
+    name: "Primeiro Treino",
+    description: "Finalize seu 1º treino",
+    category: "frequency",
+    tier: "bronze",
+    locked: false,
+  },
+  {
+    id: "volume_1k",
+    name: "Levantando Pesos",
+    description: "Levante 1.000 kg no total acumulado",
+    category: "volume",
+    tier: "bronze",
+    locked: false,
+  },
+  {
+    id: "pr_1",
+    name: "Novo Recorde",
+    description: "Bata seu primeiro PR (peso × reps)",
+    category: "pr",
+    tier: "bronze",
+    locked: false,
+  },
+  {
+    id: "volume_10k",
+    name: "Tonelada",
+    description: "Levante 10.000 kg no total acumulado",
+    category: "volume",
+    tier: "silver",
+    locked: false,
+  },
+  {
+    id: "coverage_all",
+    name: "Corpo Todo",
+    description: "Treine todos os 11 grupos musculares",
+    category: "coverage",
+    tier: "gold",
+    locked: true,
+  },
+  {
+    id: "streak_52w",
+    name: "Ano de Disciplina",
+    description: "52 semanas consecutivas com 3+ treinos",
+    category: "streak",
+    tier: "platinum",
+    locked: true,
+  },
 ];

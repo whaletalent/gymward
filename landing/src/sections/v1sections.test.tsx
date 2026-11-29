@@ -16,27 +16,40 @@ describe("v1 sections", () => {
 
   it("hero: holding for 1.2 s completes a rep, releasing early does not", () => {
     render(<Hero />);
-    const btn = screen.getByRole("button", { name: /segure para fazer 1 rep/i });
-    expect(screen.getByRole("link", { name: /entrar na lista/i })).toHaveAttribute("href", "#lista");
+    const btn = screen.getByRole("button", {
+      name: /segure para fazer 1 rep/i,
+    });
+    expect(
+      screen.getByRole("link", { name: /entrar na lista/i }),
+    ).toHaveAttribute("href", "#lista");
 
     fireEvent.keyDown(btn, { key: " " });
     act(() => void vi.advanceTimersByTime(600));
     fireEvent.keyUp(btn, { key: " " });
     act(() => void vi.advanceTimersByTime(1000));
-    expect(screen.getByText("Segure o botão até completar a rep")).toBeInTheDocument();
+    expect(
+      screen.getByText("Segure o botão até completar a rep"),
+    ).toBeInTheDocument();
 
     fireEvent.keyDown(btn, { key: " " });
     act(() => void vi.advanceTimersByTime(1300));
     expect(screen.getByText("Boa! Primeira rep feita.")).toBeInTheDocument();
     expect(screen.getByText(/Rep 1 concluída/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /segure para mais 1 rep/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /segure para mais 1 rep/i }),
+    ).toBeInTheDocument();
   });
 
   it("como: concluding all four sets shows the workout bonus", () => {
     render(<HowItWorks />);
-    for (const n of [2, 3, 4]) fireEvent.click(screen.getByRole("button", { name: `Concluir série ${n}` }));
+    for (const n of [2, 3, 4])
+      fireEvent.click(
+        screen.getByRole("button", { name: `Concluir série ${n}` }),
+      );
     expect(screen.getByText("Treino concluído!")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "De novo" }));
-    expect(screen.getByRole("button", { name: "Concluir série 1" })).toHaveAttribute("aria-pressed", "false");
+    expect(
+      screen.getByRole("button", { name: "Concluir série 1" }),
+    ).toHaveAttribute("aria-pressed", "false");
   });
 });

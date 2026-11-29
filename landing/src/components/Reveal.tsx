@@ -11,7 +11,12 @@ type RevealProps = {
   as?: "div" | "li";
 };
 
-export function Reveal({ children, delay = 0, className, as = "div" }: RevealProps) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+  as = "div",
+}: RevealProps) {
   const reduced = useReducedMotionPref();
   const Tag = as === "li" ? motion.li : motion.div;
   return (

@@ -1,5 +1,12 @@
 import { supabase } from "./supabase";
-import { Workout, WorkoutSession, SessionSet, WorkoutExercise, Exercise, FinishSessionResult } from "../types";
+import {
+  Workout,
+  WorkoutSession,
+  SessionSet,
+  WorkoutExercise,
+  Exercise,
+  FinishSessionResult,
+} from "../types";
 
 interface ExerciseRow {
   id: string;
@@ -42,11 +49,17 @@ interface WorkoutRow {
 
 function mapExercise(r: ExerciseRow): Exercise {
   return {
-    id: r.id, name: r.name, muscleGroup: r.muscle_group,
-    secondaryMuscles: r.secondary_muscles, equipment: r.equipment,
-    category: r.category, difficulty: r.difficulty,
-    instructions: r.instructions, tips: r.tips,
-    imageUrl: r.image_url, isCustom: r.is_custom,
+    id: r.id,
+    name: r.name,
+    muscleGroup: r.muscle_group,
+    secondaryMuscles: r.secondary_muscles,
+    equipment: r.equipment,
+    category: r.category,
+    difficulty: r.difficulty,
+    instructions: r.instructions,
+    tips: r.tips,
+    imageUrl: r.image_url,
+    isCustom: r.is_custom,
     met: r.met != null ? Number(r.met) : null,
     secondsPerRep: r.seconds_per_rep != null ? Number(r.seconds_per_rep) : null,
   };
@@ -157,7 +170,9 @@ export async function reorderWorkouts(ids: string[]): Promise<void> {
 // ===== Sessions =====
 
 export async function startSession(workoutId: string): Promise<WorkoutSession> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) throw new Error("Não autenticado");
 
   const { data, error } = await supabase
@@ -179,26 +194,26 @@ export async function startSession(workoutId: string): Promise<WorkoutSession> {
 
 export async function recordSet(
   sessionId: string,
-  set: Omit<SessionSet, "id">
+  set: Omit<SessionSet, "id">,
 ): Promise<SessionSet> {
   const { data, error } = await supabase
     .from("session_sets")
     .upsert(
       {
-      session_id: sessionId,
-      exercise_id: set.exerciseId,
-      set_number: set.setNumber,
-      type: set.type,
-      target_reps: set.targetReps,
-      target_weight: set.targetWeight,
-      actual_reps: set.actualReps,
-      actual_weight: set.actualWeight,
-      actual_duration_min: set.actualDurationMin,
-      completed: set.completed,
-      rpe: set.rpe,
+        session_id: sessionId,
+        exercise_id: set.exerciseId,
+        set_number: set.setNumber,
+        type: set.type,
+        target_reps: set.targetReps,
+        target_weight: set.targetWeight,
+        actual_reps: set.actualReps,
+        actual_weight: set.actualWeight,
+        actual_duration_min: set.actualDurationMin,
+        completed: set.completed,
+        rpe: set.rpe,
       },
       // Idempotent: a retry after an ambiguous timeout updates the same row.
-      { onConflict: "session_id,exercise_id,set_number" }
+      { onConflict: "session_id,exercise_id,set_number" },
     )
     .select("*")
     .single();
@@ -222,29 +237,45 @@ export async function recordSet(
 // Desfazer série: apaga a linha gravada pelo ✓ (RLS session_sets_all_via_parent: só o dono da sessão).
 // Zero linhas afetadas (já apagada num retry) conta como sucesso: o estado desejado é "sem linha".
 export async function deleteSet(setId: string): Promise<void> {
-  const { error } = await supabase.from("session_sets").delete().eq("id", setId);
+  const { error } = await supabase
+    .from("session_sets")
+    .delete()
+    .eq("id", setId);
   if (error) throw error;
 }
 
 export async function fetchExerciseBests(): Promise<Map<string, number>> {
   const { data, error } = await supabase.rpc("get_exercise_bests");
   if (error) throw error;
-  const rows = (data ?? []) as Array<{ exercise_id: string; best_volume: number }>;
+  const rows = (data ?? []) as Array<{
+    exercise_id: string;
+    best_volume: number;
+  }>;
   return new Map(rows.map((r) => [r.exercise_id, Number(r.best_volume)]));
 }
 
-export async function finishSession(sessionId: string): Promise<FinishSessionResult> {
+export async function finishSession(
+  sessionId: string,
+): Promise<FinishSessionResult> {
   const { data, error } = await supabase.rpc("finish_workout_session", {
     p_session_id: sessionId,
   });
   if (error) throw error;
 
   const r = data as {
-    xp_breakdown: { sets: number; workout: number; streak: number; achievements: number };
+    xp_breakdown: {
+      sets: number;
+      workout: number;
+      streak: number;
+      achievements: number;
+    };
     xp_total_gained: number;
     achievements_unlocked: Array<{
-      id: string; name: string; icon: string;
-      tier: "bronze" | "silver" | "gold" | "platinum"; xp_reward: number;
+      id: string;
+      name: string;
+      icon: string;
+      tier: "bronze" | "silver" | "gold" | "platinum";
+      xp_reward: number;
     }>;
     level_before: number;
     level_after: number;

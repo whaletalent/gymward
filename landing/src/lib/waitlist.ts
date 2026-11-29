@@ -21,9 +21,13 @@ export function isValidEmail(raw: string): boolean {
 
 let envWarned = false;
 
-export async function joinWaitlist(email: string, source = "landing"): Promise<void> {
+export async function joinWaitlist(
+  email: string,
+  source = "landing",
+): Promise<void> {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as
+    string | undefined;
   if (!url || !key) {
     if (!envWarned) {
       envWarned = true;
@@ -38,9 +42,15 @@ export async function joinWaitlist(email: string, source = "landing"): Promise<v
     res = await fetch(`${url}/rest/v1/rpc/join_waitlist`, {
       method: "POST",
       headers: { apikey: key, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_email: normalizeEmail(email), p_source: source }),
+      body: JSON.stringify({
+        p_email: normalizeEmail(email),
+        p_source: source,
+      }),
       // AbortSignal.timeout is missing on Safari < 16.4: send without a timeout there rather than fail.
-      signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(12000) : undefined,
+      signal:
+        typeof AbortSignal.timeout === "function"
+          ? AbortSignal.timeout(12000)
+          : undefined,
     });
   } catch {
     throw new WaitlistError("network");

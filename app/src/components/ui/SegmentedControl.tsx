@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LayoutChangeEvent, StyleSheet, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { PressableScale } from "./PressableScale";
 import { theme } from "../../theme";
 import { DUR, EASE_OUT, TEXT_COLOR_TRANSITION } from "../../theme/motion";
@@ -13,7 +18,11 @@ interface SegmentedControlProps {
 
 const PAD = 5;
 
-export function SegmentedControl({ options, value, onChange }: SegmentedControlProps) {
+export function SegmentedControl({
+  options,
+  value,
+  onChange,
+}: SegmentedControlProps) {
   const reduced = useReducedMotion();
   const [segW, setSegW] = useState(0);
   const x = useSharedValue(0);
@@ -26,17 +35,26 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
     const wasUnselected = prev.current.value < 0;
     prev.current = { value, segW };
     // jump on first layout / width change; animate only when the selection changed
-    x.value = reduced || segW === 0 || !valueChanged || wasUnselected ? to : withTiming(to, { duration: DUR.thumb, easing: EASE_OUT });
+    x.value =
+      reduced || segW === 0 || !valueChanged || wasUnselected
+        ? to
+        : withTiming(to, { duration: DUR.thumb, easing: EASE_OUT });
   }, [value, segW, reduced, x]);
 
-  const thumbStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const thumbStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: x.value }],
+  }));
 
   const onLayout = (e: LayoutChangeEvent) =>
-    setSegW((e.nativeEvent.layout.width - PAD * 2) / Math.max(options.length, 1));
+    setSegW(
+      (e.nativeEvent.layout.width - PAD * 2) / Math.max(options.length, 1),
+    );
 
   return (
     <View style={styles.track} onLayout={onLayout} accessibilityRole="tablist">
-      {segW > 0 && value >= 0 ? <Animated.View style={[styles.thumb, { width: segW }, thumbStyle]} /> : null}
+      {segW > 0 && value >= 0 ? (
+        <Animated.View style={[styles.thumb, { width: segW }, thumbStyle]} />
+      ) : null}
       {options.map((label, i) => {
         const active = i === value;
         return (
@@ -53,7 +71,9 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
             <Animated.Text
               style={[
                 styles.label,
-                { color: active ? theme.colors.onAccent : theme.colors.chipText },
+                {
+                  color: active ? theme.colors.onAccent : theme.colors.chipText,
+                },
                 reduced ? null : TEXT_COLOR_TRANSITION,
               ]}
               numberOfLines={1}
@@ -83,6 +103,11 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.pill,
     backgroundColor: theme.colors.text,
   },
-  segment: { flex: 1, height: 40, alignItems: "center", justifyContent: "center" },
+  segment: {
+    flex: 1,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   label: { fontFamily: theme.fonts.bodySemiBold, fontSize: 14 },
 });

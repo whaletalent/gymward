@@ -9,7 +9,10 @@ interface CountUpOptions {
   delayMs?: number;
 }
 
-export function useCountUp(target: number, { steps = 20, durationMs = 600, delayMs = 300 }: CountUpOptions = {}) {
+export function useCountUp(
+  target: number,
+  { steps = 20, durationMs = 600, delayMs = 300 }: CountUpOptions = {},
+) {
   const reduced = useReducedMotion();
   const skip = reduced || target === 0;
   const [value, setValue] = useState(skip ? target : 0);

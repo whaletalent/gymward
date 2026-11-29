@@ -21,15 +21,27 @@ export function LeaderboardRow({
       onPress={onPress}
       accessibilityRole="button"
     >
-      <Text variant="display" tabular style={styles.rank}>{entry.rank}</Text>
+      <Text variant="display" tabular style={styles.rank}>
+        {entry.rank}
+      </Text>
       <Avatar uri={entry.avatarUrl} name={entry.name} size={40} />
       <View style={styles.info}>
-        <Text style={styles.name} numberOfLines={1}>{entry.name}</Text>
-        {entry.username ? <Text style={styles.username} numberOfLines={1}>@{entry.username}</Text> : null}
+        <Text style={styles.name} numberOfLines={1}>
+          {entry.name}
+        </Text>
+        {entry.username ? (
+          <Text style={styles.username} numberOfLines={1}>
+            @{entry.username}
+          </Text>
+        ) : null}
       </View>
       <View style={styles.right}>
-        <Text variant="display" tabular style={styles.level}>Lv {entry.level}</Text>
-        <Text tabular style={styles.xp}>{entry.totalXp} XP</Text>
+        <Text variant="display" tabular style={styles.level}>
+          Lv {entry.level}
+        </Text>
+        <Text tabular style={styles.xp}>
+          {entry.totalXp} XP
+        </Text>
       </View>
     </PressableScale>
   );
@@ -49,7 +61,12 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.surface,
   },
   rowMe: { borderColor: theme.colors.green },
-  rank: { width: 24, fontSize: 16, fontWeight: "700", color: theme.colors.textSecondary },
+  rank: {
+    width: 24,
+    fontSize: 16,
+    fontWeight: "700",
+    color: theme.colors.textSecondary,
+  },
   info: { flex: 1 },
   name: { color: theme.colors.text, fontSize: 15, fontWeight: "700" },
   username: { color: theme.colors.textSecondary, fontSize: 13 },

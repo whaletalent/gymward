@@ -1,5 +1,14 @@
 import React from "react";
-import { Image, ImageResizeMode, ImageSourcePropType, ImageStyle, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import {
+  Image,
+  ImageResizeMode,
+  ImageSourcePropType,
+  ImageStyle,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from "react-native";
 import { theme } from "../../theme";
 
 interface AccentCardProps {
@@ -25,8 +34,20 @@ export function AccentCard({
   children,
 }: AccentCardProps) {
   return (
-    <View style={[styles.card, { backgroundColor: color, borderRadius: radius }, style]}>
-      {image ? <Image source={image} style={[styles.image, imageStyle]} resizeMode={imageResizeMode} /> : null}
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: color, borderRadius: radius },
+        style,
+      ]}
+    >
+      {image ? (
+        <Image
+          source={image}
+          style={[styles.image, imageStyle]}
+          resizeMode={imageResizeMode}
+        />
+      ) : null}
       {children}
     </View>
   );
@@ -34,5 +55,11 @@ export function AccentCard({
 
 const styles = StyleSheet.create({
   card: { overflow: "hidden" },
-  image: { position: "absolute", right: 0, bottom: 0, width: "60%", height: "100%" },
+  image: {
+    position: "absolute",
+    right: 0,
+    bottom: 0,
+    width: "60%",
+    height: "100%",
+  },
 });

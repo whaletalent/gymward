@@ -37,12 +37,17 @@ export function Button({
     .filter(Boolean)
     .join(" ");
   const iconSize = size === "lg" ? 20 : 18;
-  const style = variant === "dark" && accent && !disabled ? { color: accent } : undefined;
+  const style =
+    variant === "dark" && accent && !disabled ? { color: accent } : undefined;
   return (
     <span className={cls} style={style}>
-      {icon && iconPosition === "start" ? <Icon name={icon} size={iconSize} color="currentColor" /> : null}
+      {icon && iconPosition === "start" ? (
+        <Icon name={icon} size={iconSize} color="currentColor" />
+      ) : null}
       <span className="demo-btn__label">{title}</span>
-      {icon && iconPosition === "end" ? <Icon name={icon} size={iconSize} color="currentColor" /> : null}
+      {icon && iconPosition === "end" ? (
+        <Icon name={icon} size={iconSize} color="currentColor" />
+      ) : null}
     </span>
   );
 }

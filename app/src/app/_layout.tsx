@@ -6,7 +6,10 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useAuthStore } from "../stores/authStore";
-import { initNotifications, syncStreakReminder } from "../services/notifications";
+import {
+  initNotifications,
+  syncStreakReminder,
+} from "../services/notifications";
 import { listenForPushTaps } from "../services/pushService";
 import { theme } from "../theme";
 import * as SplashScreen from "expo-splash-screen";
@@ -70,23 +73,27 @@ export default function RootLayout() {
   const appReady = ready && !authLoading;
 
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: theme.colors.ground }}>
-    {/* Segura a render até as fontes carregarem; se falhar, segue com a fonte do sistema (sem travar). */}
-    {ready && (
-    <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
-        <StatusBar style="light" />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: theme.colors.ground },
-            headerTitleStyle: { fontFamily: theme.fonts.display700 },
-          }}
-        />
-      </QueryClientProvider>
-    </SafeAreaProvider>
-    )}
-    {!splashDone && <AnimatedSplash ready={appReady} onFinish={() => setSplashDone(true)} />}
+    <GestureHandlerRootView
+      style={{ flex: 1, backgroundColor: theme.colors.ground }}
+    >
+      {/* Segura a render até as fontes carregarem; se falhar, segue com a fonte do sistema (sem travar). */}
+      {ready && (
+        <SafeAreaProvider>
+          <QueryClientProvider client={queryClient}>
+            <StatusBar style="light" />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: theme.colors.ground },
+                headerTitleStyle: { fontFamily: theme.fonts.display700 },
+              }}
+            />
+          </QueryClientProvider>
+        </SafeAreaProvider>
+      )}
+      {!splashDone && (
+        <AnimatedSplash ready={appReady} onFinish={() => setSplashDone(true)} />
+      )}
     </GestureHandlerRootView>
   );
 }

@@ -1,5 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchUserStats, fetchWeekProgress } from "../services/userStatsService";
+import {
+  fetchUserStats,
+  fetchWeekProgress,
+} from "../services/userStatsService";
 import { queryKeys } from "./queryKeys";
 
 export function useUserStats() {

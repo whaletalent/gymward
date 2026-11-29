@@ -1,0 +1,32 @@
+{
+  "name": "gymward",
+  "version": "1.0.0",
+  "private": true,
+  "author": "whaletalent",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix app && npm ci --prefix landing",
+    "app": "npm start --prefix app",
+    "dev": "npm run dev --prefix landing",
+    "build": "npm run build --prefix landing",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit -p app && tsc --noEmit -p landing",
+    "test": "npm test --prefix landing"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

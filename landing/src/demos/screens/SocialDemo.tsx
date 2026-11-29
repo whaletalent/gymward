@@ -15,12 +15,30 @@ const STEPS = [
   { id: "hold", ms: 2200 },
 ] as const;
 
-type Entry = { name: string; username: string; level: number; totalXp: number; isMe: boolean };
+type Entry = {
+  name: string;
+  username: string;
+  level: number;
+  totalXp: number;
+  isMe: boolean;
+};
 
 // Friends scope: you + your friends, ordered by total XP.
 const ENTRIES: Entry[] = [
-  ...FRIENDS.map((f) => ({ name: f.name, username: f.username, level: f.level, totalXp: f.totalXp, isMe: false })),
-  { name: USER.name, username: USER.username, level: USER.level, totalXp: USER.totalXp, isMe: true },
+  ...FRIENDS.map((f) => ({
+    name: f.name,
+    username: f.username,
+    level: f.level,
+    totalXp: f.totalXp,
+    isMe: false,
+  })),
+  {
+    name: USER.name,
+    username: USER.username,
+    level: USER.level,
+    totalXp: USER.totalXp,
+    isMe: true,
+  },
 ].sort((a, b) => b.totalXp - a.totalXp);
 
 const SLOTS = [
@@ -32,7 +50,10 @@ const SLOTS = [
 /** app Avatar fallback (no photo): first letter on the card colour. */
 function Initial({ name, size }: { name: string; size: number }) {
   return (
-    <span className="ds-initial" style={{ width: size, height: size, fontSize: size * 0.4 }}>
+    <span
+      className="ds-initial"
+      style={{ width: size, height: size, fontSize: size * 0.4 }}
+    >
       {(name[0] ?? "?").toUpperCase()}
     </span>
   );
@@ -41,7 +62,13 @@ function Initial({ name, size }: { name: string; size: number }) {
 // Gymward "W" mark (app/assets/images/icon-w.svg), as the notification's monochrome small icon.
 function WMark() {
   return (
-    <svg width={20} height={12} viewBox="0 -0.1 371 217.4" aria-hidden="true" focusable="false">
+    <svg
+      width={20}
+      height={12}
+      viewBox="0 -0.1 371 217.4"
+      aria-hidden="true"
+      focusable="false"
+    >
       <g fill="var(--on-accent)">
         <path d="M0.563 -0.072H48.532L125.752 216.554H79.727Z" />
         <path d="M205.411 0.814H162.352L105.799 160.585L125.744 216.59Z" />
@@ -64,7 +91,16 @@ function AndroidNotification() {
         <span className="ds-notif__body">@marina quer treinar com você.</span>
       </span>
       <span className="ds-notif__expand">
-        <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+        <svg
+          width={16}
+          height={16}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
           <path d="M6 9l6 6 6-6" />
         </svg>
       </span>
@@ -113,7 +149,9 @@ export function SocialDemo() {
                   }}
                   {...enter(reduced, 0.1 + i * 0.05)}
                 >
-                  {slot.index === 0 ? <Icon name="crown" size={22} color="var(--on-accent)" /> : null}
+                  {slot.index === 0 ? (
+                    <Icon name="crown" size={22} color="var(--on-accent)" />
+                  ) : null}
                   <Initial name={e.name} size={slot.avatar} />
                   <span className="ds-podium__name ds-ellipsis">{e.name}</span>
                   <span className="ds-display ds-podium__meta">{`#${slot.index + 1} · Lv ${e.level}`}</span>
@@ -133,10 +171,14 @@ export function SocialDemo() {
                 <Initial name={e.name} size={40} />
                 <span className="ds-board__info">
                   <span className="ds-board__name ds-ellipsis">{e.name}</span>
-                  <span className="ds-board__username ds-ellipsis">@{e.username}</span>
+                  <span className="ds-board__username ds-ellipsis">
+                    @{e.username}
+                  </span>
                 </span>
                 <span className="ds-board__right">
-                  <span className="ds-display ds-board__level">Lv {e.level}</span>
+                  <span className="ds-display ds-board__level">
+                    Lv {e.level}
+                  </span>
                   <span className="ds-board__xp">{e.totalXp} XP</span>
                 </span>
               </motion.div>
@@ -152,8 +194,20 @@ export function SocialDemo() {
                 className="ds-notif__wrap"
                 initial={reduced ? false : { y: -130, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { y: -130, opacity: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
-                transition={reduced ? { duration: 0 } : { type: "spring", visualDuration: 0.42, bounce: 0.12 }}
+                exit={
+                  reduced
+                    ? { opacity: 0, transition: { duration: 0 } }
+                    : {
+                        y: -130,
+                        opacity: 0,
+                        transition: { duration: 0.25, ease: EASE_OUT },
+                      }
+                }
+                transition={
+                  reduced
+                    ? { duration: 0 }
+                    : { type: "spring", visualDuration: 0.42, bounce: 0.12 }
+                }
               >
                 <AndroidNotification />
               </motion.div>

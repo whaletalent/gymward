@@ -5,7 +5,12 @@ import { motion } from "motion/react";
 import { PhoneFrame } from "../PhoneFrame";
 import { useDemoScript, useReducedMotionMedia } from "../useDemoScript";
 import { Icon } from "../ui/Icon";
-import { Medal, medalColor, type MedalCategory, type MedalTier } from "../ui/Medal";
+import {
+  Medal,
+  medalColor,
+  type MedalCategory,
+  type MedalTier,
+} from "../ui/Medal";
 import { enter } from "./shared";
 
 const STEPS = [
@@ -54,12 +59,23 @@ const category = (id: string) => id.split("_")[0] as MedalCategory;
 const SPRING = { type: "spring" as const, visualDuration: 0.45, bounce: 0.4 };
 const FADE = { duration: 0.2, ease: [0.23, 1, 0.32, 1] as const };
 
-function AchievementTile({ tile, unlocked, reduced }: { tile: Tile; unlocked: boolean; reduced: boolean }) {
+function AchievementTile({
+  tile,
+  unlocked,
+  reduced,
+}: {
+  tile: Tile;
+  unlocked: boolean;
+  reduced: boolean;
+}) {
   const cat = category(tile.id);
   const instant = { duration: 0 };
   return (
     <div className="ds-ach-tile" data-unlocked={unlocked ? "true" : "false"}>
-      <span className="ds-ach-tile__pill" style={{ background: medalColor(cat, true) }}>
+      <span
+        className="ds-ach-tile__pill"
+        style={{ background: medalColor(cat, true) }}
+      >
         <motion.span
           className="ds-ach-tile__pillOn"
           style={{ background: medalColor(cat) }}
@@ -67,7 +83,11 @@ function AchievementTile({ tile, unlocked, reduced }: { tile: Tile; unlocked: bo
           animate={{ opacity: unlocked ? 1 : 0 }}
           transition={reduced ? instant : FADE}
         />
-        <span className={`ds-display ds-ach-tile__name${unlocked ? "" : " is-locked"}`}>{tile.name}</span>
+        <span
+          className={`ds-display ds-ach-tile__name${unlocked ? "" : " is-locked"}`}
+        >
+          {tile.name}
+        </span>
       </span>
       <span className="ds-ach-tile__medal">
         <motion.span
@@ -81,7 +101,9 @@ function AchievementTile({ tile, unlocked, reduced }: { tile: Tile; unlocked: bo
         <motion.span
           className="ds-ach-tile__medalLayer ds-ach-tile__medalOn"
           initial={false}
-          animate={unlocked ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
+          animate={
+            unlocked ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }
+          }
           transition={reduced ? instant : unlocked ? SPRING : FADE}
         >
           <Medal category={cat} tier={tile.tier} size={54} hanging />
@@ -113,7 +135,12 @@ export function AchievementsDemo() {
           </motion.div>
           <motion.div className="ds-ach__grid" {...enter(reduced, 0.05)}>
             {CATALOG.map((t) => (
-              <AchievementTile key={t.id} tile={t} unlocked={unlocked.has(t.id)} reduced={reduced} />
+              <AchievementTile
+                key={t.id}
+                tile={t}
+                unlocked={unlocked.has(t.id)}
+                reduced={reduced}
+              />
             ))}
           </motion.div>
         </div>

@@ -1,100 +1,231 @@
 <!doctype html>
 <html lang="pt-BR" class="booting">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gymward — app de treino que transforma cada série em XP</title>
-<meta name="description" content="Monte seus treinos A, B e C, registre cada série e suba de nível com os amigos. O Gymward transforma a rotina da academia num jogo.">
-<meta name="theme-color" content="#0E0F0E">
-<meta property="og:title" content="Gymward — Cada série vale XP">
-<meta property="og:description" content="App de treino para academia: séries, recordes, níveis e ranking com amigos.">
-<meta property="og:image" content="/og.jpg">
-<meta property="og:type" content="website">
-<link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-  // Pick the hero athlete before first paint, so the page never swaps people mid-load.
-  // Keys match html[data-athlete] rules in src/styles/v1.css and ATHLETES in src/sections/Hero.tsx.
-  (function () {
-    var files = { "curl-m": "hero-rep", "squat-f": "hero-squat", "curl-f": "hero-curlf" };
-    var keys = Object.keys(files);
-    var key = keys[Math.floor(Math.random() * keys.length)];
-    document.documentElement.setAttribute("data-athlete", key);
-    var link = document.createElement("link");
-    link.rel = "preload"; link.as = "image"; link.href = "/img/" + files[key] + "-1.webp";
-    document.head.appendChild(link);
-  })();
-</script>
-<style>
-  /* Boot loader: the new W is written stroke by stroke ("Escrita") while the page loads.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gymward — app de treino que transforma cada série em XP</title>
+    <meta
+      name="description"
+      content="Monte seus treinos A, B e C, registre cada série e suba de nível com os amigos. O Gymward transforma a rotina da academia num jogo."
+    />
+    <meta name="theme-color" content="#0E0F0E" />
+    <meta property="og:title" content="Gymward — Cada série vale XP" />
+    <meta
+      property="og:description"
+      content="App de treino para academia: séries, recordes, níveis e ranking com amigos."
+    />
+    <meta property="og:image" content="%BASE_URL%og.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/logo-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&family=Barlow:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Pick the hero athlete before first paint, so the page never swaps people mid-load.
+      // Keys feed the --rep-1..3 vars used in src/styles/v1.css and ATHLETES in src/sections/Hero.tsx.
+      (function () {
+        var files = {
+          "curl-m": "hero-rep",
+          "squat-f": "hero-squat",
+          "curl-f": "hero-curlf",
+        };
+        var keys = Object.keys(files);
+        var key = keys[Math.floor(Math.random() * keys.length)];
+        document.documentElement.setAttribute("data-athlete", key);
+        var link = document.createElement("link");
+        var dir = "%BASE_URL%img/" + files[key] + "-";
+        for (var i = 1; i <= 3; i++)
+          document.documentElement.style.setProperty(
+            "--rep-" + i,
+            "url(" + dir + i + ".webp)",
+          );
+        link.rel = "preload";
+        link.as = "image";
+        link.href = dir + "1.webp";
+        document.head.appendChild(link);
+      })();
+    </script>
+    <style>
+      /* Boot loader: the new W is written stroke by stroke ("Escrita") while the page loads.
      Inline so it paints before the JS bundle; removed by the script at the end of <body>. */
-  html.booting, html.booting body { background: #0E0F0E; overflow: hidden; }
-  html.booting #root * { animation-play-state: paused !important; } /* hero entrance waits for the reveal */
-  #boot {
-    position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
-    background: #0E0F0E; transition: opacity 350ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  #boot.is-done { opacity: 0; pointer-events: none; }
-  #boot svg { width: min(38vw, 200px); height: auto; overflow: visible; }
-  #boot path { transform-box: fill-box; }
-  #boot .s1 { animation: boot-down 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
-  #boot .s2 { animation: boot-up 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
-  #boot .s3 { animation: boot-down-late 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
-  #boot .s4 { animation: boot-up-late 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
-  #boot .whole { animation: boot-fade 2.4s linear infinite; }
-  @keyframes boot-down      { 0% { clip-path: inset(0 0 100% 0); } 20%, 100% { clip-path: inset(0); } }
-  @keyframes boot-up        { 0%, 13% { clip-path: inset(100% 0 0 0); } 33%, 100% { clip-path: inset(0); } }
-  @keyframes boot-down-late { 0%, 27% { clip-path: inset(0 0 100% 0); } 43%, 100% { clip-path: inset(0); } }
-  @keyframes boot-up-late   { 0%, 38% { clip-path: inset(100% 0 0 0); } 58%, 100% { clip-path: inset(0); } }
-  @keyframes boot-fade { 0%, 82% { opacity: 1; } 96%, 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    #boot .s1, #boot .s2, #boot .s3, #boot .s4, #boot .whole { animation: none; clip-path: none; }
-    #boot { transition-duration: 0ms; }
-  }
-</style>
-</head>
-<body>
-<div id="boot" role="status" aria-label="Carregando">
-  <svg viewBox="-2 -2 375 222" aria-hidden="true">
-    <g class="whole">
-      <path class="s1" d="M0.563 -0.072H48.532L125.752 216.554H79.727Z" fill="#7D96E8"/>
-      <path class="s2" d="M205.411 0.814H162.352L105.799 160.585L125.744 216.59Z" fill="#7DF4A3"/>
-      <path class="s3" d="M209.686 128.693L231.627 66.785L265.396 160.672L245.339 217.209Z" fill="#7DF4A3"/>
-      <path class="s4" d="M370.527 0.572H322.558L245.338 217.199H291.363Z" fill="#E29283"/>
-    </g>
-  </svg>
-</div>
-<div id="root"></div>
-<script type="module" src="/src/main.tsx"></script>
-<script>
-  // Hide the boot loader once the page has loaded (images, fonts) and the W has been written once.
-  (function () {
-    var start = performance.now();
-    var MIN_MS = 1500, MAX_MS = 6000;
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      var boot = document.getElementById("boot");
-      document.documentElement.classList.remove("booting");
-      if (!boot) return;
-      boot.classList.add("is-done");
-      setTimeout(function () { boot.remove(); }, reduce ? 0 : 400);
-    }
-    function whenReady() {
-      var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      fonts.then(function () {
-        var wait = reduce ? 0 : Math.max(0, MIN_MS - (performance.now() - start));
-        setTimeout(finish, wait);
-      });
-    }
-    if (document.readyState === "complete") whenReady();
-    else window.addEventListener("load", whenReady, { once: true });
-    setTimeout(finish, MAX_MS);
-  })();
-</script>
-</body>
+      html.booting,
+      html.booting body {
+        background: #0e0f0e;
+        overflow: hidden;
+      }
+      html.booting #root * {
+        animation-play-state: paused !important;
+      } /* hero entrance waits for the reveal */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #0e0f0e;
+        transition: opacity 350ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #boot.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot svg {
+        width: min(38vw, 200px);
+        height: auto;
+        overflow: visible;
+      }
+      #boot path {
+        transform-box: fill-box;
+      }
+      #boot .s1 {
+        animation: boot-down 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+      }
+      #boot .s2 {
+        animation: boot-up 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+      }
+      #boot .s3 {
+        animation: boot-down-late 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+      }
+      #boot .s4 {
+        animation: boot-up-late 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+      }
+      #boot .whole {
+        animation: boot-fade 2.4s linear infinite;
+      }
+      @keyframes boot-down {
+        0% {
+          clip-path: inset(0 0 100% 0);
+        }
+        20%,
+        100% {
+          clip-path: inset(0);
+        }
+      }
+      @keyframes boot-up {
+        0%,
+        13% {
+          clip-path: inset(100% 0 0 0);
+        }
+        33%,
+        100% {
+          clip-path: inset(0);
+        }
+      }
+      @keyframes boot-down-late {
+        0%,
+        27% {
+          clip-path: inset(0 0 100% 0);
+        }
+        43%,
+        100% {
+          clip-path: inset(0);
+        }
+      }
+      @keyframes boot-up-late {
+        0%,
+        38% {
+          clip-path: inset(100% 0 0 0);
+        }
+        58%,
+        100% {
+          clip-path: inset(0);
+        }
+      }
+      @keyframes boot-fade {
+        0%,
+        82% {
+          opacity: 1;
+        }
+        96%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .s1,
+        #boot .s2,
+        #boot .s3,
+        #boot .s4,
+        #boot .whole {
+          animation: none;
+          clip-path: none;
+        }
+        #boot {
+          transition-duration: 0ms;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-label="Carregando">
+      <svg viewBox="-2 -2 375 222" aria-hidden="true">
+        <g class="whole">
+          <path
+            class="s1"
+            d="M0.563 -0.072H48.532L125.752 216.554H79.727Z"
+            fill="#7D96E8"
+          />
+          <path
+            class="s2"
+            d="M205.411 0.814H162.352L105.799 160.585L125.744 216.59Z"
+            fill="#7DF4A3"
+          />
+          <path
+            class="s3"
+            d="M209.686 128.693L231.627 66.785L265.396 160.672L245.339 217.209Z"
+            fill="#7DF4A3"
+          />
+          <path
+            class="s4"
+            d="M370.527 0.572H322.558L245.338 217.199H291.363Z"
+            fill="#E29283"
+          />
+        </g>
+      </svg>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Hide the boot loader once the page has loaded (images, fonts) and the W has been written once.
+      (function () {
+        var start = performance.now();
+        var MIN_MS = 1500,
+          MAX_MS = 6000;
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          var boot = document.getElementById("boot");
+          document.documentElement.classList.remove("booting");
+          if (!boot) return;
+          boot.classList.add("is-done");
+          setTimeout(
+            function () {
+              boot.remove();
+            },
+            reduce ? 0 : 400,
+          );
+        }
+        function whenReady() {
+          var fonts =
+            document.fonts && document.fonts.ready
+              ? document.fonts.ready
+              : Promise.resolve();
+          fonts.then(function () {
+            var wait = reduce
+              ? 0
+              : Math.max(0, MIN_MS - (performance.now() - start));
+            setTimeout(finish, wait);
+          });
+        }
+        if (document.readyState === "complete") whenReady();
+        else window.addEventListener("load", whenReady, { once: true });
+        setTimeout(finish, MAX_MS);
+      })();
+    </script>
+  </body>
 </html>

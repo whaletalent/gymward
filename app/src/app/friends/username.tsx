@@ -12,7 +12,11 @@ import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
 import { FormScreen } from "../../components/ui/FormScreen";
 import { riseIn } from "../../components/ui/entering";
-import { useMyUsername, useSetUsername, isUsernameAvailable } from "../../hooks/useSocial";
+import {
+  useMyUsername,
+  useSetUsername,
+  isUsernameAvailable,
+} from "../../hooks/useSocial";
 
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 
@@ -40,7 +44,8 @@ export default function UsernameScreen() {
     const t = setTimeout(async () => {
       try {
         const ok = await isUsernameAvailable(normalized);
-        if (!cancelled) setCheck({ name: normalized, state: ok ? "available" : "taken" });
+        if (!cancelled)
+          setCheck({ name: normalized, state: ok ? "available" : "taken" });
       } catch {
         if (!cancelled) setCheck({ name: normalized, state: "failed" });
       }
@@ -52,56 +57,81 @@ export default function UsernameScreen() {
   }, [normalized, formatOk]);
 
   // Derived from the check for the *current* name: any edit drops the previous result at once.
-  const checkState = formatOk && check?.name === normalized ? check.state : null;
+  const checkState =
+    formatOk && check?.name === normalized ? check.state : null;
   const checking = formatOk && checkState === null;
   const checkFailed = checkState === "failed";
-  const available = checkState === "available" ? true : checkState === "taken" ? false : null;
+  const available =
+    checkState === "available" ? true : checkState === "taken" ? false : null;
 
   const handleSave = async () => {
     setError("");
     try {
       await setUsernameMut.mutateAsync(normalized);
       router.back();
-    } catch (e: any) {
+    } catch (e) {
       setError(mutationErrorMessage(e));
     }
   };
 
-  const status: { tone: "ok" | "error" | "muted"; text: string } | undefined = !value
-    ? { tone: "muted", text: "3-20 caracteres: letras minúsculas, números e _" }
-    : !formatOk
-    ? { tone: "error", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
-    : checking
-    ? { tone: "muted", text: "Verificando disponibilidade..." }
-    : available === false
-    ? { tone: "error", text: "Já está em uso" }
-    : available === true
-    ? { tone: "ok", text: "Disponível ✓" }
-    : checkFailed
-    ? { tone: "muted", text: "Não foi possível verificar agora" }
-    : undefined;
+  const status: { tone: "ok" | "error" | "muted"; text: string } | undefined =
+    !value
+      ? {
+          tone: "muted",
+          text: "3-20 caracteres: letras minúsculas, números e _",
+        }
+      : !formatOk
+        ? { tone: "error", text: "Inválido: use 3-20 chars (a-z, 0-9, _)" }
+        : checking
+          ? { tone: "muted", text: "Verificando disponibilidade..." }
+          : available === false
+            ? { tone: "error", text: "Já está em uso" }
+            : available === true
+              ? { tone: "ok", text: "Disponível ✓" }
+              : checkFailed
+                ? { tone: "muted", text: "Não foi possível verificar agora" }
+                : undefined;
 
   return (
-    <FormScreen topGap={12} bottomGap={theme.spacing.lg} contentContainerStyle={styles.scroll}>
+    <FormScreen
+      topGap={12}
+      bottomGap={theme.spacing.lg}
+      contentContainerStyle={styles.scroll}
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <PressableScale
           style={styles.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(tabs)/social")
+          }
           accessibilityRole="button"
           accessibilityLabel="Voltar"
         >
-          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          <Icon
+            name="chevron-left"
+            size={20}
+            color={theme.colors.text}
+            strokeWidth={2}
+          />
         </PressableScale>
-        <Text variant="display" accessibilityRole="header" style={styles.title}>Seu username</Text>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>
+          Seu username
+        </Text>
       </Animated.View>
 
       <Animated.View entering={riseIn(1)} style={styles.hero}>
         <View style={styles.heroTop}>
           <View style={styles.at}>
-            <Text variant="display" style={styles.atText}>@</Text>
+            <Text variant="display" style={styles.atText}>
+              @
+            </Text>
           </View>
-          <Text variant="display" style={styles.lead}>Escolha um @username único pra outros te encontrarem.</Text>
+          <Text variant="display" style={styles.lead}>
+            Escolha um @username único pra outros te encontrarem.
+          </Text>
         </View>
         <Image
           source={require("../../../assets/images/username.webp")}
@@ -151,7 +181,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
+  title: {
+    fontSize: 24,
+    color: theme.colors.text,
+    fontWeight: theme.fontWeight.bold,
+  },
   hero: {
     height: 248,
     borderRadius: 30,
@@ -170,9 +204,27 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   atText: { fontSize: 28, color: theme.colors.green, fontWeight: "800" },
-  lead: { flex: 1, fontSize: 19, lineHeight: 23, color: theme.colors.onAccent, fontWeight: "600" },
-  heroImage: { position: "absolute", left: 0, right: 0, bottom: -30, height: 215, width: "100%" },
+  lead: {
+    flex: 1,
+    fontSize: 19,
+    lineHeight: 23,
+    color: theme.colors.onAccent,
+    fontWeight: "600",
+  },
+  heroImage: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: -30,
+    height: 215,
+    width: "100%",
+  },
   field: { marginBottom: 0 },
-  error: { color: theme.colors.coral, fontSize: theme.fontSize.sm, marginTop: 8, marginLeft: 20 },
+  error: {
+    color: theme.colors.coral,
+    fontSize: theme.fontSize.sm,
+    marginTop: 8,
+    marginLeft: 20,
+  },
   actions: { marginTop: "auto" },
 });

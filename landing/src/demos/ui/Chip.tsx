@@ -10,7 +10,14 @@ export type ChipProps = {
   pressed?: boolean;
 };
 
-export function Chip({ label, selected, tone = "neutral", accent, size = "sm", pressed }: ChipProps) {
+export function Chip({
+  label,
+  selected,
+  tone = "neutral",
+  accent,
+  size = "sm",
+  pressed,
+}: ChipProps) {
   const cls = [
     "demo-chip",
     `demo-chip--${size}`,
@@ -21,9 +28,18 @@ export function Chip({ label, selected, tone = "neutral", accent, size = "sm", p
     .filter(Boolean)
     .join(" ");
   return (
-    <span className={cls} style={accent && selected ? { background: accent, borderColor: accent } : undefined}>
+    <span
+      className={cls}
+      style={
+        accent && selected
+          ? { background: accent, borderColor: accent }
+          : undefined
+      }
+    >
       {/* Invisible bold copy reserves the width so toggling weight doesn't push neighbours (sm only). */}
-      {size === "sm" ? <span className="demo-chip__reserve">{label}</span> : null}
+      {size === "sm" ? (
+        <span className="demo-chip__reserve">{label}</span>
+      ) : null}
       <span className="demo-chip__label">{label}</span>
     </span>
   );

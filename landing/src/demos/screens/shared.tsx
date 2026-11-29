@@ -1,4 +1,5 @@
 // Pieces shared by the screen demos: tab bar, rest screen, PR toast, workout visuals.
+import { asset } from "../../lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion } from "motion/react";
 import { Icon, type IconName } from "../ui/Icon";
@@ -26,22 +27,35 @@ export const pop = (reduced: boolean, delay = 0) =>
       };
 
 /** Shown/hidden by a script step: rise (y) or pop (scale) in, same move back out when the loop restarts. */
-export const reveal = (shown: boolean, reduced: boolean, kind: "rise" | "pop" = "rise", delay = 0) => ({
+export const reveal = (
+  shown: boolean,
+  reduced: boolean,
+  kind: "rise" | "pop" = "rise",
+  delay = 0,
+) => ({
   initial: false as const,
   animate: shown
     ? { opacity: 1, y: 0, scale: 1 }
     : kind === "rise"
       ? { opacity: 0, y: 10, scale: 1 }
       : { opacity: 0, y: 0, scale: 0.94 },
-  transition: reduced ? { duration: 0 } : { duration: shown ? 0.4 : 0.2, ease: EASE_OUT, delay: shown ? delay : 0 },
+  transition: reduced
+    ? { duration: 0 }
+    : { duration: shown ? 0.4 : 0.2, ease: EASE_OUT, delay: shown ? delay : 0 },
 });
 
 /** app workoutVisual(index) illustrations, same order as WORKOUTS colours (blue / coral / sage). */
-export const WORKOUT_IMAGES = ["/demo/workouts/workout-blue.jpg", "/demo/workouts/workout-coral.jpg", "/demo/workouts/workout-sage.jpg"];
+export const WORKOUT_IMAGES = [
+  asset("demo/workouts/workout-blue.jpg"),
+  asset("demo/workouts/workout-coral.jpg"),
+  asset("demo/workouts/workout-sage.jpg"),
+];
 
-export const workoutTitle = (w: { letter: string; name: string }) => `Treino ${w.letter} · ${w.name}`;
+export const workoutTitle = (w: { letter: string; name: string }) =>
+  `Treino ${w.letter} · ${w.name}`;
 
-export const fmtClock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+export const fmtClock = (sec: number) =>
+  `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 
 // ---------- FloatingTabBar ----------
 const TABS: IconName[] = ["home", "dumbbell", "trophy", "user"];
@@ -50,7 +64,11 @@ export function TabBar({ active }: { active: IconName }) {
   return (
     <div className="ds-tabbar">
       {TABS.map((t) => (
-        <span key={t} className="ds-tabbar__btn" style={{ background: t === active ? "var(--green)" : "var(--text)" }}>
+        <span
+          key={t}
+          className="ds-tabbar__btn"
+          style={{ background: t === active ? "var(--green)" : "var(--text)" }}
+        >
           <Icon name={t} size={22} />
         </span>
       ))}
@@ -77,7 +95,16 @@ export type RestViewProps = {
   nextImage: string;
 };
 
-export function RestView({ totalSec, fromSec, toSec, runMs, playing, reduced, nextLabel, nextImage }: RestViewProps) {
+export function RestView({
+  totalSec,
+  fromSec,
+  toSec,
+  runMs,
+  playing,
+  reduced,
+  nextLabel,
+  nextImage,
+}: RestViewProps) {
   const [sec, setSec] = useState(reduced ? toSec : fromSec);
   const ring = useRef<SVGCircleElement>(null);
   const controls = useRef<ReturnType<typeof animate> | null>(null);
@@ -113,8 +140,20 @@ export function RestView({ totalSec, fromSec, toSec, runMs, playing, reduced, ne
     <div className="ds-rest">
       <span className="ds-rest__label">DESCANSO</span>
       <div className="ds-rest__ring">
-        <svg width={VIEW} height={VIEW} viewBox={`0 0 ${VIEW} ${VIEW}`} className="ds-rest__svg">
-          <circle cx={VIEW / 2} cy={VIEW / 2} r={R} fill="none" stroke="var(--elevated)" strokeWidth={22} />
+        <svg
+          width={VIEW}
+          height={VIEW}
+          viewBox={`0 0 ${VIEW} ${VIEW}`}
+          className="ds-rest__svg"
+        >
+          <circle
+            cx={VIEW / 2}
+            cy={VIEW / 2}
+            r={R}
+            fill="none"
+            stroke="var(--elevated)"
+            strokeWidth={22}
+          />
           <circle
             ref={ring}
             cx={VIEW / 2}
@@ -134,7 +173,12 @@ export function RestView({ totalSec, fromSec, toSec, runMs, playing, reduced, ne
         </div>
       </div>
       <div className="ds-rest__next">
-        <img className="ds-rest__thumb" src={nextImage} alt="" draggable={false} />
+        <img
+          className="ds-rest__thumb"
+          src={nextImage}
+          alt=""
+          draggable={false}
+        />
         <span className="ds-rest__texts">
           <span className="ds-rest__caption">A seguir</span>
           <span className="ds-rest__nextlabel">{nextLabel}</span>
@@ -148,7 +192,17 @@ export function RestView({ totalSec, fromSec, toSec, runMs, playing, reduced, ne
 }
 
 // ---------- Toast (PR) ----------
-export function PrToast({ visible, reduced, title, message }: { visible: boolean; reduced: boolean; title: string; message: string }) {
+export function PrToast({
+  visible,
+  reduced,
+  title,
+  message,
+}: {
+  visible: boolean;
+  reduced: boolean;
+  title: string;
+  message: string;
+}) {
   return (
     <AnimatePresence initial={!reduced}>
       {visible ? (
@@ -157,8 +211,20 @@ export function PrToast({ visible, reduced, title, message }: { visible: boolean
           className="ds-toast"
           initial={reduced ? false : { y: -140, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { y: -140, opacity: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
-          transition={reduced ? { duration: 0 } : { type: "spring", visualDuration: 0.4, bounce: 0.18 }}
+          exit={
+            reduced
+              ? { opacity: 0, transition: { duration: 0 } }
+              : {
+                  y: -140,
+                  opacity: 0,
+                  transition: { duration: 0.25, ease: EASE_OUT },
+                }
+          }
+          transition={
+            reduced
+              ? { duration: 0 }
+              : { type: "spring", visualDuration: 0.4, bounce: 0.18 }
+          }
         >
           <span className="ds-toast__badge">
             <Icon name="trophy" size={22} color="var(--yellow)" />

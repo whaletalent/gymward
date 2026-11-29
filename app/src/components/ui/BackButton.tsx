@@ -17,11 +17,18 @@ export function BackButton({ fallback, style }: BackButtonProps) {
   return (
     <PressableScale
       style={[styles.back, style]}
-      onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))}
+      onPress={() =>
+        router.canGoBack() ? router.back() : router.replace(fallback)
+      }
       accessibilityRole="button"
       accessibilityLabel="Voltar"
     >
-      <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+      <Icon
+        name="chevron-left"
+        size={20}
+        color={theme.colors.text}
+        strokeWidth={2}
+      />
     </PressableScale>
   );
 }

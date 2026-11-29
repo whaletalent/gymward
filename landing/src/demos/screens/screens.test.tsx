@@ -44,7 +44,9 @@ describe("demo screens (reduced motion → final state)", () => {
     render(<RestDemo />);
     expect(screen.getByText("Novo recorde!")).toBeInTheDocument();
     expect(screen.getByText("0:52")).toBeInTheDocument();
-    expect(screen.getByText("Supino Inclinado com Halteres")).toBeInTheDocument();
+    expect(
+      screen.getByText("Supino Inclinado com Halteres"),
+    ).toBeInTheDocument();
   });
 
   it("Session never shows XP per set", () => {
@@ -70,7 +72,9 @@ describe("demo screens (reduced motion → final state)", () => {
   it("Social shows the friend request push and nothing weekly", () => {
     const { container } = render(<SocialDemo />);
     expect(screen.getByText("Novo pedido de amizade")).toBeInTheDocument();
-    expect(screen.getByText("@marina quer treinar com você.")).toBeInTheDocument();
+    expect(
+      screen.getByText("@marina quer treinar com você."),
+    ).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/seman/i);
   });
 });
@@ -86,4 +90,3 @@ describe("Rest demo start step (default motion)", () => {
     expect(screen.getByText("Novo recorde!")).toBeInTheDocument();
   });
 });
-

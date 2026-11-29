@@ -9,16 +9,37 @@ export type Feature = {
   Demo: LazyExoticComponent<ComponentType>;
 };
 
-const workouts = () => import("../demos/screens/WorkoutsDemo").then((m) => ({ default: m.WorkoutsDemo }));
-const session = () => import("../demos/screens/SessionDemo").then((m) => ({ default: m.SessionDemo }));
-const rest = () => import("../demos/screens/RestDemo").then((m) => ({ default: m.RestDemo }));
-const records = () => import("../demos/screens/RestDemo").then((m) => ({ default: m.RecordsDemo }));
-const summary = () => import("../demos/screens/SummaryDemo").then((m) => ({ default: m.SummaryDemo }));
+const workouts = () =>
+  import("../demos/screens/WorkoutsDemo").then((m) => ({
+    default: m.WorkoutsDemo,
+  }));
+const session = () =>
+  import("../demos/screens/SessionDemo").then((m) => ({
+    default: m.SessionDemo,
+  }));
+const rest = () =>
+  import("../demos/screens/RestDemo").then((m) => ({ default: m.RestDemo }));
+const records = () =>
+  import("../demos/screens/RestDemo").then((m) => ({ default: m.RecordsDemo }));
+const summary = () =>
+  import("../demos/screens/SummaryDemo").then((m) => ({
+    default: m.SummaryDemo,
+  }));
 const achievements = () =>
-  import("../demos/screens/AchievementsDemo").then((m) => ({ default: m.AchievementsDemo }));
-const library = () => import("../demos/screens/LibraryDemo").then((m) => ({ default: m.LibraryDemo }));
+  import("../demos/screens/AchievementsDemo").then((m) => ({
+    default: m.AchievementsDemo,
+  }));
+const library = () =>
+  import("../demos/screens/LibraryDemo").then((m) => ({
+    default: m.LibraryDemo,
+  }));
 
-function feature(id: string, title: string, body: string, load: () => Promise<DemoModule>): Feature {
+function feature(
+  id: string,
+  title: string,
+  body: string,
+  load: () => Promise<DemoModule>,
+): Feature {
   return { id, title, body, load, Demo: lazy(load) };
 }
 

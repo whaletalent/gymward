@@ -1,6 +1,11 @@
 import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 import { Text } from "./ui/Text";
 import { AccentCard } from "./ui/AccentCard";
 import { Button } from "./ui/Button";
@@ -25,10 +30,19 @@ interface WorkoutCardProps {
 // Soltar: mola de release (gestures skill) — segue o dedo 1:1 enquanto ativo, mola ao soltar.
 const RELEASE_SPRING = { duration: 400, dampingRatio: 0.8 };
 
-export function WorkoutCard({ workout, index, drag, isActive = false, onPress, onStart }: WorkoutCardProps) {
+export function WorkoutCard({
+  workout,
+  index,
+  drag,
+  isActive = false,
+  onPress,
+  onStart,
+}: WorkoutCardProps) {
   const { data: assessment } = useAssessment();
   const profile = energyProfile(assessment);
-  const kcal = profile ? Math.round(workoutKcal(workout.exercises, profile)) : null;
+  const kcal = profile
+    ? Math.round(workoutKcal(workout.exercises, profile))
+    : null;
   const visual = workoutVisual(index);
   const count = workout.exercises.length;
 
@@ -38,12 +52,17 @@ export function WorkoutCard({ workout, index, drag, isActive = false, onPress, o
     lift.value = withSpring(isActive ? 1 : 0, RELEASE_SPRING);
   }, [isActive, lift]);
 
-  const scaleStyle = useAnimatedStyle(() => (reduced ? {} : { transform: [{ scale: 1 + 0.02 * lift.value }] }));
+  const scaleStyle = useAnimatedStyle(() =>
+    reduced ? {} : { transform: [{ scale: 1 + 0.02 * lift.value }] },
+  );
   const shadowStyle = useAnimatedStyle(() => ({ opacity: lift.value }));
 
   return (
     <Animated.View style={[styles.wrap, scaleStyle]}>
-      <Animated.View pointerEvents="none" style={[styles.shadow, shadowStyle]} />
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.shadow, shadowStyle]}
+      />
       <PressableScale
         variant="card"
         onPress={() => onPress(workout)}
@@ -66,7 +85,9 @@ export function WorkoutCard({ workout, index, drag, isActive = false, onPress, o
           style={styles.card}
         >
           <View style={styles.top}>
-            <Text variant="display" style={styles.name} numberOfLines={2}>{workout.name}</Text>
+            <Text variant="display" style={styles.name} numberOfLines={2}>
+              {workout.name}
+            </Text>
             <Icon name="drag" size={20} color={visual.ink} />
           </View>
           <Text tabular style={[styles.meta, { color: visual.ink }]}>
@@ -101,7 +122,14 @@ const styles = StyleSheet.create({
   // Android: o Z-order segue o elevation. A camada de sombra tem 12; a frente tem 13 (estático, nunca animado).
   // A frente não tem fundo próprio, então não projeta sombra — só garante que o cartão fique acima da camada.
   front: { elevation: 13 },
-  card: { height: 196, paddingTop: 18, paddingRight: 18, paddingBottom: 18, paddingLeft: 156, gap: 8 },
+  card: {
+    height: 196,
+    paddingTop: 18,
+    paddingRight: 18,
+    paddingBottom: 18,
+    paddingLeft: 156,
+    gap: 8,
+  },
   // Ilustração 128px, recuo 14 (prancha: left/top/bottom 14, raio 22).
   tile: {
     left: 14,
@@ -113,8 +141,19 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.tile,
     backgroundColor: theme.colors.surface,
   },
-  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 6 },
-  name: { flex: 1, fontSize: 18, lineHeight: 20, fontWeight: "700", color: theme.colors.onAccent },
+  top: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: 6,
+  },
+  name: {
+    flex: 1,
+    fontSize: 18,
+    lineHeight: 20,
+    fontWeight: "700",
+    color: theme.colors.onAccent,
+  },
   meta: { fontSize: 13, fontWeight: "600" },
   startLabel: { letterSpacing: 0.6 },
   start: { marginTop: "auto", height: 42 },

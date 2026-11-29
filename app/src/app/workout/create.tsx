@@ -1,11 +1,29 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { LayoutChangeEvent, View, StyleSheet, TextInput, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from "react-native";
-import Animated, { LayoutAnimationConfig, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import {
+  LayoutChangeEvent,
+  View,
+  StyleSheet,
+  TextInput,
+  Alert,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
+import Animated, {
+  LayoutAnimationConfig,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import DraggableFlatList, { RenderItemParams, ScaleDecorator } from "react-native-draggable-flatlist";
+import DraggableFlatList, {
+  RenderItemParams,
+  ScaleDecorator,
+} from "react-native-draggable-flatlist";
 import { Text } from "../../components/ui/Text";
 import { TextField } from "../../components/ui/TextField";
 import { Button } from "../../components/ui/Button";
@@ -24,7 +42,13 @@ const BODY_MS = 240;
 // Corpo expansível: anima a ALTURA real do container (a célula cresce e os vizinhos acompanham).
 // O conteúdo é medido por onLayout num filho absoluto, então a altura animada não o afeta
 // (sem laço medida↔animação). A 1ª medida (card aberto na montagem) entra sem animação.
-function ExpandableBody({ expanded, children }: { expanded: boolean; children: React.ReactNode }) {
+function ExpandableBody({
+  expanded,
+  children,
+}: {
+  expanded: boolean;
+  children: React.ReactNode;
+}) {
   const reduced = useReducedMotion();
   // -1 = altura automática (card nascido aberto, antes da 1ª medida: sem frame de altura 0).
   const h = useSharedValue(expanded ? -1 : 0);
@@ -43,15 +67,24 @@ function ExpandableBody({ expanded, children }: { expanded: boolean; children: R
     if (expanded) {
       setMounted(true);
       if (measured.current != null) {
-        h.set(reduced ? measured.current : withTiming(measured.current, { duration: BODY_MS, easing: EASE_OUT }));
+        h.set(
+          reduced
+            ? measured.current
+            : withTiming(measured.current, {
+                duration: BODY_MS,
+                easing: EASE_OUT,
+              }),
+        );
       }
     } else if (reduced) {
       h.set(0);
       setMounted(false);
     } else {
-      h.set(withTiming(0, { duration: BODY_MS, easing: EASE_OUT }, (finished) => {
-        if (finished) scheduleOnRN(unmountIfCollapsed);
-      }));
+      h.set(
+        withTiming(0, { duration: BODY_MS, easing: EASE_OUT }, (finished) => {
+          if (finished) scheduleOnRN(unmountIfCollapsed);
+        }),
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [expanded]);
@@ -64,15 +97,26 @@ function ExpandableBody({ expanded, children }: { expanded: boolean; children: R
     if (first) setMeasuredOnce(true);
     if (!expandedRef.current) return;
     // 1ª medida de um card que nasceu aberto: sem animação.
-    h.set((first && bornOpen.current) || reduced ? next : withTiming(next, { duration: BODY_MS, easing: EASE_OUT }));
+    h.set(
+      (first && bornOpen.current) || reduced
+        ? next
+        : withTiming(next, { duration: BODY_MS, easing: EASE_OUT }),
+    );
   };
 
-  const style = useAnimatedStyle(() => (h.get() < 0 ? {} : { height: h.get() }));
+  const style = useAnimatedStyle(() =>
+    h.get() < 0 ? {} : { height: h.get() },
+  );
   if (!mounted) return null;
   const autoHeight = !measuredOnce;
   return (
     <Animated.View style={[styles.bodyClip, style]}>
-      <View style={[styles.bodyInner, autoHeight && styles.bodyInFlow]} onLayout={onLayout}>{children}</View>
+      <View
+        style={[styles.bodyInner, autoHeight && styles.bodyInFlow]}
+        onLayout={onLayout}
+      >
+        {children}
+      </View>
     </Animated.View>
   );
 }
@@ -85,8 +129,11 @@ export default function WorkoutEditorScreen() {
   const [loading, setLoading] = React.useState(false);
   const loadedFor = useRef<string | null>(null);
   // undefined = padrão (primeiro exercício aberto); null = todos recolhidos.
-  const [expandedKey, setExpandedKey] = useState<string | null | undefined>(undefined);
-  const openKey = expandedKey === undefined ? draft.items[0]?.key ?? null : expandedKey;
+  const [expandedKey, setExpandedKey] = useState<string | null | undefined>(
+    undefined,
+  );
+  const openKey =
+    expandedKey === undefined ? (draft.items[0]?.key ?? null) : expandedKey;
 
   // Ao abrir para editar (id presente) e o rascunho não for desse treino, carrega do banco.
   useEffect(() => {
@@ -100,7 +147,11 @@ export default function WorkoutEditorScreen() {
     }
   }, [id, draft]);
 
-  const onAddExercises = () => router.push({ pathname: "/workout/add-exercises", params: { from: "editor" } });
+  const onAddExercises = () =>
+    router.push({
+      pathname: "/workout/add-exercises",
+      params: { from: "editor" },
+    });
 
   const onSave = async () => {
     if (!draft.name.trim()) {
@@ -133,7 +184,8 @@ export default function WorkoutEditorScreen() {
     }
   };
 
-  const onBack = () => (router.canGoBack() ? router.back() : router.replace("/workouts"));
+  const onBack = () =>
+    router.canGoBack() ? router.back() : router.replace("/workouts");
   const footerBottom = Math.max(insets.bottom, 12) + 16;
 
   if (loading) {
@@ -146,7 +198,10 @@ export default function WorkoutEditorScreen() {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
       <Stack.Screen options={{ headerShown: false }} />
 
       <View style={[styles.top, { paddingTop: insets.top + 12 }]}>
@@ -156,7 +211,12 @@ export default function WorkoutEditorScreen() {
           accessibilityRole="button"
           accessibilityLabel="Voltar"
         >
-          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          <Icon
+            name="chevron-left"
+            size={20}
+            color={theme.colors.text}
+            strokeWidth={2}
+          />
         </PressableScale>
         <Text variant="display" accessibilityRole="header" style={styles.title}>
           {draft.id ? "Editar treino" : "Novo treino"}
@@ -164,63 +224,94 @@ export default function WorkoutEditorScreen() {
       </View>
 
       <LayoutAnimationConfig skipEntering>
-      <DraggableFlatList<EditorItem>
-        data={draft.items}
-        keyExtractor={(item) => item.key}
-        onDragEnd={({ data }) => draft.setItems(data)}
-        containerStyle={styles.listContainer}
-        contentContainerStyle={styles.list}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        ListHeaderComponent={
-          <View style={styles.header}>
-            <TextField
-              label="Nome do treino"
-              shape="rounded"
-              placeholder="Ex: Treino A — Peito + Tríceps"
-              value={draft.name}
-              onChangeText={draft.setName}
-              containerStyle={styles.nameField}
-              style={styles.nameInput}
-            />
-            <View style={styles.sectionRow}>
-              <Text variant="display" accessibilityRole="header" style={styles.sectionTitle}>
-                Exercícios <Text variant="display" style={styles.sectionCount}>({draft.items.length})</Text>
-              </Text>
-              <PressableScale
-                onPress={onAddExercises}
-                hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
-                accessibilityRole="button"
-                accessibilityLabel="Adicionar exercícios"
-              >
-                <Text style={styles.addLink}>+ Adicionar exercícios</Text>
-              </PressableScale>
+        <DraggableFlatList<EditorItem>
+          data={draft.items}
+          keyExtractor={(item) => item.key}
+          onDragEnd={({ data }) => draft.setItems(data)}
+          containerStyle={styles.listContainer}
+          contentContainerStyle={styles.list}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <TextField
+                label="Nome do treino"
+                shape="rounded"
+                placeholder="Ex: Treino A — Peito + Tríceps"
+                value={draft.name}
+                onChangeText={draft.setName}
+                containerStyle={styles.nameField}
+                style={styles.nameInput}
+              />
+              <View style={styles.sectionRow}>
+                <Text
+                  variant="display"
+                  accessibilityRole="header"
+                  style={styles.sectionTitle}
+                >
+                  Exercícios{" "}
+                  <Text variant="display" style={styles.sectionCount}>
+                    ({draft.items.length})
+                  </Text>
+                </Text>
+                <PressableScale
+                  onPress={onAddExercises}
+                  hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
+                  accessibilityRole="button"
+                  accessibilityLabel="Adicionar exercícios"
+                >
+                  <Text style={styles.addLink}>+ Adicionar exercícios</Text>
+                </PressableScale>
+              </View>
             </View>
-          </View>
-        }
-        renderItem={({ item, drag, isActive }: RenderItemParams<EditorItem>) => (
-          <ScaleDecorator>
-            <EditorRow
-              item={item}
-              drag={drag}
-              isActive={isActive}
-              expanded={openKey === item.key}
-              onToggle={() => setExpandedKey(openKey === item.key ? null : item.key)}
-              onChange={(patch) => draft.updateItem(item.key, patch)}
-              onRemove={() => draft.removeItem(item.key)}
-            />
-          </ScaleDecorator>
-        )}
-      />
+          }
+          renderItem={({
+            item,
+            drag,
+            isActive,
+          }: RenderItemParams<EditorItem>) => (
+            <ScaleDecorator>
+              <EditorRow
+                item={item}
+                drag={drag}
+                isActive={isActive}
+                expanded={openKey === item.key}
+                onToggle={() =>
+                  setExpandedKey(openKey === item.key ? null : item.key)
+                }
+                onChange={(patch) => draft.updateItem(item.key, patch)}
+                onRemove={() => draft.removeItem(item.key)}
+              />
+            </ScaleDecorator>
+          )}
+        />
       </LayoutAnimationConfig>
 
       <View style={[styles.footer, { paddingBottom: footerBottom }]}>
-        <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+        <Svg
+          style={styles.fade}
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          pointerEvents="none"
+        >
           <Defs>
             <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
-              <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
-              <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
+              <Stop
+                offset="0"
+                stopColor={theme.colors.ground}
+                stopOpacity="0"
+              />
+              <Stop
+                offset="0.45"
+                stopColor={theme.colors.ground}
+                stopOpacity="1"
+              />
+              <Stop
+                offset="1"
+                stopColor={theme.colors.ground}
+                stopOpacity="1"
+              />
             </LinearGradient>
           </Defs>
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
@@ -237,7 +328,13 @@ export default function WorkoutEditorScreen() {
 }
 
 function EditorRow({
-  item, drag, isActive, expanded, onToggle, onChange, onRemove,
+  item,
+  drag,
+  isActive,
+  expanded,
+  onToggle,
+  onChange,
+  onRemove,
 }: {
   item: EditorItem;
   drag: () => void;
@@ -254,7 +351,11 @@ function EditorRow({
 
   return (
     <Animated.View
-      style={[styles.card, expanded ? styles.cardOpen : styles.cardClosed, isActive && styles.cardActive]}
+      style={[
+        styles.card,
+        expanded ? styles.cardOpen : styles.cardClosed,
+        isActive && styles.cardActive,
+      ]}
     >
       <View style={styles.cardHead}>
         <PressableScale
@@ -265,7 +366,12 @@ function EditorRow({
           accessibilityRole="button"
           accessibilityLabel={`Arrastar ${item.exercise.name}`}
         >
-          <Icon name="drag" size={20} color={theme.colors.textMuted} strokeWidth={2} />
+          <Icon
+            name="drag"
+            size={20}
+            color={theme.colors.textMuted}
+            strokeWidth={2}
+          />
         </PressableScale>
         <PressableScale
           variant="card"
@@ -275,7 +381,9 @@ function EditorRow({
           accessibilityState={{ expanded }}
           accessibilityLabel={`${item.exercise.name}, ${expanded ? "recolher" : "expandir"}`}
         >
-          <Text variant="display" style={styles.name} numberOfLines={1}>{item.exercise.name}</Text>
+          <Text variant="display" style={styles.name} numberOfLines={1}>
+            {item.exercise.name}
+          </Text>
           {isCardio ? (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>Cardio</Text>
@@ -291,7 +399,12 @@ function EditorRow({
             accessibilityRole="button"
             accessibilityLabel={`Remover ${item.exercise.name}`}
           >
-            <Icon name="close" size={14} color={theme.colors.coral} strokeWidth={2.6} />
+            <Icon
+              name="close"
+              size={14}
+              color={theme.colors.coral}
+              strokeWidth={2.6}
+            />
           </PressableScale>
         ) : null}
       </View>
@@ -299,26 +412,57 @@ function EditorRow({
       <ExpandableBody expanded={expanded}>
         <View style={styles.grid}>
           {isCardio ? (
-            <Stepper label="Minutos" value={item.durationMinutes ?? 10} max={120} onChange={(v) => onChange({ durationMinutes: v })} />
+            <Stepper
+              label="Minutos"
+              value={item.durationMinutes ?? 10}
+              max={120}
+              onChange={(v) => onChange({ durationMinutes: v })}
+            />
           ) : (
             <>
-              <Stepper label="Séries" value={item.targetSets} max={10} onChange={(v) => onChange({ targetSets: v })} />
-              <Stepper label="Reps" value={item.targetReps} max={50} onChange={(v) => onChange({ targetReps: v })} />
+              <Stepper
+                label="Séries"
+                value={item.targetSets}
+                max={10}
+                onChange={(v) => onChange({ targetSets: v })}
+              />
+              <Stepper
+                label="Reps"
+                value={item.targetReps}
+                max={50}
+                onChange={(v) => onChange({ targetReps: v })}
+              />
               <View style={tileStyles.tile}>
                 <Text style={tileStyles.label}>Peso (kg)</Text>
-                <WeightField value={item.targetWeight ?? null} onChange={(w) => onChange({ targetWeight: w })} />
+                <WeightField
+                  value={item.targetWeight ?? null}
+                  onChange={(w) => onChange({ targetWeight: w })}
+                />
               </View>
             </>
           )}
-          <Stepper label="Descanso (s)" value={item.restSeconds} step={15} min={0} max={300} onChange={(v) => onChange({ restSeconds: v })} />
+          <Stepper
+            label="Descanso (s)"
+            value={item.restSeconds}
+            step={15}
+            min={0}
+            max={300}
+            onChange={(v) => onChange({ restSeconds: v })}
+          />
         </View>
-        </ExpandableBody>
+      </ExpandableBody>
     </Animated.View>
   );
 }
 
 // Peso do alvo com decimal ("62,5"/"62.5") — lógica de texto em useWeightText.
-function WeightField({ value, onChange }: { value: number | null; onChange: (w: number | null) => void }) {
+function WeightField({
+  value,
+  onChange,
+}: {
+  value: number | null;
+  onChange: (w: number | null) => void;
+}) {
   const { text, onChangeText, commit } = useWeightText(value, onChange);
 
   return (
@@ -341,10 +485,20 @@ const FOOTER_FADE = 40;
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.ground },
   center: { alignItems: "center", justifyContent: "center" },
-  top: { paddingHorizontal: 20, paddingBottom: 14, flexDirection: "row", alignItems: "center", gap: 14 },
+  top: {
+    paddingHorizontal: 20,
+    paddingBottom: 14,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+  },
   back: {
-    width: 44, height: 44, borderRadius: 22, backgroundColor: theme.colors.surface,
-    alignItems: "center", justifyContent: "center",
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: theme.colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
   },
   title: { flex: 1, fontSize: 24, color: theme.colors.text, fontWeight: "700" },
   listContainer: { flex: 1 },
@@ -352,30 +506,91 @@ const styles = StyleSheet.create({
   header: { gap: 14, marginBottom: 14 },
   nameField: { marginBottom: 0 },
   nameInput: { fontFamily: theme.fonts.display600, fontSize: 17 },
-  sectionRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" },
+  sectionRow: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+  },
   sectionTitle: { fontSize: 18, fontWeight: "700", color: theme.colors.text },
   sectionCount: { fontSize: 18, fontWeight: "700", color: theme.colors.green },
   addLink: { fontSize: 14, fontWeight: "700", color: theme.colors.green },
-  card: { backgroundColor: theme.colors.surface, padding: 14, marginBottom: 14, borderWidth: 1, borderColor: theme.colors.greenClear, overflow: "hidden" },
+  card: {
+    backgroundColor: theme.colors.surface,
+    padding: 14,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: theme.colors.greenClear,
+    overflow: "hidden",
+  },
   cardOpen: { borderRadius: 26 },
   cardClosed: { borderRadius: 22 },
   cardActive: { borderColor: theme.colors.green },
   cardHead: { flexDirection: "row", alignItems: "center", gap: 10 },
-  dragHandle: { width: 28, height: 36, alignItems: "center", justifyContent: "center" },
-  headMain: { flex: 1, minWidth: 0, minHeight: 36, flexDirection: "row", alignItems: "center", gap: 10 },
+  dragHandle: {
+    width: 28,
+    height: 36,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headMain: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 36,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
   name: { flex: 1, fontSize: 16, fontWeight: "700", color: theme.colors.text },
-  summary: { fontSize: 13, fontWeight: "600", color: theme.colors.textSecondary },
-  badge: { height: 24, paddingHorizontal: 10, borderRadius: 12, backgroundColor: theme.colors.sage, alignItems: "center", justifyContent: "center" },
+  summary: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: theme.colors.textSecondary,
+  },
+  badge: {
+    height: 24,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    backgroundColor: theme.colors.sage,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   badgeText: { fontSize: 12, fontWeight: "700", color: theme.colors.onAccent },
-  remove: { width: 36, height: 36, borderRadius: 18, backgroundColor: theme.colors.elevated, alignItems: "center", justifyContent: "center" },
+  remove: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: theme.colors.elevated,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   bodyClip: { overflow: "hidden" },
-  bodyInner: { position: "absolute", top: 0, left: 0, right: 0, paddingTop: 12 },
+  bodyInner: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    paddingTop: 12,
+  },
   bodyInFlow: { position: "relative" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   weightInput: {
-    height: 44, padding: 0, fontFamily: theme.fonts.display700, fontSize: 20, color: theme.colors.text,
+    height: 44,
+    padding: 0,
+    fontFamily: theme.fonts.display700,
+    fontSize: 20,
+    color: theme.colors.text,
     fontVariant: ["tabular-nums"],
   },
-  footer: { paddingHorizontal: 20, paddingTop: 8, backgroundColor: theme.colors.ground },
-  fade: { position: "absolute", left: 0, right: 0, top: -FOOTER_FADE, height: FOOTER_FADE + 8 },
+  footer: {
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    backgroundColor: theme.colors.ground,
+  },
+  fade: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: -FOOTER_FADE,
+    height: FOOTER_FADE + 8,
+  },
 });

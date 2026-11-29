@@ -13,7 +13,10 @@ import { supabase } from "./supabase";
 let currentToken: string | null = null;
 
 function projectId(): string | undefined {
-  return Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
+  return (
+    Constants.expoConfig?.extra?.eas?.projectId ??
+    Constants.easConfig?.projectId
+  );
 }
 
 function pushSupported(): boolean {
@@ -39,11 +42,17 @@ export async function registerForPush(): Promise<void> {
   try {
     await ensureChannel();
     let { granted } = await Notifications.getPermissionsAsync();
-    if (!granted) granted = (await Notifications.requestPermissionsAsync()).granted;
+    if (!granted)
+      granted = (await Notifications.requestPermissionsAsync()).granted;
     if (!granted) return;
 
-    const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId: projectId() });
-    const { error } = await supabase.rpc("register_push_token", { p_token: token, p_platform: Platform.OS });
+    const { data: token } = await Notifications.getExpoPushTokenAsync({
+      projectId: projectId(),
+    });
+    const { error } = await supabase.rpc("register_push_token", {
+      p_token: token,
+      p_platform: Platform.OS,
+    });
     if (error) throw error;
     currentToken = token;
   } catch (e) {
@@ -63,14 +72,19 @@ export async function unregisterPush(): Promise<void> {
   currentToken = null;
 }
 
-function openFromNotification(response: Notifications.NotificationResponse | null) {
+function openFromNotification(
+  response: Notifications.NotificationResponse | null,
+) {
   const url = response?.notification.request.content.data?.url;
   if (typeof url === "string" && url.startsWith("/")) router.push(url as Href);
 }
 
 // Taps while the app is running, plus the tap that launched it. Returns the cleanup.
 export function listenForPushTaps(): () => void {
-  const sub = Notifications.addNotificationResponseReceivedListener(openFromNotification);
-  Notifications.getLastNotificationResponseAsync().then(openFromNotification).catch(() => {});
+  const sub =
+    Notifications.addNotificationResponseReceivedListener(openFromNotification);
+  Notifications.getLastNotificationResponseAsync()
+    .then(openFromNotification)
+    .catch(() => {});
   return () => sub.remove();
 }

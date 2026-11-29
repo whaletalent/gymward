@@ -8,7 +8,9 @@ import { supabase } from "./supabase";
 export async function pickAndUploadAvatar(): Promise<string | null> {
   const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!perm.granted) {
-    throw new Error("Permissão da galeria negada. Habilite nas configurações para escolher uma foto.");
+    throw new Error(
+      "Permissão da galeria negada. Habilite nas configurações para escolher uma foto.",
+    );
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({
@@ -23,13 +25,18 @@ export async function pickAndUploadAvatar(): Promise<string | null> {
   const asset = result.assets[0];
   if (!asset?.base64) throw new Error("Não foi possível ler a imagem.");
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) throw new Error("Não autenticado");
 
   const path = `${user.id}/avatar.jpg`;
   const { error: uploadError } = await supabase.storage
     .from("avatars")
-    .upload(path, decode(asset.base64), { contentType: "image/jpeg", upsert: true });
+    .upload(path, decode(asset.base64), {
+      contentType: "image/jpeg",
+      upsert: true,
+    });
   if (uploadError) throw uploadError;
 
   const { data: pub } = supabase.storage.from("avatars").getPublicUrl(path);
