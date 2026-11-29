@@ -12,6 +12,8 @@ export type DemoScriptOptions = {
 export type DemoScript<S extends string> = {
   step: S;
   index: number;
+  /** True while the script is running (in view, tab visible, motion allowed). Gate free-running animations on it. */
+  active: boolean;
   /** Attach to the demo root. Typed as a div ref so it fits <div>, <section>, <span>… */
   ref: RefObject<HTMLDivElement | null>;
 };
@@ -24,7 +26,7 @@ function readReduced(): boolean {
   return window.matchMedia(REDUCE_QUERY).matches;
 }
 
-function useReducedMotionMedia(): boolean {
+export function useReducedMotionMedia(): boolean {
   const [reduced, setReduced] = useState(readReduced);
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
@@ -100,5 +102,5 @@ export function useDemoScript<S extends string>(
   }, [active, index, count, loop, loopPauseMs]);
 
   const shown = reduced ? count - 1 : Math.min(index, count - 1);
-  return { step: steps[shown]?.id as S, index: shown, ref };
+  return { step: steps[shown]?.id as S, index: shown, active, ref };
 }
