@@ -7,16 +7,17 @@ const loadSocial = () => import("../demos/screens/SocialDemo").then((m) => ({ de
 
 type Pod = { rank: number; name: string; level: number; bg: string; ink: string; h: number; size: number };
 
+// [Global, Amigos]. "Amigos" matches the SocialDemo phone beside it (data.ts: Bia Lv 7, you Lv 6, Caio Lv 6).
 const PODS: Pod[][] = [
   [
-    { rank: 2, name: "Marina", level: 9, bg: "var(--text)", ink: "var(--check-off)", h: 130, size: 28 },
-    { rank: 1, name: "Rafa", level: 11, bg: "var(--yellow)", ink: "var(--ink-yellow)", h: 170, size: 34 },
-    { rank: 3, name: "Diego", level: 8, bg: "var(--coral)", ink: "var(--ink-coral)", h: 110, size: 24 },
+    { rank: 2, name: "Marina", level: 12, bg: "var(--text)", ink: "var(--check-off)", h: 130, size: 28 },
+    { rank: 1, name: "Diego", level: 14, bg: "var(--yellow)", ink: "var(--ink-yellow)", h: 170, size: 34 },
+    { rank: 3, name: "Camila", level: 11, bg: "var(--coral)", ink: "var(--ink-coral)", h: 110, size: 24 },
   ],
   [
-    { rank: 2, name: "Camila", level: 7, bg: "var(--text)", ink: "var(--check-off)", h: 130, size: 28 },
-    { rank: 1, name: "Diego", level: 8, bg: "var(--yellow)", ink: "var(--ink-yellow)", h: 170, size: 34 },
-    { rank: 3, name: "Você", level: 6, bg: "var(--green)", ink: "#1E4A2E", h: 110, size: 24 },
+    { rank: 2, name: "Você", level: 6, bg: "var(--green)", ink: "#1E4A2E", h: 130, size: 28 },
+    { rank: 1, name: "Bia", level: 7, bg: "var(--yellow)", ink: "var(--ink-yellow)", h: 170, size: 34 },
+    { rank: 3, name: "Caio", level: 6, bg: "var(--coral)", ink: "var(--ink-coral)", h: 110, size: 24 },
   ],
 ];
 
