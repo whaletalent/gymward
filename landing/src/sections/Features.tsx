@@ -4,6 +4,7 @@ import CountUp from "../components/bits/CountUp";
 import { LazyDemo, PhonePlaceholder } from "../components/LazyDemo";
 import { Reveal } from "../components/Reveal";
 import { useReducedMotionPref } from "../lib/motion";
+import { useI18n } from "../i18n/I18n";
 import { FEATURES, type Feature } from "./features";
 
 const WIDE = "(min-width: 960px)";
@@ -23,13 +24,15 @@ function useMedia(query: string): boolean {
 }
 
 function FeatureText({ f, index }: { f: Feature; index: number }) {
+  const { t } = useI18n();
+  const copy = t.walkthrough.items[f.id];
   return (
     <>
       <span className="feature__index">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <h3 className="feature__title">{f.title}</h3>
-      <p className="feature__body">{f.body}</p>
+      <h3 className="feature__title">{copy.title}</h3>
+      <p className="feature__body">{copy.body}</p>
       {f.id === "biblioteca" ? (
         <p className="feature__stat">
           <CountUp
@@ -38,7 +41,7 @@ function FeatureText({ f, index }: { f: Feature; index: number }) {
             duration={1.2}
             className="feature__stat-num"
           />
-          <span className="feature__stat-label">exercícios com foto</span>
+          <span className="feature__stat-label">{t.walkthrough.statLabel}</span>
         </p>
       ) : null}
     </>
@@ -177,12 +180,13 @@ function Stacked() {
 
 export function Features() {
   const wide = useMedia(WIDE);
+  const { t } = useI18n();
   return (
     <section id="funcionalidades" className="section features">
       <div className="wrap">
         <Reveal className="section__head">
-          <span className="eyebrow">Funcionalidades</span>
-          <h2 className="section__title">Veja o app por dentro.</h2>
+          <span className="eyebrow">{t.walkthrough.eyebrow}</span>
+          <h2 className="section__title">{t.walkthrough.title}</h2>
         </Reveal>
         {wide ? <Pinned /> : <Stacked />}
       </div>

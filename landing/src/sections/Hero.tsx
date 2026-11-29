@@ -12,6 +12,8 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { useI18n } from "../i18n/I18n";
+import type { Dict } from "../i18n/en";
 
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const HOLD_MS = 1200;
@@ -29,18 +31,18 @@ const finePointer = () => media("(hover: hover) and (pointer: fine)");
 
 /** Letters as inline-block spans; words stay unbroken. Screen readers read the h1's aria-label. */
 // The athlete is picked in index.html before first paint (html[data-athlete]).
-const ATHLETES: Record<string, string> = {
-  "curl-m": "Atleta fazendo rosca direta com halter",
-  "squat-f": "Atleta fazendo agachamento com halter",
-  "curl-f": "Atleta fazendo rosca direta com halter",
+const ATHLETES: Record<string, "athleteCurl" | "athleteSquat"> = {
+  "curl-m": "athleteCurl",
+  "squat-f": "athleteSquat",
+  "curl-f": "athleteCurl",
 };
 
-function athleteLabel(): string {
+function athleteLabel(hero: Dict["hero"]): string {
   const key =
     typeof document === "undefined"
       ? ""
       : (document.documentElement.dataset.athlete ?? "");
-  return ATHLETES[key] ?? ATHLETES["curl-m"];
+  return hero[ATHLETES[key] ?? "athleteCurl"];
 }
 
 function Split({ text }: { text: string }) {
@@ -131,6 +133,8 @@ type Phase = "idle" | "holding" | "straining" | "repped";
 type GridApi = { pulse: (clientX: number, clientY: number) => void };
 
 export function Hero() {
+  const { t, num, locale } = useI18n();
+  const h = t.hero;
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -146,7 +150,7 @@ export function Hero() {
   const [xp, setXp] = useState(317);
   const [shownXp, setShownXp] = useState(317);
   const [floats, setFloats] = useState<number[]>([]);
-  const [record, setRecord] = useState<{ text: string; key: number } | null>(
+  const [record, setRecord] = useState<{ reps: number; key: number } | null>(
     null,
   );
   const [live, setLive] = useState("");
@@ -357,7 +361,8 @@ export function Hero() {
       title.classList.remove("title-live");
       letters.forEach((l) => (l.style.fontWeight = ""));
     };
-  }, [fine, reduced]);
+    // locale: the title's letters are re-rendered in the new language, so re-collect them.
+  }, [fine, reduced, locale]);
 
   /* ---------- hold to rep ---------- */
   function addXp(n: number) {
@@ -434,10 +439,9 @@ export function Hero() {
         (delay, i) => xpLetters[i] && later(() => jump(xpLetters[i]), delay),
       );
     }
-    if (n === 3 || n === 5 || n === 10)
-      setRecord({ text: `${n} reps seguidas`, key: n });
+    if (n === 3 || n === 5 || n === 10) setRecord({ reps: n, key: n });
     const total = (xpRef.current + 10) % LEVEL_MAX;
-    setLive(`Rep ${n} concluída. Mais 10 XP, total ${total} de ${LEVEL_MAX}.`);
+    setLive(h.live(num(n), num(total), num(LEVEL_MAX)));
   }
 
   function startHold() {
@@ -471,14 +475,9 @@ export function Hero() {
           ? " is-repped"
           : "");
 
-  const holdLabel =
-    reps === 0 ? "Segure para fazer 1 rep" : "Segure para mais 1 rep";
+  const holdLabel = reps === 0 ? h.holdFirst : h.holdMore;
   const hint =
-    reps === 0
-      ? "Segure o botão até completar a rep"
-      : reps === 1
-        ? "Boa! Primeira rep feita."
-        : `${reps} reps feitas`;
+    reps === 0 ? h.hintIdle : reps === 1 ? h.hintFirst : h.hintMany(num(reps));
   const label = (
     <span className="hero-hold-label">
       <HoldIcon />
@@ -497,37 +496,31 @@ export function Hero() {
         <div className="hero-copy">
           <span className="fade hero-eyebrow">
             <span className="hero-eyebrow-dot" />
-            App de treino para academia
+            {h.eyebrow}
           </span>
-          <h1
-            className="hero-title"
-            aria-label="Cada série vale XP."
-            ref={titleRef}
-          >
+          <h1 className="hero-title" aria-label={h.titleLabel} ref={titleRef}>
             <span className="line" aria-hidden="true">
               <span>
-                <Split text="Cada série" />
+                <Split text={h.titleLine1} />
               </span>
             </span>
             <span className="line" aria-hidden="true">
               <span style={{ animationDelay: "110ms" }}>
                 <span>
-                  <Split text="vale" />
+                  <Split text={h.titleLine2} />
                 </span>{" "}
                 <span data-xp-word className="hero-xp">
-                  <Split text="XP." />
+                  <Split text={h.titleXp} />
                 </span>
               </span>
             </span>
           </h1>
           <p className="enter hero-lead" style={{ animationDelay: "120ms" }}>
-            Monte seus treinos A, B e C, registre cada série e suba de nível com
-            os amigos. O Gymward transforma a rotina da academia num jogo que dá
-            vontade de jogar todo dia.
+            {h.lead}
           </p>
           <div className="enter hero-ctas" style={{ animationDelay: "180ms" }}>
             <a className="press btn-primary" href="#lista">
-              Entrar na lista{" "}
+              {h.ctaPrimary}{" "}
               <svg
                 width="18"
                 height="18"
@@ -543,7 +536,7 @@ export function Hero() {
               </svg>
             </a>
             <a className="press btn-ghost" href="#como">
-              Ver como funciona
+              {h.ctaSecondary}
             </a>
           </div>
         </div>
@@ -569,7 +562,7 @@ export function Hero() {
             <div
               className="hero-athlete"
               role="img"
-              aria-label={athleteLabel()}
+              aria-label={athleteLabel(h)}
             >
               <span className="rep-frame rep-frame--1" />
               <span className="rep-frame rep-frame--2" />
@@ -596,8 +589,8 @@ export function Hero() {
                   </svg>
                 </span>
                 <span className="hero-record-texts">
-                  <b>Novo recorde!</b>
-                  <span>{record.text}</span>
+                  <b>{h.recordTitle}</b>
+                  <span>{h.recordText(num(record.reps))}</span>
                 </span>
               </div>
             ) : null}
@@ -608,9 +601,11 @@ export function Hero() {
               style={{ animationDelay: "2.6s, 740ms" }}
             >
               <span className="hero-level-row">
-                <span>Level {level}</span>
                 <span>
-                  {shownXp} / {LEVEL_MAX}
+                  {h.level} {num(level)}
+                </span>
+                <span>
+                  {num(shownXp)} / {num(LEVEL_MAX)}
                 </span>
               </span>
               <span className="hero-level-track">

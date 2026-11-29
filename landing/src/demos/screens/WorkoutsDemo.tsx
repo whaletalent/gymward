@@ -6,12 +6,12 @@ import { useDemoScript, useReducedMotionMedia } from "../useDemoScript";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Icon } from "../ui/Icon";
-import { WORKOUTS } from "../data";
 import {
   EASE_OUT,
   TabBar,
   WORKOUT_IMAGES,
   enter,
+  useDemoI18n,
   workoutTitle,
 } from "./shared";
 
@@ -26,6 +26,8 @@ const KCAL = [290, 310, 340];
 export function WorkoutsDemo() {
   const { index, ref } = useDemoScript(STEPS);
   const reduced = useReducedMotionMedia();
+  const { t, num, workouts } = useDemoI18n();
+  const c = t.demo.workouts;
   const PRESSED_CARD = 1; // Treino B
   const pressed = index === 1 && !reduced;
 
@@ -34,14 +36,12 @@ export function WorkoutsDemo() {
       <PhoneFrame>
         <div className="ds-screen ds-workouts">
           <div className="ds-workouts__header">
-            <span className="ds-display ds-workouts__title">Meu Treino</span>
-            <Button title="Novo treino" icon="plus" className="ds-btn-new" />
+            <span className="ds-display ds-workouts__title">{c.title}</span>
+            <Button title={c.newWorkout} icon="plus" className="ds-btn-new" />
           </div>
-          <p className="ds-workouts__helper">
-            Segure e arraste para reordenar a rotação.
-          </p>
+          <p className="ds-workouts__helper">{c.helper}</p>
 
-          {WORKOUTS.map((w, i) => (
+          {workouts.map((w, i) => (
             <motion.div key={w.letter} {...enter(reduced, i * 0.06)}>
               <motion.div
                 initial={false}
@@ -59,15 +59,15 @@ export function WorkoutsDemo() {
                   />
                   <div className="ds-wcard__top">
                     <span className="ds-display ds-wcard__name">
-                      {workoutTitle(w)}
+                      {workoutTitle(t, w)}
                     </span>
                     <Icon name="drag" size={20} color={w.ink} />
                   </div>
                   <span className="ds-wcard__meta">
-                    {w.exercises.length} exercícios · ≈ {KCAL[i]} kcal
+                    {c.meta(num(w.exercises.length), num(KCAL[i]))}
                   </span>
                   <Button
-                    title="INICIAR"
+                    title={c.start}
                     variant="dark"
                     accent={w.color}
                     className="ds-btn-42"

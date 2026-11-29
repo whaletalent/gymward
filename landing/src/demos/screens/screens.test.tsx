@@ -1,4 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { renderIn } from "../../test/render";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WorkoutsDemo } from "./WorkoutsDemo";
 import { SessionDemo } from "./SessionDemo";
@@ -7,6 +9,8 @@ import { SummaryDemo } from "./SummaryDemo";
 import { AchievementsDemo } from "./AchievementsDemo";
 import { LibraryDemo } from "./LibraryDemo";
 import { SocialDemo } from "./SocialDemo";
+
+const render = (ui: ReactElement) => renderIn("pt-BR", ui);
 
 function stubReducedMotion() {
   vi.stubGlobal(
@@ -24,7 +28,7 @@ function stubReducedMotion() {
   );
 }
 
-describe("demo screens (reduced motion → final state)", () => {
+describe("demo screens, pt-BR (reduced motion → final state)", () => {
   beforeEach(stubReducedMotion);
   afterEach(() => vi.unstubAllGlobals());
 
@@ -88,5 +92,57 @@ describe("Rest demo start step (default motion)", () => {
     a.unmount();
     render(<RestDemo startAt="prToast" />);
     expect(screen.getByText("Novo recorde!")).toBeInTheDocument();
+  });
+});
+
+describe("demo screens, en (reduced motion → final state)", () => {
+  beforeEach(stubReducedMotion);
+  afterEach(() => vi.unstubAllGlobals());
+  const renderEn = (ui: ReactElement) => renderIn("en", ui);
+
+  it("Workouts uses English workout names", () => {
+    renderEn(<WorkoutsDemo />);
+    expect(screen.getByText("Workout C · Legs")).toBeInTheDocument();
+    expect(screen.getByText("My Plan")).toBeInTheDocument();
+  });
+
+  it("Session shows English exercise names, labels and decimals", () => {
+    const { container } = renderEn(<SessionDemo />);
+    expect(screen.getByText("Barbell Bench Press")).toBeInTheDocument();
+    expect(screen.getByText("4x12 @ 60 kg — 90s rest")).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Supino|Série/);
+  });
+
+  it("Rest shows the PR toast with a decimal point", () => {
+    renderEn(<RestDemo />);
+    expect(screen.getByText("New PR!")).toBeInTheDocument();
+    expect(screen.getByText("Bench Press — 62.5 kg × 12")).toBeInTheDocument();
+    expect(screen.getByText("Incline Dumbbell Press")).toBeInTheDocument();
+  });
+
+  it("Summary formats the volume with an English thousands separator", () => {
+    renderEn(<SummaryDemo />);
+    // 4×60×12 + 3×22×10 + 3×30×10 = 4440 kg
+    expect(screen.getByText("4,440")).toBeInTheDocument();
+    expect(screen.getByText("≈ 350 kcal · estimate")).toBeInTheDocument();
+  });
+
+  it("Library searches English catalog names", () => {
+    renderEn(<LibraryDemo />);
+    expect(
+      screen.getAllByText("Incline Dumbbell Press").length,
+    ).toBeGreaterThan(0);
+    expect(screen.getByText("≈ 0.45")).toBeInTheDocument();
+  });
+
+  it("Social shows the friend request in English", () => {
+    renderEn(<SocialDemo />);
+    expect(screen.getByText("New friend request")).toBeInTheDocument();
+    expect(screen.getByText("Friends")).toBeInTheDocument();
+  });
+
+  it("Achievements names the medals in English", () => {
+    renderEn(<AchievementsDemo />);
+    expect(screen.getByText("First Ton")).toBeInTheDocument();
   });
 });

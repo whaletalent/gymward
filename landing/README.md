@@ -8,6 +8,17 @@ Vite + React + TypeScript.
 
 Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
+## Languages
+
+English (`en`, fallback) and Brazilian Portuguese (`pt-BR`). All copy lives in `src/i18n/en.ts` and
+`src/i18n/pt-BR.ts`; both must have the same keys (checked by the compiler and by `src/i18n/i18n.test.tsx`).
+Components read it with `useI18n()` and format numbers with its `num()` (Intl).
+
+The language is picked in this order: `?lang=en|pt` → the visitor's choice in the header (saved in
+localStorage as `gymward.lang`) → any Portuguese entry in `navigator.languages` → English. The inline
+script in `index.html` repeats this before first paint so `<html lang>` is right; the app then keeps
+`<html lang>`, the title, the description and the og tags in sync.
+
 ## Deploy (Vercel)
 
 - Root directory: `landing`

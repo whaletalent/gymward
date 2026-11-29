@@ -8,6 +8,7 @@ import { useDemoScript, useReducedMotionMedia } from "../useDemoScript";
 import { Icon } from "../ui/Icon";
 import { FRIENDS, USER } from "../data";
 import { EASE_OUT, TabBar, enter } from "./shared";
+import { useI18n } from "../../i18n/I18n";
 
 const STEPS = [
   { id: "enter", ms: 1500 },
@@ -80,15 +81,17 @@ function WMark() {
 }
 
 function AndroidNotification() {
+  const { t } = useI18n();
+  const c = t.demo.social;
   return (
     <div className="ds-notif">
       <span className="ds-notif__icon">
         <WMark />
       </span>
       <span className="ds-notif__texts">
-        <span className="ds-notif__header">Gymward · agora</span>
-        <span className="ds-notif__title">Novo pedido de amizade</span>
-        <span className="ds-notif__body">@marina quer treinar com você.</span>
+        <span className="ds-notif__header">{c.notifHeader}</span>
+        <span className="ds-notif__title">{c.notifTitle}</span>
+        <span className="ds-notif__body">{c.notifBody}</span>
       </span>
       <span className="ds-notif__expand">
         <svg
@@ -111,6 +114,8 @@ function AndroidNotification() {
 export function SocialDemo() {
   const { index, ref } = useDemoScript(STEPS);
   const reduced = useReducedMotionMedia();
+  const { t, num } = useI18n();
+  const c = t.demo.social;
   const showPush = index >= 1;
   const top3 = ENTRIES.slice(0, 3);
   const rest = ENTRIES.slice(3);
@@ -120,7 +125,7 @@ export function SocialDemo() {
       <PhoneFrame>
         <div className="ds-screen ds-social">
           <motion.div className="ds-social__header" {...enter(reduced)}>
-            <span className="ds-display ds-social__title">Ranking</span>
+            <span className="ds-display ds-social__title">{c.title}</span>
             <span className="ds-social__iconBtn">
               <Icon name="search" size={20} color="var(--text)" />
             </span>
@@ -131,8 +136,8 @@ export function SocialDemo() {
 
           <motion.div className="ds-seg" {...enter(reduced, 0.04)}>
             <span className="ds-seg__thumb" />
-            <span className="ds-seg__label">Global</span>
-            <span className="ds-seg__label is-active">Amigos</span>
+            <span className="ds-seg__label">{c.global}</span>
+            <span className="ds-seg__label is-active">{c.friends}</span>
           </motion.div>
 
           <div className="ds-podium">
@@ -154,7 +159,9 @@ export function SocialDemo() {
                   ) : null}
                   <Initial name={e.name} size={slot.avatar} />
                   <span className="ds-podium__name ds-ellipsis">{e.name}</span>
-                  <span className="ds-display ds-podium__meta">{`#${slot.index + 1} · Lv ${e.level}`}</span>
+                  <span className="ds-display ds-podium__meta">
+                    {c.rank(num(slot.index + 1), num(e.level))}
+                  </span>
                 </motion.div>
               );
             })}
@@ -167,7 +174,7 @@ export function SocialDemo() {
                 className={`ds-board__row${e.isMe ? " is-me" : ""}`}
                 {...enter(reduced, 0.26 + i * 0.05)}
               >
-                <span className="ds-display ds-board__rank">{i + 4}</span>
+                <span className="ds-display ds-board__rank">{num(i + 4)}</span>
                 <Initial name={e.name} size={40} />
                 <span className="ds-board__info">
                   <span className="ds-board__name ds-ellipsis">{e.name}</span>
@@ -177,9 +184,9 @@ export function SocialDemo() {
                 </span>
                 <span className="ds-board__right">
                   <span className="ds-display ds-board__level">
-                    Lv {e.level}
+                    {c.lv(num(e.level))}
                   </span>
-                  <span className="ds-board__xp">{e.totalXp} XP</span>
+                  <span className="ds-board__xp">{c.xp(num(e.totalXp))}</span>
                 </span>
               </motion.div>
             ))}

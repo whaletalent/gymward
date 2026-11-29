@@ -2,6 +2,7 @@
 // (friends ranked by total XP, then the friend-request push). The phone is aria-hidden; the copy is its text.
 import { useState, type CSSProperties } from "react";
 import { LazyDemo } from "../components/LazyDemo";
+import { useI18n } from "../i18n/I18n";
 
 const loadSocial = () =>
   import("../demos/screens/SocialDemo").then((m) => ({
@@ -10,7 +11,8 @@ const loadSocial = () =>
 
 type Pod = {
   rank: number;
-  name: string;
+  /** null = the visitor ("You" / "Você"). */
+  name: string | null;
   level: number;
   bg: string;
   ink: string;
@@ -52,7 +54,7 @@ const PODS: Pod[][] = [
   [
     {
       rank: 2,
-      name: "Você",
+      name: null,
       level: 6,
       bg: "var(--green)",
       ink: "#1E4A2E",
@@ -80,27 +82,23 @@ const PODS: Pod[][] = [
   ],
 ];
 
-const SCOPES = ["Global", "Amigos"];
-
 export function Ranking() {
   const [scope, setScope] = useState(0);
+  const { t, num } = useI18n();
+  const c = t.ranking;
   return (
     <section id="social" className="ranking">
       <div className="grain" aria-hidden="true" />
       <div className="wrap ranking__grid">
         <div className="ranking__copy">
           <div className="ranking__head" data-reveal>
-            <span className="eyebrow eyebrow--ink">Social</span>
+            <span className="eyebrow eyebrow--ink">{c.eyebrow}</span>
             <h2 className="v1-h2">
-              Treinar junto
+              {c.titleLine1}
               <br />
-              rende mais.
+              {c.titleLine2}
             </h2>
-            <p className="ranking__lead">
-              Adicione amigos pelo @username e veja quem está na frente pelo XP
-              total, no ranking global ou só entre a sua turma. Quando alguém te
-              adiciona, o pedido chega como notificação no celular.
-            </p>
+            <p className="ranking__lead">{c.lead}</p>
           </div>
 
           <div
@@ -108,7 +106,7 @@ export function Ranking() {
             data-reveal
             style={{ "--d": "80ms" } as CSSProperties}
           >
-            <div className="seg" role="group" aria-label="Escopo do ranking">
+            <div className="seg" role="group" aria-label={c.scopeLabel}>
               <span
                 className="seg-thumb"
                 aria-hidden="true"
@@ -116,9 +114,9 @@ export function Ranking() {
                   transform: scope === 0 ? "translateX(0)" : "translateX(100%)",
                 }}
               />
-              {SCOPES.map((s, i) => (
+              {c.scopes.map((s, i) => (
                 <button
-                  key={s}
+                  key={i}
                   type="button"
                   className="press"
                   aria-pressed={scope === i}
@@ -137,8 +135,8 @@ export function Ranking() {
                   style={{ background: p.bg, height: p.h }}
                 >
                   <b style={{ fontSize: p.size }}>#{p.rank}</b>
-                  <span>{p.name}</span>
-                  <small style={{ color: p.ink }}>Lv {p.level}</small>
+                  <span>{p.name ?? c.you}</span>
+                  <small style={{ color: p.ink }}>{c.lv(num(p.level))}</small>
                 </div>
               ))}
             </div>
