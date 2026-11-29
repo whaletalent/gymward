@@ -10,8 +10,16 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Icon } from "../ui/Icon";
 import { Medal, type MedalCategory, type MedalTier } from "../ui/Medal";
-import { USER, WORKOUTS } from "../data";
-import { EASE_OUT, enter, pop, reveal, workoutTitle } from "./shared";
+import { USER, demoWorkouts } from "../data";
+import { en } from "../../i18n/en";
+import {
+  EASE_OUT,
+  enter,
+  pop,
+  reveal,
+  useDemoI18n,
+  workoutTitle,
+} from "./shared";
 
 const STEPS = [
   { id: "enter", ms: 900 },
@@ -21,7 +29,8 @@ const STEPS = [
   { id: "hold", ms: 2200 },
 ] as const;
 
-const WORKOUT = WORKOUTS[0];
+// Set counts and loads don't depend on the language.
+const WORKOUT = demoWorkouts(en)[0];
 const TOTAL_SETS = WORKOUT.exercises.reduce((n, e) => n + e.sets.length, 0); // 10
 const VOLUME = WORKOUT.exercises.reduce(
   (v, e) => v + e.sets.reduce((s, x) => s + x.weight * x.reps, 0),
@@ -32,16 +41,14 @@ const KCAL = 350; // demo value
 
 // Achievements from the seed (xp_reward): the PR from the Rest demo, and the 10th workout.
 const UNLOCKED: {
-  id: string;
-  name: string;
+  id: "pr_1" | "frequency_10";
   category: MedalCategory;
   tier: MedalTier;
   xp: number;
 }[] = [
-  { id: "pr_1", name: "Novo Recorde", category: "pr", tier: "bronze", xp: 100 },
+  { id: "pr_1", category: "pr", tier: "bronze", xp: 100 },
   {
     id: "frequency_10",
-    name: "Iniciante Dedicado",
     category: "frequency",
     tier: "bronze",
     xp: 100,
@@ -64,6 +71,8 @@ const TIER_COLOR: Record<MedalTier, string> = {
 export function SummaryDemo() {
   const { index, ref } = useDemoScript(STEPS);
   const reduced = useReducedMotionMedia();
+  const { t, num, workouts } = useDemoI18n();
+  const c = t.demo.summary;
   const showKcal = index >= 1;
   const showXp = index >= 2;
   const showLevel = index >= 3;
@@ -89,9 +98,9 @@ export function SummaryDemo() {
   }, [showXp, reduced]);
 
   const stats = [
-    { value: String(MINUTES), label: "minutos" },
-    { value: String(TOTAL_SETS), label: "séries" },
-    { value: VOLUME.toLocaleString("pt-BR"), label: "kg volume" },
+    { value: num(MINUTES), label: c.minutes },
+    { value: num(TOTAL_SETS), label: c.sets },
+    { value: num(VOLUME), label: c.volume },
   ];
 
   return (
@@ -102,12 +111,12 @@ export function SummaryDemo() {
             <div className="ds-summary__hero">
               <motion.div className="ds-summary__heroText" {...enter(reduced)}>
                 <span className="ds-summary__title">
-                  Treino
+                  {c.titleLine1}
                   <br />
-                  concluído!
+                  {c.titleLine2}
                 </span>
                 <span className="ds-summary__workout">
-                  {workoutTitle(WORKOUT)}
+                  {workoutTitle(t, workouts[0])}
                 </span>
               </motion.div>
               <motion.img
@@ -135,7 +144,7 @@ export function SummaryDemo() {
               {...reveal(showKcal, reduced)}
             >
               <Icon name="flame" size={16} color="var(--coral)" />
-              <span>≈ {KCAL} kcal · estimativa</span>
+              <span>{c.kcal(num(KCAL))}</span>
             </motion.div>
 
             <motion.div {...reveal(showXp, reduced)}>
@@ -144,19 +153,19 @@ export function SummaryDemo() {
                 ink="var(--on-accent)"
                 className="ds-summary__xpCard"
               >
-                <span className="ds-summary__xpTotal">+{xp} XP</span>
+                <span className="ds-summary__xpTotal">+{num(xp)} XP</span>
                 <span className="ds-summary__divider" />
                 <span className="ds-summary__xpRow">
-                  <span>Séries ({TOTAL_SETS}×10)</span>
-                  <span>+{XP_SETS}</span>
+                  <span>{c.xpSets(num(TOTAL_SETS))}</span>
+                  <span>+{num(XP_SETS)}</span>
                 </span>
                 <span className="ds-summary__xpRow">
-                  <span>Treino finalizado</span>
-                  <span>+{XP_WORKOUT}</span>
+                  <span>{c.xpWorkout}</span>
+                  <span>+{num(XP_WORKOUT)}</span>
                 </span>
                 <span className="ds-summary__xpRow">
-                  <span>Conquistas desbloqueadas</span>
-                  <span>+{XP_ACH}</span>
+                  <span>{c.xpAchievements}</span>
+                  <span>+{num(XP_ACH)}</span>
                 </span>
               </Card>
             </motion.div>
@@ -167,9 +176,9 @@ export function SummaryDemo() {
                 radius={24}
                 className="ds-summary__tile"
               >
-                <span className="ds-summary__levelLabel">Subiu de nível</span>
+                <span className="ds-summary__levelLabel">{c.levelUp}</span>
                 <span className="ds-display ds-summary__levelText">
-                  Level {USER.level - 1} → {USER.level}
+                  {c.level(num(USER.level - 1), num(USER.level))}
                 </span>
               </Card>
             </motion.div>
@@ -187,10 +196,10 @@ export function SummaryDemo() {
                   <Medal category={a.category} tier={a.tier} size={48} />
                   <span className="ds-summary__achInfo">
                     <span className="ds-summary__achTier">
-                      {a.tier.toUpperCase()} — +{a.xp} XP
+                      {t.demo.tiers[a.tier]} — +{num(a.xp)} XP
                     </span>
                     <span className="ds-display ds-summary__achName">
-                      {a.name}
+                      {t.demo.achievements.names[a.id]}
                     </span>
                   </span>
                 </Card>
@@ -199,7 +208,7 @@ export function SummaryDemo() {
           </div>
 
           <div className="ds-summary__footer">
-            <Button title="Fechar" size="lg" className="ds-summary__close" />
+            <Button title={c.close} size="lg" className="ds-summary__close" />
           </div>
         </div>
       </PhoneFrame>

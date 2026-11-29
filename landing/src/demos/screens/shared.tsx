@@ -1,9 +1,23 @@
 // Pieces shared by the screen demos: tab bar, rest screen, PR toast, workout visuals.
 import { asset } from "../../lib/asset";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, animate, motion } from "motion/react";
 import { Icon, type IconName } from "../ui/Icon";
+import { useI18n } from "../../i18n/I18n";
+import type { Dict } from "../../i18n/en";
+import { demoExercises, demoWorkouts } from "../data";
 import "./screens.css";
+
+/** i18n plus the demo exercises / A-B-C workouts in the current language. */
+export function useDemoI18n() {
+  const i18n = useI18n();
+  const { t } = i18n;
+  const data = useMemo(
+    () => ({ exercises: demoExercises(t), workouts: demoWorkouts(t) }),
+    [t],
+  );
+  return { ...i18n, ...data };
+}
 
 export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 /** Entrance: ≤ 400 ms, ≤ 12 px. Instant under reduced motion. */
@@ -51,8 +65,8 @@ export const WORKOUT_IMAGES = [
   asset("demo/workouts/workout-sage.jpg"),
 ];
 
-export const workoutTitle = (w: { letter: string; name: string }) =>
-  `Treino ${w.letter} · ${w.name}`;
+export const workoutTitle = (t: Dict, w: { letter: string; name: string }) =>
+  t.demo.workoutTitle(w.letter, w.name);
 
 export const fmtClock = (sec: number) =>
   `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
@@ -105,6 +119,7 @@ export function RestView({
   nextLabel,
   nextImage,
 }: RestViewProps) {
+  const { t } = useI18n();
   const [sec, setSec] = useState(reduced ? toSec : fromSec);
   const ring = useRef<SVGCircleElement>(null);
   const controls = useRef<ReturnType<typeof animate> | null>(null);
@@ -138,7 +153,7 @@ export function RestView({
 
   return (
     <div className="ds-rest">
-      <span className="ds-rest__label">DESCANSO</span>
+      <span className="ds-rest__label">{t.demo.rest.label}</span>
       <div className="ds-rest__ring">
         <svg
           width={VIEW}
@@ -169,7 +184,9 @@ export function RestView({
         </svg>
         <div className="ds-rest__center">
           <span className="ds-rest__clock">{fmtClock(sec)}</span>
-          <span className="ds-rest__of">de {fmtClock(totalSec)}</span>
+          <span className="ds-rest__of">
+            {t.demo.rest.of(fmtClock(totalSec))}
+          </span>
         </div>
       </div>
       <div className="ds-rest__next">
@@ -180,12 +197,12 @@ export function RestView({
           draggable={false}
         />
         <span className="ds-rest__texts">
-          <span className="ds-rest__caption">A seguir</span>
+          <span className="ds-rest__caption">{t.demo.rest.upNext}</span>
           <span className="ds-rest__nextlabel">{nextLabel}</span>
         </span>
       </div>
       <div className="ds-rest__footer">
-        <span className="ds-rest__skip">Pular</span>
+        <span className="ds-rest__skip">{t.demo.rest.skip}</span>
       </div>
     </div>
   );

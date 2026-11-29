@@ -1,18 +1,10 @@
 // The green marquee band from landing v1 (decorative; pauses on hover, stops under reduced motion).
-const WORDS = [
-  "Séries",
-  "Reps",
-  "Recordes",
-  "XP",
-  "Níveis",
-  "Ranking",
-  "Conquistas",
-];
+import { useI18n } from "../i18n/I18n";
 
-function Row() {
+function Row({ words }: { words: readonly string[] }) {
   return (
     <span>
-      {WORDS.map((w) => (
+      {words.map((w) => (
         <span key={w} style={{ display: "contents" }}>
           {w} <span>✦</span>
         </span>
@@ -22,11 +14,12 @@ function Row() {
 }
 
 export function Marquee() {
+  const { t } = useI18n();
   return (
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track">
-        <Row />
-        <Row />
+        <Row words={t.marquee} />
+        <Row words={t.marquee} />
       </div>
     </div>
   );

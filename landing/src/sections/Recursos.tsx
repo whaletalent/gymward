@@ -1,6 +1,7 @@
 // "Recursos" tiles ported from landing v1 (#recursos): A/B/C workouts, rest ring, records, calories.
 import { asset } from "../lib/asset";
 import { useEffect, useState, type CSSProperties } from "react";
+import { useI18n } from "../i18n/I18n";
 
 const TOTAL = 90;
 const CIRC = 804;
@@ -45,60 +46,45 @@ function RestRing() {
   );
 }
 
+// Same order as features.workouts in the dictionary (label + tag).
 const WORKOUTS = [
-  {
-    img: asset("/img/treino-a.webp"),
-    label: "Treino A, peito e tríceps",
-    tag: "A · Peito",
-    bg: "var(--blue)",
-  },
-  {
-    img: asset("/img/treino-b.webp"),
-    label: "Treino B, costas e bíceps",
-    tag: "B · Costas",
-    bg: "var(--yellow)",
-  },
-  {
-    img: asset("/img/treino-c.webp"),
-    label: "Treino C, pernas",
-    tag: "C · Pernas",
-    bg: "var(--coral)",
-  },
+  { img: asset("/img/treino-a.webp"), bg: "var(--blue)" },
+  { img: asset("/img/treino-b.webp"), bg: "var(--yellow)" },
+  { img: asset("/img/treino-c.webp"), bg: "var(--coral)" },
 ];
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export function Recursos() {
+  const { t, num } = useI18n();
+  const c = t.features;
   return (
     <section id="recursos" className="recursos">
       <div className="wrap recursos__inner">
         <div className="recursos__head" data-reveal>
           <h2 className="v1-h2">
-            Tudo que o seu treino precisa, <span>nada que atrapalhe.</span>
+            {c.titleLead} <span>{c.titleTail}</span>
           </h2>
-          <span className="eyebrow eyebrow--mute">Recursos</span>
+          <span className="eyebrow eyebrow--mute">{c.eyebrow}</span>
         </div>
 
         <div className="tiles">
           <article className="tile tile--abc" data-reveal>
             <div className="tile--abc__copy">
-              <h3>Treinos A, B e C</h3>
-              <p>
-                O app gira a rotação sozinho e mostra qual treino vem a seguir,
-                com a estimativa de calorias.
-              </p>
+              <h3>{c.abcTitle}</h3>
+              <p>{c.abcBody}</p>
             </div>
             <div className="tile--abc__imgs">
-              {WORKOUTS.map((w) => (
-                <div key={w.tag} className="tile-ph">
+              {WORKOUTS.map((w, i) => (
+                <div key={w.img} className="tile-ph">
                   <div
                     className="tile-img"
                     role="img"
-                    aria-label={w.label}
+                    aria-label={c.workouts[i].label}
                     style={{ backgroundImage: `url(${w.img})` }}
                   />
                   <span className="tile-tag" style={{ background: w.bg }}>
-                    {w.tag}
+                    {c.workouts[i].tag}
                   </span>
                 </div>
               ))}
@@ -107,11 +93,8 @@ export function Recursos() {
           <article className="tile tile--rest" data-reveal style={d(60)}>
             <RestRing />
             <div className="tile__texts">
-              <h3>Descanso no tempo certo</h3>
-              <p>
-                O timer começa sozinho quando você conclui a série e já mostra a
-                próxima.
-              </p>
+              <h3>{c.restTitle}</h3>
+              <p>{c.restBody}</p>
             </div>
           </article>
           <article
@@ -120,11 +103,12 @@ export function Recursos() {
             style={d(110)}
           >
             <span className="tile__big">
-              62.5<small> kg</small>
+              {num(62.5)}
+              <small> kg</small>
             </span>
             <div className="tile__texts">
-              <h3>Recordes na hora</h3>
-              <p>Bateu a melhor marca? O app avisa no meio do descanso.</p>
+              <h3>{c.prTitle}</h3>
+              <p>{c.prBody}</p>
             </div>
           </article>
           <article
@@ -136,11 +120,8 @@ export function Recursos() {
               ≈350<small> kcal</small>
             </span>
             <div className="tile__texts">
-              <h3>Calorias estimadas</h3>
-              <p>
-                Calculadas pelo seu peso, pelos exercícios e pelo tempo real da
-                sessão. Com a avaliação física, só você vê seus dados.
-              </p>
+              <h3>{c.kcalTitle}</h3>
+              <p>{c.kcalBody}</p>
             </div>
           </article>
         </div>

@@ -13,6 +13,8 @@ import { Chip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { exerciseImage } from "../data";
 import { EASE_OUT } from "./shared";
+import { useI18n } from "../../i18n/I18n";
+import type { Dict } from "../../i18n/en";
 
 const STEPS = [
   { id: "idle", ms: 900 },
@@ -23,97 +25,14 @@ const STEPS = [
   { id: "hold", ms: 2400 },
 ] as const;
 
-const QUERY = "supino inc";
 const TYPE_MS = 85;
 
-const MUSCLES = [
-  "Peito",
-  "Costas",
-  "Ombros",
-  "Bíceps",
-  "Tríceps",
-  "Antebraço",
-  "Abdômen",
-  "Quadríceps",
-  "Posterior",
-  "Glúteos",
-  "Panturrilha",
-];
+type Row = Dict["demo"]["library"]["results"][number];
 
-type Row = {
-  externalId: string;
-  name: string;
-  muscle: string;
-  equipment: string;
-};
-
-// First rows of the catalog with no filter (ordered by name).
-const ALL_ROWS: Row[] = [
-  {
-    externalId: "Crunches",
-    name: "Abdominais (Crunch)",
-    muscle: "Abdômen",
-    equipment: "Corpo",
-  },
-  {
-    externalId: "3_4_Sit-Up",
-    name: "Abdominal ¾",
-    muscle: "Abdômen",
-    equipment: "Corpo",
-  },
-  {
-    externalId: "Jackknife_Sit-Up",
-    name: "Abdominal Canivete",
-    muscle: "Abdômen",
-    equipment: "Corpo",
-  },
-];
-
-// name ILIKE '%supino inc%' ORDER BY name: catalog rows with photos, minus the two "…com Halteres (Pegada
-// Neutra)" variants, which truncate to the same text as "…com Halteres" at this width.
-const SUPINO_ROWS: Row[] = [
-  {
-    externalId: "Barbell_Incline_Bench_Press_-_Medium_Grip",
-    name: "Supino Inclinado com Barra - Pegada Média",
-    muscle: "Peito",
-    equipment: "Barra",
-  },
-  {
-    externalId: "Incline_Dumbbell_Press",
-    name: "Supino Inclinado com Halteres",
-    muscle: "Peito",
-    equipment: "Haltere",
-  },
-  {
-    externalId: "Leverage_Incline_Chest_Press",
-    name: "Supino Inclinado na Máquina Articulada",
-    muscle: "Peito",
-    equipment: "Máquina",
-  },
-  {
-    externalId: "Incline_Cable_Chest_Press",
-    name: "Supino Inclinado na Polia",
-    muscle: "Peito",
-    equipment: "Cabo",
-  },
-  {
-    externalId: "Smith_Machine_Incline_Bench_Press",
-    name: "Supino Inclinado no Smith",
-    muscle: "Peito",
-    equipment: "Máquina",
-  },
-];
-
-const OPEN_INDEX = 1; // Supino Inclinado com Halteres
-
-// Exercise row (catalog: Incline_Dumbbell_Press).
-const DETAIL = {
-  name: "Supino Inclinado com Halteres",
-  difficulty: "Iniciante",
-  tags: ["Ombros", "Tríceps", "Haltere", "Força"],
-  firstStep:
-    "Deite-se em um banco inclinado com um halter em cada mão apoiados sobre as coxas. As palmas devem estar voltadas uma para a outra.",
-  frame0: exerciseImage("Incline_Dumbbell_Press"),
+// The search opens this exercise's detail (rows, query and copy live in demo.library).
+const OPEN_ID = "Incline_Dumbbell_Press";
+const FRAMES = {
+  frame0: exerciseImage(OPEN_ID),
   frame1: asset("/demo/exercises/Incline_Dumbbell_Press-1.jpg"),
 };
 
@@ -154,6 +73,9 @@ function ExerciseDetail({
   reduced: boolean;
   animateFrames: boolean;
 }) {
+  const { t, num } = useI18n();
+  const c = t.demo.library;
+  const DETAIL = { ...c.detail, ...FRAMES };
   return (
     <div className="ds-lib-detail">
       <div className="ds-lib-detail__hero">
@@ -181,7 +103,9 @@ function ExerciseDetail({
           <span className="ds-lib-detail__badge">{DETAIL.difficulty}</span>
         </div>
         <div className="ds-lib-detail__tags">
-          <span className="ds-lib-tag ds-lib-tag--primary">Peito</span>
+          <span className="ds-lib-tag ds-lib-tag--primary">
+            {DETAIL.primary}
+          </span>
           {DETAIL.tags.map((t) => (
             <span key={t} className="ds-lib-tag">
               {t}
@@ -189,26 +113,24 @@ function ExerciseDetail({
           ))}
         </div>
         <div className="ds-lib-cal">
-          <span className="ds-lib-cal__title">Gasto calórico (estimativa)</span>
+          <span className="ds-lib-cal__title">{c.calTitle}</span>
           <span className="ds-lib-cal__grid">
             <span className="ds-lib-cal__cell">
-              <span className="ds-display ds-lib-cal__value">≈ 0.45</span>
-              <span className="ds-lib-cal__label">kcal por repetição</span>
+              <span className="ds-display ds-lib-cal__value">
+                ≈ {num(0.45)}
+              </span>
+              <span className="ds-lib-cal__label">{c.perRep}</span>
             </span>
             <span className="ds-lib-cal__cell">
-              <span className="ds-display ds-lib-cal__value">≈ 5</span>
-              <span className="ds-lib-cal__label">
-                kcal por série (12 reps)
-              </span>
+              <span className="ds-display ds-lib-cal__value">≈ {num(5)}</span>
+              <span className="ds-lib-cal__label">{c.perSet}</span>
             </span>
           </span>
-          <span className="ds-lib-cal__note">
-            Estimativa baseada no seu peso e no tipo de exercício.
-          </span>
+          <span className="ds-lib-cal__note">{c.calNote}</span>
         </div>
         <div className="ds-lib-detail__section">
           <span className="ds-display ds-lib-detail__sectionTitle">
-            Instruções
+            {c.instructions}
           </span>
           <p className="ds-lib-detail__para">{DETAIL.firstStep}</p>
         </div>
@@ -220,6 +142,9 @@ function ExerciseDetail({
 export function LibraryDemo() {
   const { step, index, active, ref } = useDemoScript(STEPS);
   const reduced = useReducedMotionMedia();
+  const { t, num } = useI18n();
+  const c = t.demo.library;
+  const QUERY = c.query;
   const typingIdx = 1;
   const [typed, setTyped] = useState(reduced ? QUERY.length : 0);
 
@@ -238,7 +163,7 @@ export function LibraryDemo() {
       if (n >= QUERY.length) clearInterval(t);
     }, TYPE_MS);
     return () => clearInterval(t);
-  }, [index, reduced]);
+  }, [index, reduced, QUERY.length]);
 
   const text = QUERY.slice(0, typed);
   const searching = text.length > 0;
@@ -255,9 +180,7 @@ export function LibraryDemo() {
               <span className="ds-back">
                 <Icon name="chevron-left" size={20} color="var(--text)" />
               </span>
-              <span className="ds-display ds-lib__title">
-                Adicionar exercícios
-              </span>
+              <span className="ds-display ds-lib__title">{c.title}</span>
             </div>
             <div className={`ds-lib-search${focused ? " is-focused" : ""}`}>
               <span className="ds-lib-search__ring" />
@@ -273,7 +196,7 @@ export function LibraryDemo() {
                 ) : (
                   <span className="ds-lib-search__placeholder">
                     {focused ? <span className="ds-lib-search__caret" /> : null}
-                    Buscar exercício...
+                    {c.search}
                   </span>
                 )}
               </span>
@@ -285,20 +208,20 @@ export function LibraryDemo() {
               <>
                 <div className="ds-lib__muscles">
                   <span className="ds-display ds-lib__section">
-                    Toque em um músculo
+                    {c.tapMuscle}
                   </span>
                   <div className="ds-lib__chips">
-                    {MUSCLES.map((m) => (
+                    {c.muscles.map((m) => (
                       <Chip key={m} label={m} />
                     ))}
                   </div>
                 </div>
-                {ALL_ROWS.map((r) => (
+                {c.allRows.map((r) => (
                   <ExerciseRow key={r.externalId} row={r} />
                 ))}
               </>
             ) : (
-              SUPINO_ROWS.map((r, i) => (
+              c.results.map((r, i) => (
                 <motion.div
                   key={r.externalId}
                   initial={false}
@@ -317,7 +240,7 @@ export function LibraryDemo() {
                 >
                   <ExerciseRow
                     row={r}
-                    pressed={step === "press" && i === OPEN_INDEX}
+                    pressed={step === "press" && r.externalId === OPEN_ID}
                   />
                 </motion.div>
               ))
@@ -327,14 +250,9 @@ export function LibraryDemo() {
           <div className="ds-lib__footer">
             <span className="ds-lib__fade" />
             <span className="ds-display ds-lib__count">
-              <span className="ds-lib__countNum">0</span> selecionados
+              <span className="ds-lib__countNum">{num(0)}</span> {c.selected}
             </span>
-            <Button
-              title="Selecione exercícios"
-              size="lg"
-              disabled
-              className="ds-lib__cta"
-            />
+            <Button title={c.cta} size="lg" disabled className="ds-lib__cta" />
           </div>
 
           <AnimatePresence initial={false}>

@@ -2,9 +2,15 @@
 // The demo is a marketing illustration of "each set is worth XP" (10 XP per set, +100 when the
 // workout is done — the app's finish_workout_session rule); the app itself adds XP up at the end.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useI18n } from "../i18n/I18n";
 
 const LEVEL_MAX = 561;
-const SETS = ["60 kg × 12", "62.5 kg × 12", "60 kg × 12", "60 kg × 12"];
+const SETS = [
+  { weight: 60, reps: 12 },
+  { weight: 62.5, reps: 12 },
+  { weight: 60, reps: 12 },
+  { weight: 60, reps: 12 },
+];
 
 const xpFor = (done: boolean[]) => {
   const n = done.filter(Boolean).length;
@@ -33,6 +39,8 @@ const Check = () => (
 );
 
 function SetDemo() {
+  const { t, num } = useI18n();
+  const c = t.how;
   const [done, setDone] = useState([true, false, false, false]);
   const [shownXp, setShownXp] = useState(() =>
     xpFor([true, false, false, false]),
@@ -79,9 +87,11 @@ function SetDemo() {
     <div className="setdemo">
       <div className="setdemo__level">
         <div className="setdemo__level-row">
-          <b>Level 6</b>
+          <b>
+            {t.hero.level} {num(6)}
+          </b>
           <span>
-            <span>{shownXp}</span> / {LEVEL_MAX} XP
+            <span>{num(shownXp)}</span> / {num(LEVEL_MAX)} XP
           </span>
         </div>
         <div className="setdemo__track">
@@ -96,24 +106,26 @@ function SetDemo() {
       <div className="setdemo__body">
         <div className="setdemo__ex">
           <span>
-            <b>Supino Reto</b>
-            <small>4x12 @ 60 kg · 90s</small>
+            <b>{c.exercise}</b>
+            <small>{c.target(num(60))}</small>
           </span>
-          <span className="setdemo__per">+10 XP/série</span>
+          <span className="setdemo__per">{c.perSet}</span>
         </div>
-        {SETS.map((label, i) => (
+        {SETS.map((set, i) => (
           <div
             key={i}
             className={`set-row${done[i] ? " is-done" : ""}${i === current ? " is-current" : ""}`}
           >
-            <b>S{i + 1}</b>
-            <span className="set-row__val">{label}</span>
+            <b>{c.setLabel(num(i + 1))}</b>
+            <span className="set-row__val">
+              {c.setValue(num(set.weight), num(set.reps))}
+            </span>
             <button
               ref={i === 0 ? firstBtn : undefined}
               type="button"
               className="press set-btn"
               aria-pressed={done[i]}
-              aria-label={`${done[i] ? "Desfazer" : "Concluir"} série ${i + 1}`}
+              aria-label={c.toggleSet(done[i], num(i + 1))}
               onClick={() =>
                 setDone((d) => d.map((v, j) => (j === i ? !v : v)))
               }
@@ -125,8 +137,8 @@ function SetDemo() {
         {all ? (
           <div className="done-card" role="status">
             <span>
-              <b>Treino concluído!</b>
-              <small>Bônus de treino +100 XP</small>
+              <b>{c.doneTitle}</b>
+              <small>{c.doneBonus}</small>
             </span>
             <button
               type="button"
@@ -136,61 +148,43 @@ function SetDemo() {
                 setDone([false, false, false, false]);
               }}
             >
-              De novo
+              {c.again}
             </button>
           </div>
         ) : (
-          <div className="todo-card">
-            Conclua as 4 séries · +100 XP de bônus
-          </div>
+          <div className="todo-card">{c.todo}</div>
         )}
       </div>
     </div>
   );
 }
 
-const STEPS = [
-  {
-    title: "Monte o treino",
-    body: "Divida a semana em A, B e C com séries, reps, carga e descanso.",
-    d: 80,
-  },
-  {
-    title: "Registre cada série",
-    body: "O descanso é cronometrado e os recordes aparecem na hora.",
-    d: 140,
-  },
-  {
-    title: "Suba de nível",
-    body: "Séries e treinos completos viram XP, níveis e conquistas.",
-    d: 190,
-  },
-];
+// Entrance stagger per step (copy lives in the dictionary: how.steps).
+const STEP_DELAYS = [80, 140, 190];
 
 export function HowItWorks() {
+  const { t } = useI18n();
+  const c = t.how;
   return (
     <section id="como" className="como">
       <div className="wrap como__grid">
         <div className="como__copy">
           <div className="como__head" data-reveal>
-            <span className="eyebrow">Como funciona</span>
+            <span className="eyebrow">{c.eyebrow}</span>
             <h2 className="v1-h2">
-              Marque a série.
+              {c.titleLine1}
               <br />
-              Ganhe XP.
+              {c.titleLine2}
             </h2>
-            <p className="como__lead">
-              Experimente aqui do lado: toque nos círculos para concluir as
-              séries e veja o nível subir.
-            </p>
+            <p className="como__lead">{c.lead}</p>
           </div>
           <ol className="steps">
-            {STEPS.map((s, i) => (
+            {c.steps.map((s, i) => (
               <li
-                key={s.title}
+                key={i}
                 className="step"
                 data-reveal
-                style={{ "--d": `${s.d}ms` } as CSSProperties}
+                style={{ "--d": `${STEP_DELAYS[i]}ms` } as CSSProperties}
               >
                 <span className={`step__num step__num--${i + 1}`}>
                   {String(i + 1).padStart(2, "0")}

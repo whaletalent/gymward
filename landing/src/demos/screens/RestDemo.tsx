@@ -3,8 +3,8 @@
 import { useRef } from "react";
 import { PhoneFrame } from "../PhoneFrame";
 import { useDemoScript, useReducedMotionMedia } from "../useDemoScript";
-import { EXERCISES, exerciseImage } from "../data";
-import { PrToast, RestView } from "./shared";
+import { exerciseImage } from "../data";
+import { PrToast, RestView, useDemoI18n } from "./shared";
 
 type StepId = "count" | "prToast" | "hold";
 const STEPS: readonly { id: StepId; ms: number }[] = [
@@ -18,12 +18,13 @@ const PR_STEPS = STEPS.slice(1);
 // The countdown spans the whole script (2400 + 3100 + 2500 = 8000 ms = 8 s of rest).
 const runMs = (steps: readonly { ms: number }[]) =>
   steps.reduce((t, s) => t + s.ms, 0);
-const PR = { weight: "62,5", reps: 12 };
+const PR = { weight: 62.5, reps: 12 };
 
 export function RestDemo({ startAt }: { startAt?: "prToast" } = {}) {
   const steps = startAt === "prToast" ? PR_STEPS : STEPS;
   const { step, active, ref } = useDemoScript(steps);
   const reduced = useReducedMotionMedia();
+  const { t, num, exercises: EXERCISES } = useDemoI18n();
 
   // Restart the countdown each time the script loops back to "count".
   const cycle = useRef(0);
@@ -50,8 +51,12 @@ export function RestDemo({ startAt }: { startAt?: "prToast" } = {}) {
         <PrToast
           visible={step !== "count"}
           reduced={reduced}
-          title="Novo recorde!"
-          message={`${EXERCISES.bench.short} — ${PR.weight} kg × ${PR.reps}`}
+          title={t.demo.rest.prTitle}
+          message={t.demo.rest.prMessage(
+            EXERCISES.bench.short,
+            num(PR.weight),
+            num(PR.reps),
+          )}
         />
       </PhoneFrame>
     </div>

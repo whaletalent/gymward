@@ -1,7 +1,8 @@
-// Mock data for the landing demos (pt-BR). Exercise names are real catalog names; photos are the
-// catalog's first image, re-encoded into /demo/exercises/<externalId>.jpg.
+// Mock data for the landing demos. Words come from the dictionary (i18n/en.ts, i18n/pt-BR.ts): pt-BR uses the
+// catalog's translated names, English the original free-exercise-db names. Photos are the catalog's first
+// image, re-encoded into /demo/exercises/<externalId>.jpg. People's names are mock data and stay as they are.
 import { asset } from "../lib/asset";
-import type { MedalCategory, MedalTier } from "./ui/Medal";
+import type { Dict } from "../i18n/en";
 
 export type DemoSet = { weight: number; reps: number };
 
@@ -30,96 +31,84 @@ export const exerciseImage = (externalId: string) =>
 const sets = (n: number, weight: number, reps: number): DemoSet[] =>
   Array.from({ length: n }, () => ({ weight, reps }));
 
-export const EXERCISES = {
+// Language-neutral part of each exercise; names and muscles come from the dictionary (demo.exercises).
+const EXERCISE_BASE = {
   bench: {
     externalId: "Barbell_Bench_Press_-_Medium_Grip",
-    name: "Supino Reto com Barra - Pegada Média",
-    short: "Supino Reto",
-    muscle: "Peito",
     restSec: 90,
     sets: sets(4, 60, 12),
   },
   incline: {
     externalId: "Incline_Dumbbell_Press",
-    name: "Supino Inclinado com Halteres",
-    short: "Supino Inclinado",
-    muscle: "Peito",
     restSec: 90,
     sets: sets(3, 22, 10),
   },
   military: {
     externalId: "Standing_Military_Press",
-    name: "Desenvolvimento Militar em Pé",
-    short: "Desenvolvimento",
-    muscle: "Ombros",
     restSec: 90,
     sets: sets(3, 30, 10),
   },
-  pullup: {
-    externalId: "Pullups",
-    name: "Barra Fixa",
-    short: "Barra Fixa",
-    muscle: "Costas",
-    restSec: 120,
-    sets: sets(4, 0, 8),
-  },
-  row: {
-    externalId: "Seated_Cable_Rows",
-    name: "Remada Sentada na Polia",
-    short: "Remada Sentada",
-    muscle: "Costas",
-    restSec: 90,
-    sets: sets(4, 50, 12),
-  },
+  pullup: { externalId: "Pullups", restSec: 120, sets: sets(4, 0, 8) },
+  row: { externalId: "Seated_Cable_Rows", restSec: 90, sets: sets(4, 50, 12) },
   curl: {
     externalId: "Dumbbell_Bicep_Curl",
-    name: "Rosca com Halter",
-    short: "Rosca",
-    muscle: "Bíceps",
     restSec: 60,
     sets: sets(3, 12, 12),
   },
-  squat: {
-    externalId: "Barbell_Squat",
-    name: "Agachamento com Barra",
-    short: "Agachamento",
-    muscle: "Quadríceps",
-    restSec: 120,
-    sets: sets(4, 80, 10),
-  },
+  squat: { externalId: "Barbell_Squat", restSec: 120, sets: sets(4, 80, 10) },
   deadlift: {
     externalId: "Barbell_Deadlift",
-    name: "Levantamento Terra com Barra",
-    short: "Terra",
-    muscle: "Posteriores",
     restSec: 120,
     sets: sets(3, 100, 8),
   },
-} satisfies Record<string, DemoExercise>;
+};
 
-export const WORKOUTS: DemoWorkout[] = [
+export type ExerciseKey = keyof typeof EXERCISE_BASE;
+
+export function demoExercises(t: Dict): Record<ExerciseKey, DemoExercise> {
+  const out = {} as Record<ExerciseKey, DemoExercise>;
+  for (const key of Object.keys(EXERCISE_BASE) as ExerciseKey[])
+    out[key] = { ...EXERCISE_BASE[key], ...t.demo.exercises[key] };
+  return out;
+}
+
+const WORKOUT_PLAN: {
+  letter: DemoWorkout["letter"];
+  color: string;
+  ink: string;
+  exercises: ExerciseKey[];
+}[] = [
   {
     letter: "A",
-    name: "Peito e Tríceps",
     color: "var(--blue)",
     ink: "var(--ink-blue)",
-    exercises: [EXERCISES.bench, EXERCISES.incline, EXERCISES.military],
+    exercises: ["bench", "incline", "military"],
   },
   {
     letter: "B",
-    name: "Costas e Bíceps",
     color: "var(--coral)",
     ink: "var(--ink-coral)",
-    exercises: [EXERCISES.pullup, EXERCISES.row, EXERCISES.curl],
+    exercises: ["pullup", "row", "curl"],
   },
   {
     letter: "C",
-    name: "Pernas",
     color: "var(--sage)",
     ink: "var(--ink-sage)",
-    exercises: [EXERCISES.squat, EXERCISES.deadlift],
+    exercises: ["squat", "deadlift"],
   },
 ];
+
+/** The A/B/C rotation in the given language (names from demo.workoutNames). */
+export function demoWorkouts(t: Dict): DemoWorkout[] {
+  const ex = demoExercises(t);
+  return WORKOUT_PLAN.map((w, i) => ({
+    letter: w.letter,
+    name: t.demo.workoutNames[i],
+    color: w.color,
+    ink: w.ink,
+    exercises: w.exercises.map((k) => ex[k]),
+  }));
+}
 
 export const USER = {
   name: "Rafa",
@@ -194,66 +183,5 @@ export const FRIENDS: DemoFriend[] = [
     color: "var(--blue)",
     level: 2,
     totalXp: 280,
-  },
-];
-
-export type DemoAchievement = {
-  id: string;
-  name: string;
-  description: string;
-  category: MedalCategory;
-  tier: MedalTier;
-  locked: boolean;
-};
-
-// Names/descriptions from the achievements seed (supabase/migrations).
-export const ACHIEVEMENTS: DemoAchievement[] = [
-  {
-    id: "frequency_1",
-    name: "Primeiro Treino",
-    description: "Finalize seu 1º treino",
-    category: "frequency",
-    tier: "bronze",
-    locked: false,
-  },
-  {
-    id: "volume_1k",
-    name: "Levantando Pesos",
-    description: "Levante 1.000 kg no total acumulado",
-    category: "volume",
-    tier: "bronze",
-    locked: false,
-  },
-  {
-    id: "pr_1",
-    name: "Novo Recorde",
-    description: "Bata seu primeiro PR (peso × reps)",
-    category: "pr",
-    tier: "bronze",
-    locked: false,
-  },
-  {
-    id: "volume_10k",
-    name: "Tonelada",
-    description: "Levante 10.000 kg no total acumulado",
-    category: "volume",
-    tier: "silver",
-    locked: false,
-  },
-  {
-    id: "coverage_all",
-    name: "Corpo Todo",
-    description: "Treine todos os 11 grupos musculares",
-    category: "coverage",
-    tier: "gold",
-    locked: true,
-  },
-  {
-    id: "streak_52w",
-    name: "Ano de Disciplina",
-    description: "52 semanas consecutivas com 3+ treinos",
-    category: "streak",
-    tier: "platinum",
-    locked: true,
   },
 ];

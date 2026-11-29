@@ -13,10 +13,13 @@ import {
   joinWaitlist,
   normalizeEmail,
 } from "../lib/waitlist";
+import { useI18n } from "../i18n/I18n";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 export function Waitlist() {
+  const { t } = useI18n();
+  const c = t.waitlist;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [invalid, setInvalid] = useState(false);
@@ -58,17 +61,15 @@ export function Waitlist() {
       <div className="grain" aria-hidden="true" />
       <div className="wrap waitlist__inner">
         <h2 className="waitlist__title" data-reveal>
-          Bora <br />
-          <span>treinar?</span>
+          {c.titleLine1} <br />
+          <span>{c.titleLine2}</span>
         </h2>
         <p
           className="waitlist__sub"
           data-reveal
           style={{ "--d": "80ms" } as CSSProperties}
         >
-          O Gymward ainda não está nas lojas. Entre na lista e seja dos
-          primeiros a montar o treino A e fazer a primeira série. Seu Level 1
-          está esperando.
+          {c.sub}
         </p>
 
         <div
@@ -85,12 +86,12 @@ export function Waitlist() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, ease: EASE_OUT }}
             >
-              Pronto! Você está na lista.
+              {c.success}
             </motion.div>
           ) : (
             <form className="waitlist__form" onSubmit={onSubmit} noValidate>
               <label htmlFor="waitlist-email" className="sr-only">
-                Seu e-mail
+                {c.emailLabel}
               </label>
               <div className="waitlist__row">
                 <input
@@ -99,7 +100,7 @@ export function Waitlist() {
                   type="email"
                   autoComplete="email"
                   inputMode="email"
-                  placeholder="seu@email.com"
+                  placeholder={c.placeholder}
                   value={email}
                   aria-invalid={invalid}
                   aria-describedby="waitlist-msg"
@@ -117,7 +118,7 @@ export function Waitlist() {
                   {sending ? (
                     <span className="waitlist__spinner" aria-hidden="true" />
                   ) : null}
-                  <span>{sending ? "Enviando" : "Entrar na lista"}</span>
+                  <span>{sending ? c.sending : c.submit}</span>
                 </button>
               </div>
             </form>
@@ -131,11 +132,11 @@ export function Waitlist() {
           aria-live="polite"
         >
           {status === "success"
-            ? "Pronto! Você está na lista."
+            ? c.success
             : invalid
-              ? "Confere o e-mail?"
+              ? c.invalid
               : status === "error"
-                ? "Não deu certo agora. Tenta de novo?"
+                ? c.error
                 : ""}
         </p>
       </div>

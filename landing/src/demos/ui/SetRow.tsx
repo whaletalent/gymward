@@ -1,8 +1,7 @@
 // Port of app/src/components/SetRow.tsx + session/SetCheck.tsx: one "Série | Peso | Reps" row on the
 // light session sheet. Grid 40 | 1fr | 16 | 1fr | 48, gap 8 (SET_GRID).
 import { Icon } from "./Icon";
-
-const formatWeight = (w: number) => String(w).replace(".", ",");
+import { useI18n } from "../../i18n/I18n";
 
 export type SetCheckProps = {
   completed: boolean;
@@ -32,7 +31,7 @@ export function SetCheck({ completed, current, pressed }: SetCheckProps) {
 
 export type SetRowProps = {
   setNumber: number;
-  /** kg (decimals shown with a comma). 0 → "—" when completed, "kg" placeholder when pending. */
+  /** kg (decimal separator follows the locale). 0 → "—" when completed, "kg" placeholder when pending. */
   weight: number;
   reps: number;
   completed: boolean;
@@ -53,6 +52,8 @@ export function SetRow({
   typed = false,
   checkPressed,
 }: SetRowProps) {
+  const { t, num } = useI18n();
+  const formatWeight = (w: number) => num(w);
   const state = completed
     ? "is-completed"
     : current
@@ -60,7 +61,9 @@ export function SetRow({
       : "is-pending";
   return (
     <div className={`demo-setrow ${state}`}>
-      <span className="demo-setrow__label">S{setNumber}</span>
+      <span className="demo-setrow__label">
+        {t.demo.setRow.label(num(setNumber))}
+      </span>
       {completed ? (
         <>
           <span className="demo-setrow__value">

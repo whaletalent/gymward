@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { renderIn } from "../test/render";
 
 vi.mock("../lib/waitlist", async () => {
   const actual =
@@ -16,13 +17,13 @@ function type(value: string) {
 }
 const submit = () => screen.getByRole("button", { name: /entrar na lista/i });
 
-describe("<Waitlist />", () => {
+describe("<Waitlist /> (pt-BR)", () => {
   beforeEach(() => {
     mock.mockReset();
   });
 
   it("shows inline error for invalid email and sends nothing", () => {
-    render(<Waitlist />);
+    renderIn("pt-BR", <Waitlist />);
     type("ana@");
     fireEvent.click(submit());
     expect(screen.getByText("Confere o e-mail?")).toBeVisible();
@@ -31,7 +32,7 @@ describe("<Waitlist />", () => {
 
   it("sends once", async () => {
     mock.mockReturnValue(new Promise(() => {}));
-    render(<Waitlist />);
+    renderIn("pt-BR", <Waitlist />);
     type("ana@gmail.com");
     const btn = submit();
     fireEvent.click(btn);
@@ -43,7 +44,7 @@ describe("<Waitlist />", () => {
 
   it("shows success", async () => {
     mock.mockResolvedValue(undefined);
-    render(<Waitlist />);
+    renderIn("pt-BR", <Waitlist />);
     const region = screen.getByRole("status");
     expect(region).toBeEmptyDOMElement();
     type("ana@gmail.com");
@@ -55,13 +56,14 @@ describe("<Waitlist />", () => {
     const ok = screen
       .getAllByText("Pronto! Você está na lista.")
       .find((el) => el.getAttribute("tabindex") === "-1")!;
-    expect(ok).toHaveFocus();
+    // Focus moves in a passive effect, which may land just after the text commit.
+    await waitFor(() => expect(ok).toHaveFocus());
     expect(screen.queryByLabelText(/e-mail/i)).toBeNull();
   });
 
   it("shows error and keeps email", async () => {
     mock.mockRejectedValue(new WaitlistError("network"));
-    render(<Waitlist />);
+    renderIn("pt-BR", <Waitlist />);
     type("ana@gmail.com");
     fireEvent.click(submit());
     expect(
@@ -73,7 +75,7 @@ describe("<Waitlist />", () => {
 
   it("shows Confere o e-mail? when the server says invalid", async () => {
     mock.mockRejectedValue(new WaitlistError("invalid"));
-    render(<Waitlist />);
+    renderIn("pt-BR", <Waitlist />);
     type("ana@gmail.com");
     fireEvent.click(submit());
     expect(await screen.findByText("Confere o e-mail?")).toBeVisible();
@@ -84,7 +86,7 @@ describe("<Waitlist />", () => {
   });
 
   it("clears the invalid state when the input changes", () => {
-    render(<Waitlist />);
+    renderIn("pt-BR", <Waitlist />);
     type("ana@");
     fireEvent.click(submit());
     expect(screen.getByLabelText(/e-mail/i)).toHaveAttribute(
@@ -97,5 +99,42 @@ describe("<Waitlist />", () => {
       "false",
     );
     expect(screen.queryByText("Confere o e-mail?")).toBeNull();
+  });
+});
+
+describe("<Waitlist /> (en)", () => {
+  beforeEach(() => {
+    mock.mockReset();
+  });
+
+  it("validates, then confirms in English", async () => {
+    mock.mockResolvedValue(undefined);
+    renderIn("en", <Waitlist />);
+    const input = screen.getByLabelText("Your email");
+    expect(input).toHaveAttribute("placeholder", "you@email.com");
+    fireEvent.change(input, { target: { value: "ana@" } });
+    fireEvent.click(screen.getByRole("button", { name: "Join the waitlist" }));
+    expect(
+      screen.getByText("That email doesn't look right. Mind checking it?"),
+    ).toBeVisible();
+    fireEvent.change(input, { target: { value: "ana@gmail.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Join the waitlist" }));
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "You're in! See you on the list.",
+      ),
+    );
+  });
+
+  it("shows the network error in English", async () => {
+    mock.mockRejectedValue(new WaitlistError("network"));
+    renderIn("en", <Waitlist />);
+    fireEvent.change(screen.getByLabelText("Your email"), {
+      target: { value: "ana@gmail.com" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Join the waitlist" }));
+    expect(
+      await screen.findByText("That didn't go through. Try again?"),
+    ).toBeVisible();
   });
 });

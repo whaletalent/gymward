@@ -7,8 +7,8 @@ import { useDemoScript, useReducedMotionMedia } from "../useDemoScript";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { SetRow } from "../ui/SetRow";
-import { WORKOUTS, exerciseImage } from "../data";
-import { EASE_OUT, RestView, workoutTitle } from "./shared";
+import { exerciseImage } from "../data";
+import { EASE_OUT, RestView, useDemoI18n, workoutTitle } from "./shared";
 
 const STEPS = [
   { id: "set1", ms: 1100 },
@@ -17,14 +17,14 @@ const STEPS = [
   { id: "restStart", ms: 2600 },
 ] as const;
 
-const WORKOUT = WORKOUTS[0];
-const EX = WORKOUT.exercises[0]; // Supino Reto
-const TARGET = EX.sets[0];
-const fmtKg = (w: number) => String(w).replace(".", ",");
-
 export function SessionDemo() {
   const { index, active, ref } = useDemoScript(STEPS);
   const reduced = useReducedMotionMedia();
+  const { t, num, workouts } = useDemoI18n();
+  const c = t.demo.session;
+  const WORKOUT = workouts[0];
+  const EX = WORKOUT.exercises[0]; // Bench press
+  const TARGET = EX.sets[0];
   // set1: S1 is the current set · tick1: ✓ pressed, S1 done (green) · tick2: S2 becomes current · restStart: rest.
   const s1Done = index >= 1;
   const currentIdx = index >= 2 ? 1 : 0;
@@ -54,7 +54,7 @@ export function SessionDemo() {
               />
             </span>
             <span className="ds-session__title ds-display">
-              <span className="ds-ellipsis">{workoutTitle(WORKOUT)}</span>
+              <span className="ds-ellipsis">{workoutTitle(t, WORKOUT)}</span>
             </span>
           </div>
 
@@ -75,20 +75,24 @@ export function SessionDemo() {
               <div className="ds-sheet__titles">
                 <span className="ds-display ds-sheet__name">{EX.name}</span>
                 <span className="ds-sheet__meta">
-                  {EX.sets.length}x{TARGET.reps} @ {fmtKg(TARGET.weight)} kg —{" "}
-                  {EX.restSec}s descanso
+                  {c.meta(
+                    num(EX.sets.length),
+                    num(TARGET.reps),
+                    num(TARGET.weight),
+                    num(EX.restSec),
+                  )}
                 </span>
               </div>
               <span className="ds-display ds-sheet__counter">
-                Série <b>{currentIdx + 1}</b>/{EX.sets.length}
+                {c.counter} <b>{num(currentIdx + 1)}</b>/{num(EX.sets.length)}
               </span>
             </div>
 
             <div className="ds-sheet__cols">
-              <span>Série</span>
-              <span>Peso</span>
+              <span>{c.colSet}</span>
+              <span>{c.colWeight}</span>
               <span />
-              <span>Reps</span>
+              <span>{c.colReps}</span>
               <span />
             </div>
 
@@ -108,8 +112,8 @@ export function SessionDemo() {
             })}
 
             <div className="ds-sheet__nav">
-              <span className="ds-display ds-sheet__prev">← Anterior</span>
-              <Button title="Próximo →" variant="dark" className="ds-btn-56" />
+              <span className="ds-display ds-sheet__prev">{c.prev}</span>
+              <Button title={c.next} variant="dark" className="ds-btn-56" />
             </div>
           </div>
 
@@ -135,7 +139,7 @@ export function SessionDemo() {
                   runMs={3000}
                   playing={active}
                   reduced={reduced}
-                  nextLabel={`S2 · ${fmtKg(TARGET.weight)} kg × ${TARGET.reps}`}
+                  nextLabel={c.nextLabel(num(TARGET.weight), num(TARGET.reps))}
                   nextImage={exerciseImage(EX.externalId)}
                 />
               </motion.div>
