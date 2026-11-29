@@ -1,0 +1,342 @@
+/* Demo engine: phone frame + app UI primitives. Mirrors app/src/components/ui/* using tokens.css. */
+
+/* Light session sheet tokens (app theme `sheet*`), scoped to demos. */
+.demo-phone {
+  --sheet: #F4F6F4;
+  --sheet-raised: #FFFFFF;
+  --sheet-field: #EDEFEC;
+  --sheet-ink-soft: #4A524C;
+  --sheet-muted: #6B746E;
+  --sheet-ghost: #8A938D;
+  --sheet-line: #BFC6C0;
+  --xp-track: rgba(14, 15, 14, 0.14);
+  --dur-press: 160ms;
+  --dur-state: 200ms;
+  --dur-thumb: 240ms;
+}
+
+/* ---------- Phone frame ---------- */
+.demo-phone {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  user-select: none;
+  pointer-events: none;
+}
+.demo-phone__device {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  padding: 12px;
+  border-radius: 56px;
+  background: #050605;
+  box-shadow:
+    0 0 0 1.5px var(--border-strong),
+    0 40px 80px -24px rgba(0, 0, 0, 0.7);
+}
+.demo-phone__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 44px;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+.demo-phone__camera {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #050605;
+  box-shadow: inset 0 0 0 2px #151715;
+  z-index: 20;
+}
+.demo-phone__content {
+  position: absolute;
+  inset: 0;
+}
+.demo-phone img,
+.demo-phone svg {
+  max-width: none;
+}
+
+/* ---------- Status bar ---------- */
+.demo-statusbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 10;
+}
+.demo-statusbar__icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---------- Text helpers ---------- */
+.demo-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ---------- Card (AccentCard) ---------- */
+.demo-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+}
+.demo-card__image {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Button ---------- */
+.demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-state) var(--ease-out),
+    color var(--dur-state) var(--ease-out);
+}
+.demo-btn--lg {
+  height: 58px;
+  font-size: 17px;
+}
+.demo-btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.demo-btn--dark {
+  background: var(--on-accent);
+  color: var(--green);
+}
+.demo-btn.is-disabled {
+  background: var(--elevated);
+  color: var(--text-muted);
+  border: 0;
+}
+
+/* ---------- Chip ---------- */
+.demo-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--chip-text);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-state) var(--ease-out),
+    border-color var(--dur-state) var(--ease-out),
+    color var(--dur-state) var(--ease-out);
+}
+.demo-chip--md {
+  height: 36px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.demo-chip--blue {
+  border-color: var(--blue);
+  color: var(--blue-label);
+}
+.demo-chip.is-selected {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-accent);
+}
+.demo-chip--sm.is-selected {
+  font-weight: 700;
+}
+.demo-chip__reserve {
+  visibility: hidden;
+  font-weight: 700;
+}
+.demo-chip--sm .demo-chip__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Progress bar ---------- */
+.demo-progress {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.demo-progress__fill {
+  position: absolute;
+  inset: 0;
+  transition: transform 900ms var(--ease-out);
+}
+
+/* ---------- Set row + check (light sheet) ---------- */
+.demo-setrow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 16px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px 4px 10px;
+  border-radius: 20px;
+  border: 2px solid var(--sheet-field);
+  background: var(--sheet-field);
+  color: var(--sheet-muted);
+  transition:
+    background-color var(--dur-state) var(--ease-out),
+    border-color var(--dur-state) var(--ease-out),
+    color var(--dur-state) var(--ease-out);
+}
+.demo-setrow.is-current {
+  background: var(--sheet-raised);
+  border-color: var(--on-accent);
+  color: var(--on-accent);
+}
+.demo-setrow.is-completed {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--on-accent);
+}
+.demo-setrow__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+.demo-setrow__value,
+.demo-setrow__field {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+}
+.demo-setrow__field {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  color: var(--sheet-muted);
+}
+.demo-setrow.is-current .demo-setrow__field {
+  background: var(--sheet-field);
+  padding: 0 10px;
+  color: var(--sheet-ghost);
+}
+.demo-setrow .demo-setrow__field.is-typed {
+  color: var(--on-accent);
+}
+.demo-setrow__times {
+  text-align: center;
+  font-size: 16px;
+}
+.demo-setrow__check {
+  display: flex;
+  justify-content: center;
+}
+.demo-setcheck {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 2px solid var(--sheet-line);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-state) var(--ease-out),
+    border-color var(--dur-state) var(--ease-out);
+}
+.demo-setcheck.is-current {
+  border-color: var(--on-accent);
+}
+.demo-setcheck.is-completed {
+  background: var(--on-accent);
+  border-color: var(--on-accent);
+}
+.demo-setcheck__icon {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform var(--dur-thumb) var(--ease-out);
+}
+.demo-setcheck.is-completed .demo-setcheck__icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- Simulated taps ---------- */
+.demo-btn.is-pressed,
+.demo-chip.is-pressed,
+.demo-setcheck.is-pressed {
+  transform: scale(0.97);
+}
+
+/* ---------- Avatar (initials) ---------- */
+.demo-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--on-accent);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-phone *,
+  .demo-phone *::before,
+  .demo-phone *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
