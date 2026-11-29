@@ -15,13 +15,18 @@ interface ExerciseTabsProps {
 
 const SIDE = 20;
 
-export function ExerciseTabs({ items, activeIndex, onSelect }: ExerciseTabsProps) {
+export function ExerciseTabs({
+  items,
+  activeIndex,
+  onSelect,
+}: ExerciseTabsProps) {
   const scrollRef = useRef<ScrollView>(null);
   const xs = useRef<number[]>([]);
 
   useEffect(() => {
     const x = xs.current[activeIndex];
-    if (x != null) scrollRef.current?.scrollTo({ x: Math.max(0, x - SIDE), animated: true });
+    if (x != null)
+      scrollRef.current?.scrollTo({ x: Math.max(0, x - SIDE), animated: true });
   }, [activeIndex]);
 
   return (
@@ -47,7 +52,10 @@ export function ExerciseTabs({ items, activeIndex, onSelect }: ExerciseTabsProps
             accessibilityState={{ selected: active }}
             style={[styles.pill, active ? styles.pillActive : null]}
           >
-            <Text style={[styles.text, active ? styles.textActive : null]} numberOfLines={1}>
+            <Text
+              style={[styles.text, active ? styles.textActive : null]}
+              numberOfLines={1}
+            >
               {it.label}
             </Text>
           </PressableScale>

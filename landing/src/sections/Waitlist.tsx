@@ -1,7 +1,18 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from "react";
 import { motion } from "motion/react";
 import { EASE_OUT, useReducedMotionPref } from "../lib/motion";
-import { WaitlistError, isValidEmail, joinWaitlist, normalizeEmail } from "../lib/waitlist";
+import {
+  WaitlistError,
+  isValidEmail,
+  joinWaitlist,
+  normalizeEmail,
+} from "../lib/waitlist";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -31,7 +42,8 @@ export function Waitlist() {
       await joinWaitlist(normalizeEmail(email), "landing");
       setStatus("success");
     } catch (err) {
-      if (err instanceof WaitlistError && err.kind === "invalid") setInvalid(true);
+      if (err instanceof WaitlistError && err.kind === "invalid")
+        setInvalid(true);
       setStatus("error");
     } finally {
       inFlight.current = false;
@@ -46,62 +58,77 @@ export function Waitlist() {
       <div className="grain" aria-hidden="true" />
       <div className="wrap waitlist__inner">
         <h2 className="waitlist__title" data-reveal>
-          Bora{" "}
-          <br />
+          Bora <br />
           <span>treinar?</span>
         </h2>
-        <p className="waitlist__sub" data-reveal style={{ "--d": "80ms" } as CSSProperties}>
-          O Gymward ainda não está nas lojas. Entre na lista e seja dos primeiros a montar o treino A e fazer a
-          primeira série. Seu Level 1 está esperando.
+        <p
+          className="waitlist__sub"
+          data-reveal
+          style={{ "--d": "80ms" } as CSSProperties}
+        >
+          O Gymward ainda não está nas lojas. Entre na lista e seja dos
+          primeiros a montar o treino A e fazer a primeira série. Seu Level 1
+          está esperando.
         </p>
 
-        <div className="waitlist__slot" data-reveal style={{ "--d": "140ms" } as CSSProperties}>
-        {status === "success" ? (
-          <motion.div
-            ref={okRef}
-            tabIndex={-1}
-            className="waitlist__ok"
-            initial={reduced ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3, ease: EASE_OUT }}
-          >
-            Pronto! Você está na lista.
-          </motion.div>
-        ) : (
-          <form className="waitlist__form" onSubmit={onSubmit} noValidate>
-            <label htmlFor="waitlist-email" className="sr-only">
-              Seu e-mail
-            </label>
-            <div className="waitlist__row">
-              <input
-                id="waitlist-email"
-                className="waitlist__input"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                placeholder="seu@email.com"
-                value={email}
-                aria-invalid={invalid}
-                aria-describedby="waitlist-msg"
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setInvalid(false);
-                  setStatus((s) => (s === "error" ? "idle" : s));
-                }}
-              />
-              <button className="waitlist__btn" type="submit" disabled={sending}>
-                {sending ? <span className="waitlist__spinner" aria-hidden="true" /> : null}
-                <span>{sending ? "Enviando" : "Entrar na lista"}</span>
-              </button>
-            </div>
-          </form>
-        )}
+        <div
+          className="waitlist__slot"
+          data-reveal
+          style={{ "--d": "140ms" } as CSSProperties}
+        >
+          {status === "success" ? (
+            <motion.div
+              ref={okRef}
+              tabIndex={-1}
+              className="waitlist__ok"
+              initial={reduced ? false : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3, ease: EASE_OUT }}
+            >
+              Pronto! Você está na lista.
+            </motion.div>
+          ) : (
+            <form className="waitlist__form" onSubmit={onSubmit} noValidate>
+              <label htmlFor="waitlist-email" className="sr-only">
+                Seu e-mail
+              </label>
+              <div className="waitlist__row">
+                <input
+                  id="waitlist-email"
+                  className="waitlist__input"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  placeholder="seu@email.com"
+                  value={email}
+                  aria-invalid={invalid}
+                  aria-describedby="waitlist-msg"
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setInvalid(false);
+                    setStatus((s) => (s === "error" ? "idle" : s));
+                  }}
+                />
+                <button
+                  className="waitlist__btn"
+                  type="submit"
+                  disabled={sending}
+                >
+                  {sending ? (
+                    <span className="waitlist__spinner" aria-hidden="true" />
+                  ) : null}
+                  <span>{sending ? "Enviando" : "Entrar na lista"}</span>
+                </button>
+              </div>
+            </form>
+          )}
         </div>
 
         <p
           id="waitlist-msg"
           className={status === "success" ? "sr-only" : "waitlist__msg"}
-          role="status" aria-live="polite"
+          role="status"
+          aria-live="polite"
         >
           {status === "success"
             ? "Pronto! Você está na lista."

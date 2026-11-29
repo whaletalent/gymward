@@ -15,11 +15,24 @@ interface StepperProps {
 }
 
 // Tile do editor: rótulo + botões circulares 44px (−/+) com háptico de seleção e valor tabular.
-export function Stepper({ value, onChange, label, step = 1, min = 1, max, unit }: StepperProps) {
+export function Stepper({
+  value,
+  onChange,
+  label,
+  step = 1,
+  min = 1,
+  max,
+  unit,
+}: StepperProps) {
   const atMin = value <= min;
   const atMax = max != null && value >= max;
-  const dec = () => { if (!atMin) onChange(Math.max(min, value - step)); };
-  const inc = () => { if (!atMax) onChange(max != null ? Math.min(max, value + step) : value + step); };
+  const dec = () => {
+    if (!atMin) onChange(Math.max(min, value - step));
+  };
+  const inc = () => {
+    if (!atMax)
+      onChange(max != null ? Math.min(max, value + step) : value + step);
+  };
   return (
     <View style={styles.tile}>
       <Text style={styles.label}>{label}</Text>
@@ -32,9 +45,19 @@ export function Stepper({ value, onChange, label, step = 1, min = 1, max, unit }
           accessibilityRole="button"
           accessibilityLabel={`Diminuir ${label.toLowerCase()}`}
         >
-          <Text variant="display" style={[styles.btnText, { color: theme.colors.text }]}>−</Text>
+          <Text
+            variant="display"
+            style={[styles.btnText, { color: theme.colors.text }]}
+          >
+            −
+          </Text>
         </PressableScale>
-        <Text variant="display" tabular style={styles.value} accessibilityLiveRegion="polite">
+        <Text
+          variant="display"
+          tabular
+          style={styles.value}
+          accessibilityLiveRegion="polite"
+        >
           {value}
           {unit ? <Text style={styles.unit}>{unit}</Text> : null}
         </Text>
@@ -46,7 +69,12 @@ export function Stepper({ value, onChange, label, step = 1, min = 1, max, unit }
           accessibilityRole="button"
           accessibilityLabel={`Aumentar ${label.toLowerCase()}`}
         >
-          <Text variant="display" style={[styles.btnText, { color: theme.colors.onAccent }]}>+</Text>
+          <Text
+            variant="display"
+            style={[styles.btnText, { color: theme.colors.onAccent }]}
+          >
+            +
+          </Text>
         </PressableScale>
       </View>
     </View>
@@ -70,8 +98,18 @@ export const tileStyles = StyleSheet.create({
 
 const styles = StyleSheet.create({
   ...tileStyles,
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  btn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  btn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   btnLimit: { opacity: 0.4 },
   btnDark: { backgroundColor: theme.colors.ground },
   btnGreen: { backgroundColor: theme.colors.green },

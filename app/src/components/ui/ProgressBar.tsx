@@ -18,7 +18,8 @@ interface ProgressBarProps {
   animateOnMount?: boolean;
 }
 
-const clamp = (n: number) => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
+const clamp = (n: number) =>
+  Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0;
 
 export function ProgressBar({
   progress,
@@ -36,23 +37,40 @@ export function ProgressBar({
     if (reduced) {
       width.value = target;
     } else if (!mounted.current && animateOnMount) {
-      width.value = withDelay(200, withTiming(target, { duration: DUR.fill, easing: EASE_OUT }));
+      width.value = withDelay(
+        200,
+        withTiming(target, { duration: DUR.fill, easing: EASE_OUT }),
+      );
     } else {
-      width.value = withTiming(target, { duration: DUR.state, easing: EASE_OUT });
+      width.value = withTiming(target, {
+        duration: DUR.state,
+        easing: EASE_OUT,
+      });
     }
     mounted.current = true;
   }, [target, reduced, animateOnMount, width]);
 
   // width on an absolutely-positioned leaf (no children): allowed exception, keeps the radius crisp
-  const fillStyle = useAnimatedStyle(() => ({ width: `${width.value * 100}%` }));
+  const fillStyle = useAnimatedStyle(() => ({
+    width: `${width.value * 100}%`,
+  }));
 
   return (
     <View
-      style={[styles.track, { height, borderRadius: height / 2, backgroundColor: trackColor }]}
+      style={[
+        styles.track,
+        { height, borderRadius: height / 2, backgroundColor: trackColor },
+      ]}
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(target * 100) }}
     >
-      <Animated.View style={[styles.fill, { backgroundColor: fillColor, borderRadius: height / 2 }, fillStyle]} />
+      <Animated.View
+        style={[
+          styles.fill,
+          { backgroundColor: fillColor, borderRadius: height / 2 },
+          fillStyle,
+        ]}
+      />
     </View>
   );
 }

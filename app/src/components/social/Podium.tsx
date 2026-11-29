@@ -37,15 +37,23 @@ export function Podium({ entries, onPress }: PodiumProps) {
             style={[
               styles.slot,
               styles.card,
-              { backgroundColor: slot.bg, borderColor: e.isMe ? theme.colors.green : slot.bg, height: slot.height },
+              {
+                backgroundColor: slot.bg,
+                borderColor: e.isMe ? theme.colors.green : slot.bg,
+                height: slot.height,
+              },
             ]}
             onPress={() => onPress(e.userId)}
             accessibilityRole="button"
             accessibilityLabel={`${e.rank}º lugar, ${e.name}${e.isMe ? " (você)" : ""}, nível ${e.level}`}
           >
-            {first ? <Icon name="crown" size={22} color={theme.colors.onAccent} /> : null}
+            {first ? (
+              <Icon name="crown" size={22} color={theme.colors.onAccent} />
+            ) : null}
             <Avatar uri={e.avatarUrl} name={e.name} size={slot.avatar} />
-            <Text style={styles.name} numberOfLines={1}>{e.name}</Text>
+            <Text style={styles.name} numberOfLines={1}>
+              {e.name}
+            </Text>
             <Text variant="display" tabular style={styles.meta}>
               {`#${e.rank} · Lv ${e.level}`}
             </Text>
@@ -57,7 +65,12 @@ export function Podium({ entries, onPress }: PodiumProps) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 8, alignItems: "flex-end", marginBottom: 14 },
+  row: {
+    flexDirection: "row",
+    gap: 8,
+    alignItems: "flex-end",
+    marginBottom: 14,
+  },
   slot: { flex: 1 },
   card: {
     borderRadius: theme.radius.cardSm,
@@ -67,6 +80,11 @@ const styles = StyleSheet.create({
     gap: 6,
     borderWidth: 2,
   },
-  name: { fontSize: 14, fontWeight: "700", color: theme.colors.onAccent, maxWidth: "100%" },
+  name: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: theme.colors.onAccent,
+    maxWidth: "100%",
+  },
   meta: { fontSize: 13, fontWeight: "700", color: theme.colors.onAccent },
 });

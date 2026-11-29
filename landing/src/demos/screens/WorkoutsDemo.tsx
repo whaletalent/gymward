@@ -7,7 +7,13 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Icon } from "../ui/Icon";
 import { WORKOUTS } from "../data";
-import { EASE_OUT, TabBar, WORKOUT_IMAGES, enter, workoutTitle } from "./shared";
+import {
+  EASE_OUT,
+  TabBar,
+  WORKOUT_IMAGES,
+  enter,
+  workoutTitle,
+} from "./shared";
 
 const STEPS = [
   { id: "enter", ms: 1600 },
@@ -31,29 +37,45 @@ export function WorkoutsDemo() {
             <span className="ds-display ds-workouts__title">Meu Treino</span>
             <Button title="Novo treino" icon="plus" className="ds-btn-new" />
           </div>
-          <p className="ds-workouts__helper">Segure e arraste para reordenar a rotação.</p>
+          <p className="ds-workouts__helper">
+            Segure e arraste para reordenar a rotação.
+          </p>
 
-            {WORKOUTS.map((w, i) => (
-              <motion.div key={w.letter} {...enter(reduced, i * 0.06)}>
-                <motion.div
-                  initial={false}
-                  animate={{ scale: pressed && i === PRESSED_CARD ? 0.985 : 1 }}
-                  transition={reduced ? { duration: 0 } : { duration: 0.16, ease: EASE_OUT }}
-                >
+          {WORKOUTS.map((w, i) => (
+            <motion.div key={w.letter} {...enter(reduced, i * 0.06)}>
+              <motion.div
+                initial={false}
+                animate={{ scale: pressed && i === PRESSED_CARD ? 0.985 : 1 }}
+                transition={
+                  reduced ? { duration: 0 } : { duration: 0.16, ease: EASE_OUT }
+                }
+              >
                 <Card color={w.color} ink={w.ink} className="ds-wcard">
-                  <img className="ds-wcard__tile" src={WORKOUT_IMAGES[i]} alt="" draggable={false} />
+                  <img
+                    className="ds-wcard__tile"
+                    src={WORKOUT_IMAGES[i]}
+                    alt=""
+                    draggable={false}
+                  />
                   <div className="ds-wcard__top">
-                    <span className="ds-display ds-wcard__name">{workoutTitle(w)}</span>
+                    <span className="ds-display ds-wcard__name">
+                      {workoutTitle(w)}
+                    </span>
                     <Icon name="drag" size={20} color={w.ink} />
                   </div>
                   <span className="ds-wcard__meta">
                     {w.exercises.length} exercícios · ≈ {KCAL[i]} kcal
                   </span>
-                  <Button title="INICIAR" variant="dark" accent={w.color} className="ds-btn-42" />
+                  <Button
+                    title="INICIAR"
+                    variant="dark"
+                    accent={w.color}
+                    className="ds-btn-42"
+                  />
                 </Card>
-                </motion.div>
               </motion.div>
-            ))}
+            </motion.div>
+          ))}
 
           <TabBar active="dumbbell" />
         </div>

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 
-export type DemoStep<S extends string> = { readonly id: S; readonly ms: number };
+export type DemoStep<S extends string> = {
+  readonly id: S;
+  readonly ms: number;
+};
 
 export type DemoScriptOptions = {
   /** Restart from the first step after the last one (default true). */
@@ -22,14 +25,19 @@ const VISIBLE_RATIO = 0.4;
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
 function readReduced(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function")
+    return false;
   return window.matchMedia(REDUCE_QUERY).matches;
 }
 
 export function useReducedMotionMedia(): boolean {
   const [reduced, setReduced] = useState(readReduced);
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    )
+      return;
     const mql = window.matchMedia(REDUCE_QUERY);
     const onChange = () => setReduced(mql.matches);
     mql.addEventListener?.("change", onChange);
@@ -66,7 +74,11 @@ export function useDemoScript<S extends string>(
     const io = new IntersectionObserver(
       (entries) => {
         const e = entries[entries.length - 1];
-        if (e) setInView(!!e.isIntersecting && (e.intersectionRatio ?? 0) >= VISIBLE_RATIO - 0.01);
+        if (e)
+          setInView(
+            !!e.isIntersecting &&
+              (e.intersectionRatio ?? 0) >= VISIBLE_RATIO - 0.01,
+          );
       },
       { threshold: [0, VISIBLE_RATIO] },
     );

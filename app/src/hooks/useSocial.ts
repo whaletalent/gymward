@@ -2,9 +2,19 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "./queryKeys";
 import {
-  fetchMyUsername, isUsernameAvailable, setUsername,
-  listFriends, listFriendRequests, searchUsers, fetchPublicProfile, fetchUserRank,
-  fetchLeaderboard, sendFriendRequest, acceptRequest, removeFriendship, unfriend,
+  fetchMyUsername,
+  isUsernameAvailable,
+  setUsername,
+  listFriends,
+  listFriendRequests,
+  searchUsers,
+  fetchPublicProfile,
+  fetchUserRank,
+  fetchLeaderboard,
+  sendFriendRequest,
+  acceptRequest,
+  removeFriendship,
+  unfriend,
 } from "../services/socialService";
 
 // As mutações sociais aguardam o refetch das listas (isPending cobre o refetch). Com o retry padrão
@@ -94,22 +104,38 @@ export function useSetUsername() {
 
 export function useSendFriendRequest() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: sendFriendRequest, retry: MUTATION_RETRY, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: sendFriendRequest,
+    retry: MUTATION_RETRY,
+    onSuccess: invalidate,
+  });
 }
 
 export function useAcceptRequest() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: acceptRequest, retry: MUTATION_RETRY, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: acceptRequest,
+    retry: MUTATION_RETRY,
+    onSuccess: invalidate,
+  });
 }
 
 export function useRemoveFriendship() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: removeFriendship, retry: MUTATION_RETRY, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: removeFriendship,
+    retry: MUTATION_RETRY,
+    onSuccess: invalidate,
+  });
 }
 
 export function useUnfriend() {
   const invalidate = useSocialInvalidation();
-  return useMutation({ mutationFn: unfriend, retry: MUTATION_RETRY, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: unfriend,
+    retry: MUTATION_RETRY,
+    onSuccess: invalidate,
+  });
 }
 
 export { isUsernameAvailable };

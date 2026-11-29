@@ -8,7 +8,10 @@ import { theme } from "../../theme";
 
 type Variant = "body" | "display";
 
-function familyForWeight(weight: string | number | undefined, variant: Variant): string {
+function familyForWeight(
+  weight: string | number | undefined,
+  variant: Variant,
+): string {
   const w = String(weight);
   if (variant === "display") {
     switch (w) {
@@ -45,9 +48,19 @@ export function Text({
   ...props
 }: TextProps & { variant?: Variant; tabular?: boolean }) {
   const flat = StyleSheet.flatten(style) || {};
-  const fontFamily = flat.fontFamily ?? familyForWeight(flat.fontWeight, variant);
+  const fontFamily =
+    flat.fontFamily ?? familyForWeight(flat.fontWeight, variant);
   // Fontes customizadas codificam o peso no nome da família. Manter o fontWeight da style
   // faz o Android tentar resolver um peso inexistente (ex.: Oxanium 900) e cair pro sistema —
   // por isso forçamos "normal" depois da style (que ainda fornece fontSize/cor).
-  return <RNText style={[style, { fontFamily, fontWeight: "normal" }, tabular ? { fontVariant: ["tabular-nums"] } : null]} {...props} />;
+  return (
+    <RNText
+      style={[
+        style,
+        { fontFamily, fontWeight: "normal" },
+        tabular ? { fontVariant: ["tabular-nums"] } : null,
+      ]}
+      {...props}
+    />
+  );
 }

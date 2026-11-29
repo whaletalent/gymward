@@ -1,5 +1,13 @@
 // The green marquee band from landing v1 (decorative; pauses on hover, stops under reduced motion).
-const WORDS = ["Séries", "Reps", "Recordes", "XP", "Níveis", "Ranking", "Conquistas"];
+const WORDS = [
+  "Séries",
+  "Reps",
+  "Recordes",
+  "XP",
+  "Níveis",
+  "Ranking",
+  "Conquistas",
+];
 
 function Row() {
   return (

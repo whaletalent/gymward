@@ -46,7 +46,14 @@ function fmt(totalSec: number) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSkip, onDone }: RestScreenProps) {
+export function RestScreen({
+  totalSeconds,
+  startedAt,
+  nextLabel,
+  nextImage,
+  onSkip,
+  onDone,
+}: RestScreenProps) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const reduced = useReducedMotion();
@@ -81,7 +88,8 @@ export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSk
       return;
     }
     frac.set(rem / totalMs);
-    if (rem > 0) frac.set(withTiming(0, { duration: rem, easing: Easing.linear }));
+    if (rem > 0)
+      frac.set(withTiming(0, { duration: rem, easing: Easing.linear }));
   }, [frac, reduced, remainingMs, totalMs, totalSeconds]);
 
   // Relógio 1 Hz alinhado às viradas de segundo; reagendado a cada tick.
@@ -128,10 +136,15 @@ export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSk
       style={[
         StyleSheet.absoluteFill,
         styles.root,
-        { paddingTop: insets.top + Math.round(height * 0.12), paddingBottom: insets.bottom + 32 },
+        {
+          paddingTop: insets.top + Math.round(height * 0.12),
+          paddingBottom: insets.bottom + 32,
+        },
       ]}
     >
-      <Text variant="display" style={styles.label}>DESCANSO</Text>
+      <Text variant="display" style={styles.label}>
+        DESCANSO
+      </Text>
 
       <View style={[styles.ringWrap, { width: size, height: size }]}>
         <Svg
@@ -140,7 +153,14 @@ export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSk
           viewBox={`0 0 ${VIEW} ${VIEW}`}
           style={[StyleSheet.absoluteFill, styles.ringSvg]}
         >
-          <Circle cx={VIEW / 2} cy={VIEW / 2} r={R} fill="none" stroke={theme.colors.elevated} strokeWidth={STROKE} />
+          <Circle
+            cx={VIEW / 2}
+            cy={VIEW / 2}
+            r={R}
+            fill="none"
+            stroke={theme.colors.elevated}
+            strokeWidth={STROKE}
+          />
           <AnimatedCircle
             cx={VIEW / 2}
             cy={VIEW / 2}
@@ -158,7 +178,10 @@ export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSk
             variant="display"
             tabular
             accessibilityRole="timer"
-            style={[styles.clock, { fontSize: Math.round(76 * k), lineHeight: Math.round(76 * k) }]}
+            style={[
+              styles.clock,
+              { fontSize: Math.round(76 * k), lineHeight: Math.round(76 * k) },
+            ]}
           >
             {fmt(leftSec)}
           </Text>
@@ -175,7 +198,14 @@ export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSk
           ) : null}
           <View style={styles.nextTexts}>
             <Text style={styles.nextCaption}>A seguir</Text>
-            <Text variant="display" tabular style={styles.nextLabel} numberOfLines={1}>{nextLabel}</Text>
+            <Text
+              variant="display"
+              tabular
+              style={styles.nextLabel}
+              numberOfLines={1}
+            >
+              {nextLabel}
+            </Text>
           </View>
         </View>
       ) : null}
@@ -188,7 +218,9 @@ export function RestScreen({ totalSeconds, startedAt, nextLabel, nextImage, onSk
           accessibilityLabel="Pular descanso"
           style={styles.skip}
         >
-          <Text variant="display" style={styles.skipText}>Pular</Text>
+          <Text variant="display" style={styles.skipText}>
+            Pular
+          </Text>
         </PressableScale>
       </View>
     </View>
@@ -201,7 +233,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     alignItems: "center",
   },
-  label: { fontSize: 15, fontWeight: "700", letterSpacing: 4.5, color: theme.colors.textSecondary },
+  label: {
+    fontSize: 15,
+    fontWeight: "700",
+    letterSpacing: 4.5,
+    color: theme.colors.textSecondary,
+  },
   ringWrap: { marginTop: 22, alignItems: "center", justifyContent: "center" },
   ringSvg: { transform: [{ rotate: "-90deg" }] },
   center: { alignItems: "center", gap: 4 },
@@ -220,7 +257,11 @@ const styles = StyleSheet.create({
   },
   thumb: { width: 56, height: 56, borderRadius: 18, overflow: "hidden" },
   nextTexts: { flex: 1, minWidth: 0, gap: 2 },
-  nextCaption: { fontSize: 13, fontWeight: "600", color: theme.colors.textSecondary },
+  nextCaption: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: theme.colors.textSecondary,
+  },
   nextLabel: { fontSize: 16, fontWeight: "700", color: theme.colors.text },
   footer: { marginTop: "auto", alignSelf: "stretch" },
   skip: {

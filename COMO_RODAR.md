@@ -2,10 +2,10 @@
 
 O projeto tem duas partes que precisam estar de pé:
 
-| Parte | Onde | O quê |
-|---|---|---|
+| Parte       | Onde        | O quê                                                           |
+| ----------- | ----------- | --------------------------------------------------------------- |
 | **Backend** | `supabase/` | Supabase local (Postgres + Auth + Storage) em containers Docker |
-| **App** | `app/` | Expo 54 / React Native — roda no celular via **Expo Go** |
+| **App**     | `app/`      | Expo 54 / React Native — roda no celular via **Expo Go**        |
 
 ## Pré-requisitos
 
@@ -25,6 +25,7 @@ Espere os containers ficarem `healthy` (`docker ps --filter name=supabase`).
 
 > ⚠️ **NUNCA rode `supabase db reset`** — apaga `auth.users` (todas as contas) sem volta.
 > Para aplicar migrações novas, use sempre:
+>
 > ```bash
 > supabase migration up
 > ```
@@ -49,7 +50,7 @@ Esse erro significa que o celular **não alcança o PC** pela rede. Em ordem de 
    npx expo start --tunnel
    ```
    Na primeira vez pede para instalar `@expo/ngrok` — aceite. O QR passa a usar um URL público temporário.
-4. **Cabo USB (mais confiável)**: ative *Depuração USB* no celular (Configurações → Opções do desenvolvedor), plugue o cabo e:
+4. **Cabo USB (mais confiável)**: ative _Depuração USB_ no celular (Configurações → Opções do desenvolvedor), plugue o cabo e:
    ```bash
    adb reverse tcp:8081 tcp:8081
    npx expo start
@@ -63,9 +64,11 @@ Esse erro significa que o celular **não alcança o PC** pela rede. Em ordem de 
 O IP do PC na LAN está **hardcoded em dois lugares**. Se ele mudar (roteador novo, DHCP), ajuste:
 
 1. **`app/.env`** — o app no celular acessa o Supabase por aqui:
+
    ```
    EXPO_PUBLIC_SUPABASE_URL=http://192.168.3.10:54321
    ```
+
    Depois de mudar, reinicie o Metro com `npx expo start --clear`.
 
 2. **Imagens dos exercícios** — as `image_url` no banco apontam para o Storage usando o IP da LAN (por isso imagem não pode ser `127.0.0.1`: o celular não resolveria). Se o IP mudou, repopule:

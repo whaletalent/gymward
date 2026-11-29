@@ -7,7 +7,12 @@ import { Text } from "../../components/ui/Text";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { theme } from "../../theme";
 import {
-  usePublicProfile, useFriends, useFriendRequests, useSendFriendRequest, useAcceptRequest, useUserRank,
+  usePublicProfile,
+  useFriends,
+  useFriendRequests,
+  useSendFriendRequest,
+  useAcceptRequest,
+  useUserRank,
 } from "../../hooks/useSocial";
 import { StatBlocks } from "../../components/StatBlocks";
 import { Button } from "../../components/ui/Button";
@@ -29,7 +34,13 @@ export default function UserProfileScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = String(id);
-  const { data: profile, isLoading, isFetching, isError, refetch } = usePublicProfile(userId);
+  const {
+    data: profile,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = usePublicProfile(userId);
   const { data: rank } = useUserRank(userId);
   const { data: friends, isError: friendsError } = useFriends();
   const { data: requests, isError: requestsError } = useFriendRequests();
@@ -43,13 +54,22 @@ export default function UserProfileScreen() {
   // Se as queries de relação falharam, cai no "Adicionar amigo" (o envio é idempotente) em vez de esconder a ação.
   const relationFailed = !relationLoaded && (friendsError || requestsError);
   const handle = profile?.username ? `@${profile.username}` : null;
-  const subtitle = [handle, rank != null ? `#${rank} no ranking` : null].filter(Boolean).join(" · ") || null;
+  const subtitle =
+    [handle, rank != null ? `#${rank} no ranking` : null]
+      .filter(Boolean)
+      .join(" · ") || null;
 
   const back = <BackButton fallback="/(tabs)/social" />;
 
   if (isError && !profile) {
     return (
-      <View style={[styles.container, styles.loadingWrap, { paddingTop: insets.top + 12 }]}>
+      <View
+        style={[
+          styles.container,
+          styles.loadingWrap,
+          { paddingTop: insets.top + 12 },
+        ]}
+      >
         <Stack.Screen options={{ headerShown: false }} />
         <View style={styles.topRow}>{back}</View>
         <ErrorState
@@ -65,15 +85,26 @@ export default function UserProfileScreen() {
 
   if (isLoading || !profile) {
     return (
-      <View style={[styles.container, styles.loadingWrap, { paddingTop: insets.top + 12 }]}>
+      <View
+        style={[
+          styles.container,
+          styles.loadingWrap,
+          { paddingTop: insets.top + 12 },
+        ]}
+      >
         <Stack.Screen options={{ headerShown: false }} />
         <View style={styles.topRow}>{back}</View>
-        <ActivityIndicator color={theme.colors.green} size="large" style={styles.loading} />
+        <ActivityIndicator
+          color={theme.colors.green}
+          size="large"
+          style={styles.loading}
+        />
       </View>
     );
   }
 
-  const handleAdd = () => sendReq.mutate(userId, { onError: alertMutationError });
+  const handleAdd = () =>
+    sendReq.mutate(userId, { onError: alertMutationError });
   const handleAccept = () => {
     const id = incomingRequestId(userId, requests);
     if (id) accept.mutate(id, { onError: alertMutationError });
@@ -119,12 +150,20 @@ export default function UserProfileScreen() {
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: insets.bottom + 24 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         <Animated.View entering={riseIn(0)} style={styles.topRow}>
           {back}
-          <Text variant="display" accessibilityRole="header" style={styles.title} numberOfLines={1}>
+          <Text
+            variant="display"
+            accessibilityRole="header"
+            style={styles.title}
+            numberOfLines={1}
+          >
             {handle ?? profile.name}
           </Text>
         </Animated.View>
@@ -140,11 +179,20 @@ export default function UserProfileScreen() {
         </Animated.View>
 
         <Animated.View entering={riseIn(2)}>
-          <LevelCard level={xp.level} totalXp={profile.totalXp} xpInLevel={xp.xpInLevel} xpToNext={xp.xpToNext} />
+          <LevelCard
+            level={xp.level}
+            totalXp={profile.totalXp}
+            xpInLevel={xp.xpInLevel}
+            xpToNext={xp.xpToNext}
+          />
         </Animated.View>
 
         <Animated.View entering={riseIn(3)} style={styles.pair}>
-          <StreakCard weeks={profile.currentStreakWeeks} best={profile.longestStreakWeeks} style={styles.half} />
+          <StreakCard
+            weeks={profile.currentStreakWeeks}
+            best={profile.longestStreakWeeks}
+            style={styles.half}
+          />
           <StatBlocks
             totalWorkouts={profile.totalWorkouts}
             totalVolumeKg={profile.totalVolumeKg}
@@ -157,7 +205,9 @@ export default function UserProfileScreen() {
         <Animated.View entering={riseIn(4)}>
           <ProfileAchievements
             userId={userId}
-            onSeeAll={() => router.push({ pathname: "/achievements", params: { userId } })}
+            onSeeAll={() =>
+              router.push({ pathname: "/achievements", params: { userId } })
+            }
           />
         </Animated.View>
       </ScrollView>

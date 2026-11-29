@@ -9,7 +9,10 @@ import { Text } from "../components/ui/Text";
 import { BackButton } from "../components/ui/BackButton";
 import { riseIn } from "../components/ui/entering";
 import { AchievementGrid } from "../components/AchievementGrid";
-import { useAchievementsCatalog, useUnlockedAchievementIds } from "../hooks/useAchievements";
+import {
+  useAchievementsCatalog,
+  useUnlockedAchievementIds,
+} from "../hooks/useAchievements";
 import { theme } from "../theme";
 
 export default function AchievementsScreen() {
@@ -24,7 +27,9 @@ export default function AchievementsScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/profile" />
-        <Text variant="display" accessibilityRole="header" style={styles.title}>Conquistas</Text>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>
+          Conquistas
+        </Text>
         {catalog ? (
           <Text variant="display" tabular style={styles.count}>
             {unlockedIds?.size ?? 0} / {catalog.length}
@@ -44,7 +49,12 @@ export default function AchievementsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.ground, paddingHorizontal: 20, gap: 16 },
+  container: {
+    flex: 1,
+    backgroundColor: theme.colors.ground,
+    paddingHorizontal: 20,
+    gap: 16,
+  },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
   title: { flex: 1, fontSize: 24, fontWeight: "700", color: theme.colors.text },
   count: { fontSize: 15, fontWeight: "600", color: theme.colors.textSecondary },

@@ -12,7 +12,12 @@ interface AuthState {
   isAuthenticated: boolean;
 
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, name: string, username?: string) => Promise<void>;
+  register: (
+    email: string,
+    password: string,
+    name: string,
+    username?: string,
+  ) => Promise<void>;
   logout: () => Promise<void>;
   bootstrap: () => Promise<void>;
   setAvatarUrl: (url: string) => void;
@@ -26,7 +31,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: false,
 
   login: async (email, password) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     if (error) throw error;
   },
 
@@ -35,7 +43,10 @@ export const useAuthStore = create<AuthState>((set) => ({
       email,
       password,
       options: {
-        data: { name, ...(username ? { username: username.toLowerCase() } : {}) },
+        data: {
+          name,
+          ...(username ? { username: username.toLowerCase() } : {}),
+        },
       },
     });
     if (error) throw error;
@@ -47,10 +58,14 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   setAvatarUrl: (url) =>
-    set((state) => (state.profile ? { profile: { ...state.profile, avatarUrl: url } } : {})),
+    set((state) =>
+      state.profile ? { profile: { ...state.profile, avatarUrl: url } } : {},
+    ),
 
   bootstrap: async () => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
     await applySession(session);
 
     supabase.auth.onAuthStateChange(async (_event, newSession) => {
@@ -64,7 +79,10 @@ export const useAuthStore = create<AuthState>((set) => ({
 async function applySession(session: Session | null) {
   if (!session) {
     useAuthStore.setState({
-      session: null, user: null, profile: null, isAuthenticated: false,
+      session: null,
+      user: null,
+      profile: null,
+      isAuthenticated: false,
     });
     return;
   }
@@ -80,7 +98,10 @@ async function applySession(session: Session | null) {
   if (!row && !error) {
     await supabase.auth.signOut();
     useAuthStore.setState({
-      session: null, user: null, profile: null, isAuthenticated: false,
+      session: null,
+      user: null,
+      profile: null,
+      isAuthenticated: false,
     });
     return;
   }
@@ -88,7 +109,9 @@ async function applySession(session: Session | null) {
   useAuthStore.setState({
     session,
     user: session.user,
-    profile: row ? { id: row.id, name: row.name, avatarUrl: row.avatar_url } : null,
+    profile: row
+      ? { id: row.id, name: row.name, avatarUrl: row.avatar_url }
+      : null,
     isAuthenticated: true,
   });
   // Push of friend requests: fire and forget (no-op in Expo Go).

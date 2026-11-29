@@ -19,7 +19,12 @@ interface CardioRowProps {
 }
 
 export function CardioRow({
-  targetDurationMin, actualDurationMin, completed, onChangeDuration, onComplete, onUndo,
+  targetDurationMin,
+  actualDurationMin,
+  completed,
+  onChangeDuration,
+  onComplete,
+  onUndo,
 }: CardioRowProps) {
   // Cardio tem um único "set": enquanto pendente ele é sempre a linha atual.
   const colors = setRowColors(completed, true);
@@ -28,14 +33,24 @@ export function CardioRow({
     <Animated.View
       style={[
         styles.row,
-        { backgroundColor: colors.backgroundColor, borderColor: colors.borderColor },
+        {
+          backgroundColor: colors.backgroundColor,
+          borderColor: colors.borderColor,
+        },
         COLOR_TRANSITION,
       ]}
     >
-      <Text variant="display" style={[styles.label, { color: colors.text }]}>Duração</Text>
+      <Text variant="display" style={[styles.label, { color: colors.text }]}>
+        Duração
+      </Text>
 
       {completed ? (
-        <Text variant="display" tabular style={[styles.value, { color: colors.text }]} numberOfLines={1}>
+        <Text
+          variant="display"
+          tabular
+          style={[styles.value, { color: colors.text }]}
+          numberOfLines={1}
+        >
           {actualDurationMin ?? targetDurationMin}
         </Text>
       ) : (

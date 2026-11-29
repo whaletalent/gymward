@@ -8,7 +8,8 @@ export type ProgressBarProps = {
   height?: number;
 };
 
-const clamp = (n: number) => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
+const clamp = (n: number) =>
+  Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0;
 
 export function ProgressBar({
   progress,
@@ -18,10 +19,17 @@ export function ProgressBar({
 }: ProgressBarProps) {
   const p = clamp(progress);
   return (
-    <div className="demo-progress" style={{ height, borderRadius: height / 2, background: trackColor }}>
+    <div
+      className="demo-progress"
+      style={{ height, borderRadius: height / 2, background: trackColor }}
+    >
       <div
         className="demo-progress__fill"
-        style={{ background: fillColor, borderRadius: height / 2, transform: `translateX(${(p - 1) * 100}%)` }}
+        style={{
+          background: fillColor,
+          borderRadius: height / 2,
+          transform: `translateX(${(p - 1) * 100}%)`,
+        }}
       />
     </div>
   );

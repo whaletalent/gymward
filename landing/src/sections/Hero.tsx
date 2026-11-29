@@ -3,14 +3,26 @@
 // Complete → one choreographed reward: button pop + "+10 XP" (0 ms), grid pulse from the button (0 ms),
 // level bar (60 ms), "XP." letters (80 ms+). Title letters gain weight near the cursor and the dot grid
 // ripples under it — fine pointers only, off under reduced motion.
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const HOLD_MS = 1200;
 const LEVEL_MAX = 561;
 
 function media(query: string): boolean {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(query).matches
+  );
 }
 const prefersReduced = () => media("(prefers-reduced-motion: reduce)");
 const finePointer = () => media("(hover: hover) and (pointer: fine)");
@@ -24,7 +36,10 @@ const ATHLETES: Record<string, string> = {
 };
 
 function athleteLabel(): string {
-  const key = typeof document === "undefined" ? "" : document.documentElement.dataset.athlete ?? "";
+  const key =
+    typeof document === "undefined"
+      ? ""
+      : (document.documentElement.dataset.athlete ?? "");
   return ATHLETES[key] ?? ATHLETES["curl-m"];
 }
 
@@ -47,7 +62,13 @@ function Split({ text }: { text: string }) {
   );
 }
 
-function XpFloat({ reduced, onDone }: { reduced: boolean; onDone: () => void }) {
+function XpFloat({
+  reduced,
+  onDone,
+}: {
+  reduced: boolean;
+  onDone: () => void;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const done = useRef(onDone);
   done.current = onDone;
@@ -61,13 +82,25 @@ function XpFloat({ reduced, onDone }: { reduced: boolean; onDone: () => void }) 
       return;
     }
     const frames = reduced
-      ? [{ opacity: 0, transform: "translateX(-50%)" }, { opacity: 1, offset: 0.3 }, { opacity: 0, transform: "translateX(-50%)" }]
+      ? [
+          { opacity: 0, transform: "translateX(-50%)" },
+          { opacity: 1, offset: 0.3 },
+          { opacity: 0, transform: "translateX(-50%)" },
+        ]
       : [
           { opacity: 0, transform: "translate(-50%, 8px) scale(0.9)" },
-          { opacity: 1, transform: "translate(-50%, -28px) scale(1)", offset: 0.35 },
+          {
+            opacity: 1,
+            transform: "translate(-50%, -28px) scale(1)",
+            offset: 0.35,
+          },
           { opacity: 0, transform: "translate(-50%, -84px) scale(1)" },
         ];
-    const anim = el.animate(frames, { duration: 950, easing: EASE_OUT, fill: "forwards" });
+    const anim = el.animate(frames, {
+      duration: 950,
+      easing: EASE_OUT,
+      fill: "forwards",
+    });
     anim.finished.then(() => done.current()).catch(() => {});
     return () => anim.cancel();
   }, [reduced]);
@@ -80,7 +113,15 @@ function XpFloat({ reduced, onDone }: { reduced: boolean; onDone: () => void }) 
 
 const HoldIcon = () => (
   <span className="hero-hold-icon" aria-hidden="true">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+    >
       <path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11" />
     </svg>
   </span>
@@ -105,7 +146,9 @@ export function Hero() {
   const [xp, setXp] = useState(317);
   const [shownXp, setShownXp] = useState(317);
   const [floats, setFloats] = useState<number[]>([]);
-  const [record, setRecord] = useState<{ text: string; key: number } | null>(null);
+  const [record, setRecord] = useState<{ text: string; key: number } | null>(
+    null,
+  );
   const [live, setLive] = useState("");
 
   const holding = useRef(false);
@@ -144,27 +187,42 @@ export function Hero() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const GAP = 26, R_CURSOR = 170, BAND = 80, SPEED = 0.95; // px, px, px, px/ms
-    let dots: number[] = [], W = 0, H = 0;
+    const GAP = 26,
+      R_CURSOR = 170,
+      BAND = 80,
+      SPEED = 0.95; // px, px, px, px/ms
+    let dots: number[] = [],
+      W = 0,
+      H = 0;
     let pointer = { x: -9999, y: -9999, cx: -9999, cy: -9999, inside: false };
     const pulses: { x: number; y: number; t0: number }[] = [];
-    let raf = 0, visible = true;
+    let raf = 0,
+      visible = true;
 
     const letters = [...title.querySelectorAll<HTMLElement>(".ch")];
     const titleLive = fine && !reduced;
-    const BASE_W = 620, MAX_W = 800, R_TITLE = 240;
+    const BASE_W = 620,
+      MAX_W = 800,
+      R_TITLE = 240;
     const weights = letters.map(() => BASE_W);
     if (titleLive) title.classList.add("title-live");
 
     function drawGrid(now: number) {
       ctx!.clearRect(0, 0, W, H);
-      for (let i = pulses.length - 1; i >= 0; i--) if ((now - pulses[i].t0) * SPEED > Math.hypot(W, H)) pulses.splice(i, 1);
+      for (let i = pulses.length - 1; i >= 0; i--)
+        if ((now - pulses[i].t0) * SPEED > Math.hypot(W, H))
+          pulses.splice(i, 1);
       const useCursor = fine && !reduced && pointer.inside;
       for (let i = 0; i < dots.length; i += 2) {
-        const x = dots[i], y = dots[i + 1];
-        let glow = 0, dx = 0, dy = 0;
+        const x = dots[i],
+          y = dots[i + 1];
+        let glow = 0,
+          dx = 0,
+          dy = 0;
         if (useCursor) {
-          const ddx = x - pointer.x, ddy = y - pointer.y, d = Math.hypot(ddx, ddy);
+          const ddx = x - pointer.x,
+            ddy = y - pointer.y,
+            d = Math.hypot(ddx, ddy);
           if (d < R_CURSOR) {
             const k = (1 - d / R_CURSOR) ** 2;
             glow = k * 0.55;
@@ -174,7 +232,9 @@ export function Hero() {
           }
         }
         for (const p of pulses) {
-          const ddx = x - p.x, ddy = y - p.y, d = Math.hypot(ddx, ddy);
+          const ddx = x - p.x,
+            ddy = y - p.y,
+            d = Math.hypot(ddx, ddy);
           const k = Math.max(0, 1 - Math.abs(d - (now - p.t0) * SPEED) / BAND);
           if (k > 0) {
             const fade = Math.max(0, 1 - d / 900);
@@ -204,8 +264,10 @@ export function Hero() {
       canvas!.height = Math.round(H * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       dots = [];
-      const ox = (W % GAP) / 2, oy = (H % GAP) / 2;
-      for (let y = oy; y <= H; y += GAP) for (let x = ox; x <= W; x += GAP) dots.push(x, y);
+      const ox = (W % GAP) / 2,
+        oy = (H % GAP) / 2;
+      for (let y = oy; y <= H; y += GAP)
+        for (let x = ox; x <= W; x += GAP) dots.push(x, y);
       drawGrid(performance.now());
     }
 
@@ -217,8 +279,12 @@ export function Hero() {
         let target = BASE_W;
         if (pointer.inside) {
           const r = rects[i];
-          const d = Math.hypot(r.left + r.width / 2 - pointer.cx, r.top + r.height / 2 - pointer.cy);
-          target = BASE_W + (MAX_W - BASE_W) * Math.max(0, 1 - d / R_TITLE) ** 1.6;
+          const d = Math.hypot(
+            r.left + r.width / 2 - pointer.cx,
+            r.top + r.height / 2 - pointer.cy,
+          );
+          target =
+            BASE_W + (MAX_W - BASE_W) * Math.max(0, 1 - d / R_TITLE) ** 1.6;
         }
         const next = weights[i] + (target - weights[i]) * 0.16; // spring-ish smoothing toward target
         if (Math.abs(next - weights[i]) > 0.3) moving = true;
@@ -244,7 +310,13 @@ export function Hero() {
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const r = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - r.left, y: e.clientY - r.top, cx: e.clientX, cy: e.clientY, inside: true };
+      pointer = {
+        x: e.clientX - r.left,
+        y: e.clientY - r.top,
+        cx: e.clientX,
+        cy: e.clientY,
+        inside: true,
+      };
       wake();
     };
     const onLeave = () => {
@@ -266,7 +338,11 @@ export function Hero() {
       pulse(clientX, clientY) {
         if (reduced) return;
         const c = canvas.getBoundingClientRect();
-        pulses.push({ x: clientX - c.left, y: clientY - c.top, t0: performance.now() });
+        pulses.push({
+          x: clientX - c.left,
+          y: clientY - c.top,
+          t0: performance.now(),
+        });
         wake();
       },
     };
@@ -303,7 +379,8 @@ export function Hero() {
     }
     const t0 = performance.now();
     const run = (now: number) => {
-      const k = Math.min(1, (now - t0) / 600), e = 1 - (1 - k) ** 3;
+      const k = Math.min(1, (now - t0) / 600),
+        e = 1 - (1 - k) ** 3;
       shownRef.current = Math.round(from + (to - from) * e);
       setShownXp(shownRef.current);
       if (k < 1) xpRaf.current = requestAnimationFrame(run);
@@ -316,7 +393,11 @@ export function Hero() {
     el.animate(
       [
         { transform: "translateY(0)" },
-        { transform: "translateY(-16%)", offset: 0.4, easing: "cubic-bezier(0.77, 0, 0.175, 1)" },
+        {
+          transform: "translateY(-16%)",
+          offset: 0.4,
+          easing: "cubic-bezier(0.77, 0, 0.175, 1)",
+        },
         { transform: "translateY(0)" },
       ],
       { duration: 460, easing: EASE_OUT },
@@ -330,7 +411,10 @@ export function Hero() {
     const n = reps + 1;
     setReps(n);
     setPhase("repped");
-    reppedTimer.current = window.setTimeout(() => setPhase((p) => (p === "repped" ? "idle" : p)), 600);
+    reppedTimer.current = window.setTimeout(
+      () => setPhase((p) => (p === "repped" ? "idle" : p)),
+      600,
+    );
 
     // 0 ms — "+10 XP" floats out of the button
     setFloats((f) => [...f, ++floatId.current]);
@@ -341,10 +425,17 @@ export function Hero() {
     later(() => addXp(10), 60);
     // 80 ms+ — "XP." letters jump, shrinking gaps (wave, not metronome)
     if (!reduced) {
-      const xpLetters = [...(titleRef.current?.querySelectorAll<HTMLElement>("[data-xp-word] .ch") ?? [])];
-      [80, 125, 160].forEach((delay, i) => xpLetters[i] && later(() => jump(xpLetters[i]), delay));
+      const xpLetters = [
+        ...(titleRef.current?.querySelectorAll<HTMLElement>(
+          "[data-xp-word] .ch",
+        ) ?? []),
+      ];
+      [80, 125, 160].forEach(
+        (delay, i) => xpLetters[i] && later(() => jump(xpLetters[i]), delay),
+      );
     }
-    if (n === 3 || n === 5 || n === 10) setRecord({ text: `${n} reps seguidas`, key: n });
+    if (n === 3 || n === 5 || n === 10)
+      setRecord({ text: `${n} reps seguidas`, key: n });
     const total = (xpRef.current + 10) % LEVEL_MAX;
     setLive(`Rep ${n} concluída. Mais 10 XP, total ${total} de ${LEVEL_MAX}.`);
   }
@@ -354,7 +445,11 @@ export function Hero() {
     holding.current = true;
     clearTimeout(reppedTimer.current);
     setPhase("holding");
-    if (!reduced) strainTimer.current = window.setTimeout(() => setPhase("straining"), HOLD_MS * 0.65);
+    if (!reduced)
+      strainTimer.current = window.setTimeout(
+        () => setPhase("straining"),
+        HOLD_MS * 0.65,
+      );
     holdTimer.current = window.setTimeout(completeRep, HOLD_MS);
   }
 
@@ -368,10 +463,22 @@ export function Hero() {
 
   const stageClass =
     "stage-in hero-stage" +
-    (phase === "holding" ? " is-holding" : phase === "straining" ? " is-holding is-straining" : phase === "repped" ? " is-repped" : "");
+    (phase === "holding"
+      ? " is-holding"
+      : phase === "straining"
+        ? " is-holding is-straining"
+        : phase === "repped"
+          ? " is-repped"
+          : "");
 
-  const holdLabel = reps === 0 ? "Segure para fazer 1 rep" : "Segure para mais 1 rep";
-  const hint = reps === 0 ? "Segure o botão até completar a rep" : reps === 1 ? "Boa! Primeira rep feita." : `${reps} reps feitas`;
+  const holdLabel =
+    reps === 0 ? "Segure para fazer 1 rep" : "Segure para mais 1 rep";
+  const hint =
+    reps === 0
+      ? "Segure o botão até completar a rep"
+      : reps === 1
+        ? "Boa! Primeira rep feita."
+        : `${reps} reps feitas`;
   const label = (
     <span className="hero-hold-label">
       <HoldIcon />
@@ -392,7 +499,11 @@ export function Hero() {
             <span className="hero-eyebrow-dot" />
             App de treino para academia
           </span>
-          <h1 className="hero-title" aria-label="Cada série vale XP." ref={titleRef}>
+          <h1
+            className="hero-title"
+            aria-label="Cada série vale XP."
+            ref={titleRef}
+          >
             <span className="line" aria-hidden="true">
               <span>
                 <Split text="Cada série" />
@@ -410,13 +521,24 @@ export function Hero() {
             </span>
           </h1>
           <p className="enter hero-lead" style={{ animationDelay: "120ms" }}>
-            Monte seus treinos A, B e C, registre cada série e suba de nível com os amigos. O Gymward transforma a
-            rotina da academia num jogo que dá vontade de jogar todo dia.
+            Monte seus treinos A, B e C, registre cada série e suba de nível com
+            os amigos. O Gymward transforma a rotina da academia num jogo que dá
+            vontade de jogar todo dia.
           </p>
           <div className="enter hero-ctas" style={{ animationDelay: "180ms" }}>
             <a className="press btn-primary" href="#lista">
               Entrar na lista{" "}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
@@ -426,7 +548,15 @@ export function Hero() {
           </div>
         </div>
 
-        <div className={stageClass} style={{ animationDelay: "150ms", "--hold": `${HOLD_MS}ms` } as CSSProperties}>
+        <div
+          className={stageClass}
+          style={
+            {
+              animationDelay: "150ms",
+              "--hold": `${HOLD_MS}ms`,
+            } as CSSProperties
+          }
+        >
           <div className="hero-card">
             <div className="hero-card-fill" aria-hidden="true" />
             <div className="hero-card-mark" aria-hidden="true">
@@ -436,7 +566,11 @@ export function Hero() {
             </div>
           </div>
           <div data-parallax="0.6" className="hero-athlete-wrap">
-            <div className="hero-athlete" role="img" aria-label={athleteLabel()}>
+            <div
+              className="hero-athlete"
+              role="img"
+              aria-label={athleteLabel()}
+            >
               <span className="rep-frame rep-frame--1" />
               <span className="rep-frame rep-frame--2" />
               <span className="rep-frame rep-frame--3" />
@@ -447,7 +581,17 @@ export function Hero() {
             {record ? (
               <div className="hero-record" role="status" key={record.key}>
                 <span className="hero-record-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E0F0E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#0E0F0E"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" />
                   </svg>
                 </span>
@@ -459,7 +603,10 @@ export function Hero() {
             ) : null}
           </div>
           <div data-parallax="-0.9" className="hero-float hero-float--level">
-            <div className="bob fade hero-level" style={{ animationDelay: "2.6s, 740ms" }}>
+            <div
+              className="bob fade hero-level"
+              style={{ animationDelay: "2.6s, 740ms" }}
+            >
               <span className="hero-level-row">
                 <span>Level {level}</span>
                 <span>
@@ -467,7 +614,12 @@ export function Hero() {
                 </span>
               </span>
               <span className="hero-level-track">
-                <span className="hero-level-fill" style={{ transform: `scaleX(${(xp / LEVEL_MAX).toFixed(3)})` }} />
+                <span
+                  className="hero-level-fill"
+                  style={{
+                    transform: `scaleX(${(xp / LEVEL_MAX).toFixed(3)})`,
+                  }}
+                />
               </span>
             </div>
           </div>
@@ -513,7 +665,11 @@ export function Hero() {
               {hint}
             </span>
             {floats.map((id) => (
-              <XpFloat key={id} reduced={reduced} onDone={() => setFloats((f) => f.filter((x) => x !== id))} />
+              <XpFloat
+                key={id}
+                reduced={reduced}
+                onDone={() => setFloats((f) => f.filter((x) => x !== id))}
+              />
             ))}
           </div>
         </div>

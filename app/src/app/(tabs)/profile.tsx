@@ -1,7 +1,14 @@
 // app/src/app/(tabs)/profile.tsx
 import { mutationErrorMessage } from "../../utils/mutationError";
 import React, { useState, useEffect } from "react";
-import { View, StyleSheet, ScrollView, Alert, Switch, ActivityIndicator } from "react-native";
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  Alert,
+  Switch,
+  ActivityIndicator,
+} from "react-native";
 import { Text } from "../../components/ui/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
@@ -11,10 +18,16 @@ import { useAuthStore } from "../../stores/authStore";
 import { router, type Href } from "expo-router";
 import { useUserStats } from "../../hooks/useUserStats";
 import { useAssessment } from "../../hooks/useAssessment";
-import { useAchievementsCatalog, useUnlockedAchievementIds } from "../../hooks/useAchievements";
+import {
+  useAchievementsCatalog,
+  useUnlockedAchievementIds,
+} from "../../hooks/useAchievements";
 import { StatBlocks } from "../../components/StatBlocks";
 import { useUploadAvatar } from "../../hooks/useAvatar";
-import { isStreakReminderEnabled, setStreakReminderEnabled } from "../../services/notifications";
+import {
+  isStreakReminderEnabled,
+  setStreakReminderEnabled,
+} from "../../services/notifications";
 import { levelProgress } from "../../utils/xp";
 import { ProfileHeader } from "../../components/profile/ProfileHeader";
 import { LevelCard } from "../../components/profile/LevelCard";
@@ -35,7 +48,10 @@ export default function ProfileScreen() {
   const catalogQuery = useAchievementsCatalog();
   const unlockedQuery = useUnlockedAchievementIds();
   const ready =
-    !statsQuery.isPending && !assessmentQuery.isPending && !catalogQuery.isPending && !unlockedQuery.isPending;
+    !statsQuery.isPending &&
+    !assessmentQuery.isPending &&
+    !catalogQuery.isPending &&
+    !unlockedQuery.isPending;
   const uploadAvatar = useUploadAvatar();
   const xp = stats ? levelProgress(stats.totalXp, stats.levelInfo) : null;
 
@@ -53,7 +69,7 @@ export default function ProfileScreen() {
   const handleChangeAvatar = async () => {
     try {
       await uploadAvatar.mutateAsync();
-    } catch (e: any) {
+    } catch (e) {
       Alert.alert("Avatar", mutationErrorMessage(e));
     }
   };
@@ -75,18 +91,33 @@ export default function ProfileScreen() {
           subtitle={user?.email}
           onAvatarPress={handleChangeAvatar}
           avatarBusy={uploadAvatar.isPending}
-          onNameLongPress={__DEV__ ? () => router.push("/dev-ui" as Href) : undefined}
+          onNameLongPress={
+            __DEV__ ? () => router.push("/dev-ui" as Href) : undefined
+          }
         />
 
         {!ready ? (
-          <ActivityIndicator color={theme.colors.green} size="large" style={styles.loading} />
+          <ActivityIndicator
+            color={theme.colors.green}
+            size="large"
+            style={styles.loading}
+          />
         ) : (
           <>
             {stats && xp ? (
               <>
-                <LevelCard level={xp.level} totalXp={stats.totalXp} xpInLevel={xp.xpInLevel} xpToNext={xp.xpToNext} />
+                <LevelCard
+                  level={xp.level}
+                  totalXp={stats.totalXp}
+                  xpInLevel={xp.xpInLevel}
+                  xpToNext={xp.xpToNext}
+                />
                 <View style={styles.pair}>
-                  <StreakCard weeks={stats.currentStreakWeeks} best={stats.longestStreakWeeks} style={styles.half} />
+                  <StreakCard
+                    weeks={stats.currentStreakWeeks}
+                    best={stats.longestStreakWeeks}
+                    style={styles.half}
+                  />
                   <StatBlocks
                     totalWorkouts={stats.totalWorkouts}
                     totalVolumeKg={stats.totalVolumeKg}
@@ -100,24 +131,36 @@ export default function ProfileScreen() {
 
             <AssessmentCard />
 
-            <ProfileAchievements onSeeAll={() => router.push("/achievements")} />
+            <ProfileAchievements
+              onSeeAll={() => router.push("/achievements")}
+            />
 
             <View style={styles.reminderRow}>
               <View style={styles.reminderInfo}>
                 <Text style={styles.reminderTitle}>Lembrete de streak</Text>
-                <Text style={styles.reminderSub}>Aviso no fim da semana se faltam treinos</Text>
+                <Text style={styles.reminderSub}>
+                  Aviso no fim da semana se faltam treinos
+                </Text>
               </View>
               <Switch
                 value={reminderEnabled}
                 onValueChange={handleToggleReminder}
-                trackColor={{ true: theme.colors.green, false: theme.colors.elevated }}
+                trackColor={{
+                  true: theme.colors.green,
+                  false: theme.colors.elevated,
+                }}
                 ios_backgroundColor={theme.colors.elevated}
                 thumbColor={theme.colors.text}
                 accessibilityLabel="Lembrete de streak"
               />
             </View>
 
-            <Button title="Sair" onPress={handleLogout} variant="ghost" style={styles.logout} />
+            <Button
+              title="Sair"
+              onPress={handleLogout}
+              variant="ghost"
+              style={styles.logout}
+            />
           </>
         )}
       </ScrollView>
@@ -142,6 +185,10 @@ const styles = StyleSheet.create({
   },
   reminderInfo: { flex: 1, marginRight: theme.spacing.md, gap: 2 },
   reminderTitle: { fontSize: 15, fontWeight: "700", color: theme.colors.text },
-  reminderSub: { fontSize: 13, lineHeight: 17, color: theme.colors.textSecondary },
+  reminderSub: {
+    fontSize: 13,
+    lineHeight: 17,
+    color: theme.colors.textSecondary,
+  },
   logout: { marginTop: 4 },
 });

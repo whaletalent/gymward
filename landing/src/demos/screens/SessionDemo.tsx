@@ -36,12 +36,22 @@ export function SessionDemo() {
       <PhoneFrame>
         <div className="ds-session">
           <div className="ds-session__hero">
-            <img className="ds-session__img" src={exerciseImage(EX.externalId)} alt="" draggable={false} />
+            <img
+              className="ds-session__img"
+              src={exerciseImage(EX.externalId)}
+              alt=""
+              draggable={false}
+            />
           </div>
 
           <div className="ds-session__topbar">
             <span className="ds-session__close">
-              <Icon name="close" size={18} strokeWidth={2.4} color="var(--text)" />
+              <Icon
+                name="close"
+                size={18}
+                strokeWidth={2.4}
+                color="var(--text)"
+              />
             </span>
             <span className="ds-session__title ds-display">
               <span className="ds-ellipsis">{workoutTitle(WORKOUT)}</span>
@@ -50,7 +60,10 @@ export function SessionDemo() {
 
           <div className="ds-session__tabs">
             {WORKOUT.exercises.map((e, i) => (
-              <span key={e.externalId} className={`ds-session__tab${i === 0 ? " is-active" : ""}`}>
+              <span
+                key={e.externalId}
+                className={`ds-session__tab${i === 0 ? " is-active" : ""}`}
+              >
                 {e.short}
               </span>
             ))}
@@ -62,7 +75,8 @@ export function SessionDemo() {
               <div className="ds-sheet__titles">
                 <span className="ds-display ds-sheet__name">{EX.name}</span>
                 <span className="ds-sheet__meta">
-                  {EX.sets.length}x{TARGET.reps} @ {fmtKg(TARGET.weight)} kg — {EX.restSec}s descanso
+                  {EX.sets.length}x{TARGET.reps} @ {fmtKg(TARGET.weight)} kg —{" "}
+                  {EX.restSec}s descanso
                 </span>
               </div>
               <span className="ds-display ds-sheet__counter">
@@ -106,8 +120,13 @@ export function SessionDemo() {
                 className="ds-session__rest"
                 initial={reduced ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.2 } }}
-                transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_OUT }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: reduced ? 0 : 0.2 },
+                }}
+                transition={
+                  reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_OUT }
+                }
               >
                 <RestView
                   totalSec={EX.restSec}

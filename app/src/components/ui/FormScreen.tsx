@@ -31,8 +31,10 @@ interface FormScreenProps {
 }
 
 // iOS reports the keyboard before it moves (will*); Android only after (did*).
-const SHOW_EVENT = Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow";
-const HIDE_EVENT = Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
+const SHOW_EVENT =
+  Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow";
+const HIDE_EVENT =
+  Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
 
 function useKeyboardVisible() {
   const [visible, setVisible] = useState(false);
@@ -67,7 +69,11 @@ export function FormScreen({
 
   return (
     <KeyboardAvoidingView
-      style={[styles.container, fixedTop ? { paddingTop: insets.top } : null, style]}
+      style={[
+        styles.container,
+        fixedTop ? { paddingTop: insets.top } : null,
+        style,
+      ]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
@@ -85,7 +91,11 @@ export function FormScreen({
       >
         {children}
       </ScrollView>
-      {footer ? <View style={{ paddingBottom: Math.max(safeBottom, 12) }}>{footer}</View> : null}
+      {footer ? (
+        <View style={{ paddingBottom: Math.max(safeBottom, 12) }}>
+          {footer}
+        </View>
+      ) : null}
     </KeyboardAvoidingView>
   );
 }

@@ -79,7 +79,11 @@ function isoToBr(iso: string | null): string {
 // Máscara progressiva enquanto digita.
 function maskBrDate(s: string): string {
   const digits = s.replace(/\D/g, "").slice(0, 8);
-  const parts = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4, 8)].filter(Boolean);
+  const parts = [
+    digits.slice(0, 2),
+    digits.slice(2, 4),
+    digits.slice(4, 8),
+  ].filter(Boolean);
   return parts.join("/");
 }
 
@@ -115,7 +119,9 @@ export default function AssessmentScreen() {
   }, [existing]);
 
   function togglePosture(key: string) {
-    setPosture((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+    setPosture((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
+    );
   }
 
   async function handleSave() {
@@ -151,7 +157,7 @@ export default function AssessmentScreen() {
     try {
       await save.mutateAsync(input);
       router.back();
-    } catch (e) {
+    } catch {
       setError("Não foi possível salvar. Tente novamente.");
     }
   }
@@ -160,16 +166,33 @@ export default function AssessmentScreen() {
     return (
       <View style={[styles.container, styles.center]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <View style={[styles.topRow, styles.loadingTop, { top: insets.top + 12 }]}>
+        <View
+          style={[styles.topRow, styles.loadingTop, { top: insets.top + 12 }]}
+        >
           <PressableScale
             style={styles.back}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"))}
+            onPress={() =>
+              router.canGoBack()
+                ? router.back()
+                : router.replace("/(tabs)/profile")
+            }
             accessibilityRole="button"
             accessibilityLabel="Voltar"
           >
-            <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+            <Icon
+              name="chevron-left"
+              size={20}
+              color={theme.colors.text}
+              strokeWidth={2}
+            />
           </PressableScale>
-          <Text variant="display" accessibilityRole="header" style={styles.title}>Avaliação física</Text>
+          <Text
+            variant="display"
+            accessibilityRole="header"
+            style={styles.title}
+          >
+            Avaliação física
+          </Text>
         </View>
         <ActivityIndicator color={theme.colors.green} size="large" />
       </View>
@@ -186,24 +209,51 @@ export default function AssessmentScreen() {
       contentContainerStyle={styles.scroll}
       footer={
         <View style={styles.footer}>
-          <Svg style={styles.fade} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+          <Svg
+            style={styles.fade}
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            pointerEvents="none"
+          >
             <Defs>
               <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor={theme.colors.ground} stopOpacity="0" />
-                <Stop offset="0.45" stopColor={theme.colors.ground} stopOpacity="1" />
-                <Stop offset="1" stopColor={theme.colors.ground} stopOpacity="1" />
+                <Stop
+                  offset="0"
+                  stopColor={theme.colors.ground}
+                  stopOpacity="0"
+                />
+                <Stop
+                  offset="0.45"
+                  stopColor={theme.colors.ground}
+                  stopOpacity="1"
+                />
+                <Stop
+                  offset="1"
+                  stopColor={theme.colors.ground}
+                  stopOpacity="1"
+                />
               </LinearGradient>
             </Defs>
             <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
           </Svg>
           <View style={styles.errorSlot}>
             {error ? (
-              <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>
+              <Text
+                accessibilityRole="alert"
+                accessibilityLiveRegion="polite"
+                style={styles.error}
+              >
                 {error}
               </Text>
             ) : null}
           </View>
-          <Button title="Salvar" size="lg" onPress={handleSave} loading={save.isPending} />
+          <Button
+            title="Salvar"
+            size="lg"
+            onPress={handleSave}
+            loading={save.isPending}
+          />
         </View>
       }
     >
@@ -211,20 +261,36 @@ export default function AssessmentScreen() {
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <PressableScale
           style={styles.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/profile"))}
+          onPress={() =>
+            router.canGoBack()
+              ? router.back()
+              : router.replace("/(tabs)/profile")
+          }
           accessibilityRole="button"
           accessibilityLabel="Voltar"
         >
-          <Icon name="chevron-left" size={20} color={theme.colors.text} strokeWidth={2} />
+          <Icon
+            name="chevron-left"
+            size={20}
+            color={theme.colors.text}
+            strokeWidth={2}
+          />
         </PressableScale>
-        <Text variant="display" accessibilityRole="header" style={styles.title}>Avaliação física</Text>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>
+          Avaliação física
+        </Text>
       </Animated.View>
 
       <Animated.View entering={riseIn(1)} style={styles.lead}>
-        <Icon name="lock" size={22} color={theme.colors.onAccent} strokeWidth={2} />
+        <Icon
+          name="lock"
+          size={22}
+          color={theme.colors.onAccent}
+          strokeWidth={2}
+        />
         <Text style={styles.leadText}>
-          Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico) e calorias por
-          exercício. São privados — só você vê.
+          Esses dados ajudam o app a estimar suas métricas (IMC, gasto calórico)
+          e calorias por exercício. São privados — só você vê.
         </Text>
       </Animated.View>
 
@@ -275,7 +341,14 @@ export default function AssessmentScreen() {
         <SectionLabel>Nível de atividade</SectionLabel>
         <View style={styles.optsRow}>
           {ACTIVITY_OPTS.map((o) => (
-            <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={activity === o.key} onPress={() => setActivity(o.key)} />
+            <Chip
+              key={o.key}
+              label={o.label}
+              accent={theme.colors.green}
+              size="md"
+              selected={activity === o.key}
+              onPress={() => setActivity(o.key)}
+            />
           ))}
         </View>
       </View>
@@ -294,7 +367,9 @@ export default function AssessmentScreen() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
               >
-                <Text style={[styles.goalText, on ? styles.goalTextOn : null]}>{o.label}</Text>
+                <Text style={[styles.goalText, on ? styles.goalTextOn : null]}>
+                  {o.label}
+                </Text>
               </PressableScale>
             );
           })}
@@ -305,7 +380,14 @@ export default function AssessmentScreen() {
         <SectionLabel optional>Experiência de treino</SectionLabel>
         <View style={styles.optsRow}>
           {EXP_OPTS.map((o) => (
-            <Chip key={o.key} label={o.label} accent={theme.colors.green} size="md" selected={exp === o.key} onPress={() => setExp(exp === o.key ? null : o.key)} />
+            <Chip
+              key={o.key}
+              label={o.label}
+              accent={theme.colors.green}
+              size="md"
+              selected={exp === o.key}
+              onPress={() => setExp(exp === o.key ? null : o.key)}
+            />
           ))}
         </View>
       </View>
@@ -314,7 +396,14 @@ export default function AssessmentScreen() {
         <SectionLabel optional>Condições posturais</SectionLabel>
         <View style={styles.optsRow}>
           {POSTURE_OPTS.map((o) => (
-            <Chip key={o.key} label={o.label} accent={theme.colors.coral} size="md" selected={posture.includes(o.key)} onPress={() => togglePosture(o.key)} />
+            <Chip
+              key={o.key}
+              label={o.label}
+              accent={theme.colors.coral}
+              size="md"
+              selected={posture.includes(o.key)}
+              onPress={() => togglePosture(o.key)}
+            />
           ))}
         </View>
       </View>
@@ -322,7 +411,13 @@ export default function AssessmentScreen() {
   );
 }
 
-function SectionLabel({ children, optional }: { children: string; optional?: boolean }) {
+function SectionLabel({
+  children,
+  optional,
+}: {
+  children: string;
+  optional?: boolean;
+}) {
   return (
     <Text style={styles.sectionLabel}>
       {children}
@@ -357,18 +452,43 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 12,
   },
-  leadText: { flex: 1, fontSize: 13.5, lineHeight: 18, fontWeight: "500", color: theme.colors.onAccent },
+  leadText: {
+    flex: 1,
+    fontSize: 13.5,
+    lineHeight: 18,
+    fontWeight: "500",
+    color: theme.colors.onAccent,
+  },
   fieldsRow: { flexDirection: "row", gap: 10 },
   fieldCell: { flex: 1, marginBottom: 0 },
-  numInput: { paddingHorizontal: 14, fontFamily: theme.fonts.display700, fontSize: 18 },
+  numInput: {
+    paddingHorizontal: 14,
+    fontFamily: theme.fonts.display700,
+    fontSize: 18,
+  },
   dateInput: { paddingHorizontal: 10, fontSize: 14 },
   group: { gap: 8 },
-  sectionLabel: { fontSize: 13, fontWeight: "600", color: theme.colors.chipText },
+  sectionLabel: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: theme.colors.chipText,
+  },
   optional: { color: theme.colors.textMuted, fontWeight: "500" },
   optsRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   // FormScreen adds the bottom safe-area inset (min 12) below this.
-  footer: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16, backgroundColor: theme.colors.ground },
-  fade: { position: "absolute", left: 0, right: 0, top: -FOOTER_FADE, height: FOOTER_FADE + 8 },
+  footer: {
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 16,
+    backgroundColor: theme.colors.ground,
+  },
+  fade: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: -FOOTER_FADE,
+    height: FOOTER_FADE + 8,
+  },
   goalGrid: { flexDirection: "row", gap: 8 },
   goalTile: {
     flex: 1,
@@ -380,8 +500,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   goalTileOn: { backgroundColor: theme.colors.yellow },
-  goalText: { fontSize: 14, fontWeight: "600", color: theme.colors.chipText, textAlign: "center" },
+  goalText: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: theme.colors.chipText,
+    textAlign: "center",
+  },
   goalTextOn: { color: theme.colors.onAccent, fontWeight: "700" },
   errorSlot: { minHeight: 20, justifyContent: "center", marginBottom: 8 },
-  error: { color: theme.colors.coral, fontSize: theme.fontSize.sm, textAlign: "center" },
+  error: {
+    color: theme.colors.coral,
+    fontSize: theme.fontSize.sm,
+    textAlign: "center",
+  },
 });

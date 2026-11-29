@@ -2,13 +2,13 @@
 
 /* Light session sheet tokens (app theme `sheet*`), scoped to demos. */
 .demo-phone {
-  --sheet: #F4F6F4;
-  --sheet-raised: #FFFFFF;
-  --sheet-field: #EDEFEC;
-  --sheet-ink-soft: #4A524C;
-  --sheet-muted: #6B746E;
-  --sheet-ghost: #8A938D;
-  --sheet-line: #BFC6C0;
+  --sheet: #f4f6f4;
+  --sheet-raised: #ffffff;
+  --sheet-field: #edefec;
+  --sheet-ink-soft: #4a524c;
+  --sheet-muted: #6b746e;
+  --sheet-ghost: #8a938d;
+  --sheet-line: #bfc6c0;
   --xp-track: rgba(14, 15, 14, 0.14);
   --dur-press: 160ms;
   --dur-state: 200ms;

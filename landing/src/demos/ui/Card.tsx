@@ -14,7 +14,15 @@ export type CardProps = {
   children?: ReactNode;
 };
 
-export function Card({ color, ink, radius, image, className, style, children }: CardProps) {
+export function Card({
+  color,
+  ink,
+  radius,
+  image,
+  className,
+  style,
+  children,
+}: CardProps) {
   return (
     <div
       className={["demo-card", className].filter(Boolean).join(" ")}
@@ -25,7 +33,14 @@ export function Card({ color, ink, radius, image, className, style, children }: 
         ...style,
       }}
     >
-      {image ? <img className="demo-card__image" src={image} alt="" draggable={false} /> : null}
+      {image ? (
+        <img
+          className="demo-card__image"
+          src={image}
+          alt=""
+          draggable={false}
+        />
+      ) : null}
       {children}
     </div>
   );

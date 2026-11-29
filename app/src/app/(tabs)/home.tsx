@@ -21,7 +21,9 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabSpace }]}>
+      <ScrollView
+        contentContainerStyle={[styles.content, { paddingBottom: tabSpace }]}
+      >
         <HomeHeader />
 
         <XPHeroCard />
@@ -29,7 +31,9 @@ export default function HomeScreen() {
         <AssessmentReminderCard style={styles.reminder} />
 
         <View style={styles.sectionHeader}>
-          <Text variant="display" style={styles.sectionTitle}>Próximo treino</Text>
+          <Text variant="display" style={styles.sectionTitle}>
+            Próximo treino
+          </Text>
           {/* Só com treino pra ver: some no loading e no estado vazio (o CTA já leva a criar). */}
           {!isLoading && nextWorkout ? (
             <PressableScale
@@ -56,11 +60,18 @@ export default function HomeScreen() {
           <PressableScale
             variant="card"
             style={styles.emptyCta}
-            onPress={() => { startNew(); router.push("/workout/create"); }}
+            onPress={() => {
+              startNew();
+              router.push("/workout/create");
+            }}
             accessibilityRole="button"
           >
-            <Text variant="display" style={styles.emptyCtaTitle}>Criar seu primeiro treino</Text>
-            <Text style={styles.emptyCtaText}>Monte seu plano e comece a ganhar XP.</Text>
+            <Text variant="display" style={styles.emptyCtaTitle}>
+              Criar seu primeiro treino
+            </Text>
+            <Text style={styles.emptyCtaText}>
+              Monte seu plano e comece a ganhar XP.
+            </Text>
           </PressableScale>
         )}
       </ScrollView>
@@ -91,5 +102,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   emptyCtaTitle: { color: theme.colors.green, fontSize: 18, fontWeight: "800" },
-  emptyCtaText: { color: theme.colors.textMuted, fontSize: 15, marginTop: theme.spacing.xs, textAlign: "center" },
+  emptyCtaText: {
+    color: theme.colors.textMuted,
+    fontSize: 15,
+    marginTop: theme.spacing.xs,
+    textAlign: "center",
+  },
 });

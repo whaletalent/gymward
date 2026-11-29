@@ -44,7 +44,12 @@ export function ProfileHeader({
       ) : null}
       {onAvatarPress ? (
         <View style={styles.badge}>
-          <Icon name="camera" size={14} color={theme.colors.onAccent} strokeWidth={2.4} />
+          <Icon
+            name="camera"
+            size={14}
+            color={theme.colors.onAccent}
+            strokeWidth={2.4}
+          />
         </View>
       ) : null}
     </View>
@@ -84,7 +89,10 @@ export function ProfileHeader({
           nameText
         )}
         {subtitle ? (
-          <Text style={[styles.subtitle, blue ? styles.subtitleBlue : null]} numberOfLines={1}>
+          <Text
+            style={[styles.subtitle, blue ? styles.subtitleBlue : null]}
+            numberOfLines={1}
+          >
             {subtitle}
           </Text>
         ) : null}

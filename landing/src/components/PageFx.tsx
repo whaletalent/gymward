@@ -3,16 +3,41 @@
 // parallax for [data-parallax] elements. Everything is attached on mount and removed on unmount.
 import { useEffect, useLayoutEffect, useRef } from "react";
 
-const mq = (q: string) => typeof window.matchMedia === "function" && window.matchMedia(q).matches;
+const mq = (q: string) =>
+  typeof window.matchMedia === "function" && window.matchMedia(q).matches;
 
-type Spring = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; k: number; d: number };
-const spring = (k: number, d: number): Spring => ({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k, d });
+type Spring = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  tx: number;
+  ty: number;
+  k: number;
+  d: number;
+};
+const spring = (k: number, d: number): Spring => ({
+  x: 0,
+  y: 0,
+  vx: 0,
+  vy: 0,
+  tx: 0,
+  ty: 0,
+  k,
+  d,
+});
 const step = (s: Spring) => {
   s.vx = (s.vx + (s.tx - s.x) * s.k) * s.d;
   s.vy = (s.vy + (s.ty - s.y) * s.k) * s.d;
   s.x += s.vx;
   s.y += s.vy;
-  return Math.abs(s.vx) + Math.abs(s.vy) + Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) > 0.05;
+  return (
+    Math.abs(s.vx) +
+      Math.abs(s.vy) +
+      Math.abs(s.tx - s.x) +
+      Math.abs(s.ty - s.y) >
+    0.05
+  );
 };
 
 export function PageFx() {
@@ -31,18 +56,25 @@ export function PageFx() {
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          (targets.get(e.target) ?? []).forEach((el) => el.classList.add("is-in"));
+          (targets.get(e.target) ?? []).forEach((el) =>
+            el.classList.add("is-in"),
+          );
           io.unobserve(e.target);
         }
       },
       { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
     );
-    document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((el) => {
-      const watch = el.dataset.reveal === "clip" && el.parentElement ? el.parentElement : el;
-      if (!targets.has(watch)) targets.set(watch, []);
-      targets.get(watch)!.push(el);
-      io.observe(watch);
-    });
+    document
+      .querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)")
+      .forEach((el) => {
+        const watch =
+          el.dataset.reveal === "clip" && el.parentElement
+            ? el.parentElement
+            : el;
+        if (!targets.has(watch)) targets.set(watch, []);
+        targets.get(watch)!.push(el);
+        io.observe(watch);
+      });
     return () => {
       io.disconnect();
       root.classList.remove("reveal-on");
@@ -76,10 +108,16 @@ export function PageFx() {
   useEffect(() => {
     const cur = cursor.current;
     if (!cur) return;
-    if (mq("(prefers-reduced-motion: reduce)") || !mq("(hover: hover) and (pointer: fine)")) return;
+    if (
+      mq("(prefers-reduced-motion: reduce)") ||
+      !mq("(hover: hover) and (pointer: fine)")
+    )
+      return;
 
     const c = spring(0.22, 0.7);
-    const para = [...document.querySelectorAll<HTMLElement>("[data-parallax]")].map((el) => ({
+    const para = [
+      ...document.querySelectorAll<HTMLElement>("[data-parallax]"),
+    ].map((el) => ({
       el,
       f: parseFloat(el.dataset.parallax ?? "0"),
       s: spring(0.06, 0.82),
@@ -109,7 +147,8 @@ export function PageFx() {
       }
       c.tx = x;
       c.ty = y;
-      const nx = x / window.innerWidth - 0.5, ny = y / window.innerHeight - 0.5;
+      const nx = x / window.innerWidth - 0.5,
+        ny = y / window.innerHeight - 0.5;
       for (const p of para) {
         p.s.tx = nx * 24 * p.f;
         p.s.ty = ny * 18 * p.f;

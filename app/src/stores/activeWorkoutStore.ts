@@ -1,6 +1,12 @@
 import { create } from "zustand";
 import { WorkoutExercise, FinishSessionResult } from "../types";
-import { startSession, recordSet, deleteSet, finishSession, fetchExerciseBests } from "../services/workoutService";
+import {
+  startSession,
+  recordSet,
+  deleteSet,
+  finishSession,
+  fetchExerciseBests,
+} from "../services/workoutService";
 
 interface ActiveSet {
   exerciseId: string;
@@ -17,7 +23,11 @@ interface ActiveSet {
   /** id da linha em session_sets gravada pelo ✓ (null enquanto pendente). */
   rowId: string | null;
   /** O que o usuário digitou antes do ✓ (null = vazio) — restaurado ao desfazer. */
-  typed: { reps: number | null; weight: number | null; durationMin: number | null } | null;
+  typed: {
+    reps: number | null;
+    weight: number | null;
+    durationMin: number | null;
+  } | null;
 }
 
 interface ActiveWorkoutState {
@@ -46,7 +56,11 @@ interface ActiveWorkoutState {
     isCancelled?: () => boolean,
   ) => Promise<string>; // id da sessão criada no banco (escrita no store ou não)
   initializeSets: (exercises: WorkoutExercise[]) => void;
-  updateSet: (exerciseId: string, setNumber: number, data: Partial<ActiveSet>) => void;
+  updateSet: (
+    exerciseId: string,
+    setNumber: number,
+    data: Partial<ActiveSet>,
+  ) => void;
   completeSet: (exerciseId: string, setNumber: number) => Promise<void>;
   uncompleteSet: (exerciseId: string, setNumber: number) => Promise<void>;
   setCurrentExercise: (index: number) => void;
@@ -91,9 +105,19 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     if (isCancelled?.() || token !== startToken) return session.id;
     // Sessão nova começa limpa: nada de índice/descanso/séries herdados da anterior.
     set({
-      sessionId: session.id, workoutName, exercises, startedAt: new Date(),
-      exerciseBests, sessionBests: new Map(), bestsLoaded,
-      currentExerciseIndex: 0, isResting: false, restSeconds: 0, restStartedAt: null, restExerciseId: null, sets: [],
+      sessionId: session.id,
+      workoutName,
+      exercises,
+      startedAt: new Date(),
+      exerciseBests,
+      sessionBests: new Map(),
+      bestsLoaded,
+      currentExerciseIndex: 0,
+      isResting: false,
+      restSeconds: 0,
+      restStartedAt: null,
+      restExerciseId: null,
+      sets: [],
     });
     get().initializeSets(exercises);
     return session.id;
@@ -146,7 +170,9 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   updateSet: (exerciseId, setNumber, data) => {
     set((state) => ({
       sets: state.sets.map((s) =>
-        s.exerciseId === exerciseId && s.setNumber === setNumber ? { ...s, ...data } : s
+        s.exerciseId === exerciseId && s.setNumber === setNumber
+          ? { ...s, ...data }
+          : s,
       ),
     }));
   },
@@ -154,7 +180,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   completeSet: async (exerciseId, setNumber) => {
     const state = get();
     const setData = state.sets.find(
-      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
+      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber,
     );
     if (!setData || !state.sessionId) return;
 
@@ -163,10 +189,14 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     // "✓ aceita o alvo": campos vazios (null) assumem os valores do plano.
     // Peso sem alvo cai em 0 (peso-corporal) — volume 0 nunca gera PR
     // (guarda volume > 0 em registerPotentialPR).
-    const actualReps = isCardio ? null : setData.actualReps ?? setData.targetReps;
-    const actualWeight = isCardio ? null : setData.actualWeight ?? setData.targetWeight;
+    const actualReps = isCardio
+      ? null
+      : (setData.actualReps ?? setData.targetReps);
+    const actualWeight = isCardio
+      ? null
+      : (setData.actualWeight ?? setData.targetWeight);
     const actualDurationMin = isCardio
-      ? setData.actualDurationMin ?? setData.targetDurationMin
+      ? (setData.actualDurationMin ?? setData.targetDurationMin)
       : null;
 
     const sessionId = state.sessionId;
@@ -189,7 +219,10 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
       // Falhou ao gravar: a série segue pendente (com o que foi digitado) — a tela avisa.
       // Escrita tardia: só toca o store se ainda é a mesma sessão.
       if (get().sessionId === sessionId) {
-        get().updateSet(exerciseId, setNumber, { completed: false, rowId: null });
+        get().updateSet(exerciseId, setNumber, {
+          completed: false,
+          rowId: null,
+        });
       }
       throw e;
     }
@@ -212,7 +245,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   uncompleteSet: async (exerciseId, setNumber) => {
     const { sessionId } = get();
     const setData = get().sets.find(
-      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber
+      (s) => s.exerciseId === exerciseId && s.setNumber === setNumber,
     );
     if (!sessionId || !setData || !setData.completed || !setData.rowId) return;
 
@@ -235,7 +268,12 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     const state = get();
     let best = 0;
     for (const s of state.sets) {
-      if (s.exerciseId === exerciseId && s.completed && s.actualWeight && s.actualReps) {
+      if (
+        s.exerciseId === exerciseId &&
+        s.completed &&
+        s.actualWeight &&
+        s.actualReps
+      ) {
         best = Math.max(best, s.actualWeight * s.actualReps);
       }
     }
@@ -250,7 +288,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
     if (!state.bestsLoaded) return false;
     const prevBest = Math.max(
       state.exerciseBests.get(exerciseId) ?? 0,
-      state.sessionBests.get(exerciseId) ?? 0
+      state.sessionBests.get(exerciseId) ?? 0,
     );
     if (volume > prevBest && volume > 0) {
       const sessionBests = new Map(state.sessionBests);
@@ -264,8 +302,19 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
   setCurrentExercise: (index) => set({ currentExerciseIndex: index }),
 
   startRest: (seconds, exerciseId) =>
-    set({ isResting: true, restSeconds: seconds, restStartedAt: Date.now(), restExerciseId: exerciseId ?? null }),
-  stopRest: () => set({ isResting: false, restSeconds: 0, restStartedAt: null, restExerciseId: null }),
+    set({
+      isResting: true,
+      restSeconds: seconds,
+      restStartedAt: Date.now(),
+      restExerciseId: exerciseId ?? null,
+    }),
+  stopRest: () =>
+    set({
+      isResting: false,
+      restSeconds: 0,
+      restStartedAt: null,
+      restExerciseId: null,
+    }),
 
   finishSession: async () => {
     const state = get();
@@ -277,8 +326,18 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
 
   reset: () =>
     set({
-      sessionId: null, workoutName: "", exercises: [], sets: [],
-      currentExerciseIndex: 0, startedAt: null, isResting: false, restSeconds: 0, restStartedAt: null, restExerciseId: null,
-      exerciseBests: new Map(), sessionBests: new Map(), bestsLoaded: false,
+      sessionId: null,
+      workoutName: "",
+      exercises: [],
+      sets: [],
+      currentExerciseIndex: 0,
+      startedAt: null,
+      isResting: false,
+      restSeconds: 0,
+      restStartedAt: null,
+      restExerciseId: null,
+      exerciseBests: new Map(),
+      sessionBests: new Map(),
+      bestsLoaded: false,
     }),
 }));

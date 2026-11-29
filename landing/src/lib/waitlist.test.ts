@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { WaitlistError, isValidEmail, joinWaitlist, normalizeEmail } from "./waitlist";
+import {
+  WaitlistError,
+  isValidEmail,
+  joinWaitlist,
+  normalizeEmail,
+} from "./waitlist";
 
 describe("email helpers", () => {
   it("normalizes", () => {
@@ -37,37 +42,60 @@ describe("joinWaitlist", () => {
   it("maps 22023 to invalid", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({ ok: false, status: 400, json: async () => ({ code: "22023" }) }),
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 400,
+        json: async () => ({ code: "22023" }),
+      }),
     );
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({ kind: "invalid" });
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toBeInstanceOf(WaitlistError);
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({
+      kind: "invalid",
+    });
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toBeInstanceOf(
+      WaitlistError,
+    );
   });
 
   it("maps thrown fetch to network", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fail")));
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({ kind: "network" });
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({
+      kind: "network",
+    });
   });
 
   it("maps 5xx to network", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({ ok: false, status: 503, json: async () => ({}) }),
+      vi
+        .fn()
+        .mockResolvedValue({ ok: false, status: 503, json: async () => ({}) }),
     );
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({ kind: "network" });
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({
+      kind: "network",
+    });
   });
 
   it("passes an abort signal and maps a timeout abort to network", async () => {
     const fetchMock = vi
       .fn()
-      .mockRejectedValue(new DOMException("The operation timed out.", "TimeoutError"));
+      .mockRejectedValue(
+        new DOMException("The operation timed out.", "TimeoutError"),
+      );
     vi.stubGlobal("fetch", fetchMock);
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({ kind: "network" });
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({
+      kind: "network",
+    });
     expect(fetchMock.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
   });
 
   it("maps AbortError to network", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new DOMException("aborted", "AbortError")));
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({ kind: "network" });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new DOMException("aborted", "AbortError")),
+    );
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({
+      kind: "network",
+    });
   });
 
   it("throws network without fetching when env is missing, logging once", async () => {
@@ -75,8 +103,12 @@ describe("joinWaitlist", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const err = vi.spyOn(console, "error").mockImplementation(() => {});
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({ kind: "network" });
-    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({ kind: "network" });
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({
+      kind: "network",
+    });
+    await expect(joinWaitlist("ana@gmail.com")).rejects.toMatchObject({
+      kind: "network",
+    });
     expect(fetchMock).not.toHaveBeenCalled();
     expect(err).toHaveBeenCalledTimes(1);
     err.mockRestore();

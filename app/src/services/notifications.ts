@@ -59,7 +59,9 @@ export function nextReminderDate(now: Date): Date | null {
   return target.getTime() > now.getTime() ? target : null;
 }
 
-export async function setStreakReminderEnabled(enabled: boolean): Promise<void> {
+export async function setStreakReminderEnabled(
+  enabled: boolean,
+): Promise<void> {
   await AsyncStorage.setItem(STREAK_REMINDER_KEY, enabled ? "true" : "false");
   if (enabled) {
     await ensurePermission();
@@ -75,7 +77,9 @@ export async function syncStreakReminder(): Promise<void> {
     return;
   }
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) {
     await cancelStreakReminder();
     return;

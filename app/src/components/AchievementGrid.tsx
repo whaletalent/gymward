@@ -1,11 +1,22 @@
 import React from "react";
-import { View, StyleSheet, Modal, Pressable, ActivityIndicator, StyleProp, ViewStyle } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Modal,
+  Pressable,
+  ActivityIndicator,
+  StyleProp,
+  ViewStyle,
+} from "react-native";
 import { Text } from "./ui/Text";
 import { AchievementBadge, achievementColor } from "./ui/AchievementBadge";
 import { PressableScale } from "./ui/PressableScale";
 import { theme } from "../theme";
 import { Achievement } from "../types";
-import { useAchievementsCatalog, useUnlockedAchievementIds } from "../hooks/useAchievements";
+import {
+  useAchievementsCatalog,
+  useUnlockedAchievementIds,
+} from "../hooks/useAchievements";
 
 export const TIER_COLOR: Record<Achievement["tier"], string> = {
   bronze: theme.colors.tierBronze,
@@ -45,13 +56,28 @@ export function AchievementTile({
       style={[styles.tile, style]}
     >
       {/* Pílula com o nome (cor da categoria) e a medalha pendurada nela pela fita. */}
-      <View style={[styles.pill, { backgroundColor: achievementColor(achievement.id, !unlocked) }]}>
-        <Text variant="display" style={[styles.tileName, !unlocked && styles.tileNameLocked]} numberOfLines={2}>
+      <View
+        style={[
+          styles.pill,
+          { backgroundColor: achievementColor(achievement.id, !unlocked) },
+        ]}
+      >
+        <Text
+          variant="display"
+          style={[styles.tileName, !unlocked && styles.tileNameLocked]}
+          numberOfLines={2}
+        >
           {achievement.name}
         </Text>
       </View>
       <View style={styles.medal}>
-        <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={54} hanging />
+        <AchievementBadge
+          id={achievement.id}
+          tier={achievement.tier}
+          locked={!unlocked}
+          size={54}
+          hanging
+        />
       </View>
     </PressableScale>
   );
@@ -68,19 +94,46 @@ export function AchievementDetailModal({
   onClose: () => void;
 }) {
   return (
-    <Modal visible={!!achievement} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal
+      visible={!!achievement}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+    >
       <Pressable style={styles.modalBg} onPress={onClose}>
         {achievement && (
-          <Pressable style={[styles.modalCard, { borderColor: TIER_COLOR[achievement.tier] }]}>
+          <Pressable
+            style={[
+              styles.modalCard,
+              { borderColor: TIER_COLOR[achievement.tier] },
+            ]}
+          >
             <View style={styles.modalBadge}>
-              <AchievementBadge id={achievement.id} tier={achievement.tier} locked={!unlocked} size={72} />
+              <AchievementBadge
+                id={achievement.id}
+                tier={achievement.tier}
+                locked={!unlocked}
+                size={72}
+              />
             </View>
-            <Text variant="display" style={styles.modalName}>{achievement.name}</Text>
-            <Text variant="display" style={[styles.modalTier, { color: TIER_COLOR[achievement.tier] }]}>
+            <Text variant="display" style={styles.modalName}>
+              {achievement.name}
+            </Text>
+            <Text
+              variant="display"
+              style={[
+                styles.modalTier,
+                { color: TIER_COLOR[achievement.tier] },
+              ]}
+            >
               {TIER_LABEL[achievement.tier]} — {achievement.xpReward} XP
             </Text>
             <Text style={styles.modalDesc}>{achievement.description}</Text>
-            {!unlocked && <Text style={styles.modalThreshold}>Meta: {achievement.threshold}</Text>}
+            {!unlocked && (
+              <Text style={styles.modalThreshold}>
+                Meta: {achievement.threshold}
+              </Text>
+            )}
           </Pressable>
         )}
       </Pressable>
@@ -99,7 +152,8 @@ export function AchievementGrid({ userId }: { userId?: string }) {
   }
 
   const rows: Achievement[][] = [];
-  for (let i = 0; i < catalog.length; i += COLUMNS) rows.push(catalog.slice(i, i + COLUMNS));
+  for (let i = 0; i < catalog.length; i += COLUMNS)
+    rows.push(catalog.slice(i, i + COLUMNS));
 
   return (
     <View style={styles.grid}>
@@ -121,7 +175,7 @@ export function AchievementGrid({ userId }: { userId?: string }) {
       ))}
       <AchievementDetailModal
         achievement={selected}
-        unlocked={selected ? unlockedIds?.has(selected.id) ?? false : false}
+        unlocked={selected ? (unlockedIds?.has(selected.id) ?? false) : false}
         onClose={() => setSelected(null)}
       />
     </View>
@@ -143,7 +197,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     zIndex: 1,
   },
-  tileName: { fontSize: 11, lineHeight: 13, fontWeight: "600", color: theme.colors.onAccent, textAlign: "center" },
+  tileName: {
+    fontSize: 11,
+    lineHeight: 13,
+    fontWeight: "600",
+    color: theme.colors.onAccent,
+    textAlign: "center",
+  },
   tileNameLocked: { color: theme.colors.textSecondary },
   // A fita começa escondida sob a pílula.
   medal: { marginTop: -4 },
@@ -163,8 +223,23 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   modalBadge: { marginBottom: theme.spacing.md },
-  modalName: { fontSize: 24, fontWeight: "700", color: theme.colors.text, textAlign: "center" },
-  modalTier: { fontSize: 14, fontWeight: "700", letterSpacing: 1, marginVertical: theme.spacing.sm },
-  modalDesc: { fontSize: 15, color: theme.colors.textSecondary, textAlign: "center", marginBottom: theme.spacing.sm },
+  modalName: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: theme.colors.text,
+    textAlign: "center",
+  },
+  modalTier: {
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 1,
+    marginVertical: theme.spacing.sm,
+  },
+  modalDesc: {
+    fontSize: 15,
+    color: theme.colors.textSecondary,
+    textAlign: "center",
+    marginBottom: theme.spacing.sm,
+  },
   modalThreshold: { fontSize: 13, color: theme.colors.textMuted },
 });

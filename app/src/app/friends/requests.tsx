@@ -11,13 +11,23 @@ import { PressableScale } from "../../components/ui/PressableScale";
 import { BackButton } from "../../components/ui/BackButton";
 import { riseIn } from "../../components/ui/entering";
 import { Avatar } from "../../components/Avatar";
-import { PersonRow, pillButtonStyle, pillLabelStyle } from "../../components/social/PersonRow";
-import { useFriendRequests, useAcceptRequest, useRemoveFriendship } from "../../hooks/useSocial";
+import {
+  PersonRow,
+  pillButtonStyle,
+  pillLabelStyle,
+} from "../../components/social/PersonRow";
+import {
+  useFriendRequests,
+  useAcceptRequest,
+  useRemoveFriendship,
+} from "../../hooks/useSocial";
 import { PublicProfile } from "../../types";
 import { alertMutationError } from "../../utils/mutationError";
 
-const openUser = (id: string) => router.push({ pathname: "/user/[id]", params: { id } });
-const handleOf = (user: PublicProfile) => (user.username ? `@${user.username}` : "sem username");
+const openUser = (id: string) =>
+  router.push({ pathname: "/user/[id]", params: { id } });
+const handleOf = (user: PublicProfile) =>
+  user.username ? `@${user.username}` : "sem username";
 
 function ReceivedCard({
   user,
@@ -37,7 +47,16 @@ function ReceivedCard({
   onDecline: () => void;
 }) {
   return (
-    <View style={[styles.card, { backgroundColor: highlight ? theme.colors.yellow : theme.colors.surface }]}>
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: highlight
+            ? theme.colors.yellow
+            : theme.colors.surface,
+        },
+      ]}
+    >
       <PressableScale
         variant="card"
         style={styles.cardInfo}
@@ -48,7 +67,10 @@ function ReceivedCard({
         <Avatar uri={user.avatarUrl} name={user.name} size={48} />
         <View style={styles.texts}>
           <Text
-            style={[styles.cardName, { color: highlight ? theme.colors.onAccent : theme.colors.text }]}
+            style={[
+              styles.cardName,
+              { color: highlight ? theme.colors.onAccent : theme.colors.text },
+            ]}
             numberOfLines={1}
           >
             {user.name}
@@ -57,7 +79,10 @@ function ReceivedCard({
             style={[
               styles.cardHandle,
               highlight
-                ? { color: theme.colors.inkYellow, fontWeight: theme.fontWeight.semibold }
+                ? {
+                    color: theme.colors.inkYellow,
+                    fontWeight: theme.fontWeight.semibold,
+                  }
                 : { color: theme.colors.textSecondary },
             ]}
             numberOfLines={1}
@@ -84,9 +109,14 @@ function ReceivedCard({
           disabled={busy}
           style={[
             styles.cardBtn,
-            highlight ? { borderWidth: 2, borderColor: theme.colors.onAccent } : null,
+            highlight
+              ? { borderWidth: 2, borderColor: theme.colors.onAccent }
+              : null,
           ]}
-          labelStyle={[styles.cardBtnLabel, highlight ? { color: theme.colors.onAccent } : null]}
+          labelStyle={[
+            styles.cardBtnLabel,
+            highlight ? { color: theme.colors.onAccent } : null,
+          ]}
         />
       </View>
     </View>
@@ -99,8 +129,10 @@ export default function RequestsScreen() {
   const accept = useAcceptRequest();
   const remove = useRemoveFriendship();
   const busy = accept.isPending || remove.isPending;
-  const onAccept = (id: string) => accept.mutate(id, { onError: alertMutationError });
-  const onRemove = (id: string) => remove.mutate(id, { onError: alertMutationError });
+  const onAccept = (id: string) =>
+    accept.mutate(id, { onError: alertMutationError });
+  const onRemove = (id: string) =>
+    remove.mutate(id, { onError: alertMutationError });
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
@@ -108,11 +140,16 @@ export default function RequestsScreen() {
 
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/social" />
-        <Text variant="display" accessibilityRole="header" style={styles.title}>Pedidos</Text>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>
+          Pedidos
+        </Text>
       </Animated.View>
 
       {isLoading ? (
-        <ActivityIndicator color={theme.colors.green} style={{ marginTop: theme.spacing.lg }} />
+        <ActivityIndicator
+          color={theme.colors.green}
+          style={{ marginTop: theme.spacing.lg }}
+        />
       ) : (
         <ScrollView
           contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
@@ -120,7 +157,10 @@ export default function RequestsScreen() {
         >
           <Animated.View entering={riseIn(1)}>
             <Text variant="display" style={styles.section}>
-              RECEBIDOS <Text variant="display" style={styles.count}>({data?.incoming.length ?? 0})</Text>
+              RECEBIDOS{" "}
+              <Text variant="display" style={styles.count}>
+                ({data?.incoming.length ?? 0})
+              </Text>
             </Text>
             {data && data.incoming.length > 0 ? (
               <View style={styles.group}>
@@ -129,8 +169,12 @@ export default function RequestsScreen() {
                     key={friendshipId}
                     user={user}
                     highlight={i === 0}
-                    accepting={accept.isPending && accept.variables === friendshipId}
-                    declining={remove.isPending && remove.variables === friendshipId}
+                    accepting={
+                      accept.isPending && accept.variables === friendshipId
+                    }
+                    declining={
+                      remove.isPending && remove.variables === friendshipId
+                    }
                     busy={busy}
                     onAccept={() => onAccept(friendshipId)}
                     onDecline={() => onRemove(friendshipId)}
@@ -143,7 +187,9 @@ export default function RequestsScreen() {
           </Animated.View>
 
           <Animated.View entering={riseIn(2)} style={styles.sent}>
-            <Text variant="display" style={styles.section}>ENVIADOS ({data?.outgoing.length ?? 0})</Text>
+            <Text variant="display" style={styles.section}>
+              ENVIADOS ({data?.outgoing.length ?? 0})
+            </Text>
             {data && data.outgoing.length > 0 ? (
               <View style={styles.group}>
                 {data.outgoing.map(({ friendshipId, user }) => (
@@ -158,10 +204,18 @@ export default function RequestsScreen() {
                         title="Cancelar"
                         variant="ghost"
                         onPress={() => onRemove(friendshipId)}
-                        loading={remove.isPending && remove.variables === friendshipId}
+                        loading={
+                          remove.isPending && remove.variables === friendshipId
+                        }
                         disabled={busy}
-                        style={[pillButtonStyle, { borderColor: theme.colors.coral }]}
-                        labelStyle={[pillLabelStyle, { color: theme.colors.coral }]}
+                        style={[
+                          pillButtonStyle,
+                          { borderColor: theme.colors.coral },
+                        ]}
+                        labelStyle={[
+                          pillLabelStyle,
+                          { color: theme.colors.coral },
+                        ]}
                       />
                     }
                   />
@@ -178,9 +232,18 @@ export default function RequestsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.ground, paddingHorizontal: 20, gap: 16 },
+  container: {
+    flex: 1,
+    backgroundColor: theme.colors.ground,
+    paddingHorizontal: 20,
+    gap: 16,
+  },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
-  title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
+  title: {
+    fontSize: 24,
+    color: theme.colors.text,
+    fontWeight: theme.fontWeight.bold,
+  },
   section: {
     fontSize: 13,
     fontWeight: "600",
@@ -188,7 +251,12 @@ const styles = StyleSheet.create({
     color: theme.colors.textSecondary,
     marginBottom: 12,
   },
-  count: { fontSize: 13, fontWeight: "600", letterSpacing: 1.8, color: theme.colors.coral },
+  count: {
+    fontSize: 13,
+    fontWeight: "600",
+    letterSpacing: 1.8,
+    color: theme.colors.coral,
+  },
   group: { gap: 10 },
   sent: { marginTop: 24 },
   empty: { color: theme.colors.textMuted, fontSize: theme.fontSize.md },

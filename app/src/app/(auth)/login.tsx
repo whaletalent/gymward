@@ -24,8 +24,8 @@ export default function LoginScreen() {
     try {
       await login(email, password);
       router.replace("/(tabs)/home");
-    } catch (err: any) {
-      setError(err?.message ?? "Email ou senha incorretos");
+    } catch (err) {
+      setError((err as Error | null)?.message ?? "Email ou senha incorretos");
     } finally {
       setLoading(false);
     }
@@ -71,10 +71,16 @@ export default function LoginScreen() {
         </Animated.View>
 
         <Animated.View entering={riseIn(3)} style={styles.actions}>
-          <Button title="Entrar" onPress={handleLogin} loading={loading} size="lg" />
+          <Button
+            title="Entrar"
+            onPress={handleLogin}
+            loading={loading}
+            size="lg"
+          />
           <Link href="/(auth)/register" style={styles.link}>
             <Text style={styles.linkText}>
-              Não tem conta? <Text style={styles.linkHighlight}>Cadastre-se</Text>
+              Não tem conta?{" "}
+              <Text style={styles.linkHighlight}>Cadastre-se</Text>
             </Text>
           </Link>
         </Animated.View>
@@ -89,9 +95,16 @@ const styles = StyleSheet.create({
   logo: { width: 220, height: 34, alignSelf: "flex-start" },
   subtitle: { fontSize: 17, color: theme.colors.textSecondary },
   field: { marginBottom: 14 },
-  error: { color: theme.colors.danger, fontSize: theme.fontSize.sm, textAlign: "center" },
+  error: {
+    color: theme.colors.danger,
+    fontSize: theme.fontSize.sm,
+    textAlign: "center",
+  },
   actions: { gap: 22 },
   link: { alignSelf: "center" },
   linkText: { color: theme.colors.textSecondary, fontSize: 15 },
-  linkHighlight: { color: theme.colors.green, fontWeight: theme.fontWeight.bold },
+  linkHighlight: {
+    color: theme.colors.green,
+    fontWeight: theme.fontWeight.bold,
+  },
 });

@@ -16,7 +16,9 @@ function isComplete(i: SaveAssessmentInput): boolean {
 }
 
 export async function fetchAssessment(): Promise<Assessment | null> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) return null;
   const { data, error } = await supabase
     .from("profiles")
@@ -38,8 +40,12 @@ export async function fetchAssessment(): Promise<Assessment | null> {
   };
 }
 
-export async function saveAssessment(input: SaveAssessmentInput): Promise<void> {
-  const { data: { user } } = await supabase.auth.getUser();
+export async function saveAssessment(
+  input: SaveAssessmentInput,
+): Promise<void> {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) throw new Error("Não autenticado");
   const { error } = await supabase
     .from("profiles")
@@ -52,7 +58,9 @@ export async function saveAssessment(input: SaveAssessmentInput): Promise<void> 
       goal: input.goal,
       training_experience: input.trainingExperience,
       postural_conditions: input.posturalConditions,
-      assessment_completed_at: isComplete(input) ? new Date().toISOString() : null,
+      assessment_completed_at: isComplete(input)
+        ? new Date().toISOString()
+        : null,
     })
     .eq("id", user.id);
   if (error) throw error;

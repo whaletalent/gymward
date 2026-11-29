@@ -1,5 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchAchievementsCatalog, fetchUnlockedAchievementIds } from "../services/userStatsService";
+import {
+  fetchAchievementsCatalog,
+  fetchUnlockedAchievementIds,
+} from "../services/userStatsService";
 import { queryKeys } from "./queryKeys";
 
 export function useAchievementsCatalog() {

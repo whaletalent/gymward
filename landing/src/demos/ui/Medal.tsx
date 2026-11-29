@@ -1,6 +1,8 @@
+import { asset } from "../../lib/asset";
 // SVG port of app/src/components/ui/AchievementBadge.tsx (non-hanging variant): ribbon colour from the
 // category, metal from the tier, category icon from /demo/achievements/{category}(-locked).png.
-export type MedalCategory = "volume" | "frequency" | "streak" | "variety" | "coverage" | "pr" | "custom";
+export type MedalCategory =
+  "volume" | "frequency" | "streak" | "variety" | "coverage" | "pr" | "custom";
 export type MedalTier = "bronze" | "silver" | "gold" | "platinum";
 
 const TIER_RING: Record<MedalTier, string> = {
@@ -38,15 +40,33 @@ export type MedalProps = {
 // Extra ribbon length of the hanging variant (viewBox units), as in AchievementBadge.
 const HANG = 4;
 
-export function Medal({ category, tier, locked = false, size = 32, hanging = false }: MedalProps) {
+export function Medal({
+  category,
+  tier,
+  locked = false,
+  size = 32,
+  hanging = false,
+}: MedalProps) {
   const ribbon = medalColor(category, locked);
   const metal = locked ? "var(--border-strong)" : TIER_RING[tier];
-  const href = `/demo/achievements/${category}${locked ? "-locked" : ""}.png`;
+  const href = asset(
+    `demo/achievements/${category}${locked ? "-locked" : ""}.png`,
+  );
   const o = hanging ? HANG : 0;
   const h = 48 + o;
   return (
-    <svg width={size} height={(size * h) / 48} viewBox={`0 0 48 ${h}`} aria-hidden="true" focusable="false">
-      <path d={`M38 0h-8.5l-9 ${18 + o}h8.5z`} fill={ribbon} fillOpacity={0.5} />
+    <svg
+      width={size}
+      height={(size * h) / 48}
+      viewBox={`0 0 48 ${h}`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d={`M38 0h-8.5l-9 ${18 + o}h8.5z`}
+        fill={ribbon}
+        fillOpacity={0.5}
+      />
       <path d={`M10 0h8.5l9 ${18 + o}H19z`} fill={ribbon} />
       <g transform={`translate(0 ${o})`}>
         <circle cx={24} cy={31} r={16} fill={metal} />
@@ -61,7 +81,14 @@ export function Medal({ category, tier, locked = false, size = 32, hanging = fal
         />
         <rect x={19.5} y={13.2} width={9} height={3.6} rx={1.4} fill={metal} />
         <circle cx={24} cy={31} r={13.2} fill="var(--ground)" />
-        <image x={15.5} y={22.5} width={17} height={17} href={href} preserveAspectRatio="xMidYMid meet" />
+        <image
+          x={15.5}
+          y={22.5}
+          width={17}
+          height={17}
+          href={href}
+          preserveAspectRatio="xMidYMid meet"
+        />
       </g>
     </svg>
   );

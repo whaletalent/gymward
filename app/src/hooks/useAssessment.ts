@@ -20,6 +20,8 @@ export function useSaveAssessment() {
   });
 }
 
-export function isAssessmentComplete(a: Assessment | null | undefined): boolean {
+export function isAssessmentComplete(
+  a: Assessment | null | undefined,
+): boolean {
   return !!a?.completedAt;
 }

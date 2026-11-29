@@ -12,17 +12,31 @@ const xpFor = (done: boolean[]) => {
 };
 
 const reducedMotion = () =>
-  typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const Check = () => (
-  <svg className="chk" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7DF4A3" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg
+    className="chk"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="#7DF4A3"
+    strokeWidth="3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d="M5 12l5 5 9-10" />
   </svg>
 );
 
 function SetDemo() {
   const [done, setDone] = useState([true, false, false, false]);
-  const [shownXp, setShownXp] = useState(() => xpFor([true, false, false, false]));
+  const [shownXp, setShownXp] = useState(() =>
+    xpFor([true, false, false, false]),
+  );
   const shown = useRef(shownXp);
   const raf = useRef(0);
   const firstBtn = useRef<HTMLButtonElement>(null);
@@ -35,7 +49,8 @@ function SetDemo() {
   // Tween the counter toward the new total (ease-out cubic, 600 ms, like the bar).
   useEffect(() => {
     cancelAnimationFrame(raf.current);
-    const from = shown.current, to = xp;
+    const from = shown.current,
+      to = xp;
     if (from === to) return;
     if (reducedMotion()) {
       shown.current = to;
@@ -70,7 +85,12 @@ function SetDemo() {
           </span>
         </div>
         <div className="setdemo__track">
-          <div className="xp-fill" style={{ transform: `scaleX(${Math.min(1, xp / LEVEL_MAX).toFixed(3)})` }} />
+          <div
+            className="xp-fill"
+            style={{
+              transform: `scaleX(${Math.min(1, xp / LEVEL_MAX).toFixed(3)})`,
+            }}
+          />
         </div>
       </div>
       <div className="setdemo__body">
@@ -82,7 +102,10 @@ function SetDemo() {
           <span className="setdemo__per">+10 XP/série</span>
         </div>
         {SETS.map((label, i) => (
-          <div key={i} className={`set-row${done[i] ? " is-done" : ""}${i === current ? " is-current" : ""}`}>
+          <div
+            key={i}
+            className={`set-row${done[i] ? " is-done" : ""}${i === current ? " is-current" : ""}`}
+          >
             <b>S{i + 1}</b>
             <span className="set-row__val">{label}</span>
             <button
@@ -91,7 +114,9 @@ function SetDemo() {
               className="press set-btn"
               aria-pressed={done[i]}
               aria-label={`${done[i] ? "Desfazer" : "Concluir"} série ${i + 1}`}
-              onClick={() => setDone((d) => d.map((v, j) => (j === i ? !v : v)))}
+              onClick={() =>
+                setDone((d) => d.map((v, j) => (j === i ? !v : v)))
+              }
             >
               <Check />
             </button>
@@ -115,7 +140,9 @@ function SetDemo() {
             </button>
           </div>
         ) : (
-          <div className="todo-card">Conclua as 4 séries · +100 XP de bônus</div>
+          <div className="todo-card">
+            Conclua as 4 séries · +100 XP de bônus
+          </div>
         )}
       </div>
     </div>
@@ -123,9 +150,21 @@ function SetDemo() {
 }
 
 const STEPS = [
-  { title: "Monte o treino", body: "Divida a semana em A, B e C com séries, reps, carga e descanso.", d: 80 },
-  { title: "Registre cada série", body: "O descanso é cronometrado e os recordes aparecem na hora.", d: 140 },
-  { title: "Suba de nível", body: "Séries e treinos completos viram XP, níveis e conquistas.", d: 190 },
+  {
+    title: "Monte o treino",
+    body: "Divida a semana em A, B e C com séries, reps, carga e descanso.",
+    d: 80,
+  },
+  {
+    title: "Registre cada série",
+    body: "O descanso é cronometrado e os recordes aparecem na hora.",
+    d: 140,
+  },
+  {
+    title: "Suba de nível",
+    body: "Séries e treinos completos viram XP, níveis e conquistas.",
+    d: 190,
+  },
 ];
 
 export function HowItWorks() {
@@ -141,13 +180,21 @@ export function HowItWorks() {
               Ganhe XP.
             </h2>
             <p className="como__lead">
-              Experimente aqui do lado: toque nos círculos para concluir as séries e veja o nível subir.
+              Experimente aqui do lado: toque nos círculos para concluir as
+              séries e veja o nível subir.
             </p>
           </div>
           <ol className="steps">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="step" data-reveal style={{ "--d": `${s.d}ms` } as CSSProperties}>
-                <span className={`step__num step__num--${i + 1}`}>{String(i + 1).padStart(2, "0")}</span>
+              <li
+                key={s.title}
+                className="step"
+                data-reveal
+                style={{ "--d": `${s.d}ms` } as CSSProperties}
+              >
+                <span className={`step__num step__num--${i + 1}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span className="step__texts">
                   <b>{s.title}</b>
                   <span>{s.body}</span>
@@ -156,7 +203,11 @@ export function HowItWorks() {
             ))}
           </ol>
         </div>
-        <div className="setdemo-wrap" data-reveal style={{ "--d": "120ms" } as CSSProperties}>
+        <div
+          className="setdemo-wrap"
+          data-reveal
+          style={{ "--d": "120ms" } as CSSProperties}
+        >
           <SetDemo />
         </div>
       </div>

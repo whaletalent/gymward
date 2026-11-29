@@ -34,7 +34,15 @@ const FADE_MS = 300;
 const SAFETY_MS = 6000;
 const PAD = 2; // clip slack so antialiased edges aren't shaved
 
-function WipeClip({ id, bar, progress }: { id: string; bar: LogoWBar; progress: SharedValue<number> }) {
+function WipeClip({
+  id,
+  bar,
+  progress,
+}: {
+  id: string;
+  bar: LogoWBar;
+  progress: SharedValue<number>;
+}) {
   const top = bar.y0 - PAD;
   const full = bar.y1 - bar.y0 + PAD * 2;
   const animatedProps = useAnimatedProps(() => {
@@ -75,7 +83,10 @@ export function AnimatedSplash({ ready, onFinish }: Props) {
     if (reduced) return;
     progress.forEach((p, i) => {
       const [start, end] = TIMING[i];
-      p.value = withDelay(start, withTiming(1, { duration: end - start, easing: EASE }));
+      p.value = withDelay(
+        start,
+        withTiming(1, { duration: end - start, easing: EASE }),
+      );
     });
     const t = setTimeout(() => setWritten(true), WRITE_MS + HOLD_MS);
     return () => clearTimeout(t);
@@ -91,9 +102,13 @@ export function AnimatedSplash({ ready, onFinish }: Props) {
   useEffect(() => {
     if (fading.current || !((written && ready) || timedOut)) return;
     fading.current = true;
-    opacity.value = withTiming(0, { duration: FADE_MS, easing: Easing.out(Easing.quad) }, (finished) => {
-      if (finished) runOnJS(onFinish)();
-    });
+    opacity.value = withTiming(
+      0,
+      { duration: FADE_MS, easing: Easing.out(Easing.quad) },
+      (finished) => {
+        if (finished) runOnJS(onFinish)();
+      },
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [written, ready, timedOut]);
 
@@ -108,11 +123,19 @@ export function AnimatedSplash({ ready, onFinish }: Props) {
 
   const size = width * 0.46;
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, styles.root, style]} onLayout={onLayout}>
+    <Animated.View
+      style={[StyleSheet.absoluteFill, styles.root, style]}
+      onLayout={onLayout}
+    >
       <Svg width={size} height={(size * 222) / 375} viewBox={LOGO_W_VIEWBOX}>
         <Defs>
           {LOGO_W_BARS.map((bar, i) => (
-            <WipeClip key={i} id={`splash-w-${i}`} bar={bar} progress={progress[i]} />
+            <WipeClip
+              key={i}
+              id={`splash-w-${i}`}
+              bar={bar}
+              progress={progress[i]}
+            />
           ))}
         </Defs>
         {LOGO_W_BARS.map((bar, i) => (

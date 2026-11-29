@@ -33,7 +33,10 @@ function deriveFrame1(url?: string | null): string | null {
   return url.replace(/\/0\.jpg$/, "/1.jpg");
 }
 
-export function AnimatedExerciseImage({ imageUrl, size }: AnimatedExerciseImageProps) {
+export function AnimatedExerciseImage({
+  imageUrl,
+  size,
+}: AnimatedExerciseImageProps) {
   const reduced = useReducedMotion();
   // Movimento reduzido: fica no frame 0 estático (o frame 1 nem é carregado)
   const frame1Url = reduced ? null : deriveFrame1(imageUrl);
@@ -55,7 +58,11 @@ export function AnimatedExerciseImage({ imageUrl, size }: AnimatedExerciseImageP
   }, [imageUrl, opacity]);
 
   const canAnimate =
-    !!frame1Url && frame0Loaded && frame1Loaded && !frame0Failed && !frame1Failed;
+    !!frame1Url &&
+    frame0Loaded &&
+    frame1Loaded &&
+    !frame0Failed &&
+    !frame1Failed;
 
   // Loop de troca de frame na UI thread (só quando os dois frames carregaram): a cada
   // FRAME_INTERVAL_MS o frame 1 entra/sai num cross-fade de FADE_MS.
@@ -67,10 +74,10 @@ export function AnimatedExerciseImage({ imageUrl, size }: AnimatedExerciseImageP
         withSequence(
           withTiming(1, FADE),
           withDelay(HOLD_MS, withTiming(0, FADE)),
-          withDelay(HOLD_MS, withTiming(0, { duration: 0 }))
+          withDelay(HOLD_MS, withTiming(0, { duration: 0 })),
         ),
-        -1
-      )
+        -1,
+      ),
     );
     return () => {
       cancelAnimation(opacity);
@@ -80,13 +87,21 @@ export function AnimatedExerciseImage({ imageUrl, size }: AnimatedExerciseImageP
 
   const frame1Style = useAnimatedStyle(() => ({ opacity: opacity.value }));
 
-  const dim = { width: size, height: size, borderRadius: theme.borderRadius.lg };
+  const dim = {
+    width: size,
+    height: size,
+    borderRadius: theme.borderRadius.lg,
+  };
 
   // Placeholder: sem imagem ou frame 0 falhou
   if (!imageUrl || frame0Failed) {
     return (
       <View style={[dim, styles.placeholder]}>
-        <Icon name="dumbbell" size={size * 0.3} color={theme.colors.textMuted} />
+        <Icon
+          name="dumbbell"
+          size={size * 0.3}
+          color={theme.colors.textMuted}
+        />
       </View>
     );
   }
@@ -115,5 +130,9 @@ export function AnimatedExerciseImage({ imageUrl, size }: AnimatedExerciseImageP
 
 const styles = StyleSheet.create({
   wrap: { overflow: "hidden", backgroundColor: theme.colors.surface },
-  placeholder: { alignItems: "center", justifyContent: "center", backgroundColor: theme.colors.elevated },
+  placeholder: {
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: theme.colors.elevated,
+  },
 });

@@ -9,7 +9,8 @@ const PT_BR = /[áàâãéêíóôõúç]|\b(voc[eê]|n[aã]o|pedido|amig\w*|usu
 export function mutationErrorMessage(e: unknown): string {
   const msg = (e as { message?: unknown } | null)?.message;
   const text = typeof msg === "string" ? msg : "";
-  if (e instanceof TypeError || /network|fetch|timeout/i.test(text)) return OFFLINE;
+  if (e instanceof TypeError || /network|fetch|timeout/i.test(text))
+    return OFFLINE;
   return text && PT_BR.test(text) ? text : FALLBACK;
 }
 

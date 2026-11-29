@@ -1,5 +1,11 @@
 import React from "react";
-import { Pressable, PressableProps, StyleProp, ViewStyle, GestureResponderEvent } from "react-native";
+import {
+  Pressable,
+  PressableProps,
+  StyleProp,
+  ViewStyle,
+  GestureResponderEvent,
+} from "react-native";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,

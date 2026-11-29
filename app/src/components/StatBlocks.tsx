@@ -19,7 +19,13 @@ function formatKg(kg: number) {
   return n >= 10000 ? `${Math.round(n / 1000)}k` : String(n);
 }
 
-export function StatBlocks({ totalWorkouts, totalVolumeKg, uniqueExercises, totalPrEvents, style }: StatBlocksProps) {
+export function StatBlocks({
+  totalWorkouts,
+  totalVolumeKg,
+  uniqueExercises,
+  totalPrEvents,
+  style,
+}: StatBlocksProps) {
   const items = [
     { value: String(totalWorkouts), label: "treinos" },
     { value: formatKg(totalVolumeKg), label: "kg total" },
@@ -32,8 +38,17 @@ export function StatBlocks({ totalWorkouts, totalVolumeKg, uniqueExercises, tota
         <View key={r} style={styles.row}>
           {row.map((it) => (
             <View key={it.label} style={styles.cell}>
-              <Text variant="display" tabular style={styles.value} numberOfLines={1}>{it.value}</Text>
-              <Text style={styles.label} numberOfLines={1}>{it.label}</Text>
+              <Text
+                variant="display"
+                tabular
+                style={styles.value}
+                numberOfLines={1}
+              >
+                {it.value}
+              </Text>
+              <Text style={styles.label} numberOfLines={1}>
+                {it.label}
+              </Text>
             </View>
           ))}
         </View>

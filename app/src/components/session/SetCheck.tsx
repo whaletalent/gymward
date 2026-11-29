@@ -4,7 +4,13 @@
 // concluída a desfaz: o ✓ só some (opacidade), sem o pulo.
 import React, { useEffect, useRef } from "react";
 import { StyleSheet } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withTiming,
+} from "react-native-reanimated";
 import { Icon } from "../ui/Icon";
 import { PressableScale } from "../ui/PressableScale";
 import { theme } from "../../theme";
@@ -19,7 +25,12 @@ interface SetCheckProps {
   accessibilityLabel: string;
 }
 
-export function SetCheck({ completed, current, onPress, accessibilityLabel }: SetCheckProps) {
+export function SetCheck({
+  completed,
+  current,
+  onPress,
+  accessibilityLabel,
+}: SetCheckProps) {
   const c = theme.colors;
   const reduced = useReducedMotion();
   const p = useSharedValue(completed ? 1 : 0);
@@ -31,7 +42,12 @@ export function SetCheck({ completed, current, onPress, accessibilityLabel }: Se
     p.set(withTiming(completed ? 1 : 0, { duration: 150, easing: EASE_OUT }));
     // Pulo só em pendente → concluída; ao desfazer a escala fica em 1 e o ✓ só esmaece.
     if (completed) {
-      s.set(withSequence(withTiming(0.6, { duration: 0 }), withTiming(1, { duration: DUR.thumb, easing: EASE_OUT })));
+      s.set(
+        withSequence(
+          withTiming(0.6, { duration: 0 }),
+          withTiming(1, { duration: DUR.thumb, easing: EASE_OUT }),
+        ),
+      );
     }
     // Haptic no mesmo frame em que a linha muda — só na transição, não ao montar.
     if (completed) success();
@@ -40,7 +56,9 @@ export function SetCheck({ completed, current, onPress, accessibilityLabel }: Se
   }, [completed, p, s]);
 
   const iconStyle = useAnimatedStyle(() =>
-    reduced ? { opacity: p.get() } : { opacity: p.get(), transform: [{ scale: s.get() }] },
+    reduced
+      ? { opacity: p.get() }
+      : { opacity: p.get(), transform: [{ scale: s.get() }] },
   );
 
   return (
@@ -82,7 +100,17 @@ const styles = StyleSheet.create({
 /** Cores da linha da série na folha clara: concluída = verde, atual = branca com borda tinta, demais = campo. */
 export function setRowColors(completed: boolean, current: boolean) {
   const c = theme.colors;
-  if (completed) return { backgroundColor: c.green, borderColor: c.green, text: c.onAccent };
-  if (current) return { backgroundColor: c.sheetRaised, borderColor: c.onAccent, text: c.onAccent };
-  return { backgroundColor: c.sheetField, borderColor: c.sheetField, text: c.sheetMuted };
+  if (completed)
+    return { backgroundColor: c.green, borderColor: c.green, text: c.onAccent };
+  if (current)
+    return {
+      backgroundColor: c.sheetRaised,
+      borderColor: c.onAccent,
+      text: c.onAccent,
+    };
+  return {
+    backgroundColor: c.sheetField,
+    borderColor: c.sheetField,
+    text: c.sheetMuted,
+  };
 }

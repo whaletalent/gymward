@@ -1,8 +1,13 @@
 // app/src/services/socialService.ts
 import { supabase } from "./supabase";
 import {
-  PublicProfile, Friendship, FriendRequests, SearchResult,
-  FriendshipStatus, LeaderboardResult, LeaderboardEntry,
+  PublicProfile,
+  Friendship,
+  FriendRequests,
+  SearchResult,
+  FriendshipStatus,
+  LeaderboardResult,
+  LeaderboardEntry,
 } from "../types";
 
 interface PublicProfileRow {
@@ -40,7 +45,11 @@ function mapPublicProfile(r: PublicProfileRow): PublicProfile {
     username: r.username,
     name: r.name,
     totalXp: r.total_xp,
-    levelInfo: { level: r.level, levelXpStart: r.level_xp_start, levelXpNext: r.level_xp_next },
+    levelInfo: {
+      level: r.level,
+      levelXpStart: r.level_xp_start,
+      levelXpNext: r.level_xp_next,
+    },
     currentStreakWeeks: r.current_streak_weeks,
     longestStreakWeeks: r.longest_streak_weeks,
     totalWorkouts: r.total_workouts,
@@ -63,7 +72,9 @@ function mapFriendship(r: FriendshipRow): Friendship {
 }
 
 async function requireUserId(): Promise<string> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) throw new Error("Não autenticado");
   return user.id;
 }
@@ -97,7 +108,8 @@ export async function setUsername(username: string): Promise<void> {
     .eq("id", userId);
   if (error) {
     if (error.code === "23505") throw new Error("Esse username já está em uso");
-    if (error.code === "23514") throw new Error("Username inválido (3-20, a-z 0-9 _)");
+    if (error.code === "23514")
+      throw new Error("Username inválido (3-20, a-z 0-9 _)");
     throw error;
   }
 }
@@ -140,7 +152,9 @@ export async function listFriends(): Promise<PublicProfile[]> {
 
 export async function listFriendRequests(): Promise<FriendRequests> {
   const me = await requireUserId();
-  const friendships = (await listFriendships()).filter((f) => f.status === "pending");
+  const friendships = (await listFriendships()).filter(
+    (f) => f.status === "pending",
+  );
 
   // Mais recentes primeiro (a tela destaca o primeiro recebido)
   const incomingF = friendships
@@ -159,7 +173,7 @@ export async function listFriendRequests(): Promise<FriendRequests> {
     .in("id", otherIds);
   if (error) throw error;
   const byId = new Map(
-    (data as PublicProfileRow[]).map((r) => [r.id, mapPublicProfile(r)])
+    (data as PublicProfileRow[]).map((r) => [r.id, mapPublicProfile(r)]),
   );
 
   return {
@@ -177,7 +191,7 @@ export async function listFriendRequests(): Promise<FriendRequests> {
 export async function searchUsers(
   query: string,
   limit: number,
-  offset: number
+  offset: number,
 ): Promise<SearchResult[]> {
   const me = await requireUserId();
   const q = query.trim();
@@ -202,20 +216,25 @@ export async function searchUsers(
     byOther.set(other, f);
   }
 
-  return (data as Pick<PublicProfileRow, "id" | "username" | "name" | "total_xp" | "avatar_url" | "level">[]).map(
-    (r) => ({
-      id: r.id,
-      username: r.username,
-      name: r.name,
-      totalXp: r.total_xp,
-      level: r.level,
-      status: statusFor(byOther.get(r.id), me),
-      avatarUrl: r.avatar_url,
-    })
-  );
+  return (
+    data as Pick<
+      PublicProfileRow,
+      "id" | "username" | "name" | "total_xp" | "avatar_url" | "level"
+    >[]
+  ).map((r) => ({
+    id: r.id,
+    username: r.username,
+    name: r.name,
+    totalXp: r.total_xp,
+    level: r.level,
+    status: statusFor(byOther.get(r.id), me),
+    avatarUrl: r.avatar_url,
+  }));
 }
 
-export async function findByUsername(username: string): Promise<PublicProfile | null> {
+export async function findByUsername(
+  username: string,
+): Promise<PublicProfile | null> {
   const { data, error } = await supabase
     .from("public_profiles")
     .select(PUBLIC_PROFILE_COLS)
@@ -234,7 +253,7 @@ export async function sendFriendRequest(addresseeId: string): Promise<void> {
   const existing = (await listFriendships()).find(
     (f) =>
       (f.requesterId === addresseeId && f.addresseeId === me) ||
-      (f.requesterId === me && f.addresseeId === addresseeId)
+      (f.requesterId === me && f.addresseeId === addresseeId),
   );
   if (existing) {
     if (existing.status === "accepted") return;
@@ -260,7 +279,10 @@ export async function acceptRequest(friendshipId: string): Promise<void> {
 }
 
 export async function removeFriendship(friendshipId: string): Promise<void> {
-  const { error } = await supabase.from("friendships").delete().eq("id", friendshipId);
+  const { error } = await supabase
+    .from("friendships")
+    .delete()
+    .eq("id", friendshipId);
   if (error) throw error;
 }
 
@@ -269,14 +291,16 @@ export async function unfriend(otherUserId: string): Promise<void> {
   const f = (await listFriendships()).find(
     (x) =>
       (x.requesterId === me && x.addresseeId === otherUserId) ||
-      (x.requesterId === otherUserId && x.addresseeId === me)
+      (x.requesterId === otherUserId && x.addresseeId === me),
   );
   if (f) await removeFriendship(f.id);
 }
 
 // ===== Public profile =====
 
-export async function fetchPublicProfile(userId: string): Promise<PublicProfile> {
+export async function fetchPublicProfile(
+  userId: string,
+): Promise<PublicProfile> {
   const { data, error } = await supabase
     .from("public_profiles")
     .select(PUBLIC_PROFILE_COLS)
@@ -289,7 +313,9 @@ export async function fetchPublicProfile(userId: string): Promise<PublicProfile>
 // ===== Rank global de um usuário (null quando sem user_stats) =====
 
 export async function fetchUserRank(userId: string): Promise<number | null> {
-  const { data, error } = await supabase.rpc("get_user_rank", { p_user: userId });
+  const { data, error } = await supabase.rpc("get_user_rank", {
+    p_user: userId,
+  });
   if (error) throw error;
   return (data as number | null) ?? null;
 }
@@ -299,7 +325,7 @@ export async function fetchUserRank(userId: string): Promise<number | null> {
 export async function fetchLeaderboard(
   scope: "global" | "friends",
   limit: number,
-  offset: number
+  offset: number,
 ): Promise<LeaderboardResult> {
   const { data, error } = await supabase.rpc("get_leaderboard", {
     p_scope: scope,
@@ -310,8 +336,14 @@ export async function fetchLeaderboard(
 
   const r = data as {
     entries: Array<{
-      rank: number; user_id: string; username: string | null;
-      name: string; avatar_url: string | null; level: number; total_xp: number; is_me: boolean;
+      rank: number;
+      user_id: string;
+      username: string | null;
+      name: string;
+      avatar_url: string | null;
+      level: number;
+      total_xp: number;
+      is_me: boolean;
     }>;
     total_count: number;
     me: { rank: number; total_xp: number; level: number } | null;
@@ -331,6 +363,8 @@ export async function fetchLeaderboard(
   return {
     entries,
     totalCount: r.total_count,
-    me: r.me ? { rank: r.me.rank, totalXp: r.me.total_xp, level: r.me.level } : null,
+    me: r.me
+      ? { rank: r.me.rank, totalXp: r.me.total_xp, level: r.me.level }
+      : null,
   };
 }

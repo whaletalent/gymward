@@ -34,7 +34,11 @@ function mapStats(r: UserStatsRow): UserStats {
   return {
     userId: r.user_id,
     totalXp: r.total_xp,
-    levelInfo: { level: r.level, levelXpStart: r.level_xp_start, levelXpNext: r.level_xp_next },
+    levelInfo: {
+      level: r.level,
+      levelXpStart: r.level_xp_start,
+      levelXpNext: r.level_xp_next,
+    },
     currentStreakWeeks: r.current_streak_weeks,
     longestStreakWeeks: r.longest_streak_weeks,
     totalWorkouts: r.total_workouts,
@@ -61,7 +65,9 @@ function mapAchievement(r: AchievementRow): Achievement {
 }
 
 export async function fetchUserStats(): Promise<UserStats> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) throw new Error("Não autenticado");
 
   const { data, error } = await supabase
@@ -83,10 +89,14 @@ export async function fetchAchievementsCatalog(): Promise<Achievement[]> {
   return (data as AchievementRow[]).map(mapAchievement);
 }
 
-export async function fetchUnlockedAchievementIds(userId?: string): Promise<Set<string>> {
+export async function fetchUnlockedAchievementIds(
+  userId?: string,
+): Promise<Set<string>> {
   let targetId = userId;
   if (!targetId) {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (!user) return new Set();
     targetId = user.id;
   }
@@ -97,11 +107,15 @@ export async function fetchUnlockedAchievementIds(userId?: string): Promise<Set<
     .eq("user_id", targetId);
   if (error) throw error;
 
-  return new Set((data as { achievement_id: string }[]).map((r) => r.achievement_id));
+  return new Set(
+    (data as { achievement_id: string }[]).map((r) => r.achievement_id),
+  );
 }
 
 export async function fetchWeekProgress(): Promise<number> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) return 0;
 
   const { data, error } = await supabase
@@ -117,6 +131,12 @@ export async function fetchWeekProgress(): Promise<number> {
   monday.setDate(now.getDate() - (day - 1));
   monday.setHours(0, 0, 0, 0);
 
-  type SessionRow = { id: string; started_at: string; finished_at: string | null };
-  return ((data ?? []) as SessionRow[]).filter((s) => new Date(s.started_at) >= monday).length;
+  type SessionRow = {
+    id: string;
+    started_at: string;
+    finished_at: string | null;
+  };
+  return ((data ?? []) as SessionRow[]).filter(
+    (s) => new Date(s.started_at) >= monday,
+  ).length;
 }

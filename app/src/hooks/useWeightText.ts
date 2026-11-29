@@ -4,7 +4,10 @@
 import { useEffect, useState } from "react";
 import { formatWeight, parseWeightInput } from "../utils/weightInput";
 
-export function useWeightText(value: number | null, onChange: (w: number | null) => void) {
+export function useWeightText(
+  value: number | null,
+  onChange: (w: number | null) => void,
+) {
   const [text, setText] = useState(() => formatWeight(value));
 
   // Valor mudou por fora (ex.: desfazer restaura o digitado) — reflete no campo se o texto não bate.

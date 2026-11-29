@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { StyleProp, StyleSheet, TextInput, TextInputProps, View, ViewStyle } from "react-native";
+import {
+  StyleProp,
+  StyleSheet,
+  TextInput,
+  TextInputProps,
+  View,
+  ViewStyle,
+} from "react-native";
 import Animated, { useReducedMotion } from "react-native-reanimated";
 import { Text } from "./Text";
 import { Icon, IconName } from "./Icon";
@@ -17,13 +24,29 @@ interface TextFieldProps extends TextInputProps {
   status?: { tone: "ok" | "error" | "muted"; text: string };
 }
 
-export function TextField({ label, error, containerStyle, prefix, leftIcon, shape = "pill", status, secureTextEntry, onFocus, onBlur, ...props }: TextFieldProps) {
+export function TextField({
+  label,
+  error,
+  containerStyle,
+  prefix,
+  leftIcon,
+  shape = "pill",
+  status,
+  secureTextEntry,
+  onFocus,
+  onBlur,
+  ...props
+}: TextFieldProps) {
   const [hidden, setHidden] = useState(true);
   const [focused, setFocused] = useState(false);
   const reduced = useReducedMotion();
   const rounded = shape === "rounded";
   const isPassword = !!secureTextEntry;
-  const borderColor = error ? theme.colors.coral : focused ? theme.colors.green : theme.colors.border;
+  const borderColor = error
+    ? theme.colors.coral
+    : focused
+      ? theme.colors.green
+      : theme.colors.border;
 
   return (
     <View style={[styles.container, containerStyle]}>
@@ -31,19 +54,42 @@ export function TextField({ label, error, containerStyle, prefix, leftIcon, shap
       <View style={styles.wrapper}>
         <Animated.View
           pointerEvents="none"
-          style={[styles.ring, rounded ? styles.ringRounded : null, { opacity: focused && !error ? 1 : 0 }, reduced ? null : OPACITY_TRANSITION]}
+          style={[
+            styles.ring,
+            rounded ? styles.ringRounded : null,
+            { opacity: focused && !error ? 1 : 0 },
+            reduced ? null : OPACITY_TRANSITION,
+          ]}
         />
-        <Animated.View style={[styles.field, rounded ? styles.fieldRounded : null, { borderColor }, reduced ? null : COLOR_TRANSITION]}>
+        <Animated.View
+          style={[
+            styles.field,
+            rounded ? styles.fieldRounded : null,
+            { borderColor },
+            reduced ? null : COLOR_TRANSITION,
+          ]}
+        >
           {leftIcon ? (
             <View style={styles.leftIcon}>
-              <Icon name={leftIcon} size={18} color={theme.colors.textSecondary} strokeWidth={2} />
+              <Icon
+                name={leftIcon}
+                size={18}
+                color={theme.colors.textSecondary}
+                strokeWidth={2}
+              />
             </View>
           ) : null}
           {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
           <TextInput
             placeholderTextColor={theme.colors.textMuted}
             {...props}
-            style={[styles.input, prefix ? styles.inputWithPrefix : null, leftIcon ? styles.inputLeftIcon : null, isPassword && styles.inputWithIcon, props.style]}
+            style={[
+              styles.input,
+              prefix ? styles.inputWithPrefix : null,
+              leftIcon ? styles.inputLeftIcon : null,
+              isPassword && styles.inputWithIcon,
+              props.style,
+            ]}
             secureTextEntry={isPassword ? hidden : false}
             onFocus={(e) => {
               setFocused(true);
@@ -62,7 +108,12 @@ export function TextField({ label, error, containerStyle, prefix, leftIcon, shap
               accessibilityRole="button"
               accessibilityLabel={hidden ? "Mostrar senha" : "Ocultar senha"}
             >
-              <Icon name={hidden ? "eye" : "eye-off"} size={22} color={theme.colors.textMuted} strokeWidth={1.8} />
+              <Icon
+                name={hidden ? "eye" : "eye-off"}
+                size={22}
+                color={theme.colors.textMuted}
+                strokeWidth={1.8}
+              />
             </PressableScale>
           ) : null}
         </Animated.View>
@@ -70,7 +121,12 @@ export function TextField({ label, error, containerStyle, prefix, leftIcon, shap
       {error ? (
         <Text style={styles.error}>{error}</Text>
       ) : status ? (
-        <Text accessibilityLiveRegion="polite" style={[styles.error, { color: statusColor[status.tone] }]}>{status.text}</Text>
+        <Text
+          accessibilityLiveRegion="polite"
+          style={[styles.error, { color: statusColor[status.tone] }]}
+        >
+          {status.text}
+        </Text>
       ) : null}
     </View>
   );
@@ -127,7 +183,12 @@ const styles = StyleSheet.create({
   inputWithPrefix: { paddingLeft: 2 },
   inputLeftIcon: { paddingLeft: 10 },
   inputWithIcon: { paddingRight: 52 },
-  eyeButton: { position: "absolute", right: 18, height: "100%", justifyContent: "center" },
+  eyeButton: {
+    position: "absolute",
+    right: 18,
+    height: "100%",
+    justifyContent: "center",
+  },
   error: {
     color: theme.colors.coral,
     fontFamily: theme.fonts.body,

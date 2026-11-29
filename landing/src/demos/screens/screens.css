@@ -828,7 +828,12 @@
   right: 0;
   top: -40px;
   height: 48px;
-  background: linear-gradient(to bottom, rgba(14, 15, 14, 0), var(--ground) 45%, var(--ground));
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 15, 14, 0),
+    var(--ground) 45%,
+    var(--ground)
+  );
   pointer-events: none;
 }
 .ds-lib__count {
@@ -875,11 +880,21 @@
   animation-play-state: running;
 }
 @keyframes ds-frame-swap {
-  0% { opacity: 0; }
-  19.4% { opacity: 1; }
-  50% { opacity: 1; }
-  69.4% { opacity: 0; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+  19.4% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  69.4% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 .ds-lib-detail__back {
   position: absolute;
@@ -1147,10 +1162,10 @@
   gap: 12px;
   padding: 14px 14px 16px;
   border-radius: 26px;
-  background: #2A2D2B;
+  background: #2a2d2b;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
   font-family: Roboto, system-ui, sans-serif;
-  color: #E7EAE7;
+  color: #e7eae7;
 }
 .ds-notif__icon {
   width: 36px;
@@ -1171,7 +1186,7 @@
 }
 .ds-notif__header {
   font-size: 12px;
-  color: #B5BBB6;
+  color: #b5bbb6;
 }
 .ds-notif__title {
   font-size: 15px;
@@ -1179,7 +1194,7 @@
 }
 .ds-notif__body {
   font-size: 14px;
-  color: #C9CEC9;
+  color: #c9cec9;
 }
 .ds-notif__expand {
   width: 28px;
@@ -1187,7 +1202,7 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
-  color: #C9CEC9;
+  color: #c9cec9;
   display: flex;
   align-items: center;
   justify-content: center;

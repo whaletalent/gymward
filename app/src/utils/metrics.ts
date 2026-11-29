@@ -33,7 +33,12 @@ export function bmiClass(bmiValue: number): string {
 }
 
 // Taxa metabólica basal — Mifflin-St Jeor.
-export function bmr(weightKg: number, heightCm: number, ageYears: number, sex: BiologicalSex): number {
+export function bmr(
+  weightKg: number,
+  heightCm: number,
+  ageYears: number,
+  sex: BiologicalSex,
+): number {
   const base = 10 * weightKg + 6.25 * heightCm - 5 * ageYears;
   return sex === "masculino" ? base + 5 : base - 161;
 }
@@ -75,20 +80,32 @@ export interface EnergyProfile {
   biologicalSex?: BiologicalSex | null;
 }
 
-export function energyProfile(a: {
-  weightKg: number | null;
-  heightCm?: number | null;
-  birthDate?: string | null;
-  biologicalSex?: BiologicalSex | null;
-} | null | undefined): EnergyProfile | null {
+export function energyProfile(
+  a:
+    | {
+        weightKg: number | null;
+        heightCm?: number | null;
+        birthDate?: string | null;
+        biologicalSex?: BiologicalSex | null;
+      }
+    | null
+    | undefined,
+): EnergyProfile | null {
   if (!a || a.weightKg == null) return null;
-  return { weightKg: a.weightKg, heightCm: a.heightCm, birthDate: a.birthDate, biologicalSex: a.biologicalSex };
+  return {
+    weightKg: a.weightKg,
+    heightCm: a.heightCm,
+    birthDate: a.birthDate,
+    biologicalSex: a.biologicalSex,
+  };
 }
 
 // kcal gastas por minuto em 1 MET, para esta pessoa.
 export function kcalPerMetMinute(p: EnergyProfile): number {
   if (p.heightCm != null && p.birthDate && p.biologicalSex) {
-    return bmr(p.weightKg, p.heightCm, age(p.birthDate), p.biologicalSex) / 1440;
+    return (
+      bmr(p.weightKg, p.heightCm, age(p.birthDate), p.biologicalSex) / 1440
+    );
   }
   return (3.5 * p.weightKg) / 200;
 }
@@ -103,7 +120,10 @@ const CARDIO_METS: [RegExp, number][] = [
   [/corrida|trilha|esteira \(corrida\)/, 9],
   [/caminhada/, 4.3],
   [/escada/, 9],
-  [/burpee|mountain climber|escalada de montanha|skipping|salto|pliometric|depth jump|polichinelo/, 8],
+  [
+    /burpee|mountain climber|escalada de montanha|skipping|salto|pliometric|depth jump|polichinelo/,
+    8,
+  ],
   [/remo/, 7],
   [/bicicleta reclinada/, 5.5],
   [/bicicleta|ciclismo|bike/, 7],
@@ -114,8 +134,10 @@ const CARDIO_METS: [RegExp, number][] = [
 ];
 const DEFAULT_CARDIO_MET = 7;
 
-const COMPOUND_LOWER = /agachamento|levantamento terra|terra|afundo|avanco|passada|leg press|stiff|good morning|hip thrust|elevacao pelvica|arranco|clean|snatch|thruster|swing|step.?up|subida no (banco|caixote)/;
-const ISOLATION = /rosca|extensao|elevacao (lateral|frontal)|crucifixo|flexora|extensora|cadeira|panturrilha|encolhimento|abducao|aducao|pullover|kickback|coice|face pull/;
+const COMPOUND_LOWER =
+  /agachamento|levantamento terra|terra|afundo|avanco|passada|leg press|stiff|good morning|hip thrust|elevacao pelvica|arranco|clean|snatch|thruster|swing|step.?up|subida no (banco|caixote)/;
+const ISOLATION =
+  /rosca|extensao|elevacao (lateral|frontal)|crucifixo|flexora|extensora|cadeira|panturrilha|encolhimento|abducao|aducao|pullover|kickback|coice|face pull/;
 const BIG_GROUPS = new Set(["Quadríceps", "Posterior", "Glúteos", "Costas"]);
 const SMALL_GROUPS = new Set(["Bíceps", "Tríceps", "Antebraço", "Panturrilha"]);
 
@@ -124,7 +146,9 @@ export function isCompound(ex: MetExercise): boolean {
   const n = norm(ex.name);
   if (COMPOUND_LOWER.test(n)) return true;
   if (ISOLATION.test(n)) return false;
-  return !SMALL_GROUPS.has(ex.muscleGroup ?? "") && ex.muscleGroup !== "Abdômen";
+  return (
+    !SMALL_GROUPS.has(ex.muscleGroup ?? "") && ex.muscleGroup !== "Abdômen"
+  );
 }
 
 export function exerciseMet(ex: MetExercise): number {
@@ -149,9 +173,18 @@ export function secondsPerRep(ex: MetExercise): number {
 
 // Fator da carga sobre a fase ativa: carga relativa ao peso corporal.
 // Peso corporal (sem carga externa informada) conta como ~0,6× do corpo.
-export function loadFactor(ex: MetExercise, loadKg: number | null | undefined, bodyKg: number): number {
+export function loadFactor(
+  ex: MetExercise,
+  loadKg: number | null | undefined,
+  bodyKg: number,
+): number {
   if (ex.category !== "Força") return 1;
-  const ratio = loadKg != null && loadKg > 0 ? loadKg / bodyKg : ex.equipment === "Corpo" ? 0.6 : null;
+  const ratio =
+    loadKg != null && loadKg > 0
+      ? loadKg / bodyKg
+      : ex.equipment === "Corpo"
+        ? 0.6
+        : null;
   if (ratio == null) return 1;
   return Math.min(1.35, Math.max(0.85, 0.85 + 0.25 * ratio));
 }
@@ -172,12 +205,19 @@ export function exerciseKcalPerMin(met: number, p: EnergyProfile): number {
 }
 
 // kcal por repetição (sem EPOC), para a tela do exercício.
-export function exerciseKcalPerRep(ex: MetExercise, p: EnergyProfile, loadKg?: number | null): number {
+export function exerciseKcalPerRep(
+  ex: MetExercise,
+  p: EnergyProfile,
+  loadKg?: number | null,
+): number {
   const met = exerciseMet(ex) * loadFactor(ex, loadKg, p.weightKg);
   return exerciseKcalPerMin(met, p) * (secondsPerRep(ex) / 60);
 }
 
-export function exerciseKcalPerSet(kcalPerRep: number, reps: number = 12): number {
+export function exerciseKcalPerSet(
+  kcalPerRep: number,
+  reps: number = 12,
+): number {
   return kcalPerRep * reps;
 }
 
@@ -202,12 +242,19 @@ export function workoutKcal(
     const met = exerciseMet(ex);
     let kcal: number;
     if (ex.category === "Cardio") {
-      kcal = exerciseKcalPerMin(met, p) * (we.durationMinutes ?? DEFAULT_CARDIO_MINUTES);
+      kcal =
+        exerciseKcalPerMin(met, p) *
+        (we.durationMinutes ?? DEFAULT_CARDIO_MINUTES);
     } else {
-      const activeMin = (we.targetSets * we.targetReps * secondsPerRep(ex)) / 60;
+      const activeMin =
+        (we.targetSets * we.targetReps * secondsPerRep(ex)) / 60;
       const restMin = (Math.max(0, we.targetSets - 1) * we.restSeconds) / 60;
       kcal =
-        exerciseKcalPerMin(met * loadFactor(ex, we.targetWeight, p.weightKg), p) * activeMin +
+        exerciseKcalPerMin(
+          met * loadFactor(ex, we.targetWeight, p.weightKg),
+          p,
+        ) *
+          activeMin +
         exerciseKcalPerMin(REST_MET, p) * restMin;
     }
     return sum + kcal * (1 + epocRate(ex, met));
@@ -231,7 +278,11 @@ export interface SessionKcalItem {
 // Descanso = relógio real da sessão menos o tempo ativo, a REST_MET,
 // clampado em 0 (sessão mais curta que o ativo estimado não gera kcal negativa).
 // EPOC: taxa média ponderada pelo kcal ativo de cada item, aplicada ao total.
-export function sessionKcal(items: SessionKcalItem[], durationSec: number, p: EnergyProfile): number {
+export function sessionKcal(
+  items: SessionKcalItem[],
+  durationSec: number,
+  p: EnergyProfile,
+): number {
   let activeMin = 0;
   let activeKcal = 0;
   let epocKcal = 0;
@@ -239,9 +290,11 @@ export function sessionKcal(items: SessionKcalItem[], durationSec: number, p: En
     const met = exerciseMet(it);
     const min =
       it.category === "Cardio"
-        ? it.actualDurationMin ?? 0
+        ? (it.actualDurationMin ?? 0)
         : ((it.actualReps ?? 0) * secondsPerRep(it)) / 60;
-    const kcal = exerciseKcalPerMin(met * loadFactor(it, it.actualWeight, p.weightKg), p) * min;
+    const kcal =
+      exerciseKcalPerMin(met * loadFactor(it, it.actualWeight, p.weightKg), p) *
+      min;
     activeMin += min;
     activeKcal += kcal;
     epocKcal += kcal * epocRate(it, met);

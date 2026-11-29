@@ -20,7 +20,13 @@ export function Avatar({ uri, name, size = 40 }: AvatarProps) {
   const dim = { width: size, height: size, borderRadius: size / 2 };
 
   if (uri && !failed) {
-    return <Image source={{ uri }} style={[dim, styles.image]} onError={() => setFailed(true)} />;
+    return (
+      <Image
+        source={{ uri }}
+        style={[dim, styles.image]}
+        onError={() => setFailed(true)}
+      />
+    );
   }
 
   return (
@@ -32,6 +38,10 @@ export function Avatar({ uri, name, size = 40 }: AvatarProps) {
 
 const styles = StyleSheet.create({
   image: { backgroundColor: theme.colors.card },
-  fallback: { backgroundColor: theme.colors.card, alignItems: "center", justifyContent: "center" },
+  fallback: {
+    backgroundColor: theme.colors.card,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   initial: { color: theme.colors.text, fontWeight: theme.fontWeight.bold },
 });

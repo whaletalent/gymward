@@ -28,7 +28,14 @@ const FONT = {
   "700": theme.fonts.bodyBold,
 } as const;
 
-export function Chip({ label, selected, tone = "neutral", accent, size = "sm", onPress }: ChipProps) {
+export function Chip({
+  label,
+  selected,
+  tone = "neutral",
+  accent,
+  size = "sm",
+  onPress,
+}: ChipProps) {
   const c = theme.colors;
   const md = size === "md";
   const blue = tone === "blue";
@@ -43,7 +50,14 @@ export function Chip({ label, selected, tone = "neutral", accent, size = "sm", o
   const reserve = w.on !== w.off;
 
   return (
-    <PressableScale haptic="select" hitSlop={{ top: 5, bottom: 5, left: 4, right: 4 }} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: !!selected }}>
+    <PressableScale
+      haptic="select"
+      hitSlop={{ top: 5, bottom: 5, left: 4, right: 4 }}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: !!selected }}
+    >
       <Animated.View
         style={[
           styles.chip,
@@ -67,7 +81,10 @@ export function Chip({ label, selected, tone = "neutral", accent, size = "sm", o
         <View style={reserve ? styles.labelOverlay : null} pointerEvents="none">
           {/* Cor do rótulo com a mesma transição (duração/curva) do fundo: mudam juntos. */}
           <Animated.Text
-            style={[{ color, fontSize, fontFamily: FONT[selected ? w.on : w.off] }, TEXT_COLOR_TRANSITION]}
+            style={[
+              { color, fontSize, fontFamily: FONT[selected ? w.on : w.off] },
+              TEXT_COLOR_TRANSITION,
+            ]}
           >
             {label}
           </Animated.Text>

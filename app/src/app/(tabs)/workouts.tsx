@@ -5,7 +5,9 @@ import { Button } from "../../components/ui/Button";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTabBarSpace } from "../../components/ui/FloatingTabBar";
 import { router } from "expo-router";
-import DraggableFlatList, { RenderItemParams } from "react-native-draggable-flatlist";
+import DraggableFlatList, {
+  RenderItemParams,
+} from "react-native-draggable-flatlist";
 import { theme } from "../../theme";
 import { useWorkouts, useReorderWorkouts } from "../../hooks/useWorkouts";
 import { WorkoutCard } from "../../components/WorkoutCard";
@@ -26,13 +28,26 @@ export default function WorkoutsScreen() {
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
       <View style={styles.header}>
-        <Text variant="display" style={styles.title}>Meu Treino</Text>
-        <Button title="Novo treino" icon="plus" onPress={onNew} style={styles.newBtn} />
+        <Text variant="display" style={styles.title}>
+          Meu Treino
+        </Text>
+        <Button
+          title="Novo treino"
+          icon="plus"
+          onPress={onNew}
+          style={styles.newBtn}
+        />
       </View>
-      <Text style={styles.helper}>Segure e arraste para reordenar a rotação.</Text>
+      <Text style={styles.helper}>
+        Segure e arraste para reordenar a rotação.
+      </Text>
 
       {isLoading ? (
-        <ActivityIndicator color={theme.colors.green} size="large" style={{ marginTop: theme.spacing.xl }} />
+        <ActivityIndicator
+          color={theme.colors.green}
+          size="large"
+          style={{ marginTop: theme.spacing.xl }}
+        />
       ) : (
         <DraggableFlatList<Workout>
           data={workouts || []}
@@ -40,14 +55,26 @@ export default function WorkoutsScreen() {
           onDragEnd={({ data }) => reorder.mutate(data.map((w) => w.id))}
           containerStyle={styles.listContainer}
           contentContainerStyle={[styles.list, { paddingBottom: tabSpace }]}
-          ListEmptyComponent={<Text style={styles.empty}>Nenhum treino ainda. Toque em "Novo treino".</Text>}
+          ListEmptyComponent={
+            <Text style={styles.empty}>
+              Nenhum treino ainda. Toque em "Novo treino".
+            </Text>
+          }
           renderItem={({ item, drag, isActive }: RenderItemParams<Workout>) => (
             <WorkoutCard
               workout={item}
-              index={Math.max(0, (workouts ?? []).findIndex((w) => w.id === item.id))}
+              index={Math.max(
+                0,
+                (workouts ?? []).findIndex((w) => w.id === item.id),
+              )}
               drag={drag}
               isActive={isActive}
-              onPress={(w) => router.push({ pathname: "/workout/create", params: { id: w.id } })}
+              onPress={(w) =>
+                router.push({
+                  pathname: "/workout/create",
+                  params: { id: w.id },
+                })
+              }
               onStart={(w) => router.push(`/workout/session?workoutId=${w.id}`)}
             />
           )}
@@ -60,13 +87,27 @@ export default function WorkoutsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.ground },
   header: {
-    flexDirection: "row", alignItems: "center", justifyContent: "space-between",
-    paddingHorizontal: 20, paddingTop: theme.spacing.md,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    paddingTop: theme.spacing.md,
   },
   title: { fontSize: 28, fontWeight: "700", color: theme.colors.text },
   newBtn: { height: 44, paddingHorizontal: 18, gap: 6 },
-  helper: { fontSize: 14, color: theme.colors.textSecondary, paddingHorizontal: 20, marginTop: 10, marginBottom: 16 },
+  helper: {
+    fontSize: 14,
+    color: theme.colors.textSecondary,
+    paddingHorizontal: 20,
+    marginTop: 10,
+    marginBottom: 16,
+  },
   listContainer: { flex: 1 },
   list: { paddingHorizontal: 20 },
-  empty: { color: theme.colors.textMuted, textAlign: "center", marginTop: theme.spacing.xl, fontSize: theme.fontSize.md },
+  empty: {
+    color: theme.colors.textMuted,
+    textAlign: "center",
+    marginTop: theme.spacing.xl,
+    fontSize: theme.fontSize.md,
+  },
 });

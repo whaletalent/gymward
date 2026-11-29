@@ -16,7 +16,8 @@ const STEPS: readonly { id: StepId; ms: number }[] = [
 const PR_STEPS = STEPS.slice(1);
 
 // The countdown spans the whole script (2400 + 3100 + 2500 = 8000 ms = 8 s of rest).
-const runMs = (steps: readonly { ms: number }[]) => steps.reduce((t, s) => t + s.ms, 0);
+const runMs = (steps: readonly { ms: number }[]) =>
+  steps.reduce((t, s) => t + s.ms, 0);
 const PR = { weight: "62,5", reps: 12 };
 
 export function RestDemo({ startAt }: { startAt?: "prToast" } = {}) {

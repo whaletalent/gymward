@@ -17,3 +17,17 @@ graphify-out/
 
 # Supabase cloud secrets
 .env.cloud
+
+# Expo / TypeScript build state
+.expo/
+dist/
+*.tsbuildinfo
+
+# Local agent tooling and design references — not part of the project
+.agents/
+.claude/
+.superpowers/**/state/
+refs/
+skills-lock.json
+.graphifyignore
+landing-v1/

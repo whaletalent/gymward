@@ -1,6 +1,13 @@
 // Mounts a demo only when it comes within 600 px of the viewport. Until then (and while the chunk
 // loads) a same-size placeholder holds the phone's box, so nothing shifts.
-import { Suspense, lazy, useEffect, useRef, useState, type ComponentType } from "react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+} from "react";
 
 export type DemoModule = { default: ComponentType };
 

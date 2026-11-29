@@ -44,28 +44,52 @@ export type SetRowProps = {
   checkPressed?: boolean;
 };
 
-export function SetRow({ setNumber, weight, reps, completed, current = false, typed = false, checkPressed }: SetRowProps) {
-  const state = completed ? "is-completed" : current ? "is-current" : "is-pending";
+export function SetRow({
+  setNumber,
+  weight,
+  reps,
+  completed,
+  current = false,
+  typed = false,
+  checkPressed,
+}: SetRowProps) {
+  const state = completed
+    ? "is-completed"
+    : current
+      ? "is-current"
+      : "is-pending";
   return (
     <div className={`demo-setrow ${state}`}>
       <span className="demo-setrow__label">S{setNumber}</span>
       {completed ? (
         <>
-          <span className="demo-setrow__value">{weight ? `${formatWeight(weight)} kg` : "—"}</span>
+          <span className="demo-setrow__value">
+            {weight ? `${formatWeight(weight)} kg` : "—"}
+          </span>
           <span className="demo-setrow__times">×</span>
           <span className="demo-setrow__value">{reps}</span>
         </>
       ) : (
         <>
           <span className={`demo-setrow__field${typed ? " is-typed" : ""}`}>
-            {weight > 0 ? (current || typed ? formatWeight(weight) : `${formatWeight(weight)} kg`) : "kg"}
+            {weight > 0
+              ? current || typed
+                ? formatWeight(weight)
+                : `${formatWeight(weight)} kg`
+              : "kg"}
           </span>
           <span className="demo-setrow__times">×</span>
-          <span className={`demo-setrow__field${typed ? " is-typed" : ""}`}>{reps}</span>
+          <span className={`demo-setrow__field${typed ? " is-typed" : ""}`}>
+            {reps}
+          </span>
         </>
       )}
       <span className="demo-setrow__check">
-        <SetCheck completed={completed} current={current} pressed={checkPressed} />
+        <SetCheck
+          completed={completed}
+          current={current}
+          pressed={checkPressed}
+        />
       </span>
     </div>
   );

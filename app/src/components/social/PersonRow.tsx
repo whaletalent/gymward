@@ -16,23 +16,54 @@ interface PersonRowProps {
 }
 
 // Estilos para o Button em formato de pílula pequena (40px) usado como ação.
-export const pillButtonStyle = { height: 40, paddingHorizontal: 16, minWidth: 92 } as const;
+export const pillButtonStyle = {
+  height: 40,
+  paddingHorizontal: 16,
+  minWidth: 92,
+} as const;
 export const pillLabelStyle = { fontSize: 13 } as const;
 
 // Pílula de status não interativa: "Pendente" (contorno, muda) e "Amigos" (verde, com check).
-export function StatusPill({ label, tone }: { label: string; tone: "pending" | "friends" }) {
+export function StatusPill({
+  label,
+  tone,
+}: {
+  label: string;
+  tone: "pending" | "friends";
+}) {
   const friends = tone === "friends";
   return (
-    <View style={[styles.pill, friends ? styles.pillFriends : styles.pillPending]}>
-      {friends ? <Icon name="check" size={14} color={theme.colors.green} strokeWidth={3} /> : null}
-      <Text variant="display" style={[styles.pillText, { color: friends ? theme.colors.green : theme.colors.textSecondary }]}>
+    <View
+      style={[styles.pill, friends ? styles.pillFriends : styles.pillPending]}
+    >
+      {friends ? (
+        <Icon
+          name="check"
+          size={14}
+          color={theme.colors.green}
+          strokeWidth={3}
+        />
+      ) : null}
+      <Text
+        variant="display"
+        style={[
+          styles.pillText,
+          { color: friends ? theme.colors.green : theme.colors.textSecondary },
+        ]}
+      >
         {label}
       </Text>
     </View>
   );
 }
 
-export function PersonRow({ avatarUrl, name, subtitle, action, onPress }: PersonRowProps) {
+export function PersonRow({
+  avatarUrl,
+  name,
+  subtitle,
+  action,
+  onPress,
+}: PersonRowProps) {
   return (
     <View style={styles.row}>
       <PressableScale
@@ -45,8 +76,12 @@ export function PersonRow({ avatarUrl, name, subtitle, action, onPress }: Person
       >
         <Avatar uri={avatarUrl} name={name} size={48} />
         <View style={styles.texts}>
-          <Text style={styles.name} numberOfLines={1}>{name}</Text>
-          <Text style={styles.subtitle} numberOfLines={1}>{subtitle}</Text>
+          <Text style={styles.name} numberOfLines={1}>
+            {name}
+          </Text>
+          <Text style={styles.subtitle} numberOfLines={1}>
+            {subtitle}
+          </Text>
         </View>
       </PressableScale>
       {action ? <View style={styles.action}>{action}</View> : null}
@@ -66,7 +101,11 @@ const styles = StyleSheet.create({
   },
   info: { flex: 1, flexDirection: "row", alignItems: "center", gap: 12 },
   texts: { flex: 1 },
-  name: { fontSize: 15, fontWeight: theme.fontWeight.bold, color: theme.colors.text },
+  name: {
+    fontSize: 15,
+    fontWeight: theme.fontWeight.bold,
+    color: theme.colors.text,
+  },
   subtitle: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary },
   action: { flexShrink: 0 },
   pill: {

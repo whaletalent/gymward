@@ -4,7 +4,12 @@
 // Renderize-o por último na árvore da tela para ficar acima do descanso em tela cheia.
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "./ui/Text";
 import { Icon } from "./ui/Icon";
@@ -27,7 +32,14 @@ const ENTER_MS = 400;
 const EXIT_MS = 250;
 const HOLD_MS = 2500;
 
-export function Toast({ message, visible, onHide, id, title, tone = "success" }: ToastProps) {
+export function Toast({
+  message,
+  visible,
+  onHide,
+  id,
+  title,
+  tone = "success",
+}: ToastProps) {
   const isError = tone === "error";
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -56,7 +68,12 @@ export function Toast({ message, visible, onHide, id, title, tone = "success" }:
     }
     enteredKey.current = toastKey;
     ty.set(withTiming(0, { duration: ENTER_MS, easing: EASE_OUT }));
-    op.set(withTiming(1, { duration: reduced ? DUR.state : ENTER_MS, easing: EASE_OUT }));
+    op.set(
+      withTiming(1, {
+        duration: reduced ? DUR.state : ENTER_MS,
+        easing: EASE_OUT,
+      }),
+    );
   }, [visible, toastKey, height, top, reduced, ty, op]);
 
   // Tempo de exibição: chaveado na identidade do toast, não no layout.
@@ -64,7 +81,13 @@ export function Toast({ message, visible, onHide, id, title, tone = "success" }:
     if (!visible || toastKey == null) return;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
     const exitTimer = setTimeout(() => {
-      if (!reducedRef.current) ty.set(withTiming(offscreen.current, { duration: EXIT_MS, easing: EASE_OUT }));
+      if (!reducedRef.current)
+        ty.set(
+          withTiming(offscreen.current, {
+            duration: EXIT_MS,
+            easing: EASE_OUT,
+          }),
+        );
       op.set(withTiming(0, { duration: EXIT_MS, easing: EASE_OUT }));
       hideTimer = setTimeout(() => {
         enteredKey.current = null;
@@ -98,18 +121,30 @@ export function Toast({ message, visible, onHide, id, title, tone = "success" }:
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
       onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
-      style={[styles.toast, isError && styles.toastError, { top }, animatedStyle]}
+      style={[
+        styles.toast,
+        isError && styles.toastError,
+        { top },
+        animatedStyle,
+      ]}
     >
       <View style={styles.badge}>
         {isError ? (
-          <Icon name="close" size={20} strokeWidth={2.6} color={theme.colors.danger} />
+          <Icon
+            name="close"
+            size={20}
+            strokeWidth={2.6}
+            color={theme.colors.danger}
+          />
         ) : (
           <Icon name="trophy" size={22} color={theme.colors.yellow} />
         )}
       </View>
       <View style={styles.texts}>
         {title ? (
-          <Text variant="display" style={styles.title}>{title}</Text>
+          <Text variant="display" style={styles.title}>
+            {title}
+          </Text>
         ) : null}
         <Text style={styles.message}>{message}</Text>
       </View>

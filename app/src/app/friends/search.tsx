@@ -1,6 +1,12 @@
 // app/src/app/friends/search.tsx
 import React, { useState } from "react";
-import { View, StyleSheet, FlatList, ActivityIndicator, Share } from "react-native";
+import {
+  View,
+  StyleSheet,
+  FlatList,
+  ActivityIndicator,
+  Share,
+} from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "../../components/ui/Text";
@@ -12,8 +18,19 @@ import { Icon } from "../../components/ui/Icon";
 import { PressableScale } from "../../components/ui/PressableScale";
 import { BackButton } from "../../components/ui/BackButton";
 import { riseIn } from "../../components/ui/entering";
-import { PersonRow, StatusPill, pillButtonStyle, pillLabelStyle } from "../../components/social/PersonRow";
-import { useUserSearch, useSendFriendRequest, useMyUsername, useFriends, useFriendRequests } from "../../hooks/useSocial";
+import {
+  PersonRow,
+  StatusPill,
+  pillButtonStyle,
+  pillLabelStyle,
+} from "../../components/social/PersonRow";
+import {
+  useUserSearch,
+  useSendFriendRequest,
+  useMyUsername,
+  useFriends,
+  useFriendRequests,
+} from "../../hooks/useSocial";
 import { SearchResult } from "../../types";
 import { relationshipOf, Relationship } from "../../utils/relationship";
 import { alertMutationError } from "../../utils/mutationError";
@@ -29,7 +46,9 @@ export default function SearchScreen() {
 
   // Estado vindo das queries de amigos/pedidos (mesma fonte do Perfil); enquanto carregam, o da busca.
   const statusOf = (item: SearchResult): Relationship =>
-    friends && requests ? relationshipOf(item.id, friends, requests) : item.status;
+    friends && requests
+      ? relationshipOf(item.id, friends, requests)
+      : item.status;
 
   const handleAction = async (item: SearchResult) => {
     const status = statusOf(item);
@@ -53,8 +72,10 @@ export default function SearchScreen() {
   const renderAction = (item: SearchResult) => {
     const status = statusOf(item);
     if (status === "self") return null;
-    if (status === "friends") return <StatusPill label="Amigos" tone="friends" />;
-    if (status === "outgoing") return <StatusPill label="Pendente" tone="pending" />;
+    if (status === "friends")
+      return <StatusPill label="Amigos" tone="friends" />;
+    if (status === "outgoing")
+      return <StatusPill label="Pendente" tone="pending" />;
     const incoming = status === "incoming";
     return (
       <Button
@@ -62,7 +83,10 @@ export default function SearchScreen() {
         onPress={() => handleAction(item)}
         loading={sendReq.isPending && sendReq.variables === item.id}
         disabled={sendReq.isPending}
-        style={[pillButtonStyle, incoming ? { backgroundColor: theme.colors.yellow } : null]}
+        style={[
+          pillButtonStyle,
+          incoming ? { backgroundColor: theme.colors.yellow } : null,
+        ]}
         labelStyle={pillLabelStyle}
       />
     );
@@ -74,7 +98,9 @@ export default function SearchScreen() {
 
       <Animated.View entering={riseIn(0)} style={styles.topRow}>
         <BackButton fallback="/(tabs)/social" />
-        <Text variant="display" accessibilityRole="header" style={styles.title}>Buscar amigos</Text>
+        <Text variant="display" accessibilityRole="header" style={styles.title}>
+          Buscar amigos
+        </Text>
       </Animated.View>
 
       <Animated.View entering={riseIn(1)}>
@@ -100,10 +126,17 @@ export default function SearchScreen() {
           accessibilityLabel="Compartilhar link de convite"
         >
           <View style={styles.inviteIcon}>
-            <Icon name="share" size={20} color={theme.colors.blue} strokeWidth={2} />
+            <Icon
+              name="share"
+              size={20}
+              color={theme.colors.blue}
+              strokeWidth={2}
+            />
           </View>
           <View style={styles.inviteTexts}>
-            <Text variant="display" style={styles.inviteTitle}>Compartilhar link de convite</Text>
+            <Text variant="display" style={styles.inviteTitle}>
+              Compartilhar link de convite
+            </Text>
             <Text style={styles.inviteSub}>Bora treinar junto no Gymward!</Text>
           </View>
         </PressableScale>
@@ -112,21 +145,35 @@ export default function SearchScreen() {
       {query.trim().length === 0 ? (
         <Text style={styles.hint}>Digite pra buscar usuários.</Text>
       ) : isLoading ? (
-        <ActivityIndicator color={theme.colors.green} style={{ marginTop: theme.spacing.lg }} />
+        <ActivityIndicator
+          color={theme.colors.green}
+          style={{ marginTop: theme.spacing.lg }}
+        />
       ) : (
         <FlatList
           data={results ?? []}
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 24 }]}
-          ListEmptyComponent={<Text style={styles.hint}>Nenhum usuário encontrado.</Text>}
+          contentContainerStyle={[
+            styles.list,
+            { paddingBottom: insets.bottom + 24 },
+          ]}
+          ListEmptyComponent={
+            <Text style={styles.hint}>Nenhum usuário encontrado.</Text>
+          }
           renderItem={({ item }) => (
             <PersonRow
               avatarUrl={item.avatarUrl}
               name={item.name}
-              subtitle={item.username ? `@${item.username} · Lv ${item.level}` : "sem username"}
-              onPress={() => router.push({ pathname: "/user/[id]", params: { id: item.id } })}
+              subtitle={
+                item.username
+                  ? `@${item.username} · Lv ${item.level}`
+                  : "sem username"
+              }
+              onPress={() =>
+                router.push({ pathname: "/user/[id]", params: { id: item.id } })
+              }
               action={renderAction(item)}
             />
           )}
@@ -137,9 +184,18 @@ export default function SearchScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.ground, paddingHorizontal: 20, gap: 14 },
+  container: {
+    flex: 1,
+    backgroundColor: theme.colors.ground,
+    paddingHorizontal: 20,
+    gap: 14,
+  },
   topRow: { flexDirection: "row", alignItems: "center", gap: 14 },
-  title: { fontSize: 24, color: theme.colors.text, fontWeight: theme.fontWeight.bold },
+  title: {
+    fontSize: 24,
+    color: theme.colors.text,
+    fontWeight: theme.fontWeight.bold,
+  },
   field: { marginBottom: 0 },
   invite: {
     flexDirection: "row",
@@ -160,8 +216,20 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   inviteTexts: { flex: 1, gap: 2 },
-  inviteTitle: { fontSize: 16, fontWeight: "700", color: theme.colors.onAccent },
-  inviteSub: { fontSize: theme.fontSize.sm, fontWeight: theme.fontWeight.semibold, color: theme.colors.inkBlue },
+  inviteTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: theme.colors.onAccent,
+  },
+  inviteSub: {
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.semibold,
+    color: theme.colors.inkBlue,
+  },
   list: { gap: 8 },
-  hint: { color: theme.colors.textMuted, textAlign: "center", marginTop: theme.spacing.lg },
+  hint: {
+    color: theme.colors.textMuted,
+    textAlign: "center",
+    marginTop: theme.spacing.lg,
+  },
 });

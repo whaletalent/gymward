@@ -41,13 +41,16 @@ function mapExercise(r: ExerciseRow): Exercise {
   };
 }
 
-export async function fetchExercises(filters?: ExerciseFilters): Promise<Exercise[]> {
+export async function fetchExercises(
+  filters?: ExerciseFilters,
+): Promise<Exercise[]> {
   let query = supabase
     .from("exercises")
     .select("*")
     .order("name", { ascending: true });
 
-  if (filters?.muscleGroup) query = query.eq("muscle_group", filters.muscleGroup);
+  if (filters?.muscleGroup)
+    query = query.eq("muscle_group", filters.muscleGroup);
   if (filters?.equipment) query = query.eq("equipment", filters.equipment);
   if (filters?.search) query = query.ilike("name", `%${filters.search}%`);
 
@@ -76,7 +79,9 @@ export async function createCustomExercise(input: {
   instructions?: string;
   tips?: string[];
 }): Promise<Exercise> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) throw new Error("Não autenticado");
 
   const { data, error } = await supabase

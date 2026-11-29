@@ -1,5 +1,11 @@
 import React from "react";
-import { ActivityIndicator, StyleProp, StyleSheet, TextStyle, ViewStyle } from "react-native";
+import {
+  ActivityIndicator,
+  StyleProp,
+  StyleSheet,
+  TextStyle,
+  ViewStyle,
+} from "react-native";
 import { Text } from "./Text";
 import { Icon, IconName } from "./Icon";
 import { PressableScale } from "./PressableScale";
@@ -60,7 +66,10 @@ export function Button({
       onPress={onPress}
       disabled={disabled || loading}
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!(disabled || loading), busy: !!loading }}
+      accessibilityState={{
+        disabled: !!(disabled || loading),
+        busy: !!loading,
+      }}
       style={[
         styles.base,
         { height: lg ? 58 : 52, backgroundColor: bg },
@@ -72,14 +81,21 @@ export function Button({
         <ActivityIndicator color={label} />
       ) : (
         <>
-          {icon && iconPosition === "start" ? <Icon name={icon} size={lg ? 20 : 18} color={label} /> : null}
+          {icon && iconPosition === "start" ? (
+            <Icon name={icon} size={lg ? 20 : 18} color={label} />
+          ) : null}
           <Text
             variant="display"
-            style={[{ color: label, fontSize: lg ? 17 : 15, fontWeight: "700" }, labelStyle]}
+            style={[
+              { color: label, fontSize: lg ? 17 : 15, fontWeight: "700" },
+              labelStyle,
+            ]}
           >
             {title}
           </Text>
-          {icon && iconPosition === "end" ? <Icon name={icon} size={lg ? 20 : 18} color={label} /> : null}
+          {icon && iconPosition === "end" ? (
+            <Icon name={icon} size={lg ? 20 : 18} color={label} />
+          ) : null}
         </>
       )}
     </PressableScale>
