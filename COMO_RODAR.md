@@ -1,4 +1,4 @@
-# Como rodar o maxxrep
+# Como rodar o Gymward
 
 O projeto tem duas partes que precisam estar de pé:
 
@@ -17,7 +17,7 @@ O projeto tem duas partes que precisam estar de pé:
 ## 1. Subir o backend
 
 ```bash
-cd ~/Work/Pessoal/maxxrep
+cd ~/Work/Pessoal/gymward
 supabase start
 ```
 
@@ -33,7 +33,7 @@ Espere os containers ficarem `healthy` (`docker ps --filter name=supabase`).
 ## 2. Subir o app (Metro)
 
 ```bash
-cd ~/Work/Pessoal/maxxrep/app
+cd ~/Work/Pessoal/gymward/app
 npx expo start
 ```
 
@@ -80,7 +80,7 @@ O IP do PC na LAN está **hardcoded em dois lugares**. Se ele mudar (roteador no
 
 ```bash
 # Metro: Ctrl+C no terminal dele (ou: lsof -ti:8081 | xargs -r kill)
-cd ~/Work/Pessoal/maxxrep && supabase stop   # dados preservados em volumes
+cd ~/Work/Pessoal/gymward && supabase stop   # dados preservados em volumes
 ```
 
 Galeria de componentes (dev): segure o título do Perfil, ou abra `exp://<IP>:8081/--/dev-ui`.
