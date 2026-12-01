@@ -55,6 +55,16 @@ export default function RootLayout() {
     Barlow_700Bold,
   });
 
+  // The cache keys carry no user id: drop everything when the signed-in user changes (logout,
+  // or another account on the same device), or the next user sees the previous one's data.
+  useEffect(
+    () =>
+      useAuthStore.subscribe((state, prev) => {
+        if (state.user?.id !== prev.user?.id) queryClient.clear();
+      }),
+    [],
+  );
+
   useEffect(() => {
     bootstrap();
     loadLanguagePreference().finally(() => setLanguageLoaded(true));
@@ -65,7 +75,7 @@ export default function RootLayout() {
   useEffect(() => {
     const onChange = () => {
       queryClient.invalidateQueries();
-      syncStreakReminder();
+      syncStreakReminder().catch(() => {});
       refreshPushLocale();
     };
     i18n.on("languageChanged", onChange);
@@ -73,12 +83,13 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    initNotifications();
-    syncStreakReminder();
+    // Fire-and-forget, so catch here: offline they reject and would surface as unhandled rejections.
+    initNotifications().catch(() => {});
+    syncStreakReminder().catch(() => {});
     const sub = AppState.addEventListener("change", (state) => {
       if (state !== "active") return;
       refreshSystemLanguage();
-      syncStreakReminder();
+      syncStreakReminder().catch(() => {});
     });
     return () => sub.remove();
   }, []);

@@ -1,6 +1,6 @@
 // app/src/utils/metrics.ts
 // Funções puras de avaliação física. Tudo aqui é ESTIMATIVA (rotular na UI).
-import { ActivityLevel, BiologicalSex } from "../types";
+import type { ActivityLevel, BiologicalSex } from "../types";
 
 const ACTIVITY_FACTOR: Record<ActivityLevel, number> = {
   sedentario: 1.2,
@@ -11,11 +11,13 @@ const ACTIVITY_FACTOR: Record<ActivityLevel, number> = {
 };
 
 // Idade em anos completos a partir de uma data ISO (YYYY-MM-DD).
+// Parsed as a calendar date, not `new Date(iso)`: that is UTC midnight, which in UTC-negative
+// timezones (Brazil) falls on the previous local day and makes a birthday count a day early.
 export function age(birthDateIso: string, now: Date = new Date()): number {
-  const b = new Date(birthDateIso);
-  let years = now.getFullYear() - b.getFullYear();
-  const m = now.getMonth() - b.getMonth();
-  if (m < 0 || (m === 0 && now.getDate() < b.getDate())) years--;
+  const [y, m, d] = birthDateIso.slice(0, 10).split("-").map(Number);
+  let years = now.getFullYear() - y;
+  const month = now.getMonth() + 1;
+  if (month < m || (month === m && now.getDate() < d)) years--;
   return years;
 }
 
