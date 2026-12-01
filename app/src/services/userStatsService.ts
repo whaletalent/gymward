@@ -18,6 +18,8 @@ interface UserStatsRow {
   level: number;
   level_xp_start: number;
   level_xp_next: number;
+  // current_streak_weeks is only written when a workout is finished; this one is computed now.
+  live_streak_weeks: number;
 }
 
 interface AchievementRow {
@@ -41,7 +43,7 @@ function mapStats(r: UserStatsRow): UserStats {
       levelXpStart: r.level_xp_start,
       levelXpNext: r.level_xp_next,
     },
-    currentStreakWeeks: r.current_streak_weeks,
+    currentStreakWeeks: r.live_streak_weeks,
     longestStreakWeeks: r.longest_streak_weeks,
     totalWorkouts: r.total_workouts,
     totalVolumeKg: Number(r.total_volume_kg),
@@ -74,7 +76,7 @@ export async function fetchUserStats(): Promise<UserStats> {
 
   const { data, error } = await supabase
     .from("user_stats")
-    .select("*, level, level_xp_start, level_xp_next")
+    .select("*, level, level_xp_start, level_xp_next, live_streak_weeks")
     .eq("user_id", user.id)
     .single();
   if (error) throw error;
