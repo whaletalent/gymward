@@ -90,11 +90,6 @@ export async function fetchWorkout(id: string): Promise<Workout> {
   return mapWorkout(data as unknown as WorkoutRow);
 }
 
-export async function deleteWorkout(id: string): Promise<void> {
-  const { error } = await supabase.from("workouts").delete().eq("id", id);
-  if (error) throw error;
-}
-
 export interface SaveWorkoutItem {
   exerciseId: string;
   order: number;

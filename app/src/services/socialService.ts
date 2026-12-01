@@ -290,16 +290,6 @@ export async function removeFriendship(friendshipId: string): Promise<void> {
   if (error) throw error;
 }
 
-export async function unfriend(otherUserId: string): Promise<void> {
-  const me = await requireUserId();
-  const f = (await listFriendships()).find(
-    (x) =>
-      (x.requesterId === me && x.addresseeId === otherUserId) ||
-      (x.requesterId === otherUserId && x.addresseeId === me),
-  );
-  if (f) await removeFriendship(f.id);
-}
-
 // ===== Public profile =====
 
 export async function fetchPublicProfile(
