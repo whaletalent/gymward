@@ -7,6 +7,11 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    # TypeScript 7 (the native port) breaks `npm ci`: typescript-eslint 8 requires typescript <6.1.
+    # Root and /landing move together; drop both rules once typescript-eslint supports TS 7.
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=7"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -20,6 +25,9 @@ updates:
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # Kept on the root's TypeScript major (see the root entry).
+      - dependency-name: "typescript"
+        versions: [">=7"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]

@@ -18,15 +18,6 @@ export function formatKg(value: number, maxFractionDigits = 1): string {
   });
 }
 
-export function formatDate(
-  date: Date | string | number,
-  options?: Intl.DateTimeFormatOptions,
-): string {
-  return new Intl.DateTimeFormat(currentLanguage(), options).format(
-    date instanceof Date ? date : new Date(date),
-  );
-}
-
 /** Decimal separator of the active language ("," in pt-BR, "." in English). */
 export function decimalSeparator(): string {
   return currentLanguage() === "pt-BR" ? "," : ".";

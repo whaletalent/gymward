@@ -14,7 +14,6 @@ import {
   sendFriendRequest,
   acceptRequest,
   removeFriendship,
-  unfriend,
 } from "../services/socialService";
 
 // As mutações sociais aguardam o refetch das listas (isPending cobre o refetch). Com o retry padrão
@@ -124,15 +123,6 @@ export function useRemoveFriendship() {
   const invalidate = useSocialInvalidation();
   return useMutation({
     mutationFn: removeFriendship,
-    retry: MUTATION_RETRY,
-    onSuccess: invalidate,
-  });
-}
-
-export function useUnfriend() {
-  const invalidate = useSocialInvalidation();
-  return useMutation({
-    mutationFn: unfriend,
     retry: MUTATION_RETRY,
     onSuccess: invalidate,
   });

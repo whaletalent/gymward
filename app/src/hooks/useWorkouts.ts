@@ -1,7 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   fetchWorkouts,
-  deleteWorkout,
   saveWorkout,
   reorderWorkouts,
   fetchLastFinishedWorkoutId,
@@ -14,15 +13,6 @@ export function useWorkouts() {
   return useQuery({
     queryKey: queryKeys.workouts,
     queryFn: fetchWorkouts,
-  });
-}
-
-export function useDeleteWorkout() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: deleteWorkout,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: queryKeys.workouts }),
   });
 }
 

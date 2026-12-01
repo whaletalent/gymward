@@ -1,7 +1,6 @@
 import { supabase } from "./supabase";
 import { Exercise } from "../types";
-import i18n, { currentLanguage } from "../i18n";
-import { AppError } from "../utils/appError";
+import { currentLanguage } from "../i18n";
 
 interface ExerciseFilters {
   muscleGroup?: string;
@@ -84,39 +83,4 @@ export async function fetchExercise(id: string): Promise<Exercise | null> {
     .maybeSingle();
   if (error) throw error;
   return data ? mapExercise(data as unknown as ExerciseRow) : null;
-}
-
-export async function createCustomExercise(input: {
-  name: string;
-  muscleGroup: string;
-  equipment: string;
-  category: string;
-  difficulty: string;
-  secondaryMuscles?: string[];
-  instructions?: string;
-  tips?: string[];
-}): Promise<Exercise> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new AppError(i18n.t("common:errors.notAuthenticated"));
-
-  const { data, error } = await supabase
-    .from("exercises")
-    .insert({
-      name: input.name,
-      muscle_group: input.muscleGroup,
-      equipment: input.equipment,
-      category: input.category,
-      difficulty: input.difficulty,
-      secondary_muscles: input.secondaryMuscles ?? [],
-      instructions: input.instructions ?? "",
-      tips: input.tips ?? [],
-      is_custom: true,
-      created_by_id: user.id,
-    })
-    .select(EXERCISE_COLUMNS)
-    .single();
-  if (error) throw error;
-  return mapExercise(data as unknown as ExerciseRow);
 }

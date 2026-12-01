@@ -80,6 +80,8 @@ export default function SessionScreen() {
   const queryClient = useQueryClient();
   const [finished, setFinished] = useState<FinishedSnapshot | null>(null);
   const [finishing, setFinishing] = useState(false);
+  // Synchronous guard: `finishing` is state, so a fast double tap sends two RPCs before it re-renders.
+  const finishingRef = useRef(false);
   // Toast de topo: recorde ou falha ao salvar/desfazer uma série.
   // `id` novo a cada toast: o tempo de exibição é chaveado nele (não no layout nem na mensagem).
   const [toast, setToastState] = useState<{
@@ -243,18 +245,28 @@ export default function SessionScreen() {
     }
   };
 
+  const invalidateAfterFinish = () => {
+    for (const queryKey of [
+      queryKeys.userStats,
+      queryKeys.unlockedAchievements,
+      queryKeys.weekProgress,
+      queryKeys.workouts,
+      queryKeys.lastSessionWorkout,
+      // XP and rank show on the Social tab and profiles, which stay mounted.
+      queryKeys.leaderboard,
+      queryKeys.userRank,
+      queryKeys.publicProfile,
+    ])
+      queryClient.invalidateQueries({ queryKey });
+  };
+
   const handleFinish = async () => {
-    if (pending.current.size > 0) return;
+    if (pending.current.size > 0 || finishingRef.current) return;
+    finishingRef.current = true;
     setFinishing(true);
     try {
       const result = await store.finishSession();
-      queryClient.invalidateQueries({ queryKey: queryKeys.userStats });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.unlockedAchievements,
-      });
-      queryClient.invalidateQueries({ queryKey: queryKeys.weekProgress });
-      queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
-      queryClient.invalidateQueries({ queryKey: queryKeys.lastSessionWorkout });
+      invalidateAfterFinish();
       const snap = useActiveWorkoutStore.getState();
       setFinished({
         result,
@@ -278,13 +290,21 @@ export default function SessionScreen() {
             };
           }),
       });
-      syncStreakReminder();
-    } catch {
+      syncStreakReminder().catch(() => {});
+    } catch (e) {
+      // A retry after a timeout whose finish did commit: the server refuses a second finish
+      // (55000). The XP is already counted, so leave instead of offering a retry that cannot work.
+      if ((e as { code?: string } | null)?.code === "55000") {
+        invalidateAfterFinish();
+        router.replace("/(tabs)/home");
+        return;
+      }
       Alert.alert(t("errors.finishTitle"), t("errors.finishMessage"), [
         { text: t("common:actions.retry"), onPress: handleFinish },
         { text: t("common:actions.cancel"), style: "cancel" },
       ]);
     } finally {
+      finishingRef.current = false;
       setFinishing(false);
     }
   };

@@ -84,11 +84,17 @@ export async function refreshPushLocale(): Promise<void> {
 export async function unregisterPush(): Promise<void> {
   if (!currentToken) return;
   try {
-    await supabase.from("push_tokens").delete().eq("token", currentToken);
+    // supabase-js reports failures in `error` and does not throw.
+    const { error } = await supabase
+      .from("push_tokens")
+      .delete()
+      .eq("token", currentToken);
+    if (error) throw error;
+    currentToken = null;
   } catch (e) {
+    // The row stays: the next sign-in on this device re-registers the token for the new user.
     console.warn("[push] unregister failed", e);
   }
-  currentToken = null;
 }
 
 function openFromNotification(

@@ -3,9 +3,6 @@ import { Assessment, SaveAssessmentInput } from "../types";
 import i18n from "../i18n";
 import { AppError } from "../utils/appError";
 
-const COLS =
-  "weight_kg, height_cm, birth_date, biological_sex, activity_level, goal, training_experience, postural_conditions, assessment_completed_at";
-
 // Os 5 campos centrais que definem "avaliação completa".
 function isComplete(i: SaveAssessmentInput): boolean {
   return (
@@ -22,11 +19,19 @@ export async function fetchAssessment(): Promise<Assessment | null> {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data, error } = await supabase
-    .from("profiles")
-    .select(COLS)
-    .eq("id", user.id)
-    .single();
+  // Through an RPC: the assessment columns of `profiles` are not readable by clients, so other
+  // users cannot read them (see migration security_hardening).
+  const { data, error } = await supabase.rpc("get_my_assessment").maybeSingle<{
+    weight_kg: number | null;
+    height_cm: number | null;
+    birth_date: string | null;
+    biological_sex: Assessment["biologicalSex"];
+    activity_level: Assessment["activityLevel"];
+    goal: Assessment["goal"];
+    training_experience: Assessment["trainingExperience"];
+    postural_conditions: string[] | null;
+    assessment_completed_at: string | null;
+  }>();
   if (error) throw error;
   if (!data) return null;
   return {
